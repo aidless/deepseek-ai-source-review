@@ -1,6 +1,7 @@
 {
   "pages": [
     "overview",
+    "inference-stack",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",

@@ -117,6 +117,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><a href="executive-summary-en.html"><code>2026-12-04-deepseek-ai-executive-summary-en.md</code></a></td>
 <td>面向英文读者的 executive summary</td>
 </tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>推理栈端到端（增量）</td>
+<td><a href="inference-stack.html"><code>2026-12-04-deepseek-推理栈端到端.md</code></a></td>
+<td>DeepInfer 从 <code>generate</code> 到 DeepEP/DeepGEMM/FlashMLA/DeepSelect 的七段链路</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>
@@ -279,5 +285,13 @@ python3 notes/deepseek-ai-deep/build_dashboard.py      # rows=47
 </ul>
 <h2 id="_4">一句话</h2>
 <p><strong>这轮把“47 仓有什么”推进到了“哪些能跑、哪些能借、哪些不能上生产、四家怎么选”；能运行的部分只到 EPLB 和 DeepJIT executor，剩下的结论都明确标了静态边界。</strong></p>
+<h2 id="8-deepinfer">8. 增量研究：DeepInfer 推理栈端到端</h2>
+<p>新增 <a href="inference-stack.html"><code>2026-12-04-deepseek-推理栈端到端.md</code></a>，把单仓卡里分散的“入口/Attention/MoE/通信”串成一条可走通的调用链。</p>
+<ul>
+<li><strong>一句话</strong>：DeepInfer 不是通用推理服务器，而是为 V4.1、SM100 / Ascend 950、FP8+FP4 量化方案裁剪过的离线批处理引擎。</li>
+<li><strong>七段链路</strong>：<code>examples/offline_inference.py:92</code> → <code>entrypoints/llm.py:90-181</code> → <code>engine/llm_engine.py:889</code> → <code>worker/worker.py:90</code> → <code>worker/model_runner.py:318</code> → <code>models/deepseek.py:404</code>。</li>
+<li><strong>三条硬分叉</strong>：prefill 走 <code>flash_mla_sparse_fwd</code>，decode 走 <code>flash_mla_with_kvcache</code>；单机 NVL 内走 Mega MoE，跨机回落普通 DeepEP；模型只接受 <code>deepseek_v41</code> 架构和一种 FP8/FP4 量化方案。</li>
+<li><strong>不是生产服务器</strong>：没有在线 API/admission、PD 分离是空实现、没有完整 KV store；性能数字本仓不能证明。</li>
+</ul>
 <div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>
