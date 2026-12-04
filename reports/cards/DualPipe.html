@@ -127,5 +127,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><code>WeightGradStore</code> + <code>LinearFunc</code> 的 dW 延迟是独立的 zero-bubble 技巧，可抽出用于任何 1F1B 变体；但它是进程级全局状态，接入现有训练栈时要保证一个进程只有一条流水线。</li>
 <li>本机只有单卡时不要试图把示例改造成单进程流水线（<code>num_ranks % 2 == 0</code> 与 <code>is_middle_rank</code> 的逻辑都假设 ≥2 rank）；如需复现，至少两台/两张同机 NCCL GPU，并自行补齐 <code>MASTER_ADDR</code> 等 env 后再跑示例。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

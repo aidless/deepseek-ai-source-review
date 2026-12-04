@@ -106,5 +106,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><strong>增量预填充是一个低成本显存技巧</strong>：把 chunk 前向的 KV 挪到 CPU 再拼回，不改变数值结果，适合作为「长上下文多图推理」的通用优化；本工作区若有 24GB 级显卡的多图任务可直接照搬 <code>incremental_prefilling</code>。</li>
 <li>不建议复用依赖层：xformers + 钉死的 torch/transformers 版本使这套代码在今天只能作为阅读材料。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

@@ -128,5 +128,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>想验证正确性：把 <code>README.md:43-56</code> 的例子落成一个 <code>torch.equal(phy2log, expected)</code> 断言（含 <code>logcnt</code> 与 <code>log2phy</code> 的对称性检查），这是本仓最便宜的可回归测试，成本远低于搭建 MoE 训练。</li>
 <li>若需要"动态/按 batch"均衡，EPLB 不够（它只做静态计划），应转向 LPLB 那类每 batch 求解的方案；但 EPLB 的组级打包仍是 LPLB 的前置重排步骤（LPLB 仓内直接嵌了一份 <code>lplb/eplb.py</code>）。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

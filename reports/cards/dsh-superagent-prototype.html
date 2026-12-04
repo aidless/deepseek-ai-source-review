@@ -147,5 +147,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><strong>三个可抄的状态机不变量。</strong> <code>waitsForPerson</code>（blocked 后没有新人类输入就不自动重试，避免自动流程盖住人的决定）、<code>by === 'person'</code> 额外槽（人的追问不排在自动任务后）、工单结束后保留工具但禁新工作（人可以在同一 session 里接手）。这三条合起来就是「自动化优先但不抢人的方向盘」的可执行版本。</li>
 <li><strong>想在本机试的最小路径。</strong> 把宿主 pin 到 <code>dsh 0.2.1-alpha.2</code>，<code>AcceptMode</code> 先用 <code>observe</code> 跑几天只看 <code>would_accept</code>，确认评估判得准再开 <code>auto</code>；同时把 <code>settings.executor.directory</code> 指到独立磁盘路径，别让工单目录默认落在 stateDir/work 里与 SQLite 状态库同盘——那会让「清工作区」变成「删状态」。</li>
 </ol>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

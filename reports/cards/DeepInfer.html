@@ -118,5 +118,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><code>deepinfer/engine/llm_engine.py:922</code> 的 <code>clone_and_zero_states_and_blocks_on_default_stream</code> 是异步调度器的关键不变量（调度决策与执行状态必须解耦），读这段可以理解 ZOS 为什么能重叠而不串味；若要在本机做调度实验，这一段是最小的语义切口。</li>
 <li>本机不具备 SM100/Ascend 950 与 64 卡规模，<strong>不建议</strong>尝试构建；若确需了解 EPLB 策略，可只读 <code>deepinfer/model_executor/eplb/policy.py:55 schedule_experts</code> 与 <code>shuffle_ops.py</code> 的接口，用纯 Python 复现其贪心分配逻辑做离线验证。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

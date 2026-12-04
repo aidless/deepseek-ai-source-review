@@ -130,5 +130,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>复用 <code>include/deep_jit/utils/executor.hpp:152</code>/<code>include/deep_jit/utils/command.hpp:76</code> 的「I/O 线程池 + 子进程超时 + 不阻塞回收」组合，解决长编译卡 Python GIL 的老问题。</li>
 <li>若要落地到本机：先跑 <code>python3 tests/test_executor.py</code>（零 GPU 依赖）验证头文件可编译，再决定是否接 CUDA 后端（本机 RTX 3060 是否满足 <code>cuLaunchKernelEx</code> 的驱动要求未验证）。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

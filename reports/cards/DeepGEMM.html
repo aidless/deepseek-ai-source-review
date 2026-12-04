@@ -122,5 +122,5 @@ MQA scoring：<code>get_mqa_logits_metadata</code> 先算每个 query 的 KV 区
 <li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:17-47</code> 的「warmup 波数 = 首波 L2 覆盖的 M block 所需 L1 任务数」是 MoE 双 GEMM 流水防死锁的通用推导，可套到任何 L1→L2 依赖链。</li>
 <li><code>csrc/runtime/jit.hpp:14-32</code> 把 CUTLASS 版本写进缓存 key 的做法，可直接用于任何「运行时编译 + 多版本依赖」的库。</li>
 </ol>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

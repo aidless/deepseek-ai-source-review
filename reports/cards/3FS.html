@@ -119,5 +119,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>可复用的工程范式：<code>3fs-virt/rm-rf</code>（<code>src/fuse/FuseOps.cc:370</code>）这种「把重操作降级成一次元数据写 + 后台回收」的手法，可直接迁移到任何 FUSE/对象存储网关的递归删除实现。</li>
 <li>对 smallpond 类系统的启示：3FS 的 <code>StorageClient::batchRead</code> 批量化 + read-any 负载均衡，是把「文件系统当 shuffle 层」时避免读热点打爆单盘的关键；评估 smallpond 性能时应先确认底层 FS 的 read 策略，而不是只看 smallpond 自己的分区数。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

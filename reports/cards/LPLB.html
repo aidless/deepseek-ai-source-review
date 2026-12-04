@@ -132,5 +132,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>若要复用 kernel：先照 <code>lplb/resources/csrc-tmpl/minilp.cu:20-26</code> 确认 <code>GROUP_SIZE</code>/<code>DUP_PER_RANK</code>/<code>SM_Ver</code> 与目标硬件匹配，并保留 <code>LPLB_CACHE_PATH</code>（<code>csrc/plugin.cpp:208</code>）以便离线编译；上线前必须把 <code>avail_counter</code> 接到监控上，否则不可行时只会静默均分。</li>
 <li>评估顺序建议：先在单机 8 卡上用 <code>tests/</code> 验证三个原语的正确性（<code>tests/test_idx_processing.py</code> 不需要多节点），再用 <code>scripts/run_ep16_cube8p2e.py</code> 在 2 节点上量 <code>kernel_solve</code> 的实际延迟，与 README 的 ~100 µs 对照；本机无 GPU，这一步只能留到有 Hopper 机器时做。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

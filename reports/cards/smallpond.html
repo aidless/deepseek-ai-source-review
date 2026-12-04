@@ -119,5 +119,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>若要在本机做小规模试跑：<code>pip install -e .[dev]</code> 后按 <code>tests/conftest.py:9</code> 的方式起 local Ray，用 <code>smallpond.init(data_root=&lt;本地目录&gt;)</code> 跑 <code>tests/test_dataframe.py</code> 级用例即可验证功能；不要指望在没有 3FS 的环境复现 README 的排序吞吐。</li>
 <li>值得单独读的一处设计：<code>smallpond/io/filesystem.py:104-110</code> 的 <code>atomic_write</code> 与 <code>smallpond/logical/dataset.py:661</code> 的「最大文件排首位」——前者保证读者不会看到半成品文件，后者利用 DuckDB 的基数估计行为改善计划，两者都是「把引擎特性写进数据布局」的具体手法，可直接迁移到其他 DuckDB 批量 ETL。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

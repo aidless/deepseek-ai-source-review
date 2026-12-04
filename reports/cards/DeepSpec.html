@@ -122,5 +122,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>若要研究 DSpark 的置信度调度而不训练：可只读 <code>deepspec/eval/base_evaluator.py:186</code> 的验证循环与 <code>deepspec/eval/dspark/evaluator.py:99</code> 的提案逻辑，用公开的小模型 + 手工构造的 draft 序列复现接受率计算，成本远低于重训。</li>
 <li>配置即实验的写法值得借鉴：所有超参集中在 <code>config/&lt;algo&gt;/&lt;algo&gt;_&lt;backbone&gt;_&lt;size&gt;.py</code>，<code>finalize_cfg</code> 只补路径，训练脚本用 <code>--opts key=value</code> 覆盖（<code>scripts/train/train.sh:38</code>）——比 argparse 堆参数更容易复现实验组合，也便于把 DFlash 这类「同代码不同配置」的变体纳入同一套对比。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

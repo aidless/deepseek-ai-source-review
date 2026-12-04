@@ -112,5 +112,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 </ul>
 <p>精读顺序建议是先看 <code>ModelArgs</code> 与 671B config，再沿 <code>Transformer</code>→<code>Block</code>→<code>MLA</code>/<code>MoE</code> 向下追。config 中的 61 层、前三层 dense、256 个路由专家、每 token 激活 8 个专家、8 个专家分组与 <code>route_scale=2.5</code>，都能在模型类里找到对应消费点；这比只背论文名词更能说明实现边界。尤其要区分“路由分数计算”和“专家并行执行”：前者在 Gate 内完成 sigmoid、分组 top-k 与 bias 修正，后者在 MoE 内按 <code>world_size</code> 切分专家并做 gather/scatter 与归约。无辅助损失均衡只体现在路由分数与偏置上，训练时的负载统计、偏置更新和损失反传并不在仓内，因此不能把这段前向代码当成完整训练算法。</p>
 <p>对复现者更实际的是把“模型结构正确”与“官方结果可复现”拆开。仓内代码可以说明张量如何流动、权重如何分片、cache 如何组织，却没有 tokenizer、数据、评测输入和采样日志；MTP 又在转换时被跳过。因此即使未来在合适硬件上跑通 demo，也只能证明该推理图可执行，不能自动证明 14.8T 预训练、128K 长上下文、685B 全模型或 README 表格中的分数。建议把本仓作为架构参考与权重转换参考，把训练、长上下文和 benchmark 分别列为独立验证任务。</p>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

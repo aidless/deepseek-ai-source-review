@@ -110,5 +110,5 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><strong>显式网格替代隐式 SDF 的收敛点</strong>：<code>geometry_convert_from</code> + <code>create_from(copy_net=...)</code> 提供了「隐式→显式且保留特征网格」的迁移接口，若本机要做小规模 3D 实验，可只跑 geometry→texture 两段验证接口（仍需 ≥20GB 显存，本机 6GB 不具备）。</li>
 <li><strong>直接复用有风险</strong>：建议仅把 <code>dreamcraft3d.py</code>、<code>stable_diffusion_bsd_guidance.py</code>、<code>tetrahedra_sdf_grid.py</code> 三个文件作为阅读与改造对象，不要把整个 <code>threestudio/</code> 树当依赖引入（CUDA 扩展编译成本高且与新版 diffusers 不兼容）。</li>
 </ul>
-<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>
