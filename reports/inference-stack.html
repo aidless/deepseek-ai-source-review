@@ -75,12 +75,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 </tr>
 <tr>
 <td>只服务 V4.1 系架构</td>
-<td><code>deepinfer/hugging_face/config.py:252</code> 拒绝 <code>model_type != "deepseek_v41"</code>；<code>model_executor/models/__init__.py:15-17</code> 只注册 <code>DeepseekV41ForCausalLM</code></td>
+<td><code>deepinfer/hugging_face/config.py:252</code> 拒绝 <code>model_type != "deepseek_v41"</code>；<code>deepinfer/model_executor/models/__init__.py:15-17</code> 只注册 <code>DeepseekV41ForCausalLM</code></td>
 <td>高（静态）</td>
 </tr>
 <tr>
 <td>只支持一种量化组合</td>
-<td><code>config.py:257-266</code> 要求 fp8 + <code>expert_dtype=fp4</code> + <code>weight_block_size=[32,32]</code> + <code>scale_fmt=ue8m0</code></td>
+<td><code>deepinfer/hugging_face/config.py:257-266</code> 要求 fp8 + <code>expert_dtype=fp4</code> + <code>weight_block_size=[32,32]</code> + <code>scale_fmt=ue8m0</code></td>
 <td>高（静态）</td>
 </tr>
 <tr>
@@ -90,7 +90,7 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 </tr>
 <tr>
 <td>PD 分离只有骨架</td>
-<td><code>engine/llm_engine.py:830-850</code> 的 <code>init_pd_split/post_schedule/do_save_kvcache</code> 都是空实现的虚函数；<code>EngineType.PROMPT/COMPLETION</code> 只用于单机角色裁剪</td>
+<td><code>deepinfer/engine/llm_engine.py:830-850</code> 的 <code>init_pd_split/post_schedule/do_save_kvcache</code> 都是空实现的虚函数；<code>EngineType.PROMPT/COMPLETION</code> 只用于单机角色裁剪</td>
 <td>高（静态）</td>
 </tr>
 <tr>
@@ -129,35 +129,35 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <tr>
 <td>3</td>
 <td>引擎循环</td>
-<td><code>llm.py:170-181</code> → <code>engine/llm_engine.py:889</code></td>
+<td><code>deepinfer/entrypoints/llm.py:170-181</code> → <code>deepinfer/engine/llm_engine.py:889</code></td>
 <td><code>while unfinished: step()</code>；最后 <code>flush_inflight_reqs()</code> 收 ZOS 尾</td>
 <td>每 step 一次</td>
 </tr>
 <tr>
 <td>4</td>
 <td>原生调度</td>
-<td><code>engine/llm_engine.py:914</code> → <code>csrc/engine/scheduler.hpp:320</code></td>
+<td><code>deepinfer/engine/llm_engine.py:914</code> → <code>csrc/engine/scheduler.hpp:320</code></td>
 <td>C++ <code>Scheduler::schedule()</code> 选 prefill/decode、分块、分配 KV block、必要时抢占</td>
 <td>锁 <code>block_manager/state_manager</code></td>
 </tr>
 <tr>
 <td>5</td>
 <td>Worker 执行</td>
-<td><code>llm_engine.py:980</code> → <code>worker/worker.py:90</code></td>
+<td><code>deepinfer/engine/llm_engine.py:980</code> → <code>deepinfer/worker/worker.py:90</code></td>
 <td><code>forward → post_process(prev) → sample → post_process(curr)</code></td>
 <td>ZOS 关闭时同步 sample 结束</td>
 </tr>
 <tr>
 <td>6</td>
 <td>模型前向</td>
-<td><code>worker/model_runner.py:318-345</code></td>
+<td><code>deepinfer/worker/model_runner.py:318-345</code></td>
 <td>组 <code>InputMetadata</code>；有 CUDA graph 就 replay，否则直接 <code>self.model(...)</code></td>
 <td>禁止 <code>cuda.synchronize</code></td>
 </tr>
 <tr>
 <td>7</td>
 <td>采样/回收</td>
-<td><code>worker/model_runner.py:347-379</code> → <code>models/deepseek.py:404</code></td>
+<td><code>deepinfer/worker/model_runner.py:347-379</code> → <code>deepinfer/model_executor/models/deepseek.py:404</code></td>
 <td><code>Sampler</code> 产出 token；<code>EPLB.step()</code> 更新负载；<code>process_outputs</code> 回写序列</td>
 <td>ZOS 下延迟一拍</td>
 </tr>
@@ -202,29 +202,29 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <ul>
 <li>每 <code>prefill_attempt_interval</code> 个 decode step 有一个 ALL 点，只有全组都有 prefill 工作才做；</li>
 <li>每 <code>prefill_any_attempt_interval</code> 个 decode step 有一个 ANY 点，任一 rank 有活就全组做，给孤立 rank 兜底；</li>
-<li>投票用 <code>_dp_allreduce(MIN)</code>，避免各 rank 一个做 prefill、一个做 decode 导致 collective 对不上（<code>scheduler.hpp:341-365</code>）。</li>
+<li>投票用 <code>_dp_allreduce(MIN)</code>，避免各 rank 一个做 prefill、一个做 decode 导致 collective 对不上（<code>csrc/engine/scheduler.hpp:341-365</code>）。</li>
 </ul>
 <p>这解决的是“多卡 DP 下 prefill/decode 混跑会死锁”的工程问题，代价是 prefill 的及时性受投票周期限制。</p>
-<p>prefill 自身在 <code>scheduler.hpp:396-535</code>：按 <code>prefill_max_sum_seqlen_k</code> 控制一个 step 的 K 长度，按 <code>block_manager-&gt;allocate_nolock()</code> 分配 KV block（<code>:472</code>），chunked prefill 可切块，但多模态图片单元不能被切在中间（<code>_adjust_chunk_size</code>，<code>:280-310</code>）。decode 在 <code>:603</code>，KV 不够时 <code>_preempt()</code>（<code>:812</code>）按配置停止或重算。</p>
+<p>prefill 自身在 <code>csrc/engine/scheduler.hpp:396-535</code>：按 <code>prefill_max_sum_seqlen_k</code> 控制一个 step 的 K 长度，按 <code>block_manager-&gt;allocate_nolock()</code> 分配 KV block（<code>:472</code>），chunked prefill 可切块，但多模态图片单元不能被切在中间（<code>_adjust_chunk_size</code>，<code>:280-310</code>）。decode 在 <code>:603</code>，KV 不够时 <code>_preempt()</code>（<code>:812</code>）按配置停止或重算。</p>
 <h3 id="32-v4">3.2 模型前向：V4 的两条主脉</h3>
-<p><code>DeepseekDecoderLayer.forward</code>（<code>models/decoder_layer.py:97-176</code>）每层固定两段：</p>
+<p><code>DeepseekDecoderLayer.forward</code>（<code>deepinfer/model_executor/models/decoder_layer.py:97-176</code>）每层固定两段：</p>
 <ol>
 <li><code>self.self_attn(...)</code>（<code>:155</code>）——<code>V4Attention</code>；</li>
 <li><code>self.mlp(...)</code>（<code>:169</code>）——<code>DeepseekMoE</code>。</li>
 </ol>
-<p><code>V4Attention.forward</code>（<code>models/v4_modules/attn.py:813</code>）内部按 prefill/decode 分叉：</p>
+<p><code>V4Attention.forward</code>（<code>deepinfer/model_executor/models/v4_modules/attn.py:813</code>）内部按 prefill/decode 分叉：</p>
 <ul>
-<li>prefill 调 <code>prefill_attn_varlen_sparse()</code>（<code>attn.py:676</code>），最终落到 <code>flash_mla_sparse_fwd</code>（<code>layers/attention_backend.py:62</code>）；</li>
-<li>decode 调 <code>decode_mla_mqa_sparse()</code>（<code>attn.py:719</code>），最终落到 <code>flash_mla_with_kvcache</code>（<code>attention_backend.py:120</code>）。</li>
+<li>prefill 调 <code>prefill_attn_varlen_sparse()</code>（<code>deepinfer/model_executor/models/v4_modules/attn.py:676</code>），最终落到 <code>flash_mla_sparse_fwd</code>（<code>deepinfer/model_executor/layers/attention_backend.py:62</code>）；</li>
+<li>decode 调 <code>decode_mla_mqa_sparse()</code>（<code>deepinfer/model_executor/models/v4_modules/attn.py:719</code>），最终落到 <code>flash_mla_with_kvcache</code>（<code>deepinfer/model_executor/layers/attention_backend.py:120</code>）。</li>
 </ul>
-<p>这两条都不是“普通 MHA”：KV 先按 <code>kv_compress_ratio</code> 压缩，稀疏层再用 indexer 选 top-k block。<code>index_attn.py</code> 的 <code>MQA</code> 负责 score + topk，真正的 topk kernel 从 <code>deep_select.interface import topk</code>（<code>:12</code>），在 <code>_topk_candidate_block</code>（<code>:201-224</code>）调用。<code>KVCache</code> 同时维护 <code>ica_cache</code>（index）、<code>ca_cache</code>（compressed）和 <code>swa_cache</code>（sliding window），见 <code>worker/cache_engine.py:145-159</code>。</p>
+<p>这两条都不是“普通 MHA”：KV 先按 <code>kv_compress_ratio</code> 压缩，稀疏层再用 indexer 选 top-k block。<code>index_attn.py</code> 的 <code>MQA</code> 负责 score + topk，真正的 topk kernel 从 <code>deep_select.interface import topk</code>（<code>:12</code>），在 <code>_topk_candidate_block</code>（<code>:201-224</code>）调用。<code>KVCache</code> 同时维护 <code>ica_cache</code>（index）、<code>ca_cache</code>（compressed）和 <code>swa_cache</code>（sliding window），见 <code>deepinfer/worker/cache_engine.py:145-159</code>。</p>
 <p><strong>一句话：attention 的复杂度不是被“更大的 kernel”吃掉的，而是被“先压缩 KV、再稀疏选块、再让 FlashMLA 只算选中块”吃掉的。</strong></p>
 <h3 id="33-moegate-dispatch-gemm-combine">3.3 MoE：gate → dispatch → GEMM → combine</h3>
-<p><code>DeepseekMoE.forward</code>（<code>models/v4_modules/mlp.py:571-622</code>）是普通路径：</p>
+<p><code>DeepseekMoE.forward</code>（<code>deepinfer/model_executor/models/v4_modules/mlp.py:571-622</code>）是普通路径：</p>
 <ol>
-<li><code>gate_forward()</code> 产出 <code>topk_idx/topk_weights</code>（<code>:365-403</code>）；EPLB 在这里把 logical expert 映射到 physical slot（<code>deepseek.py:423-429</code> 的 <code>expert_lb.step()</code>）；</li>
-<li><code>dispatch()</code>（<code>:463-491</code>）调 <code>self.ep_buffer.dispatch(...)</code>（<code>:471</code>），<code>EPBuffer</code> 来自 DeepEP，缓冲在 <code>parallel_utils/userbuffer.py:64-98</code> 创建；</li>
-<li><code>routed_experts_forward()</code> 做 grouped GEMM：<code>_grouped_gemm</code> 调 <code>deep_gemm.m_grouped_fp8_fp4_gemm_nt_contiguous</code> 或 BF16 版本（<code>mlp.py:115-145</code>）；</li>
+<li><code>gate_forward()</code> 产出 <code>topk_idx/topk_weights</code>（<code>:365-403</code>）；EPLB 在这里把 logical expert 映射到 physical slot（<code>deepinfer/model_executor/models/deepseek.py:423-429</code> 的 <code>expert_lb.step()</code>）；</li>
+<li><code>dispatch()</code>（<code>:463-491</code>）调 <code>self.ep_buffer.dispatch(...)</code>（<code>:471</code>），<code>EPBuffer</code> 来自 DeepEP，缓冲在 <code>deepinfer/model_executor/parallel_utils/userbuffer.py:64-98</code> 创建；</li>
+<li><code>routed_experts_forward()</code> 做 grouped GEMM：<code>_grouped_gemm</code> 调 <code>deep_gemm.m_grouped_fp8_fp4_gemm_nt_contiguous</code> 或 BF16 版本（<code>deepinfer/model_executor/models/v4_modules/mlp.py:115-145</code>）；</li>
 <li><code>combine()</code>（<code>:494-526</code>）调 <code>self.ep_buffer.combine(...)</code>（<code>:502</code>），同时把 shared expert 的输出作为 bias 带回来（<code>:509</code>）。</li>
 </ol>
 <p><code>mega_moe_forward</code>（<code>:528-568</code>）是另一条路：<code>use_mega_moe</code> 为真时，不再显式 dispatch/combine，而是把 <code>SymmBuffer</code> 交给 <code>deep_gemm.fp8_fp4_mega_moe</code> / <code>bf16_mega_moe</code>（<code>:262</code>、<code>:549</code>）。启用条件是：</p>
@@ -234,10 +234,10 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
     and PG.is_within_nvl_domain(PG.expert_parallel_group())
 )
 </code></pre>
-<p>见 <code>mlp.py:190-194</code>。<code>is_within_nvl_domain</code> 在 <code>parallel_utils/parallel_state.py:191-197</code>：NPU 直接 true；GPU 用 <code>deep_ep.get_physical_domain_size(group)[1]</code> 判断 EP 组是否在一个 NVLink 物理域内。</p>
+<p>见 <code>deepinfer/model_executor/models/v4_modules/mlp.py:190-194</code>。<code>is_within_nvl_domain</code> 在 <code>deepinfer/model_executor/parallel_utils/parallel_state.py:191-197</code>：NPU 直接 true；GPU 用 <code>deep_ep.get_physical_domain_size(group)[1]</code> 判断 EP 组是否在一个 NVLink 物理域内。</p>
 <p><strong>因此 Mega MoE 是“单机 NVL 内”的融合路径，跨机仍回落到普通 DeepEP dispatch/combine。</strong> 这解释了一个常见误读：README 里的 Mega MoE 不是“任意规模 EP 都更快”，它先要求拓扑在 NVL 域内。</p>
 <h3 id="34-mtpdflash">3.4 采样：MTP/DFlash 挂在主模型上</h3>
-<p><code>DeepseekForCausalLM</code> 在 <code>deepseek.py:328</code> 构造 <code>MTP_module = DFlash(...)</code>；<code>sample()</code>（<code>:404-432</code>）把它和主模型 hidden states 一起交给 <code>Sampler</code>。<code>ModelRunner</code> 在 <code>nextn &gt; 0</code> 时创建 <code>DFlashCudaGraphRunner</code>（<code>model_runner.py:92-100</code>），并在 <code>capture_dflash_model()</code>（<code>:574-593</code>）把 draft 模型单独捕获成 CUDA graph。</p>
+<p><code>DeepseekForCausalLM</code> 在 <code>deepinfer/model_executor/models/deepseek.py:328</code> 构造 <code>MTP_module = DFlash(...)</code>；<code>sample()</code>（<code>:404-432</code>）把它和主模型 hidden states 一起交给 <code>Sampler</code>。<code>ModelRunner</code> 在 <code>nextn &gt; 0</code> 时创建 <code>DFlashCudaGraphRunner</code>（<code>deepinfer/worker/model_runner.py:92-100</code>），并在 <code>capture_dflash_model()</code>（<code>:574-593</code>）把 draft 模型单独捕获成 CUDA graph。</p>
 <p>这说明投机解码不是外挂服务，而是<strong>主模型 forward + sampler 的一部分</strong>：主模型出 hidden，DFlash 出 draft，sampler 做验证/接受。代价是 sampler 的状态机、CUDA graph 和 KV cache 都要为 <code>nextn</code> 多维护一套。</p>
 <h2 id="4-decode">4. 一次 decode 的时序</h2>
 <pre><code class="language-mermaid">sequenceDiagram
@@ -267,24 +267,24 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 </code></pre>
 <p>decode 的性能关键不在 Python 层，而在三个“已捕获”：</p>
 <ol>
-<li><strong>CUDA graph</strong>：<code>execute_main_model</code> 在 <code>run_cuda_graph</code> 时直接 <code>replay</code>（<code>model_runner.py:337</code>），避免逐 kernel CPU 发射；</li>
-<li><strong>FlashMLA schedule metadata</strong>：<code>V4Attention</code> 用 <code>sched_meta_key</code> 按 <code>kv_compress_ratio / packed_kv / swa / topk</code> 分组（<code>attn.py:254-256</code>），decode 直接取 <code>input_metadata.flash_mla_sched_meta_dict[...]</code>（<code>:722</code>），把调度计算挪到 graph 外；</li>
-<li><strong>ZOS</strong>：<code>worker.py:189-195</code> 在 <code>DEEPINFER_ZERO_OVERHEAD_SCHEDULING</code> 打开时把当前 step 的 post-process 存到 <code>prev_step_state</code>，下一拍再处理；关闭时立即 <code>sample_end_evt.synchronize()</code> 后处理。<code>LLM._run_engine</code> 最后用 <code>flush_inflight_reqs()</code> 收尾（<code>llm.py:180</code>）。</li>
+<li><strong>CUDA graph</strong>：<code>execute_main_model</code> 在 <code>run_cuda_graph</code> 时直接 <code>replay</code>（<code>deepinfer/worker/model_runner.py:337</code>），避免逐 kernel CPU 发射；</li>
+<li><strong>FlashMLA schedule metadata</strong>：<code>V4Attention</code> 用 <code>sched_meta_key</code> 按 <code>kv_compress_ratio / packed_kv / swa / topk</code> 分组（<code>deepinfer/model_executor/models/v4_modules/attn.py:254-256</code>），decode 直接取 <code>input_metadata.flash_mla_sched_meta_dict[...]</code>（<code>:722</code>），把调度计算挪到 graph 外；</li>
+<li><strong>ZOS</strong>：<code>deepinfer/worker/worker.py:189-195</code> 在 <code>DEEPINFER_ZERO_OVERHEAD_SCHEDULING</code> 打开时把当前 step 的 post-process 存到 <code>prev_step_state</code>，下一拍再处理；关闭时立即 <code>sample_end_evt.synchronize()</code> 后处理。<code>LLM._run_engine</code> 最后用 <code>flush_inflight_reqs()</code> 收尾（<code>deepinfer/entrypoints/llm.py:180</code>）。</li>
 </ol>
-<p>ZOS 的收益是 CPU 后处理与下一拍 GPU forward 重叠；代价是 <code>RequestOutput</code> 生命周期变复杂，docstring 明确要求跨 step 必须 <code>pool.clone()</code>（<code>llm.py:171-178</code>）。</p>
+<p>ZOS 的收益是 CPU 后处理与下一拍 GPU forward 重叠；代价是 <code>RequestOutput</code> 生命周期变复杂，docstring 明确要求跨 step 必须 <code>pool.clone()</code>（<code>deepinfer/entrypoints/llm.py:171-178</code>）。</p>
 <h2 id="5">5. 三个真正的工程取舍</h2>
 <h3 id="51">5.1 用“编译期/启动期约束”换运行时简单</h3>
-<p><code>config.py:252-266</code> 不是普通校验，而是把模型架构、量化方案、权重布局全部钉死；<code>model_executor/models/__init__.py:15-17</code> 只注册一个模型类。好处是 attention/MoE 的 kernel 可以假设固定 dtype、固定 block size、固定 head 数；坏处是换模型不是“改 config”，而是“改代码 + 重新验证 kernel”。</p>
+<p><code>deepinfer/hugging_face/config.py:252-266</code> 不是普通校验，而是把模型架构、量化方案、权重布局全部钉死；<code>deepinfer/model_executor/models/__init__.py:15-17</code> 只注册一个模型类。好处是 attention/MoE 的 kernel 可以假设固定 dtype、固定 block size、固定 head 数；坏处是换模型不是“改 config”，而是“改代码 + 重新验证 kernel”。</p>
 <p>这跟 DeepGEMM 的“硬过滤不支持的 shape”是同一种工程哲学：<strong>宁可启动时报错，不要运行时静默退化。</strong></p>
 <h3 id="52-nvl-mega-moe">5.2 用“NVL 域”换 Mega MoE 的融合</h3>
-<p><code>mlp.py:190-194</code> 把 Mega MoE 限制在 NVL 域内；<code>userbuffer.py:64-98</code> 为 EP 分配 <code>EPBuffer</code>，<code>:189-233</code> 为 Mega MoE 分配 <code>deep_gemm.SymmBuffer</code>。这条路径把 dispatch/GEMM/combine 合成一个 kernel，省掉中间张量和部分同步；但跨机时 <code>is_within_nvl_domain</code> 为 false，必须回落到显式 DeepEP 路径。</p>
+<p><code>deepinfer/model_executor/models/v4_modules/mlp.py:190-194</code> 把 Mega MoE 限制在 NVL 域内；<code>deepinfer/model_executor/parallel_utils/userbuffer.py:64-98</code> 为 EP 分配 <code>EPBuffer</code>，<code>:189-233</code> 为 Mega MoE 分配 <code>deep_gemm.SymmBuffer</code>。这条路径把 dispatch/GEMM/combine 合成一个 kernel，省掉中间张量和部分同步；但跨机时 <code>is_within_nvl_domain</code> 为 false，必须回落到显式 DeepEP 路径。</p>
 <p>因此读 DeepInfer 的 MoE 不能只看一个 <code>forward</code>：<strong>同一个模型在不同拓扑上走的是两套代码路径。</strong></p>
 <h3 id="53-dp-divergence">5.3 用“调度投票”换 DP 组不 divergence</h3>
-<p><code>scheduler.hpp:341-365</code> 的 DP 投票是整套系统最容易被忽略的部分。它保证一个 DP 组在同一 step 做同型工作（全 prefill 或全 decode），否则不同 rank 进入不同 collective，NCCL 会挂。代价是：</p>
+<p><code>csrc/engine/scheduler.hpp:341-365</code> 的 DP 投票是整套系统最容易被忽略的部分。它保证一个 DP 组在同一 step 做同型工作（全 prefill 或全 decode），否则不同 rank 进入不同 collective，NCCL 会挂。代价是：</p>
 <ul>
 <li>prefill 要等投票点，不能随时插入；</li>
 <li>ANY 点会让“一个 rank 有活”拖全组做 prefill；</li>
-<li><code>_preempt</code> 触发重算时，ZOS 在途状态要整组复位（<code>scheduler.hpp:1311</code> 附近的注释）。</li>
+<li><code>_preempt</code> 触发重算时，ZOS 在途状态要整组复位（<code>csrc/engine/scheduler.hpp:1311</code> 附近的注释）。</li>
 </ul>
 <p>这不是 DeepSeek 独有的问题，但 DeepInfer 把它写进了 C++ 调度器，而不是 Python 层的启发式，说明他们认真对待了“多卡混跑”的 deadlock。</p>
 <h2 id="6">6. 瓶颈与风险：哪些是代码证明，哪些是推断</h2>
@@ -300,37 +300,37 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <tr>
 <td>attention 的稀疏 topk 与 FlashMLA 是两条 kernel 链，中间有 <code>topk_indices</code> 物化</td>
 <td>代码证明</td>
-<td><code>index_attn.py:201-224</code> → <code>attn.py:676/719</code>；<code>kv_ca_index</code> 作为参数传入</td>
+<td><code>deepinfer/model_executor/models/v4_modules/index_attn.py:201-224</code> → <code>attn.py:676/719</code>；<code>kv_ca_index</code> 作为参数传入</td>
 </tr>
 <tr>
 <td>MoE 普通路径有 dispatch/combine 两次通信，Mega 路径才有融合</td>
 <td>代码证明</td>
-<td><code>mlp.py:471</code> 与 <code>:502</code> 是两次 <code>ep_buffer</code> 调用；<code>:549</code> 是单次 <code>mega_moe_func</code></td>
+<td><code>deepinfer/model_executor/models/v4_modules/mlp.py:471</code> 与 <code>:502</code> 是两次 <code>ep_buffer</code> 调用；<code>:549</code> 是单次 <code>mega_moe_func</code></td>
 </tr>
 <tr>
 <td>cross-node EP 不走 Mega MoE</td>
 <td>代码证明</td>
-<td><code>mlp.py:190-194</code> + <code>parallel_state.py:191-197</code></td>
+<td><code>deepinfer/model_executor/models/v4_modules/mlp.py:190-194</code> + <code>deepinfer/model_executor/parallel_utils/parallel_state.py:191-197</code></td>
 </tr>
 <tr>
 <td>prefill 在 NPU 上可能触发 CPU 同步</td>
 <td>代码证明（条件）</td>
-<td><code>mlp.py:486</code> 的 <code>do_cpu_sync=input_metadata.is_prompt and (...)</code>；GPU 默认关闭，NPU 或非 compact 模式打开</td>
+<td><code>deepinfer/model_executor/models/v4_modules/mlp.py:486</code> 的 <code>do_cpu_sync=input_metadata.is_prompt and (...)</code>；GPU 默认关闭，NPU 或非 compact 模式打开</td>
 </tr>
 <tr>
 <td><code>DEEPINFER_USERBUFFER_COMM_SMS</code> 是静态预留，dispatch/combine 共用同一额度</td>
 <td>代码证明</td>
-<td><code>mlp.py:473</code>、<code>:505</code>；<code>:608</code> 用 <code>limit_num_sms</code> 把 compute 让出</td>
+<td><code>deepinfer/model_executor/models/v4_modules/mlp.py:473</code>、<code>:505</code>；<code>:608</code> 用 <code>limit_num_sms</code> 把 compute 让出</td>
 </tr>
 <tr>
 <td>decode 的 CUDA graph 捕获降低发射开销，但增加 shape 覆盖与显存成本</td>
 <td>代码推断</td>
-<td><code>model_runner.py:337</code> 只说明 replay；覆盖策略在 <code>cuda_graph_runner</code>，本报告未展开</td>
+<td><code>deepinfer/worker/model_runner.py:337</code> 只说明 replay；覆盖策略在 <code>cuda_graph_runner</code>，本报告未展开</td>
 </tr>
 <tr>
 <td>离线吞吐可能受 Python 入口的“一次性加所有请求”影响</td>
 <td>代码推断</td>
-<td><code>LLM.generate</code> 先 for 循环 <code>_add_request</code>，再 <code>_run_engine</code>（<code>llm.py:135-168</code>）；没有在线 admission control</td>
+<td><code>LLM.generate</code> 先 for 循环 <code>_add_request</code>，再 <code>_run_engine</code>（<code>deepinfer/entrypoints/llm.py:135-168</code>）；没有在线 admission control</td>
 </tr>
 <tr>
 <td>没有在线 serving，不能直接当 API 网关</td>
@@ -340,7 +340,7 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <tr>
 <td>没有完整 PD 分离/KV 服务</td>
 <td>代码证明（骨架）</td>
-<td><code>llm_engine.py:830-850</code> 是空虚函数；<code>EngineType</code> 只裁剪单机角色</td>
+<td><code>deepinfer/engine/llm_engine.py:830-850</code> 是空虚函数；<code>EngineType</code> 只裁剪单机角色</td>
 </tr>
 </tbody>
 </table>
@@ -349,8 +349,8 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <ol>
 <li><strong>把“请求生命周期”与“模型执行”分开</strong>：<code>LLM</code> 只做 tokenize/请求封装，<code>LLMEngine</code> 管调度，<code>Worker</code> 管 forward/sample。三层边界清楚，替换其中一层不需要重写另外两层。</li>
 <li><strong>把调度决策放进 C++，把模型逻辑留在 Python</strong>：<code>Scheduler</code>/<code>BlockManager</code> 是原生代码（<code>csrc/engine/</code>），Python 侧只消费 <code>seq_metadata</code>。这避免了 Python GIL 对高频调度的干扰。</li>
-<li><strong>按 <code>sched_meta_key</code> 预计算 attention 调度元数据</strong>：<code>attn.py:254-256</code> 用模型结构做 key，decode 时直接查表；这是“把控制面移出热路径”的典型手法。</li>
-<li><strong>给通信 buffer 做进程级单例</strong>：<code>_UserBufferManager</code>（<code>userbuffer.py:55-98</code>）按 spec 复用 <code>EPBuffer</code>/<code>SymmBuffer</code>，避免每层重复分配。</li>
+<li><strong>按 <code>sched_meta_key</code> 预计算 attention 调度元数据</strong>：<code>deepinfer/model_executor/models/v4_modules/attn.py:254-256</code> 用模型结构做 key，decode 时直接查表；这是“把控制面移出热路径”的典型手法。</li>
+<li><strong>给通信 buffer 做进程级单例</strong>：<code>_UserBufferManager</code>（<code>deepinfer/model_executor/parallel_utils/userbuffer.py:55-98</code>）按 spec 复用 <code>EPBuffer</code>/<code>SymmBuffer</code>，避免每层重复分配。</li>
 <li><strong>用“能力过滤”代替“运行时 fallback”</strong>：<code>use_mega_moe</code> 在构造期决定路径，不在 forward 里 try/except。这跟 DeepGEMM 的 shape 硬过滤一致。</li>
 </ol>
 <h2 id="8">8. 若要生产化，必须先补什么</h2>
