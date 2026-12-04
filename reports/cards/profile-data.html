@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>profile-data 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">profile-data · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/profile-data">GitHub ↗</a></div><h1 id="profile-data">profile-data 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p><strong>这是一个数据仓，不是框架</strong>：<code>deepseek-ai/profile-data</code> 只公开三份用 PyTorch Profiler 采下来的 Chrome trace（DeepSeek-V3 训练一个 chunk、R1 式 prefill、decode），外加一份 30 行 README 与三张截图，用来让外部复现「通信-计算重叠到底长什么样」；仓库里没有任何代码、脚本、构建文件或许可证。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：anatomy.json 记 4 文件、<code>code_files=0</code>、<code>code_lines=0</code>、<code>code_bytes=0</code>；实际目录 7 个文件 —— <code>README.md</code>（30 行，2,308 字节）、<code>prefill.json</code>（17,464,381 字节 / 570,649 行）、<code>decode.json</code>（4,660,769 字节 / <strong>单行</strong>，<code>wc -l</code> 为 0）、<code>train.json</code>（3,132,978 字节 / 97,653 行）、<code>assets/{train,prefill,decode}.jpg</code> 三张截图。总量约 25 MB，其中 99.99% 是 JSON。</li>
+<li>构建/依赖：<strong>无</strong>。没有 <code>setup.py</code>/<code>pyproject.toml</code>/<code>CMakeLists.txt</code>/<code>requirements.txt</code>；唯一"依赖"是浏览器：README 第 3 行要求用 <code>chrome://tracing</code>（或 <code>edge://tracing</code>）打开，不需要安装任何包。</li>
+<li>测试/CI：<strong>无</strong>。没有 <code>tests/</code>、没有 <code>.github/</code>、解剖统计里没有任何 <code>.py</code>/<code>.yml</code>。</li>
+<li>许可：<strong>缺失</strong>。<code>repo_meta.json</code> 的 license 为 null，仓库根没有 <code>LICENSE</code>；README 也没有任何使用条款声明。与同组其他仓（DeepSelect/DeepJIT 均为 MIT）相比，这是实质差异 —— 复用这些 trace 做二次分析或再发布时的授权状态不明。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<p>数据仓的"入口"不是函数，而是<strong>两条消费入口 + 三个数据结构</strong>：</p>
+<ul>
+<li><code>README.md:3</code> — 唯一使用说明：数据"was captured using the PyTorch Profiler"，下载后"visualize it directly by navigating to <code>chrome://tracing</code>"，并额外声明"we simulate an absolutely balanced MoE routing strategy for profiling"。这一句是全仓最重要的使用边界：<strong>路由是模拟均衡的，不能用来推断真实 MoE 负载分布</strong>。</li>
+<li><code>README.md:7</code> — 训练数据的下载锚点 <code>[[profile_data]](train.json)</code>；<code>:18</code> 对应 <code>prefill.json</code>，<code>:26</code> 对应 <code>decode.json</code>。三个链接就是"三个入口"。</li>
+<li><code>train.json:70</code> — <code>"distributedInfo": {"backend": "nccl", "rank": 0, "world_size": 64}</code>：单 rank（rank 0）采集、NCCL 后端、全局 64 卡。这行同时解释了为什么 README 说的 EP64 能对上：EP=64、TP1 时 world_size 恰为 64。</li>
+<li><code>train.json:5</code> — <code>deviceProperties</code> 首块：<code>"name": "NVIDIA H800"</code>、<code>totalGlobalMem</code> 84.9 GB；<code>:19</code> 给出 <code>"numSms": 132</code> 与 <code>"sharedMemPerBlockOptin": 232448</code>。这说明采集硬件是 H800（Hopper、132 SM），不是 A100/H20。</li>
+<li><code>train.json:97653</code> — 文件末尾的 <code>"traceName": "traces/prof_ep64_tp1_varsm_hidden7168_seqlen4096.json"</code>：文件名把并行配置写死了（EP64/TP1/hidden 7168/seqlen 4096），与 README 第 12 行自述一致，也把 hidden 维 7168（V3 的 hidden size）暴露出来。</li>
+<li><code>prefill.json:14</code> — <code>"distributedInfo"</code> 为 world_size 32；<code>prefill.json:570649</code> 的 <code>"traceName": "./dsv3-600B-tp1-ep32-input4096-output1-bs16384-split1-sm24.json"</code>：文件名直接编码 EP32/TP1/input 4096/bs 16384/sm24，与 README 第 22 行"EP32、TP1、prompt 4K、每卡 batch 16K tokens、两块 micro-batch"逐项吻合。</li>
+<li><code>decode.json</code> — 单行 JSON（<code>wc -l</code> = 0），内部 <code>traceName</code> 为 <code>"./decode-debug-rank0.json"</code>、<code>distributedInfo</code> 为 world_size 128（与 README 第 30 行的 EP128 吻合）。<strong>因为整文件只有一行，无法给出 <code>path:line</code> 锚点</strong>，只能以解析结果记录（见"证据锚点"末条说明）。</li>
+<li><code>prefill.json:6</code> — <code>"id": 0, "name": "NVIDIA H800"</code>；<code>prefill.json:11</code> — <code>"numSms": 132</code>。与 train 同一机型。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>对数据仓而言，"链路"是<strong>采集 → 序列化 → 可视化消费</strong>三段，而不是 kernel 调度：</p>
+<ol>
+<li><strong>采集</strong>：PyTorch Profiler 在运行时挂 <code>torch.profiler</code>，把 CPU op（<code>aten::*</code>）、CUDA runtime 调用（<code>cudaLaunchKernel</code>、<code>cudaEventQuery</code>）、GPU kernel（含 DeepGEMM/<code>dpsk::grouped_gemm</code>/DeepEP <code>dispatch_ll</code>/<code>combine_ll</code>、FlashMLA、<code>_layer_norm_kernel</code>）以及 NCCL 通信统一打上时间戳。</li>
+<li><strong>序列化</strong>：顶层固定四段 —— <code>schemaVersion: 1</code>、<code>deviceProperties</code>（逐卡能力，train 8 块、prefill/decode 各 1 块）、<code>distributedInfo</code>（backend/rank/world_size）、<code>traceEvents</code>（事件数组），再加 <code>traceName</code> 作为来源标记。</li>
+<li><strong>事件模型</strong>：<code>"ph"</code> 决定形状 —— <code>X</code>（完整区间，带 <code>ts</code>/<code>dur</code>）、<code>s</code>/<code>f</code>（flow 起止，成对构成跨线程箭头）、<code>M</code>（元数据：<code>process_name</code>/<code>process_labels</code>/<code>thread_name</code>）、<code>i</code>（瞬时）。<code>"cat"</code> 决定轨道 —— <code>cpu_op</code>、<code>cuda_runtime</code>、<code>cuda_driver</code>、<code>kernel</code>、<code>gpu_memcpy</code>、<code>ac2g</code>（CPU→GPU 的异步 flow）、<code>user_annotation</code>（人工插桩区间）、<code>gpu_user_annotation</code>。</li>
+<li><strong>消费</strong>：<code>chrome://tracing</code> 按 pid/tid 分轨渲染 —— 每个 <code>process_labels</code> 为"GPU k"的 pid 就是一张卡的 stream 轨，<code>ac2g</code> flow 把 CPU 侧 launch 与 GPU 侧 kernel 连起来，于是"通信-计算重叠"表现为 NCCL kernel 与计算 kernel 在同一 stream/不同 stream 上的时间交错。</li>
+<li><strong>可读的量化结果</strong>（本卡用 <code>python3 -c json.load</code> 解析得到，非浏览器实测）：<code>train.json</code> 14,240 个事件（X 9,306；cat 计数 <code>ac2g</code> 4,876 / <code>cpu_op</code> 4,387 / <code>cuda_runtime</code> 3,853 / <code>kernel</code> 963 / <code>user_annotation</code> 42）；<code>prefill.json</code> 85,422 事件（X 55,257；<code>kernel</code> 4,111；<code>cuda_runtime</code> 25,606）；<code>decode.json</code> 19,417 事件（X 6,852；<code>kernel</code> 3,647；<code>gpu_memcpy</code> 66）。</li>
+<li><strong>重叠策略的痕迹</strong>：<code>train.json</code> 的 kernel 事件里 <code>dpsk::grouped_gemm::cuda::fp8_pt*</code>（64+60 次）与 <code>cutlass::device_kernel&lt;dpsk::grouped_gemm...&gt;</code>（64+64 次）成对出现，配合 <code>per_token_cast_to_fp8_with_channels</code>（76 次）说明这是 FP8 训练；<code>decode.json</code> 里 <code>dpsk::ep::internode::dispatch_ll&lt;true, 3, 10, 7168&gt;</code> 与 <code>combine_ll&lt;3, 10, 7168, 9&gt;</code> 各 235 次，是 README 第 30 行所说"decode 的 all-to-all 不占 SM、发完 RDMA 即释放"的对应实现（low-latency 版 dispatch/combine）。</li>
+</ol>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无脚本、无 CI，因此没有"跑测试"这件事。可做的唯一静态校验是<strong>结构校验</strong>：用标准 JSON 解析器加载三个文件并检查四段顶层键是否齐全 —— 本卡执行了该步骤（<code>json.load</code> 三个文件均成功，键为 <code>schemaVersion</code>/<code>deviceProperties</code>/<code>distributedInfo</code>/<code>traceEvents</code>/<code>traceName</code>）。</li>
+<li>实际未跑：未在浏览器里用 <code>chrome://tracing</code> 打开任何 trace（无 GUI 实测），未做时间轴对齐分析，未对 MoE 路由做均衡性统计；所有事件计数来自本地解析脚本而非可视化读数。</li>
+<li>最小可信运行路径（README 逐字）：下载 JSON 后"navigate to <code>chrome://tracing</code>"（README 第 3 行），直接拖入文件即可。注意 <code>prefill.json</code> 17 MB / 8.5 万事件，Chrome tracing 的旧版 UI 对这种体量常出现卡顿或只渲染部分轨道；无 GPU 需求，纯前端渲染。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<p>（本仓没有源码，对表对象是 README 与数据本身）</p>
+<ul>
+<li>README 第 12 行称"EP64, TP1 with 4K sequence length"；<code>train.json:70</code> 的 <code>world_size</code> 恰为 64、<code>train.json:97653</code> 的 traceName 写着 <code>ep64_tp1_..._seqlen4096</code>。结论：<strong>完全一致，且数据自带可核对的自证字段</strong>。</li>
+<li>README 第 22 行称 prefill 用"EP32 and TP1 … prompt length 4K and batch size 16K tokens per GPU"；<code>prefill.json:14</code> 的 world_size=32、<code>prefill.json:570649</code> 的 traceName 为 <code>ep32-input4096-output1-bs16384-split1-sm24</code>。结论：<strong>一致</strong>（bs16384 近似"16K tokens/卡"，<code>split1</code> 对应两块 micro-batch 的切分标记）。</li>
+<li>README 第 30 行称 decode 用"EP128, TP1 … 128 requests per GPU"；decode.json 的 <code>distributedInfo.world_size</code> 为 128、traceName 为 <code>decode-debug-rank0.json</code>。结论：<strong>EP128 一致</strong>，但"128 requests per GPU"在 trace 里没有直接字段，属未验证声明。</li>
+<li>README 第 11 行称"Each chunk contains 4 MoE (Mixture of Experts) layers"；<code>train.json</code> 的 <code>user_annotation</code> 里 <code>dispatch(F)</code>/<code>dispatch(B)</code>/<code>combine(F)</code>/<code>combine(B)</code> <strong>各恰好 4 次</strong>，另 <code>attn/mlp</code> 的 F/B/W 各 4 次、总计 42 条（含 1 条 <code>1F1B</code> 与 1 条 <code>ProfilerStep#1</code>）。结论：<strong>一致，且"4 层"可由插桩计数独立复核</strong>。</li>
+<li>README 第 3 行称"we simulate an absolutely balanced MoE routing strategy for profiling"。结论：<strong>这是声明，数据侧无法验证</strong>——trace 里没有 expert id 或 token→expert 映射，均衡性不可从事件流反推；使用这些 trace 评估真实负载时必须假设路由已被抹平。</li>
+<li>README 第 3 行称数据"was captured using the PyTorch Profiler"；数据侧可核对：<code>schemaVersion: 1</code> + <code>deviceProperties</code> + <code>traceEvents</code> 正是 <code>torch.profiler</code> 导出的 Chrome trace schema，<code>process_name</code> 为 <code>python3</code>。结论：<strong>一致</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:3</code> — 采集工具（PyTorch Profiler）、查看方式（chrome://tracing）、以及"模拟绝对均衡 MoE 路由"这一使用边界。</li>
+<li><code>README.md:22</code> — prefill 的 EP32/TP1/4K prompt/16K tokens per GPU/两块 micro-batch。</li>
+<li><code>README.md:30</code> — decode 的 EP128 与"all-to-all 不占 SM"的实现说明。</li>
+<li><code>train.json:5</code> — 采集硬件为 NVIDIA H800（84.9 GB 显存）。</li>
+<li><code>train.json:19</code> — 132 个 SM、共享内存 opt-in 上限 232,448 字节。</li>
+<li><code>train.json:70</code> — <code>distributedInfo</code>：nccl / rank 0 / world_size 64。</li>
+<li><code>train.json:97653</code> — traceName 自证 <code>ep64_tp1_varsm_hidden7168_seqlen4096</code>。</li>
+<li><code>prefill.json:14</code> — prefill 的 world_size 32。</li>
+<li><code>prefill.json:570649</code> — traceName 自证 <code>ep32-input4096-output1-bs16384-split1-sm24</code>。</li>
+<li><code>decode.json</code> — （无行号锚点：整文件单行，<code>wc -l</code>=0）解析得 world_size=128、traceName=<code>./decode-debug-rank0.json</code>、19,417 事件。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li><strong>无许可证</strong>：根目录无 <code>LICENSE</code>，README 无条款，<code>repo_meta.json</code> 的 license 为 null。把 trace 数据再发布、或把其中的 kernel 名/时间比例写进论文时，授权状态不可判定 —— 这是本仓最大的复用风险。</li>
+<li><strong>不可复现</strong>：仓库不含采集脚本、profiler 配置、模型实现或随机种子，只有产物。想复现同一 trace 必须自己有 V3/R1 训练栈和 64/32/128 卡集群。</li>
+<li><strong>单 rank 视角</strong>：三份数据都是 rank 0（train/信 prefill 0、decode 文件名即 rank0），因此只能看到本卡的 kernel 与跨卡通信端点，<strong>看不到全局负载不均</strong>；再叠加"均衡路由模拟"，用它评估 MoE 真实热点会得出偏乐观结论。</li>
+<li><strong>数据质量瑕疵</strong>：<code>prefill.json</code> 有 3,368 条 <code>cuda_runtime</code> 事件名为 <code>INVALID</code>（运行时 API 名未解析成功，占该 cat 的 13%），做自动统计时需要过滤，否则会把它们当独立 API 计数；<code>decode.json</code> 里 <code>gpu_memcpy</code> 仅 66 条，若用它推导带宽占比样本过小。</li>
+<li><strong>体量与工具匹配</strong>：<code>prefill.json</code> 17 MB 单文件、8.5 万事件，Chrome 内置 tracing 与 Perfetto 的加载体验差异较大，README 只给了 <code>chrome://tracing</code> 一条路径。</li>
+<li><strong>成熟度</strong>：数据一次性发布（created 2025-02-26、最后 push 2025-03-21，之后无更新），无 release、无 changelog，属"论文/博客配套快照"，不是持续维护的基准集。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>若要做通信-计算重叠的定量分析，直接用 <code>train.json</code> 的 <code>user_annotation</code>（<code>1F1B</code>/<code>dispatch</code>/<code>combine</code>/<code>attn</code>/<code>mlp</code> 各阶段的 4 次重复）做阶段切分，比按 kernel 名聚类稳健得多 —— 这是该 trace 里唯一人工语义层。</li>
+<li>复用前先补授权：联系仓库维护者确认数据许可，或只在内部做方法学验证、不随论文再分发原始 trace。</li>
+<li>本机可直接做的零成本校验：<code>python3 -c "import json;d=json.load(open('train.json'));print(d['distributedInfo'],len(d['traceEvents']))"</code>，用于确认下载完整（本例应输出 world_size=64 与 14,240 事件）。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

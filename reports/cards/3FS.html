@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3FS 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">3FS · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/3FS">GitHub ↗</a></div><h1 id="3fs">3FS 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>面向 AI 训练/推理的分布式文件系统：元数据放在事务型 KV（生产用 FoundationDB），数据面把文件切成 chunk、按 chain 复制到多块 NVMe，并用 CRAQ（write-all-read-any）保证强一致；对外同时提供 FUSE 挂载和 USRBIO 共享内存零拷贝接口，是 DeepSeek 3FS-GraySort 与 smallpond 那类「以文件系统当 shuffle 层」用法的底座。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：1281 files / 1079 code_files / 168770 code_lines（anatomy.json），扩展分布 <code>.h</code> 524、<code>.cc</code> 467、<code>.rs</code> 44、<code>.py</code> 30、<code>.cpp</code> 10，即 C++ 为主体、块引擎是 Rust。</li>
+<li>构建/依赖：<code>CMakeLists.txt:2</code> <code>project(3FS VERSION 0.1.5 LANGUAGES C CXX)</code>；Rust 侧有独立 <code>Cargo.toml</code>，CI 里 <code>cargo build --release</code> 与 <code>cmake --build build -j 32</code> 两条都跑。第三方硬依赖为 FoundationDB client（CI 装 7.1.61）、libfuse 3.16.2、libuv/lz4/boost/gtest 等，另需 <code>./patches/apply.sh</code> 打补丁与 <code>git submodule update --init --recursive</code>。</li>
+<li>测试/CI：<code>tests/</code> 下 212 个测试文件，按子目录分 <code>lib/main/common/analytics/meta/scripts/client/kv/storage/mgmtd/migration</code>（<code>tests/CMakeLists.txt:1-11</code> 逐个 add_subdirectory）；<code>.github/workflows/build.yml</code> 存在但<strong>只做编译</strong>，没有 ctest 步骤——"Build 徽章绿"不等于测试通过。</li>
+<li>许可：<code>LICENSE</code> 首行 "MIT License / Copyright (c) 2025 DeepSeek"，与 repo_meta 的 <code>mit</code> 一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>src/fuse/hf3fs_fuse.cpp:39</code> <code>int main(int argc, char *argv[])</code> — FUSE 客户端进程入口，先 <code>hf3fsConfig.init(&amp;argc,&amp;argv)</code> 再 <code>:44</code> <code>net::IBManager::start(hf3fsConfig.ib_devices())</code>，即 RDMA 设备在挂载前就得就绪；同文件 <code>:29-36</code> 是 20 次指数退避重试的通用 <code>retry</code>（10ms 起、上限 1s），说明启动期的元数据服务不可用被当作常态处理。</li>
+<li><code>src/fuse/FuseApplication.h:13</code> <code>class FuseApplication : public ApplicationBase</code> — 应用骨架，<code>:35</code> <code>int mainLoop() final</code> 是事件循环；实际内核回调表在 <code>src/fuse/FuseOps.cc:2580</code> <code>const fuse_lowlevel_ops hf3fs_oper = {</code>，<code>:2596</code> <code>.read = hf3fs_read</code>、<code>:2611</code> <code>.ioctl = hf3fs_ioctl</code>。</li>
+<li><code>src/fuse/FuseOps.cc:1473</code> <code>void hf3fs_read(...)</code> — 读路径先看写缓冲：<code>pi-&gt;writeBuf</code> 有残留就先 <code>flushBuf</code>（<code>:1489</code>）再读，避免 read-after-write 读到旧数据；随后 <code>:1525</code> 构造 <code>PioV ioExec(*d.storageClient, config.chunk_size_limit(), res)</code>，把一次 POSIX read 拆成多个 chunk 级 IO。</li>
+<li><code>src/fuse/PioV.cc:98</code> <code>PioV::chunkIo(...)</code> — 真正的「文件偏移 → chunk/chain」映射：<code>:105</code> 取 <code>f.layout.chunkSize</code>，<code>:116</code> <code>f.getChainId(inode, opOff, *routingInfo_, track)</code>，<code>:118</code> <code>f.getChunkId(inode.id, opOff)</code>，再按 <code>chunkSizeLim_</code> 二次切分（<code>:123-125</code>）。<code>src/fuse/PioV.cc:132</code> <code>executeRead</code> 最后 <code>:139</code> <code>co_return co_await storageClient_.batchRead(rios_, userInfo, options);</code>。</li>
+<li><code>src/storage/service/StorageOperator.cc:333</code> <code>StorageOperator::handleUpdate(...)</code> — 写路径的 CRAQ 头部检查：<code>:338</code> <code>if (UNLIKELY(req.options.fromClient &amp;&amp; !target-&gt;isHead))</code> 直接返回 <code>StorageClientCode::kRoutingError</code>（"non-head node receive a client update request"），即客户端不能绕过 chain head；<code>:443</code> <code>// 4. forward to successor.</code> 之后 <code>:449</code> <code>components_.reliableForwarding.forwardWithRetry(...)</code>，失败处理在 <code>src/storage/service/ReliableForwarding.h:34</code>。</li>
+<li><code>src/storage/chunk_engine/src/core/engine.rs:19</code> <code>pub struct Engine</code> / <code>:30 impl Engine</code> — Rust 块引擎：<code>:31 Engine::open</code> 用 <code>RocksDBConfig { path: config.path.join("meta") }</code> 建块元数据；<code>:309 update_chunk</code> 先校验长度与 <code>:334 crc32c::crc32c(data)</code> 校验和，再分三支：拷贝写 <code>:417 old_chunk.copy_on_write(...)</code>、原地追加 <code>:430 new_chunk.safe_write(...)</code>、新建 <code>:441 self.allocators.allocate(...)</code>。</li>
+<li><code>src/storage/chunk_engine/src/types/constants.rs:3-8</code> — 尺寸分级：<code>CHUNK_SIZE_SMALL = 64KiB</code>、<code>CHUNK_SIZE_ULTRA = 64MiB</code>、<code>CHUNK_SIZE_NUMBER = 11</code>（"from 64KiB to 64MiB"），<code>src/storage/chunk_engine/src/alloc/allocators.rs:7</code> 对应 <code>pub vec: [Arc&lt;Allocator&gt;; CHUNK_SIZE_NUMBER]</code>，即 11 个 size class 各一个分配器。</li>
+<li><code>src/storage/chunk_engine/src/cxx.rs:368</code> <code>#[::cxx::bridge(namespace = "hf3fs::chunk_engine")]</code> — Rust 与 C++ 的边界：C++ 侧 <code>chunk_engine::Engine *</code> 就是这里的 <code>Box::into_raw</code> 指针，跨语言调用由 cxx 生成胶水。</li>
+<li><code>src/meta/service/MetaServer.cc:57</code> <code>metaOperator_ = std::make_unique&lt;MetaOperator&gt;(...)</code> — 元数据服务把请求转给 <code>src/meta/service/MetaOperator.h:47 class MetaOperator</code>（<code>:70 open</code>、<code>:74 create</code>），后者把每个 op 实现成 <code>src/meta/store/ops/Open.cc:44 CoTryTask&lt;Rsp&gt; run(IReadWriteTransaction &amp;txn)</code> 里的事务体（<code>:58</code> 路径解析、<code>:68</code> <code>snapshotLoadInode</code>）。元数据引擎抽象在 <code>src/meta/store/MetaStore.h:72 class MetaStore</code>，只依赖 <code>IKVEngine</code>/<code>ITransaction</code>。</li>
+<li><code>src/fbs/mgmtd/ChainTable.h:7</code> <code>struct ChainTable : public serde::SerdeHelper&lt;ChainTable&gt;</code> 与 <code>src/fbs/mgmtd/ChainInfo.h:6 struct ChainInfo</code> — chain 拓扑的序列化结构（<code>targets</code> + <code>preferredTargetOrder</code>）；chain 变动时的目标重排逻辑在 <code>src/mgmtd/service/updateChain.cc:106 rotateAsPreferredOrder</code>。</li>
+<li><code>src/fbs/meta/Schema.h:71 struct Layout</code> — 文件级条带描述：<code>:140-144</code> <code>tableId/tableVersion/chunkSize/stripeSize/chains</code>（<code>chains</code> 是 <code>Empty|ChainRange|ChainList</code> 变体），<code>Inode</code> 通过 <code>:265 getChunkId</code>、<code>:266 getChainId</code> 换算；chain 分配器在 <code>src/meta/components/ChainAllocator.h:23</code>，入口 <code>:82 allocateChainsForLayout</code>。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>写：<code>write(2)</code> → 内核 FUSE → <code>hf3fs_write</code>（<code>src/fuse/FuseOps.cc:1552</code>，短写先进 <code>pi-&gt;writeBuf</code>）→ <code>PioV::addWrite</code> 按 chunk 切分 → <code>StorageClientImpl</code> 把每个 chunk IO 路由到该 chain 的 head target → <code>StorageOperator::handleUpdate</code> 在 head 上校验 <code>updateVer</code>（<code>:409-415</code>，不一致返回 <code>StorageCode::kChunkVersionMismatch</code>）并写本地块（Rust <code>update_chunk</code>，返回未 commit 的 <code>WritingChunk</code>）→ <code>:449 forwardWithRetry</code> 沿 successor 依次复制 → tail 回传 commit 版本，head 与各 replica 的 <code>commitVer</code> 对齐后返回客户端（<code>:423-424</code> 对「已提交」幂等情形直接当成功）。读：<code>hf3fs_read</code> 先刷写缓冲 → <code>PioV::chunkIo</code> 用 inode layout 算出 (chain, chunk, offset) → <code>StorageClientImpl::batchRead</code>（<code>src/client/storage/StorageClientImpl.cc:1563</code>）→ 选择策略决定从哪个 replica 读：默认 <code>LoadBalanceStrategy</code>（<code>src/client/storage/TargetSelection.cc:14</code>，注释就是 "Try to distribute the read IOs evenly over all storage nodes"），另有 RoundRobin（<code>src/client/storage/TargetSelection.cc:56</code>）、Random（<code>src/client/storage/TargetSelection.cc:77</code>）、Tail（<code>src/client/storage/TargetSelection.cc:91</code>）、Head（<code>src/client/storage/TargetSelection.cc:100</code>）、Manual（<code>src/client/storage/TargetSelection.cc:109</code>），策略由 <code>src/client/storage/TargetSelection.h:40 TargetSelectionOptions</code> 的 <code>mode/targetIndex/trafficZone</code> 热更新控制。若 replica 上还有 pending 未提交版本，storage 返回特殊状态码，客户端按 <code>src/client/storage/StorageClientImpl.cc:166 isFastRetryError</code>（把 <code>kRoutingVersionMismatch</code>/<code>kChunkNotCommit</code> 视为快速重试）短退避重试——这正是 <code>docs/design_notes.md:173</code> 承认的「与 CRAQ 的差异：不向 tail 发版本查询」。元数据链路：<code>lookup/open/stat</code> → MetaServer → MetaOperator → <code>OpenOp::run(txn)</code> 在 FDB 事务内解析父目录 entry、加载 inode、必要时新建 session；<code>3fs-virt</code> 虚拟目录（<code>src/fuse/FuseOps.cc:356</code>、<code>:370</code> 的 <code>rm-rf</code> 子目录）把"递归删目录"降级成一次 <code>symlink</code>，由后台清理线程处理，避免 FUSE 客户端逐条 unlink。零拷贝旁路：应用 <code>hf3fs_iovcreate</code>（<code>src/lib/api/UsrbIo.cc:109 hf3fs_iovcreate_general</code>，内部建 <code>/hf3fs-iov-&lt;uuid&gt;</code> 共享内存）注册缓冲区，<code>hf3fs_reg_fd</code>（<code>src/lib/api/hf3fs_usrbio.h:141</code>）绑定 fd 后提交 IO，<code>hf3fs_submit_ios</code>（<code>src/lib/api/UsrbIo.cc:672</code>）实际只是 <code>sem_post(iorh.submitSem)</code> 唤醒 FUSE 侧线程，完成由 <code>hf3fs_wait_for_ios</code>（<code>:683</code>）收割。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：212 个测试文件覆盖 meta/storage/client/kv/migration，但 FDB 相关用例默认跳过——<code>tests/meta/MetaTestBase.cc:114-127</code> 只有设置了 <code>FDB_UNITTEST_CLUSTER</code> 环境变量才把 <code>skip_</code> 置 false，否则用 <code>MemKVEngine</code>（<code>:136</code>），FDB 分支在 <code>:143</code>。存储侧有单进程集群夹具 <code>tests/storage/service/TestSingleProcessCluster.cc:16</code> 与同步链路用例 <code>tests/storage/sync/TestSyncForward.cc</code>；FUSE 端是 python e2e（<code>tests/fuse/fuse_test_ci.py</code>、<code>tests/fuse/usrbio.py</code>、<code>tests/fuse/concurrent_rw.py</code>），依赖真实挂载点。CI（<code>.github/workflows/build.yml</code>）只编译不跑测试。</li>
+<li>实际未跑：<strong>未安装、未构建、未跑测试</strong>。本次只做静态阅读（grep/wc/head 级命令），没有 cmake、cargo、FUSE 挂载或 FDB 集群，也没有 RDMA 设备。</li>
+<li>最小可信运行路径（README 级，未执行）：<code>deploy/README.md:1</code> 描述的是六节点最小可用拓扑——meta 节点（192.168.1.1，128GB 内存）+ storage1..5（各 512GB 内存、14TB×16 SSD、RoCE），meta 节点上另装 ClickHouse 与 FoundationDB，客户端 <code>libfdb_c.so</code> 版本必须与服务端一致。二进制为 <code>mgmtd_main</code>/<code>meta_main</code>/<code>storage_main</code>/<code>hf3fs_fuse_main</code>，配置在 <code>configs/*.toml</code>（每个服务 launcher/app 两份），集群初始化命令 <code>admin_cli -cfg ... "init-cluster --mgmtd ... 1 1048576 16"</code>（<code>deploy/README.md:146</code>）。没有任何一条路径能在单机无 RDMA 环境跑通。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「元数据服务无状态，元数据存在事务型 KV（如 FoundationDB）」；源码 <code>src/meta/store/MetaStore.h:72</code> 只依赖 <code>IKVEngine</code>/<code>ITransaction</code>，FDB 实现 <code>src/fdb/FDBKVEngine.h:18 class FDBKVEngine : public IKVEngine</code>，测试还提供 <code>src/common/kv/mem/MemKVEngine.h:9</code> 的内存实现。结论：一致，且「无状态」是可替换引擎意义上的无状态，不是无依赖。</li>
+<li>README/设计文档称实现 CRAQ（write-all-read-any）；源码 <code>src/storage/service/StorageOperator.cc:338</code> 强制客户端写只能打到 head、<code>:443-450</code> 逐跳转发，读侧 <code>src/client/storage/TargetSelection.cc:14</code> 确实把读均摊到所有 target。结论：主干一致；但 <code>docs/design_notes.md:173</code> 自承「不向 tail 发版本查询」，改用特殊状态码 + 客户端重试，属于对 CRAQ 读路径的简化，读延迟在 commit 窗口内会多一次重试。</li>
+<li>README 的 Build 徽章只对应 <code>.github/workflows/build.yml</code>；该文件只有 apt 装依赖 + <code>cargo build --release</code> + <code>cmake --build</code>，没有 <code>ctest</code>。结论：徽章证明「能编译」，不证明「测试通过」，212 个测试文件的通过率在仓库外无法从 CI 状态推断。</li>
+<li>README 把 3FS 描述成通用高性能文件系统；源码里 FUSE 路径强绑定 RDMA（<code>src/fuse/hf3fs_fuse.cpp:44</code> 启动即初始 IBManager）与 FoundationDB，<code>deploy/README.md:1</code> 的最小拓扑是 6 节点。结论：一致但需打折——它是为「多机 NVMe + RDMA」设计的系统，不是单机可试用的通用 FS。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>CMakeLists.txt:2</code> — 项目名/版本/语言（3FS 0.1.5，C+CXX）。</li>
+<li><code>src/fuse/hf3fs_fuse.cpp:39</code> — FUSE 客户端 main，<code>:44</code> 启动 RDMA。</li>
+<li><code>src/fuse/PioV.cc:98</code> — 文件偏移到 chunk/chain 的映射实现，含 chunkSize/stripe 切分。</li>
+<li><code>src/fuse/PioV.cc:139</code> — FUSE 读最终落到 <code>StorageClient::batchRead</code>。</li>
+<li><code>src/storage/service/StorageOperator.cc:338</code> — 非 head 收到客户端写即拒，CRAQ 头部语义。</li>
+<li><code>src/storage/service/StorageOperator.cc:443</code> — 写沿 chain 向后转发。</li>
+<li><code>src/client/storage/TargetSelection.cc:14</code> — 读负载均衡策略（read-any 的落点）。</li>
+<li><code>src/storage/chunk_engine/src/core/engine.rs:309</code> — Rust 块引擎 update 主逻辑，<code>:417</code> 拷贝写分支。</li>
+<li><code>src/storage/chunk_engine/src/cxx.rs:368</code> — Rust↔C++ cxx 桥。</li>
+<li><code>src/meta/store/ops/Open.cc:44</code> — 元数据 op 以 KV 事务形式实现。</li>
+<li><code>src/fbs/meta/Schema.h:71</code> — 文件 layout（chunkSize/stripeSize/chains）数据结构。</li>
+<li><code>src/lib/api/UsrbIo.cc:672</code> — USRBIO 提交语义（sem_post 唤醒，非直接下发）。</li>
+<li><code>tests/meta/MetaTestBase.cc:120</code> — FDB 测试需 <code>FDB_UNITTEST_CLUSTER</code> 才启用。</li>
+<li><code>deploy/README.md:146</code> — 集群初始化命令，六节点拓扑的最小可用形态。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>硬件绑定极强：RDMA（IB/RoCE）+ 多块 NVMe + FoundationDB + ClickHouse 才能形成可运行系统，<code>deploy/README.md</code> 的最小规模是 6 节点；单机/无 RDMA 环境无法验证任何一致性行为。</li>
+<li>一致性路径有已知简化：读不查 tail 版本（<code>docs/design_notes.md:173</code>），commit 传播窗口内客户端靠重试收敛；这对训练读多写少的负载可接受，对读己之写敏感的元数据密集负载需要额外验证。</li>
+<li>构建面广且脏：C++20 + Rust + cxx + FUSE + FDB client 版本必须匹配（<code>deploy/README.md</code> 明确 libfdb_c.so 要同版本），CI 里还要打 <code>patches/apply.sh</code> 补丁、装 clang-14/lld-14；可复现构建成本高。</li>
+<li>测试分层不均：meta/storage 有单进程集群与同步链路用例，但默认跳过 FDB 分支，等于 CI 环境（若真跑）验的是内存 KV 语义；FUSE 行为测试是 python 脚本，依赖真实挂载点而非 mock。</li>
+<li>文档与实现同步度较好：<code>docs/design_notes.md</code> 主动写出与 CRAQ 的偏差，<code>docs/*.md</code> 覆盖 FUSE/USRBIO/API/部署，属于少见的「把缺陷写进设计文档」的做法，但也说明这些偏差是设计选择而非遗漏。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>若要在本机做小规模验证：唯一现实路径是单机起 FDB + 单 storage target + FUSE 挂载（<code>configs/*.toml</code> 里把 storage target 数压到 1、关掉 RDMA 走 TCP 需要改 <code>ib_devices</code> 配置），但当前仓库并未提供「无 RDMA 单机」的官方配置，属于自担风险的改造，不建议作为结论性实验。</li>
+<li>可复用的工程范式：<code>3fs-virt/rm-rf</code>（<code>src/fuse/FuseOps.cc:370</code>）这种「把重操作降级成一次元数据写 + 后台回收」的手法，可直接迁移到任何 FUSE/对象存储网关的递归删除实现。</li>
+<li>对 smallpond 类系统的启示：3FS 的 <code>StorageClient::batchRead</code> 批量化 + read-any 负载均衡，是把「文件系统当 shuffle 层」时避免读热点打爆单盘的关键；评估 smallpond 性能时应先确认底层 FS 的 read 策略，而不是只看 smallpond 自己的分区数。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

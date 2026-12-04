@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>awesome-deepseek-coder 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">awesome-deepseek-coder · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/awesome-deepseek-coder">GitHub ↗</a></div><h1 id="awesome-deepseek-coder">awesome-deepseek-coder 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek Coder V1 时代的官方「模型 + 衍生项目」清单：顶层只有 3 个文件、0 行代码，主体是 61 行英文 README 与 68 行中文 README，把 1.3B–33B 的官方模型、9 个社区微调、TheBloke 量化版和 3 个 Copilot 替代品串成一张索引。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：顶层 3 个文件（README.md、README_CN.md、封面 PNG），<code>images/</code> 下另有 3 张图与 1 个 <code>.gitcommit</code>；0 code_files、0 code_lines，总字节约 53KB。</li>
+<li>构建/依赖：无。没有 package.json、pyproject.toml、requirements.txt，也没有任何脚本。</li>
+<li>测试/CI：无 tests、无 CI；唯一的「质量门」是人工看表。</li>
+<li>许可：GitHub API <code>license=null</code>，根目录无 LICENSE。模型权重的许可见各自 HuggingFace 模型卡，本仓没有汇总，也没有声明 README 文本的许可。</li>
+<li>维护：846 stars、226 forks、1 个 open issue；创建 2023-11-06，最后 push 2025-11-11。合并记录只有 PR #5（patch-2），此后基本冻结，属于「历史存档型」清单。</li>
+<li>浅克隆只有 1 条提交，无法还原 2023–2025 间的增删节奏；判断维护状态只能依据 pushed_at 与 open issue 数。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>README.md:10</code> — 定位："A curated list of open-source projects related to DeepSeek Coder."</li>
+<li><code>README.md:12-13</code> — Chat with DeepSeek Coder，只给 chat.deepseek.com 一个入口。</li>
+<li><code>README.md:15-23</code> — Official Resources / Released Models：1.3B、5.7B、6.7B、33B 四行，每行 base/instruct 两列，5.7B instruct 标 coming soon。</li>
+<li><code>README.md:25-33</code> — Community / Models built upon：1.3B 1 个、6.7B 4 个、33B 4 个，共 9 个社区微调（OpenCodeInterpreter、Magicoder、WizardCoder、CodeFuse、OpenBuddy 等）。</li>
+<li><code>README.md:35-44</code> — Quantized Models：TheBloke 的 AWQ/GGUF/GPTQ 三格式 × 4 个尺寸 × base/instruct，5.7B instruct 的三种格式都标 coming soon。</li>
+<li><code>README.md:46-54</code> — Copilot 替代：refact、Tabby（含榜单截图）、AutoDev。</li>
+<li><code>README.md:56-57</code> — APIs：limcheekin 的 6.7B-instruct-GGUF Space 一条。</li>
+<li><code>README_CN.md:28-30</code> — 中文版独有的 "API 开放平台" 段，链 platform.deepseek.com；英文版没有对应段落。</li>
+<li><code>README.md:59-61</code> — Contributing 只有一句 "Excited to see..."，没有收录标准、条目模板、排序规则或 PR 检查项。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>没有可执行链路。读者路径只有两条：表格 → HuggingFace 模型卡（自行下载/推理），或 Copilot 段 → GitHub 项目（自行安装）。README 不提供安装命令、推理示例、显存需求、量化精度对比或版本矩阵；46 个唯一 huggingface.co 链接与 6 个唯一 github.com 链接就是全部外链（<code>grep -o 'https://huggingface.co/[^) ]*' README.md | sort -u | wc -l</code> → 46；GitHub 同法 → 6）。因此它更像一张「模型黄页」，而不是可照着跑的教程。</p>
+<p>需要区分「链接数」与「项目数」：46 个 HF 链接里既有模型权重，也有 Space、Dataset 与机构主页，不等于 46 个可下载模型；社区表 9 条链接只对应 5 个项目族——OpenCodeInterpreter 占 3 条（1.3B/6.7B/33B）、Magicoder 2 条（DS 与 S-DS）、OpenBuddy 2 条（6B/33B 两个尺寸）、WizardCoder 1 条、CodeFuse 1 条。若按「项目」而不是「条目」计，这张表的信息密度远低于行数给人的印象。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态可做：数表行（<code>grep -c '^|' README.md</code> → 17）、统计 HF/GitHub 链接、检查 coming soon 标记、比对中英文章节。</li>
+<li>实际未跑：未下载任何权重、未安装 refact/Tabby/AutoDev、未执行任何推理；未联网核验 46 个 HF 链接与 6 个 GitHub 链接是否可达，也未验证 Tabby 榜单截图是否仍对应当前排名。</li>
+<li>最小可信运行路径不在本仓：需另找 <code>deepseek-ai/deepseek-coder-6.7b-instruct</code> 模型卡，按其说明安装 transformers、下载权重并写推理脚本。本仓连「需要多少显存」都没写，所以「照 README 可跑」不成立。</li>
+<li>若要验证 46 个 HF 链接，离线只能确认字符串格式；联网时也要注意 HuggingFace 对不存在的仓库常返回 401 而非 404（私有/匿名语义），不能只按状态码判「有效」。本卡没有做这一步。</li>
+</ul>
+<h2 id="readme-vs-readme-vs">README / 论文 vs 源码（本组口径：README/索引声明 vs 实际条目）</h2>
+<ul>
+<li>中英文两版表格结构相同：同为 17 行含表头行、同为 4 处 coming soon、同为 46 个唯一 HF 链接。判定：<strong>一致</strong>（结构层面，非内容准确）。</li>
+<li>声明 "All models are available on Hugging Face"（<code>README.md:17</code>）vs 同一张表里 5.7B instruct 标 coming soon（<code>README.md:21</code>），量化表还有 3 个同款 coming soon（<code>README.md:42</code>），全仓 <code>grep -o 'coming soon' README.md | wc -l</code> → 4。判定：<strong>夸大</strong>（同时自相矛盾）。</li>
+<li>标题与定位是 DeepSeek Coder 全量清单（<code>README.md:10</code>）vs 实际 <code>grep -ci 'v2' README.md</code> → 0：官方 2024 年发布的 DeepSeek-Coder-V2 后继模型完全未收录，表格停在 V1 的 1.3B–33B。判定：<strong>过时</strong>。</li>
+<li>量化段正文写 "1B/7B/33B models"（<code>README.md:37</code>）vs 同节表格实际是 1.3B/5.7B/6.7B/33B 四档。判定：<strong>夸大</strong>（正文描述与表格不符）。</li>
+<li>中文版有 "API 开放平台" 入口（<code>README_CN.md:28-30</code>），英文版无对应段；两版同为 17 行表格但内容不完全镜像。判定：<strong>过时</strong>（双语不同步）。</li>
+<li>结尾称 contributions welcome（<code>README.md:59-61</code>），但没有 CONTRIBUTING、没有收录标准，2025-11 后无新条目。判定：<strong>未实现</strong>（只有口号，没有贡献机制）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:17</code> — "All models are available" 的绝对声明</li>
+<li><code>README.md:21</code> — 5.7B instruct 标 coming soon</li>
+<li><code>README.md:37</code> — 量化段写 1B/7B/33B，与表不符</li>
+<li><code>README.md:59-61</code> — 仅一句贡献邀请</li>
+<li><code>README_CN.md:28-30</code> — 中文独有 API 平台段</li>
+<li><code>images/Tabby-Leaderboard.png:1</code> — README:51 引用的榜单图存在（二进制资产，行号仅作存在性标记）</li>
+<li><code>images/Awesome_DeepSeek_Coder.png:1</code> — README:2 引用的封面存在</li>
+<li><code>Awesome_DeepSeek_Coder.png:1</code> — 顶层同名封面副本存在，与 images/ 版重复存放</li>
+<li>复算：<code>grep -c '^|' README.md</code> → 17；<code>grep -o 'coming soon' README.md | wc -l</code> → 4；HF 唯一链接 46、GitHub 唯一链接 6；<code>grep -ci 'v2' README.md</code> → 0。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>成熟度低，且是「完成使命后停更」的低，不是「正在建设」的低。风险有三层：一是信息过期——只覆盖 Coder V1，读者若按它选型会错过 V2 及后续代码模型；二是悬空承诺——5.7B instruct 的 4 处 coming soon 至少从最后一次 push（2025-11）起仍未兑现，链接是否 404 本地无法判断；三是许可空白——仓库无 LICENSE，模型许可又分散在几十个 HF 页面，企业复用前必须逐页核对，不能把「官方 awesome」误当「官方授权」。优点是结构极简、双语齐全、没有失效的本地链接，作为历史资料仍有检索价值。</p>
+<p>还有一层计数风险：README 的 17 行含表头表格行里，官方 4 行是「尺寸」不是「模型」（每行 2 个模型），量化 4 行是「尺寸 × 3 格式」，社区 3 行是「尺寸 × N 项目」。同一行内的 <code>&lt;br&gt;</code> 分隔项才是条目，直接数行会把 8 个官方模型压成 4 条、24 个量化链接压成 4 条。任何「本清单收录 N 个模型」的说法都必须先声明按行还是按链接计，否则数字不可比。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>可复用的是「官方模型 / 社区微调 / 量化 / 下游工具 / API」五段式分类，它把「权重从哪来、怎么变小、谁在用」讲清楚了，适合作为模型清单的骨架。</li>
+<li>不应复用其维护方式：没有 CONTRIBUTING、没有 CI、没有版本字段，导致 4 处 coming soon 长期悬空。若我们建同类清单，应给每条加 <code>status</code>（available/coming/deprecated）与 <code>checked_at</code>，并用脚本断言「available 的链接必须不是占位」。</li>
+<li>引用其数据时必须回到 HF 模型卡核对参数与许可；本仓只能当线索，不能当事实源。</li>
+<li>双语结构可作为最小样例：英文 61 行、中文 68 行，中文多出的主要是 <code>README_CN.md:28-30</code> 的 API 平台段；这说明「镜像」不必逐字对齐，但任何单侧新增都应同步到另一侧，否则读者会以为两版等价。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

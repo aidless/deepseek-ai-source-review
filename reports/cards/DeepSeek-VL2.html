@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-VL2 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-VL2 · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-VL2">GitHub ↗</a></div><h1 id="deepseek-vl2">DeepSeek-VL2 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 第二代视觉语言模型（2024-12 发布、2025-02 最后更新），把 VL1 的「SAM+SigLIP 双塔 + 576 固定 token」换成「SigLIP 单塔 + 动态切片（anyres）+ DeepSeekMoE 语言主干」，形成 Tiny/Small/Base 三档（总参 3.37B/16.1B/27.5B）。在 DeepSeek 栈里它是理解侧的最后一代独立 VL 模型（之后这条线并入 Janus 的统一建模与 OCR 的文档压缩），技术增量集中在三处：2D 图像 token 的显式排布（<code>image_newline</code> + <code>view_seperator</code>）、reference grounding 的 token 协议、以及为 40GB 卡设计的增量预填充（incremental prefilling）。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files 32 / code_files 19 / code_lines 6352；<code>deepseek_vl2/models/</code> 是全部核心（<code>modeling_deepseek.py</code> 是 DeepSeekMoE 主干、<code>modeling_deepseek_vl_v2.py</code> 是 VL 装配层、<code>siglip_vit.py</code> 是视觉塔），另有 <code>DeepSeek_VL2_paper.pdf</code>（5.9MB，版本化的论文随仓分发）。</li>
+<li>构建/依赖：<code>pyproject.toml</code>（<code>requires-python &gt;=3.8</code>），依赖 <code>torch==2.0.1, transformers==4.38.2, timm&gt;=0.9.16, xformers&gt;=0.0.21, accelerate, sentencepiece, attrdict, einops</code>——比 VL1 多了 <code>xformers</code> 且把 torch/transformers 钉死。<code>requirements.txt</code> 内容与 pyproject 高度重复。</li>
+<li>测试/CI：anatomy <code>tests: []</code>、<code>ci: []</code>，仓库内既无 tests 目录也无 <code>.github/</code>。没有任何自动化，连 lint 都没有（比 VL1 退步）。</li>
+<li>许可：API 报 MIT；<code>LICENSE-CODE</code>（MIT）+ <code>LICENSE-MODEL</code> 双文件；<code>pyproject.toml:10</code> <code>license = {file = "LICENSE-CODE"}</code>。README 未单列许可章节，靠文件本身。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>inference.py:65-77</code>：<code>dtype = torch.bfloat16</code>（<code>:65</code> 硬编码），<code>:69</code> <code>DeepseekVLV2Processor.from_pretrained(model_path)</code>，<code>:72-76</code> <code>AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True, torch_dtype=dtype)</code>，<code>:77</code> <code>.cuda().eval()</code>；<code>:98-103</code> processor <code>force_batchify=True</code> 后 <code>.to(vl_gpt.device, dtype=dtype)</code>。</li>
+<li><code>inference.py:107-119</code>：<strong>两条推理路径的分叉点</strong>——<code>args.chunk_size == -1</code> 走 <code>vl_gpt.prepare_inputs_embeds(**prepare_inputs)</code> 一次性前向；否则走 <code>vl_gpt.incremental_prefilling(..., chunk_size=args.chunk_size)</code> 分块前向并把 KV 挪回 CPU。<code>:122-147</code> 生成参数 <code>do_sample=True, temperature=0.4, top_p=0.9, repetition_penalty=1.1, max_new_tokens=512</code>。</li>
+<li><code>inference.py:152</code> <code>parse_ref_bbox(answer, image=pil_images[-1])</code> 把 <code>&lt;|ref|&gt;...&lt;|/ref|&gt;&lt;|det|&gt;...&lt;/|det|&gt;</code> 解析成画框图并落 <code>vg.jpg</code>——grounding 的消费端。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:278-305</code> <code>DeepseekVLV2ForCausalLM.__init__</code>：<code>VisionTransformer</code>（SigLIP，<code>:287-301</code>）+ <code>MlpProjector</code>（<code>:305</code>）+ 语言主干；<code>:308</code> 的 <code>FIXME</code> 注释自承 <code>tile_tag</code>/<code>global_view_pos</code> 的默认值是「之前的实验策略」、应当去掉默认值改 raise。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:314-318</code> <code>tile_tag == "2D"</code> 时注册两个可学习向量 <code>image_newline</code> 与 <code>view_seperator</code>（<code>:317</code> 注释还留着一个 typo 修正记录）；<code>:319-320</code> 的 1D 分支走 <code>tile_indicators</code>。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:336-373</code> <code>prepare_inputs_embeds</code>：<code>:360-367</code> 先统计每个样本的 tile 数 <code>batch_num_tiles[idx] += (1 + num_width_tiles * num_height_tiles)</code>（1 个全局 + N 个局部），<code>:373</code> 断言总 tile 数与拼起来的张量一致；<code>:381-383</code> <code>projector</code> 后 <code>h = w = int(hw ** 0.5)</code>——<strong>假定视觉塔输出的 token 数是完全平方数</strong>（SigLIP 的 384/16=24 → 576=24²，成立；换非方形分辨率即崩）。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:410-454</code> 2D 排布：全局 <code>[h,w,D]</code> 每行补一个 <code>image_newline</code> 变 <code>[h, w+1, D]</code>（<code>:414-420</code>）；局部按 <code>(th tw)(h w)d -&gt; (th h)(tw w)d</code> 重排后同样补行尾（<code>:424-446</code>）；<code>:449-454</code> 按 <code>global_view_pos</code> 决定 <code>[global, sep, local]</code> 还是 <code>[local, sep, global]</code>。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:480-557</code> <code>incremental_prefilling</code>：按 <code>chunk_size</code> 分块调 <code>prepare_inputs_embeds</code> 再前向，把每块的 KV cache 搬到 CPU 保存，最后截取 <code>prefilling_len</code> 返回——这是 Small 型号能在 40GB 卡上跑的唯一原因。</li>
+<li><code>deepseek_vl2/models/processing_deepseek_vl_v2.py:523-575</code> <code>tokenize_with_images</code>：<code>:545</code> <code>select_best_resolution</code> 选最佳 anyres 分辨率，<code>:551-553</code> 全局视角 <code>ImageOps.pad</code> 到 <code>image_size</code>，<code>:556-561</code> 局部按 <code>image_size</code> 切块，<code>:568</code> <code>h = w = ceil((image_size // patch_size) / downsample_ratio)</code>，<code>:570-574</code> 全局 <code>h*(w+1)</code> + 1 个分隔 + 局部 <code>(num_h*h)*(num_w*w+1)</code>——<strong>与 modeling 侧的排布逐项对齐</strong>，两处若不同步就会触发 <code>:373</code> 的断言。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p><code>&lt;image&gt;</code> 占位 → <code>tokenize_with_images</code> 把每张图展开成「若干 image token + 块数元信息」→ <code>batchify</code> 左 padding 成 <code>[b, T]</code> → <code>prepare_inputs_embeds</code> 把 <code>pixel_values [b, n, 3, H, W]</code> 过 SigLIP 得 <code>[b*n, hw, d]</code>，按 <code>images_spatial_crop</code> 切出全局/局部，2D 重排后拼成一条视觉序列，最后 <code>input_embeds[idx].masked_scatter_(images_seq_mask[idx].unsqueeze(-1), images_in_this_batch)</code>（<code>:475</code>）散射进文本 embedding。</p>
+<p>Grounding 是纯文本协议：<code>processing_deepseek_vl_v2.py:128-200</code> 注册 <code>&lt;|ref|&gt;/&lt;|/ref|&gt;/&lt;|det|&gt;/&lt;|/det|&gt;/&lt;|grounding|&gt;</code> 等特殊 token，模型被要求在 <code>&lt;|grounding|&gt;</code> 前缀下输出 <code>object&lt;|ref|&gt;name&lt;|/ref|&gt;&lt;|det|&gt;[[x1,y1,x2,y2]]&lt;|/det|&gt;</code>，<code>inference.py:152</code> 再用 <code>parse_ref_bbox</code> 把归一化坐标（0–999）画回原图。这条链路没有独立的检测头，全靠语言模型自回归出坐标串。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests、无 CI、无 Makefile 测试目标；只有 <code>inference.py</code> 与 <code>web_demo.py</code> 两个入口，没有任何回归保护。</li>
+<li>实际未跑：<strong>未安装依赖、未下载 Tiny/Small/Base 权重、未跑 <code>inference.py</code>、未跑 grounding 示例</strong>。权重在 HuggingFace，仓内零 checkpoint；<code>DeepSeek_VL2_paper.pdf</code> 是唯一随仓分发的二进制。</li>
+<li>最小可信运行路径（README:<code>100</code> 与 <code>:105</code>、<code>:125</code>、<code>:247</code>）：<code>pip install -e .</code> 后 <code>python inference.py --model_path &lt;hf_path&gt;</code>；grounded captioning 必须在 prompt 前加 <code>&lt;|grounding|&gt;</code>（README:<code>125</code>）；Small 在 40GB 卡上加 <code>--chunk_size 512</code>（README:<code>247</code> 与 <code>:369</code>）。需要 xformers 与支持 bf16 的 NVIDIA GPU。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li><strong>参数量自相矛盾</strong>：README:<code>61</code> 称三档「1.0B / 2.8B / 4.5B activated」，README:<code>362</code>/<code>:368</code>/<code>:376</code> 的注释却写 tiny「activated 1B」、small「activated 2.4B」、vl2「activated 4.2B」。同一个 README 内 2.8 vs 2.4、4.5 vs 4.2 两组冲突，源码里没有可对账的参数量定义。结论：<strong>过时/未校对</strong>（这是 README 内部漂移，不是源码与文档的差异）。</li>
+<li>README:<code>105</code> 与 <code>:173</code> 两处重复警告「跑 small 需要 80GB 显存」，而 <code>:247</code> 又称「用 incremental prefilling 可在 40GB 内推理 small」，<code>:369</code> 给了具体命令。源码 <code>modeling_deepseek_vl_v2.py:480-557</code> 确实实现了增量预填充，<code>inference.py:107-119</code> 也确实分叉。结论：<strong>一致但表述混乱</strong>——80GB 是「不分块」的前提，40GB 是「--chunk_size 512」的前提，README 没把两个前提绑在一句话里。</li>
+<li>README:<code>125</code> 称 grounded captioning 需在 prompt 前加 <code>&lt;|grounding|&gt;</code>；源码 <code>processing_deepseek_vl_v2.py:128-200</code> 注册了该 token、<code>inference.py:152</code> 有 <code>parse_ref_bbox</code>。结论：<strong>一致</strong>。</li>
+<li>论文里的「2D 图像 token 排布（含 newline/separator）」在源码里是可学习参数（<code>modeling_deepseek_vl_v2.py:316-318</code>），而 <code>:308</code> 的 FIXME 明说这仍是实验阶段的默认值、应按配置强制指定。结论：<strong>一致但工程未收口</strong>（功能在，配置校验缺失）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:367</code> — <code>batch_num_tiles[idx] += (1 + num_width_tiles * num_height_tiles)</code>，tile 计数口径。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:383</code> — <code>h = w = int(hw ** 0.5)</code>，视觉 token 数必须为完全平方的隐含约束。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:418</code> — 全局视角每行补 <code>image_newline</code> 的 <code>cat</code>。</li>
+<li><code>deepseek_vl2/models/modeling_deepseek_vl_v2.py:475</code> — <code>masked_scatter_</code> 完成视觉/文本 embedding 合并。</li>
+<li><code>deepseek_vl2/models/processing_deepseek_vl_v2.py:570-574</code> — token 计数的处理器侧实现（global <code>h*(w+1)</code> + 1 + local）。</li>
+<li><code>inference.py:112-119</code> — <code>incremental_prefilling</code> 的调用条件与 <code>chunk_size</code> 传参。</li>
+<li><code>inference.py:152</code> — <code>parse_ref_bbox</code> 把 grounding 输出转成画框图。</li>
+<li><code>deepseek_vl2/models/conversation.py:215</code> — roles <code>("&lt;|User|&gt;", "&lt;|Assistant|&gt;")</code>，与 README 示例一致。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>已停止维护（2025-02 之后无推送），无测试无 CI，<code>torch==2.0.1</code> + <code>transformers==4.38.2</code> + <code>xformers&gt;=0.0.21</code> 的组合在今天几乎无法原样复现（xformers 对新 torch 的 ABI 绑定是硬约束）。<code>DeepseekVLV2Processor</code> 需要从 HF 拉 <code>tokenizer_config.json</code> 里的 <code>candidate_resolutions/patch_size/downsample_ratio</code>，仓内没有这些默认值——clone 下来无法离线实例化 processor。<code>h = w = int(hw ** 0.5)</code> 的平方数假设意味着任何非方形视觉塔改造都会静默错位（不报错，只在 <code>:373</code> 的 assert 上崩）。README 的参数量自相矛盾说明文档未随最终权重更新。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><strong>2D 图像 token 排布是目前最干净的一份实现</strong>：<code>modeling_deepseek_vl_v2.py:410-454</code> 与 <code>processing_deepseek_vl_v2.py:568-574</code> 两处严格对偶，可直接作为「任意分辨率图像如何线性化成 1D 序列」的参考模板（OCR 的 Gundam 模式与 Janus 的生成侧都沿用了同一套 newline/separator 思路）。</li>
+<li><strong>增量预填充是一个低成本显存技巧</strong>：把 chunk 前向的 KV 挪到 CPU 再拼回，不改变数值结果，适合作为「长上下文多图推理」的通用优化；本工作区若有 24GB 级显卡的多图任务可直接照搬 <code>incremental_prefilling</code>。</li>
+<li>不建议复用依赖层：xformers + 钉死的 torch/transformers 版本使这套代码在今天只能作为阅读材料。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

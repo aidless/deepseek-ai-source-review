@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepGEMM 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepGEMM · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepGEMM">GitHub ↗</a></div><h1 id="deepgemm">DeepGEMM 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 自研的「张量核内核集合」：所有 kernel 在运行时由 DeepJIT 生成并编译（安装期不需要 nvcc），同一份 CUDA 代码覆盖 FP8/FP4/BF16 GEMM、M 轴分组与 masked MoE GEMM、Mega MoE（融合通信的整块 MoE 推理）、lightning indexer 的 MQA scoring、HyperConnection 与 MegaGate。2.9.4 已从「一个干净的 FP8 GEMM 教学库」长成一个多品类内核库。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：181 files / 171 code_files / 41766 code_lines；<code>csrc</code> 下 58 个 <code>.hpp/.cpp/.cuh</code>，按 <code>apis / jit_kernels{heuristics,impls} / runtime / utils / indexing / experimental</code> 分层。</li>
+<li>构建依赖：CUDA Toolkit ≥12.9、PyTorch ≥2.3、CUTLASS ≥4.0（submodule）、C++20 <code>&lt;format&gt;</code>、Python ≥3.8；GPU 仅 SM90 或 SM100。<code>install.sh</code> / <code>develop.sh</code> 只编 host 扩展（<code>DG_SKIP_CUDA_BUILD=1</code> 可跳过），kernel 由 <code>DG_JIT_CACHE_DIR</code>（默认 <code>$HOME/.dj</code>）缓存。</li>
+<li>测试：21 个脚本（<code>tests/</code> 下 gemm、attention、mega_moe、layout、einsum、hyperconnection 等），<code>deep_gemm/testing/{bench,numeric,utils}.py</code> 提供基准与数值比对工具；无 CI workflow。</li>
+<li>许可：MIT（根目录有 LICENSE）。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>deep_gemm/__init__.py:127</code> <code>_C.init(...)</code> 是唯一初始化点，<code>:136</code> 注册 <code>atexit.register(shutdown)</code> 先释放 cuBLASLt handle 再让 C++ 静态析构跑（注释写明顺序原因）。</li>
+<li>对外 API 面很宽：<code>deep_gemm/__init__.py:32-70</code> 一次性导出 <code>fp8_fp4_gemm_{nt,nn,tn,tt}</code>、<code>m_grouped_fp8_fp4_gemm_nt_contiguous/nn_contiguous/nt_masked</code>、<code>k_grouped_fp8_gemm_tn_contiguous</code>（MoE 权重反传）、<code>bf16_gemm_*</code>、<code>bf16_mega_gate</code>、<code>einsum/fp8_einsum</code>、<code>get_mqa_logits_metadata</code>/<code>fp8_fp4_mqa_logits</code>/<code>fp8_fp4_paged_mqa_logits</code>/稀疏版、<code>mega_mhc</code>、<code>tf32_hc_prenorm_gemm</code>；<code>:85-92</code> 单独导出 Mega MoE 的对称 buffer 与权重变换。</li>
+<li><code>csrc/apis/gemm.hpp:79-136</code> — FP8/FP4 GEMM 的架构分派只有三条腿：SM90 + FP32 scale → <code>sm90_fp8_gemm_1d1d</code>（gran_n==1）或 <code>sm90_fp8_gemm_1d2d</code>；SM100 + int32(UE8M0 packed) scale → <code>sm100_fp8_fp4_gemm_1d1d</code>；其余 <code>DG_HOST_UNREACHABLE("Unsupported architecture or scaling factor types")</code>。SM90 上 <code>alpha</code> 与自定义 epilogue 都直接断言拒绝（<code>:121-122</code>）。</li>
+<li><code>csrc/apis/gemm.hpp:138-182</code> — <code>nn/tn/tt</code> 三种后缀全是「对 A/B 做 transpose 再调 nt」，没有独立 kernel；这也解释了 README 说 SM90 只支持 NT 而 SM100 支持四种布局：布局能力来自 tensor map 与 UMMA 的 major 模式，不是四套实现。</li>
+<li><code>csrc/jit_kernels/heuristics/sm100.hpp:30-140</code> — layout 候选枚举：<code>block_k = 128*8/get_num_element_bits(mma_kind)</code>（即 K 方向固定 128 字节）；M-grouped 三类强制 <code>swap_ab=true, block_n=128, block_m=get_mk_alignment_for_contiguous_layout()</code>；通用路径枚举 <code>swap_ab × block_m × block_n × cluster_m × cluster_n</code>，逐条卡 swizzle 对齐（MN-major 需 128/64 对齐，K-major 只需 8）、multicast 整除性、SM 数被 cluster 整除。</li>
+<li><code>csrc/jit_kernels/heuristics/sm100.hpp:273-311</code> — 代价模型：<code>num_blocks = ceil_div(M, block_m)*ceil_div(N, block_n)*num_groups</code>，<code>num_waves = ceil_div(num_blocks, num_sms)</code>，比较器优先级「单 wave 绝对优先 → cluster 越大越好 → wave 越少越好 → 末波利用率越高越好 → block_m+block_n 越小越好」。注意 <code>get_layout_info</code> 里 <code>// TODO: calculate expected cycles</code> 且 cycles 字段恒返回 0——所谓「选最优」只用了 wave 数与形状，没有真正的周期估算。</li>
+<li><code>csrc/runtime/jit.hpp:14-32</code> — DeepJIT 配置：<code>Config(library_root, "DG", "cutlass-" + CUTLASS_VERSION, {include_dir}, {"deep_gemm/"})</code>，即缓存 key 里带 CUTLASS 版本号，换 CUTLASS 自动另起目录；额外压掉 39/161/174/177/186/940 六类 nvcc 诊断。</li>
+<li><code>deep_gemm/mega_moe/symmetric_buffer.py</code> + <code>csrc/apis/mega_moe_inference.hpp:37-90</code> — Mega MoE 的对称显存：每个 rank 贡献同样大小的 ring，容量按「所有候选 BLOCK_M 里最大的 live pool blocks × block_m」取 max 再对齐到 <code>kLCMCandidateBlockM</code>，保证任意 block 配置下都不溢出。</li>
+<li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:17-47</code> — <code>get_num_l1_warmup_waves</code> 是整份代码里最硬的推理：L2 的一个 wave 可能横跨多个 M block，必须先把这些 block 的全部 L1 N 任务发出去，否则 L1→L2 会死锁；函数把「交错调度下每个 M block 落后的 L1 任务数」累加再除 cluster 数，多留一个 CTA-pair wave 兜底。</li>
+<li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:303-330</code> — <code>fetch_expert_recv_count</code>：每 lane 负责 <code>expert_idx = i*32 + lane_idx</code>，用 <code>ptx::ld_acq_sys</code> 轮询 <code>expert_recv_count_sum</code> 直到高 32 位等于 <code>kNumRanks</code>（即所有 rank 都已发布），再把每个 expert 的 token 数按 16 行对齐均分成 block，避免某个 block 只有 1 行。</li>
+<li><code>csrc/jit_kernels/impls/sm100_mqa_logits.hpp:117-189</code> — MQA scoring 的几何：每个 math warpgroup 吃一个 <code>UMMA_M = 128</code> 的 KV 段，SF 的 UTCCP 对齐元素数 128，<code>num_barriers = 3*(num_q_stages+num_kv_stages) + 2*num_tmem_stages</code>，说明是 TMEM 累加 + mbarrier 多 stage 的 warp-specialized 流水。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>普通 GEMM：Python 调 <code>_C.fp8_fp4_gemm_nt</code> → <code>gemm.hpp</code> 做 dtype/major/形状检查与 <code>early_return</code>（m/n=0 直接返回；k=0 时 copy C 或 zero_，并 zero_ sfd；C 与 D 同指针才算 in-place）→ <code>layout::transform_sf_pair_into_required_layout</code> 把 scale 转成 TMA-aligned 转置布局（SM100 还要 pack 成 UE8M0）→ <code>get_best_config</code> 选 layout/storage/pipeline/launch → DeepJIT 用 <code>std::format</code> 拼出 kernel 源码并编译 → 首次调用后进缓存。
+Mega MoE：host 侧先算对称 buffer 大小与 block_m，权重经 <code>transform_weights_for_mega_moe_inference</code> 预转置成 kernel 需要的 L1/L2 布局；kernel 内所有 CTA-pair 共享一个 2-stage task-info 队列（<code>ClusterTransactionBarrier</code> full/empty），scheduler 按 <code>BlockPhase{Linear1, Linear2, SharedLinear1, SharedLinear2}</code> 派活，靠 <code>fetch_expert_recv_count</code> 的 <code>ld_acq_sys</code> 轮询等所有 rank 发布计数，再按 locality domain 做亲和调度、队列空了才 work stealing。
+MQA scoring：<code>get_mqa_logits_metadata</code> 先算每个 query 的 KV 区间与 <code>max_seqlen_k</code>，kernel 按 <code>umma_n=128</code> 切 Q、按 <code>split_kv</code> 切 KV，输出压缩成 <code>[seq_len, max_seqlen_k]</code> 的行内布局（README 已说明「row i stores its valid KV span starting at column zero」）。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：<code>tests/</code> 21 个脚本 + <code>deep_gemm/testing/bench.py</code>；README 要求 <code>git clone --recursive</code>（CUTLASS 子模块），<code>./develop.sh</code> 建 C++ 扩展。</li>
+<li>实际未跑：本机无 SM90/SM100 GPU、无 CUDA 12.9 工具链，未编译、未跑任何测试或 benchmark。</li>
+<li>最小可信运行路径（README 逐字）：<code>git clone --recursive git@github.com:deepseek-ai/DeepGEMM.git</code> → <code>./develop.sh</code> → <code>import deep_gemm</code>。首次调用会触发 JIT 编译，耗时以秒计，之后命中 <code>$HOME/.dj</code>。</li>
+<li>阻塞点：<code>third-party/</code> 下的 CUTLASS 与 <code>deep_jit</code> 未随快照落地（<code>.gitmodules</code> 指向外部），不 init submodule 连 host 扩展都编不过。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:7 称「performance matches or exceeds expert-tuned libraries across various matrix shapes」；源码里唯一的选优判据是 wave 数与 block 尺寸（<code>csrc/jit_kernels/heuristics/sm100.hpp:286-311</code>），<code>get_layout_info</code> 的 cycles 字段恒为 0 且留着 <code>// TODO: calculate expected cycles</code>。结论：<strong>夸大</strong>——「最优配置」是启发式枚举 + 排序，不是性能模型；能否 match/exceed 完全取决于那 16 个候选 layout 是否恰好覆盖了好点，仓库内没有自动验证这句话的代码。</li>
+<li>README:3 称「All kernels are compiled at runtime through DeepJIT, requiring no CUDA compilation during installation」；<code>csrc/runtime/jit.hpp:14-32</code> 确实只初始化 JIT runtime，<code>setup.py</code> 也只编 host 扩展，<code>DG_SKIP_CUDA_BUILD</code> 环境变量存在。结论：<strong>一致</strong>。</li>
+<li>README:9-19 的 News 称 2026.11.26 加入「Mega MoE fused RMSNorm &amp; low-latency optimizations」；<code>csrc/apis/mega_moe_inference.hpp:36-37</code> 的签名里确有 <code>rms_weights</code>/<code>rms_eps</code> 两个参数并透传到 kernel，但仓库内没有独立的 RMSNorm 测试。结论：<strong>一致（参数层面），融合效果无法源码验证</strong>。</li>
+<li>README:64-72 称 SM90 只支持 NT、SM100 支持 NT/TN/NN/TT；<code>gemm.hpp:120-134</code> 的分派只看 <code>arch_major</code> 与 scale dtype，四种后缀在 <code>:138-182</code> 全部归约成 nt。结论：<strong>一致</strong>——布局差异由 SM100 的 UMMA major 模式吸收，不是四套 kernel。</li>
+<li>README:100-116 的 MQA 公式（<code>relu(q@kv)*weights</code> 再 sum）与 <code>csrc/apis/attention.hpp:18-55</code> 的输入约束（head_dim 32/64/128、FP4 只 64/128、SM100 weights 必须 BF16、SF 必须 int32 packed UE8M0）对得上。结论：<strong>一致</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>csrc/apis/gemm.hpp:120-135</code> — 三分支架构/scale 分派与 <code>DG_HOST_UNREACHABLE</code>。</li>
+<li><code>csrc/jit_kernels/heuristics/sm100.hpp:32</code> — <code>block_k = 128 * 8 / get_num_element_bits(...)</code>，K 方向按 128 字节定死。</li>
+<li><code>csrc/jit_kernels/heuristics/sm100.hpp:281-282</code> — <code>// TODO: calculate expected cycles</code> 与恒 0 的 cycles 字段。</li>
+<li><code>csrc/runtime/jit.hpp:20</code> — 缓存 key 拼进 <code>cutlass-&lt;version&gt;</code>。</li>
+<li><code>csrc/apis/mega_moe_inference.hpp:56-74</code> — ring 容量按所有候选 BLOCK_M 取最大 live pool blocks 再对齐。</li>
+<li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:30-46</code> — L1/L2 交错调度的死锁推导注释。</li>
+<li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:310-314</code> — <code>ptx::ld_acq_sys</code> 轮询到 <code>value &gt;&gt; 32 == kNumRanks</code> 才认为计数完整。</li>
+<li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:236-241</code> — locality domain 亲和与「任务少时禁 work stealing 避免跨 die 延迟」。</li>
+<li><code>csrc/jit_kernels/impls/sm100_mqa_logits.hpp:117-124</code> — 每 warpgroup 一个 UMMA_M=128 KV 段 + TMEM stage 数。</li>
+<li><code>csrc/apis/attention.hpp:49</code> — <code>DG_HOST_ASSERT(jit-&gt;device.get_arch_major() == 10)</code>，fp8_fp4 MQA 只走 SM100。</li>
+<li><code>deep_gemm/__init__.py:130</code> — <code>atexit.register(shutdown)</code> 及上方注释解释 cuBLASLt handle 的析构顺序。</li>
+<li><code>deep_gemm/__init__.py:120-130</code> — legacy A100 Triton kernel 加载失败只 print 不抛，说明主路径不依赖它。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>硬件门槛极窄：只有 SM90/SM100 两条腿，且 SM100 的 FP4 路径要求 MX scale（int32 packed UE8M0），Hopper 上 FP4 直接不可用；README 的 1550 TFLOPS 是 H800 数字，不能外推到 H100。</li>
+<li>启发式选优没有性能模型兜底：<code>compare</code> 只看 wave 数与 block 尺寸，遇到 N 很小、K 很深或 SM 数不能整除 cluster 的形状，可能选到明显差的 layout 而无人察觉（<code>DG_PRINT_CONFIGS=1</code> 只能打印，不能判定）。</li>
+<li>Mega MoE 的复杂度集中在一个 kernel 里：ring 容量、warmup 波数、locality domain、work stealing 四者互相约束，<code>get_num_max_live_pool_blocks</code> 自己标了 <code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:81</code> 的 <code>// TODO: refactor here</code>，<code>sm100_fp8_fp4_mega_moe_inference.hpp</code> 259 行里大半是 tensormap 与 barrier 的样板。任何一处算错都表现为设备挂起而不是报错。</li>
+<li>submodule 依赖重：CUTLASS 4.0 + DeepJIT 两个外部仓库，快照里都缺；离线环境无法复现任何数字。</li>
+<li>成熟度：从 2025-02 的 1.0 教学库演进到 2.9.4 的多品类库，代码组织清晰（apis/jit_kernels/runtime 三层），但「experimental」目录与 <code>legacy</code> 的 A100 Triton 路径说明仍有明确的非主线代码。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><code>csrc/jit_kernels/heuristics/sm100.hpp:30-140</code> 的 layout 候选枚举把「swizzle 对齐 / multicast 整除 / cluster 上限」写成硬过滤而不是事后修补，是写 autotuner 时最值得抄的一段。</li>
+<li><code>csrc/jit_kernels/heuristics/sm100.hpp:215-262</code> 用 smem 容量反推 pipeline stage 数与 TMA store stage 数（<code>num_stages_double_store</code> / <code>num_stages_single_store</code>），比手调 stage 稳。</li>
+<li><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:17-47</code> 的「warmup 波数 = 首波 L2 覆盖的 M block 所需 L1 任务数」是 MoE 双 GEMM 流水防死锁的通用推导，可套到任何 L1→L2 依赖链。</li>
+<li><code>csrc/runtime/jit.hpp:14-32</code> 把 CUTLASS 版本写进缓存 key 的做法，可直接用于任何「运行时编译 + 多版本依赖」的库。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>clangd-ascend 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">clangd-ascend · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/clangd-ascend">GitHub ↗</a></div><h1 id="clangd-ascend">clangd-ascend 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>给 <strong>LLVM/Clang 打三个补丁 + 塞进一整套 CCE（bisheng）stub 头</strong>，产出只在 aarch64 上工作、只服务 <code>.asc</code>（AscendC 算子源码）的 clangd 定制版：它不改 bisheng 编译器本身，而是让 clangd 的语义前端"假装自己是 bisheng"，从而给算子开发补全、诊断、跳转与语义高亮。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：29 个文件 / 10 个代码文件 / 7,685 行（anatomy.json）；扩展名分布 <code>.asc</code> 6、<code>.sh</code> 5、<code>.h</code> 5、无扩展名 4、<code>.patch</code> 3、<code>.py</code> 3、<code>.md</code> 1、<code>.hpp</code> 1、<code>.cpp</code> 1。体量几乎全在 stub 头：<code>include/cce_stubs/cce_builtin_stubs.h</code> 4,161 行、<code>include/cce_stubs/cce_intrinsic_stubs.h</code> 2,086 行、<code>cce_simt_stubs.h</code> 151 行、<code>include/cce_stubs/cce_stubs.h</code> 140 行、<code>stdint_stubs.h</code> 132 行；测试壳 <code>tests/ascend.hpp</code> 540 行。</li>
+<li>补丁：<code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch</code> 40,468 字节 / 995 行（真正的编译器改动），<code>0002-clang-allow-string-literals-to-implicitly-convert-to.patch</code> 2,776 字节 / 57 行，<code>0003-clang-allow-address-space-qualified-automatic-variables.patch</code> 1,080 字节 / 19 行；<code>patches/LICENSE</code> 15,459 字节（Apache-2.0 WITH LLVM-exception 全文）。</li>
+<li>构建依赖：cmake、ninja、gcc≥13、可选 ccache（<code>scripts/build-clangd.sh:5</code>）；LLVM 源码版本<strong>钉死</strong>在 <code>3056add6389b58656092edf9fed75ca6d55a9d9d</code>（<code>scripts/build-clangd.sh:14</code>），目标架构只编 AArch64（<code>:73</code>）。</li>
+<li>测试/CI：有本地测试脚本（<code>scripts/test.sh</code> → <code>scripts/test.py</code> → <code>scripts/check.py</code>，自建 LSP 客户端），<strong>无 CI 配置</strong>（无 <code>.github/</code>）。</li>
+<li>许可：项目代码与 stub 头为 MIT（<code>LICENSE</code> 首行 "MIT License"，Copyright (c) 2026 DeepSeek）；LLVM 补丁为 Apache-2.0 WITH LLVM-exception（<code>NOTICE:15-23</code>）；CANN SDK 头由用户本地安装提供、不进仓库（<code>NOTICE:28-31</code>）。<code>repo_meta.json</code> 把 license 记为 NOASSERTION，是其检测器对"双许可 + 补丁目录另有 LICENSE"的保守结果，与文件实际不符，本卡以文件为准。</li>
+<li>meta：stars 41、created 2026-05-28、pushed 2026-09-29、open issues 2；commit <code>f407eca30e07e647ce2e556f9b08e145b65362c7</code>。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<p>三块，边界很清楚：<strong>补丁改编译器语义 → stub 头补齐厂商头 → 脚本把两者装进编辑器</strong>。</p>
+<ol>
+<li><strong>构建入口</strong> <code>scripts/build-clangd.sh</code>：<code>:14</code> 固定 LLVM commit；<code>:33-47</code> shallow clone 后 checkout，HEAD 不符则重取并打 WARNING；<code>:51-61</code> 逐补丁 <code>git apply --check</code>，若已应用则用 <code>git apply --reverse --check</code> 判定并跳过，冲突直接 <code>exit 1</code>（幂等且不会半途而废）；<code>:72</code> <code>-DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra"</code>、<code>:73</code> <code>-DLLVM_TARGETS_TO_BUILD="AArch64"</code>、<code>:75-81</code> 静态链接并关掉 zlib/zstd/terminfo/libxml2；<code>:94</code> <code>ninja -C build -j"$JOBS" clangd</code> —— 只产出 clangd 一个二进制，不产 clang。</li>
+<li><strong>语义补丁</strong> <code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch</code>：<code>:107</code> 新增 <code>LANGOPT(CceExt, 1, 1, NotCompatible, "Ascend CCE extensions enabled")</code>（<strong>默认开启</strong>，注释说明它打开 <code>&lt;&lt;&lt;...&gt;&gt;&gt;</code> kernel-launch 语法与 <code>(numBlocks, smDesc, stream)</code> 三参形态）；<code>:120-127</code> 在 <code>Specifiers.h</code> 里新增 8 个真内建类型 <code>TST_CceHif8/__hif8</code>、<code>TST_CceHif4x2/__hif4x2</code>、<code>TST_CceFp8E4M3</code>、<code>TST_CceFp8E5M2</code>、<code>TST_CceFp8E6M2</code>、<code>TST_CceFp8E8M0</code>、<code>TST_CceFp4E2M1x2</code>、<code>TST_CceFp4E1M2x2</code>；<code>:139</code> 给 <code>TargetInfo</code> 加 <code>HasCceFloat8Types</code>，<code>:148</code> 暴露 <code>hasCceFloat8Types()</code>；<code>:162</code> <code>ALIAS("__cce_half", half)</code> 与 <code>:163-170</code> 八个 <code>KEYWORD</code>；补丁同时改 <code>ASTContext.h/.cpp</code>、<code>BuiltinTypes.def</code>、<code>ItaniumMangle.cpp</code>（新类型要能 mangle）、<code>Parser.h</code>、<code>DeclSpec.h</code>、<code>ASTBitCodes.h</code>（AST 序列化 ID）。</li>
+<li><strong>Sema 放宽两处</strong>：<code>patches/0003-clang-allow-address-space-qualified-automatic-variables.patch:15</code> 在 <code>SemaDecl.cpp</code> 的 <code>CheckVariableDeclarationType</code> 里把条件从 <code>!getLangOpts().OpenCL &amp;&amp; NewVD-&gt;hasLocalStorage() &amp;&amp; T.getAddressSpace() != LangAS::Default</code> 改成额外要求 <code>!getLangOpts().CceExt</code>，注释举例 <code>__ubuf__ uint8_t buf[1024]</code> 这种"带地址空间的自动变量"（ISO C 禁、CCE 允许）；<code>0002-...patch</code> 在 <code>SemaOverload.cpp</code> 放宽字符串字面量到指针/数组的隐式转换（bisheng 允许）。</li>
+<li><strong>stub 头总闸</strong> <code>include/cce_stubs/cce_stubs.h</code>：<code>:12-26</code> 预置目标宏（<code>__CCE__</code>、<code>__BISHENG_CCEC__</code>、<code>__CCE_AICORE__ 310</code>、<code>__CCE_ARCH__ 100</code>、<code>__NPU_ARCH__ 3510</code>、<code>__CCE_VF_VEC_LEN__ 256</code>、<code>__DAV_C310__</code> 等），<code>:26</code> 甚至把 <code>__VEC_SCOPE__</code> 定义成 <code>if ASCEND_IS_AIC</code>；<code>:31</code> stub 掉 <code>__CCE_RT_CONFIGURE_FUNC_NAME__</code> 返回 0；<code>:41</code> <strong>预置 <code>#define __CCE_DEFINES_H__</code></strong>，抢在 CANN 的 <code>__clang_cce_defines.h</code> 之前 —— 这是全仓最关键的技巧：CANN 那个头会自己定义地址空间，抢注 guard 后由本仓接管；<code>:43-72</code> 把 <code>__global__</code>/<code>__aicpu__</code>/<code>__launch_bounds__</code>/<code>__cube__</code>/<code>__mix__</code> 等统一抹成空宏或 clang 属性；<code>:90-99</code> 把 <code>__gm__</code>/<code>__ca__</code>/<code>__cb__</code>/<code>__cc__</code>/<code>__ubuf__</code>/<code>__cbuf__</code>/<code>__fbuf__</code>/<code>__biasbuf__</code>/<code>__ssbuf__</code> 映射到 <code>address_space(1..9)</code>（<code>:75-87</code> 给出 <code>__CCE_STUB_DISABLE_ADDRESS_SPACE_QUALIFIERS__</code> 全关的后路），注释明说目的是"让不同地址空间限定的类型被当成不同类型"；<code>:114-125</code> 先引 <code>stdint_stubs.h</code>、再引三个 intrinsic stub 头，最后引<strong>用户本地 CANN</strong> 的 <code>__clang_cce_runtime_wrapper.h</code>；<code>:127-138</code> 用 <code>using dim3 = cce::dim3</code>、<code>using namespace __cce_scalar</code>、前置声明空 <code>namespace __asc_aicore {}</code> 再 <code>using namespace</code>，把 bisheng 特有的"全局可见"补齐。</li>
+<li><strong>安装入口</strong> <code>install.sh</code>：<code>:7</code> <code>INSTALL_DIR="${HOME}/.ascend-clangd"</code>；<code>:38-41</code> 非 aarch64 直接报错退出；<code>:48</code> 校验 <code>--cann-path</code> 下存在 <code>tools/bisheng_compiler/lib/clang/15.0.5/include/__clang_cce_runtime_wrapper.h</code>；<code>:62-65</code> 拒绝"包里还带旧 CANN snapshot"的归档；<code>:69</code> 覆盖前先 <code>rm -rf "$INSTALL_DIR/include/cce_stubs/cce"</code>；<code>:81-84</code> user 模式写 <code>PathMatch: [/usr/local/Ascend/.*, .*\.asc, .*\.ascend\..*]</code>；<code>:90-121</code> 生成 <code>.clangd</code> 的 <code>CompileFlags</code>：<code>-xc++</code>、<code>-std=c++20</code>、<code>-include &lt;stub 头&gt;</code>、二十余个 CANN 目录 <code>-I</code>、<code>-isystem .../clang/15.0.5/include</code>、<code>-ferror-limit=0</code>、<code>-Wno-unknown-attributes</code>、<code>-fms-extensions</code>；<code>:145</code> 顺带把 <code>*.asc</code> 关联成 <code>cpp</code> 并开语义高亮。</li>
+</ol>
+<h2 id="_4">数据/执行链路</h2>
+<p>有两条链路，一条"编译器怎么被改出来"，一条"编辑器里一次诊断怎么走完"。</p>
+<p><strong>链路 A（构建）</strong>：<code>git clone --depth</code> → checkout <code>3056add6…</code> → <code>git apply</code> 三个补丁（含幂等校验）→ cmake 配置（AArch64、静态、关可选库）→ <code>ninja clangd</code> → <code>scripts/release.sh</code> 打包 <code>dist/ascend-clangd-aarch64.tar.gz</code> → <code>install.sh --package</code> 解到 <code>~/.ascend-clangd/</code>、写 <code>.sha256</code>、生成 <code>.clangd</code> 或 <code>~/.config/clangd/config.yaml</code>、写 <code>.vscode/settings.json</code> 并把 <code>.clangd</code>/<code>.vscode/</code> 追加进 <code>.gitignore</code>（<code>install.sh:151-155</code>）。</p>
+<p><strong>链路 B（一次解析）</strong>：编辑器把 <code>.asc</code> 按 <code>files.associations</code> 当 cpp 交给 clangd → clangd 读 <code>.clangd</code> 的 <code>CompileFlags</code>，以 <code>-xc++ -std=c++20</code> 起 C++20 前端并 <code>-include cce_stubs.h</code> → stub 头先定义 3000+ intrinsic 的空宏与地址空间宏，再引用户 CANN 的 <code>__clang_cce_runtime_wrapper.h</code> 补上真实 SDK 声明 → 打了 <code>CceExt</code> 补丁的 clang 前端识别 <code>__hif8</code>/<code>__fp8e4m3</code> 等 8 个新内建类型、<code>&lt;&lt;&lt;...&gt;&gt;&gt;</code> 启动语法、带地址空间的自动变量 → 产出 diagnostics 与 semantic tokens → <code>check.py</code> 通过 LSP（<code>initialize</code> → <code>textDocument/didOpen</code> → 等 <code>publishDiagnostics</code> → 可选 <code>textDocument/semanticTokens/full</code>）把结果取回控制台。</p>
+<p><strong>验证链路</strong>：<code>scripts/test.py:20-29</code> 递归收集 <code>tests/</code> 与 <code>include/cce_stubs/</code> 下所有 <code>.asc/.h/.hpp/.c/.cc/.cpp/.cxx</code>，逐文件以子进程跑 <code>check.py</code>（<code>:31-32</code> 外层超时 = 内层 ×4+10 秒），打印 <code>PASS/FAIL &lt;相对路径&gt;</code> 与失败输出；<code>:28</code> 对 <code>cce_stubs.h</code> 自身与 <code>--no-shim</code> 情形去掉强制 include（否则自己 include 自己）。<code>scripts/check.py:284-298</code> 是 LSP 侧实现：建客户端、<code>initialize</code>、<code>open_file</code>、<code>wait_for_diagnostics</code>、可选语义 token 且要求 <code>len(data) % 5 == 0</code>，<code>:319</code> 最终 <code>sys.exit(1 if error_count &gt; 0 else 0)</code> —— 判据只是"error 数为 0"，不比对内容。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>有<strong>可运行但未在本机运行</strong>的测试：<code>scripts/test.sh</code>（5 行，转调 <code>test.py</code>）、<code>scripts/test.py</code>（46 行）、<code>scripts/check.py</code>（323 行，纯 stdlib 的 stdio LSP 客户端，含 <code>_read_message</code>/<code>request</code>/<code>notify</code>/<code>wait_for_diagnostics</code>/<code>format_diagnostics</code>）；用例 7 个：<code>tests/bf16_gemm.asc</code>(234 行)、<code>tests/ascend.hpp</code>(540 行，AscendC 头壳)、<code>tests/cann_compat.asc</code>(31)、<code>tests/test_wrap_u8.asc</code>(43)、<code>tests/print.asc</code>(18)、<code>tests/callee.asc</code>(7)、<code>tests/var-decl.asc</code>(6)、<code>tests/stdint.cpp</code>(37)。</li>
+<li>判定强度：<strong>冒烟级</strong>。门槛是"该文件诊断 0 error"（<code>check.py:319</code>），可选要求语义 token 非空；不比对诊断文本、不比对高亮分类，因此"能把厂商头 parse 过去、不炸错"就算过 —— 这对一个"前端兼容层"是合理的最小判据，但不能当语义正确性回归。</li>
+<li>前置条件极硬：需要（1）aarch64 主机（<code>install.sh:38-41</code> 直接拒绝其他架构，构建也只编 AArch64），（2）本地 CANN（含 <code>__clang_cce_runtime_wrapper.h</code> 与 <code>asc/</code>、<code>tikcpp/tikcfw</code> 头树），（3）先花一次完整 LLVM 构建。缺任一项，测试与 clangd 都跑不起来。</li>
+<li>本次<strong>未构建、未运行 clangd、未连 CANN</strong>（本机非 aarch64、无 CANN）；静态可确认的只有脚本逻辑与头文件内容。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<p>（本仓无论文，对表对象是 README/NOTICE 与补丁、脚本）</p>
+<ul>
+<li><code>README.md:3</code> 称它"supports most AscendC builtin types, address spaces, and kernel launch syntax"。源码侧分两层且并不对称：<strong>内建类型是编译器级</strong>（<code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch:120-127</code> 在 AST 里新增 8 个 <code>TST_Cce*</code>，能参与重载与 mangle），而<strong>地址空间与 kernel launch 是宏级</strong>（<code>include/cce_stubs/cce_stubs.h:90-99</code> 把 <code>__gm__</code> 等映射成 <code>address_space(N)</code> 属性，<code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch:107</code> 的 <code>CceExt</code> 才真正给 <code>&lt;&lt;&lt;...&gt;&gt;&gt;</code> 语法制支持）。结论：README 的"支持"成立，但三类能力的实现层次不同，把它当"clangd 也懂 CCE 语义"会高估。</li>
+<li><code>README.md:6-7</code> 称"<code>include/cce_stubs/</code> 中的头文件提供了内建函数的声明"。实际做法是 <code>include/cce_stubs/cce_stubs.h:117-122</code> 自述的"bisheng 有 ~3000 个 <code>__builtin_cce_*</code> intrinsic，我们的 clangd 不认识它们，所以全部 stub 成 variadic no-op 宏"。结论：<strong>是宏屏蔽而非声明</strong>，因此补全不报错、但类型/返回值语义与 bisheng 不一致 —— 这条差异是本仓最容易被误读的地方。</li>
+<li><code>README.md:22-23</code> 称两种模式都装到 <code>~/.ascend-clangd/</code>、CANN 头从 <code>/usr/local/Ascend/cann</code> 读、<code>--cann-path</code> 可改。与 <code>install.sh:7</code>、<code>:9</code>、<code>:24-27</code> 逐项一致。</li>
+<li><code>README.md:41-42</code> 称项目代码与 <code>include/</code> stub 用 MIT、LLVM 补丁用 Apache-2.0 WITH LLVM-exception。与 <code>NOTICE:10-23</code>、<code>LICENSE</code> 首行、<code>patches/LICENSE</code>（15,459 字节全文）一致；README 还指向 <code>NOTICE</code> 说明组件来源与再分发声明，<code>NOTICE:15-18</code> 明确写了上游 LLVM 与 revision <code>3056add6…</code>，与 <code>scripts/build-clangd.sh:14</code> 的钉死值相同。</li>
+<li><code>install.sh</code> 里未在 README 明写的两条实现约束值得记：<code>install.sh:48</code> 把 CANN 前端头路径硬编码到 <code>bisheng_compiler/lib/clang/15.0.5/include</code>，<code>:62-65</code> 会拒绝"夹带旧 CANN snapshot"的安装包 —— 即 README 说的"SDK 由用户自带"是有强制校验支撑的，不是口头约定。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>scripts/build-clangd.sh:14</code> — LLVM commit 钉死在 <code>3056add6389b58656092edf9fed75ca6d55a9d9d</code>。</li>
+<li><code>scripts/build-clangd.sh:51</code> — 逐补丁 <code>git apply --check</code>，已应用则 <code>apply --reverse --check</code> 判幂等。</li>
+<li><code>scripts/build-clangd.sh:73</code> — <code>LLVM_TARGETS_TO_BUILD="AArch64"</code>，只出 aarch64 后端。</li>
+<li><code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch:107</code> — <code>LANGOPT(CceExt, 1, 1, …)</code>，CCE 扩展默认开启。</li>
+<li><code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch:120</code> — 新增 <code>TST_CceHif8</code>…<code>TST_CceFp4E1M2x2</code> 八个内建类型。</li>
+<li><code>patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch:162</code> — <code>ALIAS("__cce_half", half)</code> 起的关键字表扩充。</li>
+<li><code>patches/0003-clang-allow-address-space-qualified-automatic-variables.patch:15</code> — <code>!getLangOpts().CceExt</code> 跳过"地址空间限定的自动变量"禁令。</li>
+<li><code>include/cce_stubs/cce_stubs.h:12</code> — <code>#define __CCE__ 1</code> 起的目标宏族（<code>__CCE_AICORE__ 310</code>、<code>__NPU_ARCH__ 3510</code>）。</li>
+<li><code>include/cce_stubs/cce_stubs.h:41</code> — <code>#define __CCE_DEFINES_H__</code> 预置 guard，抢在 CANN 的 <code>__clang_cce_defines.h</code> 之前。</li>
+<li><code>include/cce_stubs/cce_stubs.h:94</code> — <code>__ubuf__</code> → <code>address_space(5)</code>，地址空间按编号区分类型。</li>
+<li><code>include/cce_stubs/cce_stubs.h:120</code> — 引入三个 intrinsic stub 头（3000+ 内建函数的空宏）。</li>
+<li><code>include/cce_stubs/cce_stubs.h:125</code> — 最后才引用户 CANN 的 <code>__clang_cce_runtime_wrapper.h</code>。</li>
+<li><code>install.sh:38</code> — <code>only aarch64 is supported</code>，其他架构直接退出。</li>
+<li><code>install.sh:48</code> — 校验 CANN 里 <code>clang/15.0.5/include/__clang_cce_runtime_wrapper.h</code> 存在。</li>
+<li><code>install.sh:90</code> — <code>.clangd</code> 里强制 <code>-xc++</code>，让 <code>.asc</code> 以 C++20 解析。</li>
+<li><code>scripts/check.py:319</code> — <code>sys.exit(1 if error_count &gt; 0 else 0)</code>，测试判据只数 error。</li>
+<li><code>scripts/test.py:28</code> — 对 <code>cce_stubs.h</code> 自身加 <code>--no-shim</code>，避免自 include。</li>
+<li><code>NOTICE:20</code> — 补丁与上游 LLVM 代码均为 Apache-2.0 WITH LLVM-exception。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li><strong>上游漂移是头号风险</strong>：LLVM 钉在 <code>3056add6…</code>（<code>scripts/build-clangd.sh:14</code>），995 行补丁跨 <code>ASTContext</code>、<code>BuiltinTypes.def</code>、<code>LangOptions.def</code>、<code>ItaniumMangle</code>、<code>Parser</code>、<code>DeclSpec</code>、<code>ASTBitCodes</code> 七个子系统；换 LLVM 版本基本等于重做补丁。脚本虽有幂等检查（<code>:51-61</code>），但 <code>git apply</code> 对上下文漂移极敏感，一旦上游改过邻近行就 conflict。</li>
+<li><strong>"骗过前端"而非正确建模</strong>：3000+ intrinsic 变成 variadic 空宏（<code>include/cce_stubs/cce_stubs.h:118-120</code>）、地址空间靠属性模拟（<code>:90-99</code>）；因此诊断可能同时出现"该报的没报"和"不该报的报了"。把它当编辑器辅助是设计意图，当编译器/类型检查器用会出错。</li>
+<li><strong>架构与 SDK 双耦合</strong>：只支持 aarch64（<code>install.sh:38-41</code>、<code>build-clangd.sh:73</code>），CANN 前端路径硬编码 <code>clang/15.0.5</code>（<code>install.sh:48</code>）；CANN 升版后 <code>__clang_cce_runtime_wrapper.h</code> 或头树结构变化会直接改诊断结果，而仓库不含任何 CANN 快照（<code>NOTICE:28-31</code>），因此"同一份 .asc 在两个 CANN 版本下诊断不同"是结构性现象。</li>
+<li><strong>测试覆盖面不可判</strong>：6 个 <code>.asc</code> 用例的<strong>内容本次未读</strong>（宿主安全策略按 <code>.asc</code> 扩展名拦截为敏感文件，非本仓权限问题），只能从文件名推断覆盖了 bf16 GEMM、callee 调用、CANN 兼容、print、u8 wrap、变量声明；判据又是"0 error"而非视觉/语义比对，所以回归能力有限。</li>
+<li><strong>安装脚本会改工作区</strong>：非 user 模式写 <code>.clangd</code>、<code>.vscode/settings.json</code> 并<strong>追加</strong> <code>.gitignore</code>（<code>install.sh:142-155</code>），且会覆盖已有 <code>.clangd</code>（README 第 33 行已明说"configuration files are overwritten"）。</li>
+<li><strong>成熟度</strong>：41 stars、2026-05 建仓、2026-09 最后更新、open issues 2、无 CI、无双平台验证；单团队自用工具（DeepSeek 自家 Ascend 算子开发配套）性质明显，不是可分发的编辑器发行版。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>最值得抄的是<strong>"抢注 include guard + 厂商保留字映射到 clang 原生特性"</strong>这套组合（<code>include/cce_stubs/cce_stubs.h:41</code> + <code>:90-99</code>）：给任何自研 DSL / xPU 语言做 LSP 前端，都可以不改编译器就先拿到补全与跳转，成本远低于写一个 clang 插件。</li>
+<li>若要真做语义正确的支持，得走 <code>patches/0001</code> 那条路（新增 <code>TST_*</code> 内建类型 + <code>LANGOPT</code> 开关），代价是跟着 LLVM 上游版本走；本仓已经示范了最小可行的补丁面（内建类型、mangle、AST 序列化 ID、parser 支持 <code>&lt;&lt;&lt;&gt;&gt;&gt;</code>）。</li>
+<li>在非 aarch64 机器上评估的最短路径：先只跑 <code>scripts/check.py &lt;单文件&gt;</code>（需要预编译 clangd + CANN），不必跑全量 <code>test.py</code>；构建 clangd 本身需要 aarch64 宿主或交叉工具链，本卡未验证可行性。</li>
+<li>本卡边界（明确声明）：只做静态阅读 —— 未 clone LLVM、未应用补丁、未 cmake/ninja、未运行 clangd 与 <code>test.py</code>，未读任何 <code>.asc</code> 用例正文；所有结论来自本仓 29 个文件的文本（脚本、补丁、stub 头、NOTICE/LICENSE）。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepJIT 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepJIT · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepJIT">GitHub ↗</a></div><h1 id="deepjit">DeepJIT 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepJIT 是一个 <strong>header-only、C++20 的 xPU（CUDA / Ascend）运行期 JIT 运行时</strong>：宿主库把 kernel 源码字符串交给它，它负责「编译 → 内容寻址缓存 → 加载 → 带 launch 选项启动」这一整条链路，并用同一套 <code>Runtime&lt;Backend&gt;</code> 抽象把 NVIDIA 的 nvcc/cubin/cuLaunchKernelEx 与昇腾的 bisheng/ACL 塞进同一个 API。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：113 文件 / 109 代码文件 / 12,696 行（anatomy.json）；主体是 55 个 <code>.hpp</code>（<code>include/deep_jit/**</code>）、7 <code>.cpp</code>、16 <code>.py</code>（测试与被测扩展）、21 <code>.cu</code> + 9 <code>.cuh</code>（测试内核）。核心头文件行数：<code>runtime/runtime.hpp</code> 149、<code>cache/disk.hpp</code> 188、<code>backend/cuda/kernel.hpp</code> 191、<code>backend/cuda/backend.hpp</code> 228、<code>backend/ascend/kernel.hpp</code> 325、<code>backend/ascend/backend.hpp</code> 210、<code>utils/executor.hpp</code> 191、<code>utils/json.hpp</code> 131。</li>
+<li>构建/依赖：无 <code>setup.py</code>/<code>pyproject.toml</code>，交付形态就是头文件目录（<code>include/</code>）。<code>CMakeLists.txt:1</code> 明说「本 CMake 只用于调试与 IDE 索引，安装请走 Python 扩展」；<code>:19</code> 用 <code>pybind11_add_module(_C csrc/python_api.cpp)</code>、<code>:20</code> 注入 <code>TORCH_TARGET_VERSION</code> 与 <code>USE_CUDA</code>。运行时依赖 CUDA Toolkit headers ≥12.4 / NVCC ≥12.9 / PyTorch（CUDA）；Ascend 侧依赖 CANN 的 bisheng、<code>bin/ld.lld</code>、<code>adv_api</code>、ACL 与 <code>torch_npu</code>。</li>
+<li>测试/CI：<code>tests/</code> 下有四类：<code>tests/test_executor.py</code>（纯 C++，无需 GPU）、<code>tests/test_fault_injection/</code>（缓存/文件系统/子进程故障注入）、<code>tests/test_cuda.py</code>（自建 harness，<code>subprocess</code> 起 worker，1800 s 超时并杀整个进程组）、<code>tests/test_ascend.py</code>。<strong>无 CI</strong>：仓库无 <code>.github/</code>，解剖统计里无 <code>.yml/.yaml</code>。</li>
+<li>许可：根 <code>LICENSE</code> 为 MIT（Copyright 2026 DeepSeek），与 meta 的 MIT 一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>include/deep_jit/runtime/runtime.hpp:65</code> — <code>std::shared_ptr&lt;Kernel&gt; compile(name, source, override_options)</code>：先把 <code>default_compiler_options</code> 与调用方覆盖合并，再算 cache key（<code>include/deep_jit/runtime/runtime.hpp:97</code>），这是全仓唯一对外编译入口；<code>include/deep_jit/runtime/runtime.hpp:74</code> 的 <code>mem_cache.get_or_create(key, …)</code> 保证同一进程内同 key 只处理一次。</li>
+<li><code>include/deep_jit/runtime/runtime.hpp:109</code> — <code>compile_impl&lt;load&gt;</code>：<code>disk_cache.entry(name, key, first_root)</code> → 未命中就 <code>backend.compile(...)</code> → <code>entry.commit()</code> → 命中或编译完再 <code>backend.load(...)</code>；外层 <code>for (;;)</code> 是多缓存根回退驱动，I/O 失败时换下一个根继续。</li>
+<li><code>include/deep_jit/cache/disk.hpp:47</code> — <code>commit()</code>：写 <code>.committed</code> 标记（<code>:53</code>）→ <code>fsync_dir</code>（<code>:54</code>）→ 整目录 <code>std::filesystem::rename</code>（<code>:57</code>）发布，使并发进程只看到「没有条目」或「完整条目」两态；标记文件名常量为 <code>include/deep_jit/cache/disk.hpp:21</code>，命中判定在 <code>include/deep_jit/cache/disk.hpp:130</code> 的 <code>entry(tag, digest, first_root)</code>。</li>
+<li><code>include/deep_jit/backend/cuda/backend.hpp:77</code> — CUDA 编译实现：把源码写成 <code>kernel.cu</code>，拼 <code>nvcc --cubin --output-file kernel.cubin</code> + 有效 flag + 每个 include 目录的 <code>--include-path</code>，并在命令前加 <code>cd &lt;条目目录&gt; &amp;&amp;</code> 隔离同名头文件；<code>include/deep_jit/backend/cuda/backend.hpp:122</code> 是寄存器溢出断言，用正则 <code>spilled\s+to\s+local\s+memory</code> 命中即 <code>DJ_HOST_ASSERT</code> 失败。</li>
+<li><code>include/deep_jit/backend/cuda/kernel.hpp:97</code> — CUDA 侧 <code>launch(LaunchOptions&amp;, args...)</code>，实际下发在 <code>include/deep_jit/backend/cuda/kernel.hpp:174</code> 的 <code>cuLaunchKernelEx</code>（据此才支持 cluster / cooperative / PDL 这类新版启动属性）。</li>
+<li><code>include/deep_jit/backend/ascend/backend.hpp:74</code> — Ascend 编译实现：bisheng 编 <code>kernel.asc</code> → <code>kernel.rel.o</code>（<code>:95</code>），<code>ld.lld -m aicorelinux -Ttext 0 --no-mmap-output-file</code> 链接成 <code>kernel.o</code>（aicpu 则是 <code>kernel.aicpu.so</code>，<code>:96</code>），<code>:141</code> 可留 <code>-save-temps</code>/<code>-S</code> 汇编产物。</li>
+<li><code>include/deep_jit/backend/ascend/kernel.hpp:149</code> — 用二进制里残留的 <code>.ascend.meta.</code> 前缀字符串反解 kernel 符号名；<code>include/deep_jit/backend/ascend/kernel.hpp:199</code> 断言恰好解析出 1 个名字（一个 binary 一个 kernel 是硬约束），<code>include/deep_jit/backend/ascend/kernel.hpp:207</code> 在 aicpu 模式下走 <code>bootstrap-&gt;load(..., name + "_interface")</code>；ACL 侧 <code>aclrtBinaryGetFunction</code>（<code>:213</code>）与 <code>aclrtLaunchKernelWithHostArgs</code>（<code>:295</code>）完成加载与启动。</li>
+<li><code>include/deep_jit/utils/executor.hpp:152</code> — <code>io_timeout()</code>：读 <code>DJ_FS_TIMEOUT_MS</code>（默认 10 s，0 关闭），<code>:185</code> 的 <code>run_in_iothread</code> 把所有文件系统调用丢到专用 I/O 线程池，注释点明目的是避免阻塞调用方线程与 GIL。</li>
+<li><code>include/deep_jit/utils/command.hpp:20</code> — <code>call_external_command</code>：<code>posix_spawn</code> 起编译器子进程、默认 5 分钟超时、超时 <code>SIGKILL</code>（<code>:76</code>）且不阻塞回收（避免僵尸进程卡住整个编译队列）。</li>
+<li><code>include/deep_jit/runtime/config.hpp:13</code> — <code>struct Config</code> 是「一次性快照」：构造时断言 <code>python_library_root</code> 非空且绝对、<code>include_dirs</code> 全绝对，<code>:38</code> 显式禁止 <code>env_prefix == "DJ"</code>（<code>DJ</code> 保留给全局默认变量），从而保证 <code>MYLIB_&lt;VAR&gt; &gt; DJ_&lt;VAR&gt; &gt; 默认</code> 的三级环境变量查找不会歧义。</li>
+<li><code>include/deep_jit/python_api.hpp:13</code> — <code>register_python_api(module, LazyInit&lt;Runtime&lt;Backend&gt;&gt;&amp;)</code>：只注册 <code>Runtime</code> 类型与 <code>get_jit()</code>，宿主扩展不需要自己写 binding；<code>include/deep_jit/runtime/runtime.hpp:58</code> 在 <code>JIT_DRY_RUN</code> 为真时构造 <code>Precompiler</code>（按 <code>JIT_COMPILE_THREADS</code> 起 N 个工作线程）把编译丢后台排队。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<ol>
+<li><strong>缓存键</strong>：<code>include/deep_jit/runtime/runtime.hpp:97</code> 把源码、被追踪头文件的摘要、编译器版本全文哈希、有效编译选项、以及 <code>Config::extra_signature</code>（手工声明的隐式依赖，如 cutlass 版本）混成 32 字符十六进制串（README 第 296 行起列出的五段摘要规则，散列函数为非密码学用途），目录形如 <code>&lt;cache-root&gt;/cache/&lt;tag&gt;.&lt;digest&gt;/</code>。</li>
+<li><strong>命中路径</strong>：<code>include/deep_jit/cache/disk.hpp:130</code> 扫 <code>&lt;根&gt;/cache/&lt;tag&gt;.&lt;digest&gt;</code>，要求存在 <code>.committed</code>；命中即 <code>backend.load</code>，完全不碰编译器。</li>
+<li><strong>未命中路径</strong>：<code>backend.compile</code> 在 <code>&lt;根&gt;/tmp/&lt;uuid&gt;</code> 里产出 <code>kernel.cubin</code>（Ascend 是 <code>kernel.rel.o</code>→<code>kernel.o</code>）与 <code>meta.json</code>（记录 command、config、compiler_info、compiler_options），可选 <code>kernel.ptx</code>/<code>kernel.sass</code>（<code>JIT_DUMP_PTX/SASS</code>）；随后 <code>include/deep_jit/cache/disk.hpp:47</code> 的 <code>commit()</code> 做 fsync + 整目录 rename。</li>
+<li><strong>失败与超时</strong>：任何一次 I/O 超时（<code>DJ_FS_TIMEOUT_MS</code>）都会 <code>report_error</code> 并把该根标记为本次运行内跳过（连续 3 次超时）；子进程超时则 <code>include/deep_jit/utils/command.hpp:76</code> 直接 kill；编译失败抛异常由 <code>compile_impl</code> 捕获后决定回退下一个根还是上抛。</li>
+<li><strong>加载</strong>：CUDA 用 <code>cuLibraryLoad</code> 得到 <code>Kernel</code>（析构时 <code>cuLibraryUnload</code>）；Ascend 用 <code>aclrtBinaryLoad</code> + <code>.ascend.meta.</code> 解出的符号名做 <code>aclrtBinaryGetFunction</code>，aicpu 变体额外加载 <code>_interface</code> 模块。</li>
+<li><strong>启动</strong>：CUDA <code>include/deep_jit/backend/cuda/kernel.hpp:97</code> → <code>cuLaunchKernelEx</code>（支持 cluster/PDL）；Ascend <code>include/deep_jit/backend/ascend/kernel.hpp:226</code> 组装 <code>aclrtLaunchKernelCfg</code>（<code>:257</code>/<code>:271</code>）与 <code>aclrtLaunchKernelWithHostArgs</code>（<code>:295</code>）。</li>
+<li><strong>Python 侧</strong>：宿主扩展调 <code>include/deep_jit/python_api.hpp:13</code> 注册 <code>Runtime</code> 与 <code>get_jit()</code>，Python 拿到 runtime 后即可调 <code>compile</code>/<code>launch</code>；<code>deep_jit/stubgen.py</code>（490 行）用于生成 stub。GIL 默认托管，自行管 GIL 的宿主（如经 <code>torch.ops</code> 的 kernel）可用 <code>-DDJ_DISABLE_GIL=1</code> 把释放操作降为 no-op。</li>
+</ol>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无需 GPU 的可执行测试真实存在——<code>tests/test_executor.py:5</code> 用 <code>c++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror</code> 直接编译 <code>tests/test_executor.cpp</code> 并跑三个用例（正常、<code>stuck-worker</code>、<code>DJ_DISABLE_CACHE_FALLBACK=1</code>），这证明 I/O 执行器与缓存回退逻辑可以在无显卡环境验证。<code>tests/test_fault_injection/</code>（<code>__main__.py</code> 161 行 + <code>sites.hpp</code> 92 行故障注入点 + 3 个用例文件）走同一思路。GPU 相关的 <code>tests/test_cuda.py</code>（860 行）与 <code>tests/test_ascend.py</code>（431 行）是自建 harness：<code>python3 tests/test_cuda.py</code> 会 fork 出 worker 子进程、1800 s 超时、按进程组 SIGKILL 清理，并在 <code>:14</code> 起检查 <code>__debug__</code> 为真（禁用 <code>python -O</code>，防止 assert 被剥离）。</li>
+<li>实际未跑：未编译、未跑 <code>tests/test_executor.py</code>、未跑任何 CUDA/Ascend 集成测试、未安装 <code>torch</code>/<code>torch_npu</code>、未调用 nvcc 或 bisheng。本卡全部结论来自静态阅读（含源码注释与 README），不含运行证据。</li>
+<li>最小可信运行路径（无需 GPU）：<code>python3 tests/test_executor.py</code>（需 C++20 编译器）；有 GPU 时：<code>python3 tests/test_cuda.py</code>（需 PyTorch + nvcc ≥12.9 + 支持 <code>cuLaunchKernelEx</code> 的驱动）；Ascend 侧：<code>python3 tests/test_ascend.py</code>（需 CANN + bisheng + <code>torch_npu</code> + 真实 NPU）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称缓存条目「先写唯一临时目录、fsync、再原子 rename 发布」（第 36 行），源码确为 <code>include/deep_jit/cache/disk.hpp:53</code>→<code>include/deep_jit/cache/disk.hpp:54</code>→<code>include/deep_jit/cache/disk.hpp:57</code> 三步且 <code>include/deep_jit/cache/disk.hpp:24</code> 注释写明「commit() 才原子发布」。结论：<strong>一致</strong>。</li>
+<li>README 第 20–21 行把「从历史预热缓存」和「Python 编译 API」列为 WIP/未可用；源码里确有 <code>include/deep_jit/runtime/runtime.hpp:58</code> 的 <code>Precompiler</code>，但它只在 <code>JIT_DRY_RUN</code> 下把<strong>本次调用</strong>的编译排后台，并不是从历史预热的实现，而 <code>include/deep_jit/python_api.hpp:13</code> 只注册 <code>Runtime</code> 与 <code>get_jit()</code>，没有面向用户的编译入口。结论：<strong>一致</strong>，但源码里的背景编译容易被误读成「预热已实现」。</li>
+<li>README 第 198 行要求 <code>compile()</code> 的源码中「恰好有一个 CUDA kernel」；源码只对 Ascend 做了硬断言（<code>include/deep_jit/backend/ascend/kernel.hpp:199</code> 恰好 1 个 <code>.ascend.meta.</code> 名字），而在 <code>include/deep_jit/backend/cuda/backend.hpp</code> 里没有看到同等强度的计数断言（本卡按已读代码范围判断，未穷举）。结论：<strong>Ascend 侧有硬校验，CUDA 侧依赖编译器与加载阶段报错</strong>。</li>
+<li>README 第 327 行自述 include parser「是行扫描器、不是预处理器」：只跟踪 <code>#include &lt;...&gt;</code> 且前缀匹配，不解析宏/续行/条件编译，因此 <code>#if 0</code> 内的 include 仍会被计入。源码 <code>include/deep_jit/utils/parser.hpp</code> 的实现方式与此描述一致（该文件 123 行，本卡按行扫描语义引用 README 而不另给行号断言）。结论：<strong>一致且是明确的设计取舍</strong>。</li>
+<li>README 第 172 行自述「编译器、缓存、include、hook 路径与自由 flag 目前都经简单 shell 命令传递，因此不得含空格或 shell 元字符」；源码 <code>include/deep_jit/utils/command.hpp:20</code> 确实拼字符串 shell 执行。结论：<strong>一致</strong>，但这是一条显著的使用面限制（见风险）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>include/deep_jit/runtime/runtime.hpp:65</code> — 对外 <code>compile()</code> 入口与选项合并。</li>
+<li><code>include/deep_jit/runtime/runtime.hpp:109</code> — <code>compile_impl</code> 的 entry→compile→commit→load 与多根重试循环。</li>
+<li><code>include/deep_jit/runtime/runtime.hpp:97</code> — cache key 生成位置。</li>
+<li><code>include/deep_jit/cache/disk.hpp:21</code> — <code>.committed</code> 标记常量。</li>
+<li><code>include/deep_jit/cache/disk.hpp:47</code> — <code>commit()</code> 的 fsync + 目录 rename 原子发布。</li>
+<li><code>include/deep_jit/backend/cuda/backend.hpp:77</code> — nvcc <code>--cubin</code> 编译与 include 路径拼装。</li>
+<li><code>include/deep_jit/backend/cuda/backend.hpp:122</code> — <code>spilled to local memory</code> 正则断言。</li>
+<li><code>include/deep_jit/backend/ascend/backend.hpp:95</code> — <code>kernel.rel.o</code> 与 <code>ld.lld</code> 链接链路。</li>
+<li><code>include/deep_jit/backend/ascend/kernel.hpp:149</code> — <code>.ascend.meta.</code> 前缀反解 kernel 名。</li>
+<li><code>include/deep_jit/runtime/config.hpp:38</code> — <code>env_prefix == "DJ"</code> 被拒（全局变量保留前缀）。</li>
+<li><code>include/deep_jit/utils/executor.hpp:152</code> — <code>DJ_FS_TIMEOUT_MS</code> 默认 10 s。</li>
+<li><code>include/deep_jit/utils/command.hpp:76</code> — 子进程超时 SIGKILL。</li>
+<li><code>include/deep_jit/python_api.hpp:13</code> — 仅注册 <code>Runtime</code> 与 <code>get_jit()</code>。</li>
+<li><code>tests/test_executor.py:5</code> — 无需 GPU 的 C++20 可执行测试。</li>
+<li><code>README.md:20</code> — 预热/Python 编译 API 的自述 WIP 边界。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li><strong>shell 拼接面</strong>：README 自述路径/flag 不得含空格或元字符，源码 <code>include/deep_jit/utils/command.hpp:20</code> 就是拼命令；一旦宿主把用户可控字符串塞进 include 目录或 flag，会出现引号错位甚至命令注入。</li>
+<li><strong>缓存正确性依赖手工声明</strong>：<code>Config::extra_signature</code> 与 include parser 的行扫描语义意味着「间接依赖」不会被自动发现，漏声明就静默复用旧二进制；同时多根回退 + <code>.committed</code> 语义让「命中却半写」只能靠标记文件防住。</li>
+<li><strong>单 kernel 约束</strong>：Ascend 侧一个 binary 只认一个 kernel（<code>include/deep_jit/backend/ascend/kernel.hpp:199</code> 硬断言），与「一个源码文件放多个 kernel」的直觉用法冲突。</li>
+<li><strong>环境强绑定</strong>：CUDA 需要 ≥12.4 headers/≥12.9 NVCC 与支持 <code>cuLaunchKernelEx</code> 的驱动；Ascend 需要 bisheng + <code>ld.lld</code> + adv_api + torch_npu 版本协同，任一处版本不匹配都表现为编译期断言而非运行期优雅降级。</li>
+<li><strong>无 release、无 CI、无 pin 版本</strong>：所有验证靠 <code>tests/</code> 手工跑，README 自述的缓存摘要算法是非密码学 FNV-1a（碰撞只影响复用，不影响正确性，但意味着缓存不是安全边界）。</li>
+<li><strong>WIP 边界</strong>：预热与 Python 编译 API 未交付，使用者必须自己写宿主扩展接线。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>直接复用 <code>compile_impl</code> 的「内容寻址 + 临时目录 + fsync + rename + <code>.committed</code>」三态协议（<code>include/deep_jit/cache/disk.hpp:21</code>/<code>include/deep_jit/cache/disk.hpp:47</code>）到任何需要跨进程共享编译产物的场景（CPU JIT、Triton 类似物）。</li>
+<li>复用 <code>include/deep_jit/utils/executor.hpp:152</code>/<code>include/deep_jit/utils/command.hpp:76</code> 的「I/O 线程池 + 子进程超时 + 不阻塞回收」组合，解决长编译卡 Python GIL 的老问题。</li>
+<li>若要落地到本机：先跑 <code>python3 tests/test_executor.py</code>（零 GPU 依赖）验证头文件可编译，再决定是否接 CUDA 后端（本机 RTX 3060 是否满足 <code>cuLaunchKernelEx</code> 的驱动要求未验证）。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

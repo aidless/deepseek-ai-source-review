@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-R1 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-R1 · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-R1">GitHub ↗</a></div><h1 id="deepseek-r1">DeepSeek-R1 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-R1 是 DeepSeek 的第一代推理模型：R1-Zero 用纯强化学习、R1 用“冷启动 + 多阶段 RL/SFT”，并衍生出 6 个 Qwen/Llama 基座的蒸馏模型；本仓是纯模型卡仓库，只有 README、22 页技术报告和一张 benchmark 图，没有任何推理、训练或评测代码。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：根目录 3 个文件（README、PDF、LICENSE），外加 <code>figures/benchmark.jpg</code> 与一个 stale workflow；0 个代码文件、0 行代码、约 1.35MB；stars 92064，最后提交 2025-04-09。</li>
+<li>构建/依赖：无 Makefile、无 requirements、无 setup.py；仓内没有依赖声明，也没有可执行入口。</li>
+<li>测试/CI：0 个测试文件；唯一 workflow 是 <code>.github/workflows/stale.yml</code>，用 <code>actions/stale@v9</code> 在 30 天未活动时标记 stale、再过 14 天关闭 issue（<code>.github/workflows/stale.yml:15</code>-<code>.github/workflows/stale.yml:18</code>），没有任何构建/测试 CI。</li>
+<li>许可：单一 MIT（<code>LICENSE:1</code>），README 声明模型权重同为 MIT；但 6 个蒸馏模型的基座是 Qwen（Apache 2.0）与 Llama（自有许可），商用需分别遵守。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>README.md:33</code>：R1-Zero 是“无 SFT、纯 RL”的探索，出现自发的反思与探索行为，但存在可读性差、语言混杂等问题；R1 用冷启动数据 + 多阶段训练修复。</li>
+<li><code>README.md:53</code>：R1 的训练管线自述为“两阶段 RL + 两阶段 SFT”，先建冷启动数据、再做推理导向 RL，最后做全场景 RL 与 SFT。</li>
+<li><code>README.md:71</code>：主模型表——DeepSeek-R1 671B 总参数/37B 激活/128K 上下文，并指向 HF 权重；<code>README.md:78</code> 明说架构细节看 DeepSeek-V3 仓。</li>
+<li><code>README.md:87</code>：6 个蒸馏模型表（Qwen2.5-Math-1.5B、Qwen2.5-7B、Llama-3.1-8B、Qwen2.5-14B、Qwen2.5-32B、Llama-3.3-70B）。</li>
+<li><code>README.md:96</code>：蒸馏模型的微调说明——可进一步 SFT，但需要改 <code>config.json</code> 与 tokenizer；没有给出修改脚本。</li>
+<li><code>README.md:102</code>：推荐生成参数——最大生成长度 32768、temperature 0.6、top-p 0.95，评测时用 64 次采样取均值。</li>
+<li><code>README.md:177</code>：蒸馏模型的 vLLM 启动命令，<code>--max-model-len 32768 --enforce-eager</code>；<code>README.md:183</code> 给出 SGLang 等价命令。</li>
+<li><code>README.md:190</code>：使用建议——temperature 0.5–0.7、不要加 system prompt、数学题要求 <code>\boxed{}</code>；<code>README.md:196</code> 建议强制以 <code>&lt;think&gt;\n</code> 开头，防止模型跳过推理。</li>
+<li><code>DeepSeek_R1.pdf:12</code>（第 12 页）：技术报告的评测设置，列 AIME/Codeforces/LiveCodeBench 等基准与 prompt 规则，是 benchmark 数字的出处。</li>
+<li><code>.github/workflows/stale.yml:1</code>：仓库唯一的自动化是“关闭不活跃 issue”，不承载任何技术验证。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>本仓无链路。README 把 671B 主模型的本地运行整体外包给 DeepSeek-V3 仓（<code>README.md:166</code>），并明确 Hugging Face Transformers 尚未直接支持（<code>README.md:168</code>）；蒸馏模型则按 Qwen/Llama 的标准方式用 vLLM/SGLang 启动（<code>README.md:177</code>）。RL 训练链路（冷启动数据、GRPO 细节、奖励模型）只在 PDF 中描述，仓内没有数据、配置、训练脚本或评测器。prompt/template 也只有文字建议，没有 <code>tokenizer_config.json</code> 或 chat template 文件，因此“强制 think 前缀”等行为只能靠外部推理栈实现。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无构建入口、无依赖清单；<code>.github/workflows/stale.yml</code> 只管理 issue 生命周期。</li>
+<li>实际未跑：未安装依赖、未构建、未跑推理或评测；本卡不声称任何命令已在本地验证。</li>
+<li>最小可信运行路径：<code>README.md:177</code> 的 <code>vllm serve deepseek-ai/DeepSeek-R1-Distill-Qwen-32B --tensor-parallel-size 2 --max-model-len 32768 --enforce-eager</code> 是仓内唯一可直接复制的命令，需要 2 张足以装 32B 模型的 GPU；671B 主模型必须转 V3 仓或外部推理栈。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称 R1 为 671B/37B、128K 上下文（<code>README.md:71</code>、<code>README.md:74</code>），并把架构细节指向 V3 仓（<code>README.md:78</code>）；本仓无 config 与模型代码，V3 仓推理 demo 的 <code>max_seq_len</code> 默认仅 16384。结论：128K 无法源码验证，且与 V3 默认配置存在差距。</li>
+<li>README 称“本地运行请看 DeepSeek-V3 仓”（<code>README.md:166</code>），“HF Transformers 尚未支持”（<code>README.md:168</code>）；这与本仓零代码一致。结论：一致，但意味着本仓不提供可运行实现。</li>
+<li>README 给出蒸馏模型的 vLLM/SGLang 命令与 32768 上下文（<code>README.md:177</code>）；蒸馏基座是 Qwen/Llama，标准栈确实支持。结论：一致（对本仓唯一真正可执行的路径）。</li>
+<li>README 称 R1-Zero 纯 RL、R1 为“两阶段 RL + 两阶段 SFT”（<code>README.md:33</code>、<code>README.md:53</code>）；仓内没有任何训练代码、数据或奖励模型配置。结论：未实现/不可复现。</li>
+<li>README 的 benchmark 表（<code>README.md:106</code> 起）与蒸馏表（<code>README.md:141</code> 起）只有数字，没有评测脚本；PDF 第 12 页只描述评测设置。结论：论文数字，无法复算。</li>
+<li>README 声明模型 MIT（<code>README.md:257</code>）；<code>LICENSE:1</code> 为 MIT。结论：一致；但蒸馏模型还叠加基座许可，不能一律当 MIT 用。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:53</code> — “两阶段 RL + 两阶段 SFT”的训练管线自述。</li>
+<li><code>README.md:71</code> — 671B/37B/128K 的主模型规格。</li>
+<li><code>README.md:78</code> — 架构细节外包给 DeepSeek-V3 仓。</li>
+<li><code>README.md:102</code> — 32768 生成长度、temperature 0.6、64 次采样取均值。</li>
+<li><code>README.md:166</code> — 本地运行指向 V3 仓，本仓不提供实现。</li>
+<li><code>README.md:177</code> — 蒸馏模型 vLLM 命令，仓内唯一可复制执行路径。</li>
+<li><code>README.md:196</code> — 强制 <code>&lt;think&gt;\n</code> 前缀的使用建议。</li>
+<li><code>.github/workflows/stale.yml:15</code> — 30 天 stale、14 天关闭的 issue 自动化。</li>
+<li><code>DeepSeek_R1.pdf:12</code>（第 12 页）— 技术报告评测设置。</li>
+<li><code>figures/benchmark.jpg:1</code> — 二进制 benchmark 图，仅证明文件存在，无行号语义。</li>
+<li><code>LICENSE:1</code> — MIT 许可。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>R1 是本组最“文档化”的高星仓库：92064 stars，却没有一行代码。RL 训练方法不可复现，benchmark 无法复算，671B 主模型的本地运行完全依赖 V3 仓与外部推理栈。蒸馏模型的许可需要注意基座差异（Qwen Apache 2.0、Llama 自有许可）。仓库用 stale bot 自动关闭 30 天未活动的 issue，维护反馈渠道有限；无 release、无 CHANGELOG，版本追踪只能靠 commit。R1-Zero 的“纯 RL 涌现”是论文观察，仓内没有可重跑的实验材料。</p>
+<p>部署时必须区分两条路径：671B 主模型沿用 V3 的 MLA/MoE 体系，既受多节点显存约束，也受 V3 demo 的 16K 默认序列上限影响；32B 等蒸馏模型则是 Qwen/Llama 架构，可走常规 vLLM/SGLang，并不继承主模型的全部部署复杂性。两类模型还共享一套面向推理的使用约定：不要叠加 system prompt、控制温度、强制 think 前缀、数学题要求 boxed 输出。它们不是可选的装饰，而会改变评测输入与输出解析；若换成默认聊天模板，得到的结果不应直接与 README 表格比较。许可同样不能一概而论：R1 仓的 MIT 文本不能覆盖蒸馏基座的上游条款，实际发布时应逐模型核对。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><code>README.md:177</code> 的蒸馏模型 vLLM 命令可直接用于部署 32B 蒸馏版，是 R1 系列最实际的工程入口。</li>
+<li><code>README.md:190</code>-<code>README.md:196</code> 的推理参数与 think 前缀规范可整理为评测 harness 的默认配置，避免“不加 system prompt”这类隐性要求。</li>
+<li>若要研究 R1 训练，只能读 <code>DeepSeek_R1.pdf</code>；不要从本仓寻找 GRPO/奖励模型实现，应转看社区复现或 DeepSeek-V3 代码。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

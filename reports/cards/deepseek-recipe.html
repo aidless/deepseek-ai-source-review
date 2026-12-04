@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deepseek-recipe 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">deepseek-recipe · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/deepseek-recipe">GitHub ↗</a></div><h1 id="deepseek-recipe">deepseek-recipe 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>一套「协议无关」的 DeepSeek 请求/响应中间件：把 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 三种请求统一转成内部 <code>Conversation</code>，按 V4/V4.1 模板渲染成 prompt 并编码成 token，再把后端输出解析回对应协议的完整/流式响应。它不跑模型，只做转换、渲染与解析。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：138 files / 91 code_files / 24,427 code_lines（anatomy.json，约 13.8 MB），Rust 源文件 86 个。</li>
+<li>构建/依赖：Cargo workspace（<code>resolver = "3"</code>、edition 2024、workspace version 0.2.0），成员含 <code>deepseek-recipe</code>、<code>-core</code>、<code>-encoding</code>、<code>-image</code>、<code>-macros</code>、<code>-python</code>、<code>encoding-decoding-demo</code>、<code>server-rs</code>；<code>rust-toolchain.toml</code> 固定 <code>1.97.1</code>。Python 包用 maturin（<code>pyproject.toml</code> 的 <code>build-backend = "maturin"</code>、<code>module-name = "deepseek_recipe._native"</code>、<code>abi3-py310</code>）。</li>
+<li>测试/CI：Python 绑定测试 <code>deepseek-recipe-python/tests/test_bindings.py</code>（约 30 个 <code>def test_</code>，覆盖渲染、编码、模型版本、max_tokens、图片、流式 token）与 <code>server-py/tests/test_smoke.py</code>；<code>deepseek-recipe-encoding/src/v4/mod.rs</code> 另有 14 个 <code>#[test]</code>。anatomy 记录 CI 为空，仓内确实没有 <code>.github/workflows</code>。</li>
+<li>许可：workspace <code>license = "MIT"</code>，根 <code>LICENSE</code> 为 MIT；<code>deepseek-recipe-python/THIRD_PARTY_LICENSES</code> 与 <code>static/tokenizers/README.md</code> 单独列出内置 tokenizer 的第三方许可，二者不冲突。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>Cargo.toml:1-11</code> — workspace 成员表，说明「核心类型 / 编码 / 图片 / 宏 / Python 绑定 / 两个示例服务」的切分。</li>
+<li><code>deepseek-recipe/src/lib.rs:1-8</code> — 顶层 crate 只导出 <code>protocol</code>（anthropic、openai）、<code>request</code>、<code>response</code>、<code>stream</code> 与 <code>error_response</code>，没有模型或 HTTP 服务。</li>
+<li><code>deepseek-recipe/src/request/mod.rs:239</code> — <code>pub trait ProtocolRequest</code>，两个方法：<code>convert(self, options) -&gt; Result&lt;ConversationRequest, ConversionError&gt;</code> 与 <code>chunk_generator(...)</code>；这是所有协议适配器的统一入口。</li>
+<li><code>deepseek-recipe/src/protocol/openai/chat_completion/request/convert.rs:38</code> — <code>impl ProtocolRequest for ChatCompletionRequest</code>；<code>:46</code> 先 <code>options.resolve_model_version(&amp;self.model)?</code>，再依次校验工具名、消息、reasoning content、prefix、JSON 指令、tool schema、stop 序列与采样参数。</li>
+<li><code>deepseek-recipe-core/src/conversation.rs:10</code> — <code>pub struct Conversation</code>，字段 <code>messages</code>、<code>thinking_mode</code>（默认 true）、<code>tools</code>、<code>tool_choice</code>、<code>reasoning_effort</code>、<code>response_format</code>；采样参数不在这里，归调用方。</li>
+<li><code>deepseek-recipe-core/src/messages.rs:10</code> — <code>pub enum InputMessage</code>：System/User/Assistant/Tool/LatestReminder。System/User/Tool 的 content 是 <code>Prompt</code>（可带特殊 token），Assistant 的 content 与 reasoning 是普通 <code>String</code>。</li>
+<li><code>deepseek-recipe-core/src/prompt.rs:26</code> — <code>pub struct Prompt</code> 同时保存文本与 <code>special_ranges</code>，<code>push_special</code>/<code>push_plain</code> 区分特殊 token 与普通文本；这是「渲染后还能正确编码特殊 token」的关键。</li>
+<li><code>deepseek-recipe-encoding/src/v4/dsv41.rs:39</code> — <code>pub struct DeepseekV41Encoding</code>；<code>:250</code> <code>render_conversation</code> 先 <code>normalize_messages</code>，把工具提示与 response format 追加到首条 system 消息，再逐条 <code>render_message</code>。</li>
+<li><code>deepseek-recipe-encoding/src/v4/dsv4.rs:38</code> — <code>pub struct DeepseekV4Encoding</code>；<code>:114</code> 实现 <code>PromptEncoding</code>，渲染差异集中在 system token、tool prompt 位置与 reasoning effort 文本。</li>
+<li><code>deepseek-recipe-python/src/lib.rs:44</code> — <code>#[pymodule] fn _native</code> 注册全部 Python 类；<code>:48-109</code> 逐个 <code>add_class</code>，包括三种 Request、两种 Encoding、<code>StreamProcessor</code>、<code>Tokenizer</code>、图片类与消息类。</li>
+<li><code>deepseek-recipe/src/stream/output_parser.rs:36</code> — <code>pub struct ParsingOptions</code>（<code>parse_tool_calls</code>、<code>starts_in_tool_calls</code>、<code>parse_json_output</code>、<code>thinking_initial_stage</code>、<code>stop_sequences</code>、<code>special_tokens</code>）；<code>:98</code> 内部 <code>OutputParser</code> 做增量识别。</li>
+<li><code>deepseek-recipe/src/stream/processor.rs:19</code> — <code>pub struct StreamProcessor&lt;G&gt;</code>；<code>:30</code> <code>new(generator, options)</code>，<code>:75</code> <code>into_protocol_stream</code> 把后端 chunk 变成协议流。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>请求侧：协议 JSON → serde 反序列化为 <code>ChatCompletionRequest</code> / <code>ResponsesRequest</code> / <code>MessagesRequest</code> → <code>convert()</code> 解析 model 名得到 <code>ModelVersion</code>（默认表只有 <code>DeepSeek-V4-Pro</code> → V4、<code>DeepSeek-V4.1-Flash</code> → V4.1）→ 消息逐条转 <code>InputMessage</code>（图片按版本处理：V4 直接替换成 <code>[Unsupported Image]</code>，V4.1 保留 <code>ImageSource</code> 与占位符）→ 产出 <code>ConversationRequest { conversation, inference_options, parsing_options, model_version, stream, response_options }</code>。</p>
+<p>渲染侧：调用方选 <code>DeepseekV4Encoding</code> 或 <code>DeepseekV41Encoding</code> → <code>render_conversation</code> 生成 <code>RenderedPrompt { prompt, special_ranges, image_sources }</code> → 若挂了 tokenizer，<code>encode()</code> 按 special ranges 编码成 token id。V4.1 的模板细节在 <code>dsv41.rs:134-238</code>：首条 system 前插 BOS、thinking 模式下写 reasoning effort 文本、assistant 消息按 <code>thinking_mode</code>/<code>drop_thinking</code> 决定是否渲染历史 reasoning、工具调用用 <code>｜DSML｜</code> 标签块表达。</p>
+<p>V4 与 V4.1 的差异不是「换一段字符串」那么简单，至少有三处结构差异：其一，V4 渲染不写 system token，多条 system 消息用空行拼接；V4.1 会给每条 system 加 <code>&lt;｜System｜&gt;</code>。其二，V4 的工具提示由 <code>add_system_messages</code> 注入，V4.1 则把工具提示与 response format 追加到首条 system 的 content 之后。其三，V4 对 assistant 的 reasoning content 只在存在工具提示时保留，V4.1 还额外受 <code>prefix</code> 影响。这些差异都能在 <code>dsv4.rs:114-200</code> 与 <code>dsv41.rs:244-310</code> 对照读出，因此「同一 Conversation 换编码器」并不保证语义等价。</p>
+<p>输出侧：后端返回 <code>InferenceChunk</code>（Text/Tokens/Finish）→ <code>StreamProcessor</code> 用 <code>ParsingOptions</code> 增量切出 reasoning、tool call、JSON、stop 序列 → 交给对应协议的 <code>ChunkGenerator</code> 生成 SSE chunk 或完整 response；挂了 tokenizer 时 reasoning token 数由处理器重新编码 reasoning 文本得到（<code>processor.rs:219</code>）。</p>
+<p>Python 绑定是薄封装而非重写：<code>deepseek-recipe-python/src/request.rs:545</code> 的 <code>convert</code> 先 <code>self.inner.take()</code> 取得 Rust 请求（消费式，重复调用报「already consumed」），再 <code>py.detach(|| request.convert(options))</code> 释放 GIL 执行转换；<code>encoding.rs:60-68</code> 的 <code>render_conversation</code> 与 <code>encode</code> 同样用 <code>py.detach</code>。这意味着 Python 端拿到的 <code>ConversationRequest</code> 只是 Rust 结构的容器，真正的协议语义全部在一份 Rust 实现里，不存在两套逻辑漂移的问题。</p>
+<p>示例服务 <code>server-rs</code> 把这条链路串了起来：<code>server-rs/src/lib.rs:126</code> 先 <code>req.convert(conversion_options())?</code>，<code>:210-215</code> 按 <code>request.model_version</code> 选择 V4 或 V4.1 编码器渲染，<code>:216-221</code> 用 <code>ImageResolver</code> 解析图片，<code>:227-231</code> 构造协议 chunk generator 与 <code>StreamProcessor</code>。它只返回 mock 的 <code>InferenceChunk</code>，不接真实模型——这也佐证了 README 的「库不管推理」定位。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：Python 测试覆盖渲染、特殊 token 映射、tokenizer 编码、模型版本别名、max_tokens 边界、图片解析与流式解析；Rust 侧有 encoding 单测。测试依赖 <code>static/tokenizers/v41/tokenizer.json</code> 与 OpenCV。</li>
+<li>实际未跑：本次<strong>未安装 Rust 工具链依赖、未 cargo build、未 maturin 构建、未跑 pytest</strong>。所有结论来自源码阅读。</li>
+<li>最小可信运行路径（README 原文）：<code>cargo run -p encoding-decoding-demo --locked</code> 后打开 <code>http://127.0.0.1:7778</code>；Python 侧 <code>python3 -m pip install deepseek-recipe</code>。源码构建需要 Rust 1.97.1 与系统 OpenCV（<code>deepseek-recipe-image</code> 默认启用 <code>opencv-preprocess</code>），这两项本次都未验证。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「V4 不接受图片，转换会把每个图片替换为文本 <code>[Unsupported Image]</code>」；源码 <code>deepseek-recipe/src/protocol/image.rs:31</code> 定义该常量，<code>deepseek-recipe/src/request/options.rs</code> 的 <code>supports_image()</code> 只对 <code>DeepseekV41Flash</code> 返回 true，Chat Completions 转换在 <code>deepseek-recipe/src/protocol/openai/chat_completion/request/convert.rs:314</code> 写入占位符。结论：<strong>一致</strong>。</li>
+<li>README 称未指定 <code>max_tokens</code> 时默认 8192（非 thinking）/65536（thinking）/131072（thinking + max effort）；源码 <code>deepseek-recipe/src/request/mod.rs:157-167</code> 的三个常量正是 <code>8*1024</code>、<code>64*1024</code>、<code>128*1024</code>。结论：<strong>一致</strong>。</li>
+<li>README 称「caller must provide model inference, tool execution, and HTTP transport」；源码确实没有推理后端与 HTTP 服务，但 <code>deepseek-recipe-image</code> 自带 <code>ReqwestImageFetcher</code> 会主动下载图片 URL（默认连接任意地址，README 也提示要装 <code>DestinationFilter</code>）。结论：<strong>基本一致，但「HTTP transport 全由调用方提供」对图片抓取不成立</strong>，属表述省略。</li>
+<li>README 称支持「不同格式的统一转换」；源码只有三个协议适配器（Chat Completions、Responses、Anthropic Messages），且各适配器支持的字段并不完全对称。结论：<strong>一致但范围有限</strong>，不应理解为任意 OpenAI 兼容协议。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>Cargo.toml:1</code> — workspace 与成员列表。</li>
+<li><code>deepseek-recipe/src/request/mod.rs:239</code> — <code>ProtocolRequest</code> trait。</li>
+<li><code>deepseek-recipe/src/protocol/openai/chat_completion/request/convert.rs:38</code> — Chat Completions 适配器实现。</li>
+<li><code>deepseek-recipe-core/src/conversation.rs:10</code> — <code>Conversation</code> 结构。</li>
+<li><code>deepseek-recipe-core/src/messages.rs:10</code> — <code>InputMessage</code> 枚举。</li>
+<li><code>deepseek-recipe-encoding/src/v4/dsv41.rs:250</code> — V4.1 <code>render_conversation</code>。</li>
+<li><code>deepseek-recipe-encoding/src/v4/dsv4.rs:114</code> — V4 <code>PromptEncoding</code> 实现。</li>
+<li><code>deepseek-recipe-python/src/lib.rs:44</code> — Python <code>_native</code> 模块注册。</li>
+<li><code>deepseek-recipe/src/stream/output_parser.rs:36</code> — <code>ParsingOptions</code>。</li>
+<li><code>deepseek-recipe/src/stream/processor.rs:219</code> — 有 tokenizer 时统计 reasoning tokens。</li>
+<li><code>deepseek-recipe/src/request/options.rs:160-163</code> — 默认模型名到版本的映射表。</li>
+<li><code>deepseek-recipe-image/Cargo.toml:24-30</code> — OpenCV 与 reqwest 都是默认 feature。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>默认模型名 <code>DeepSeek-V4-Pro</code>、<code>DeepSeek-V4.1-Flash</code> 不是公开可验证的模型标识，说明该仓面向内部/未来版本；V4/V4.1 的模板文本硬编码在 Rust 里，模型换代就要改代码而非改配置；OpenCV 是默认依赖，源码构建在无 OpenCV 的机器上会失败（可关 <code>opencv-preprocess</code>，但 Python 绑定显式启用了它）；无 CI，测试需要 tokenizer 资产，复现成本中等。许可 MIT，但内置 tokenizer 有独立第三方声明，分发时要一并带上。</p>
+<p>另有一个易被忽略的耦合：<code>deepseek-recipe</code> 的 <code>lib.rs</code> 只导出协议与流处理，但 <code>server-rs</code> 与 <code>encoding-decoding-demo</code> 都依赖 <code>deepseek-recipe-image</code> 的 <code>default_resolver</code>，说明「图片解析」实际上被当成示例服务的默认能力，库的分层并没有 README 描述得那么干净，复用时要自己重新划边界。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li>若要在本机做「多协议 → 单模型」网关，可直接复用 <code>ProtocolRequest</code> + <code>ConversationRequest</code> + <code>StreamProcessor</code> 三段式，而不必自己写协议转换。</li>
+<li>研究 prompt 模板差异时，优先对比 <code>dsv4.rs</code> 与 <code>dsv41.rs</code> 的 <code>render_message</code>，特别是 system token、tool prompt 位置、历史 reasoning 是否保留这三处。</li>
+<li>本机若要试跑，先确认 Rust 1.97.1 与 OpenCV 可用，再只跑 <code>cargo test -p deepseek-recipe-encoding</code>，避免全 workspace 构建。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

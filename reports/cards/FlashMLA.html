@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlashMLA 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">FlashMLA · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/FlashMLA">GitHub ↗</a></div><h1 id="flashmla">FlashMLA 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-V4.1 的 token 级稀疏注意力（DSA）内核库：只服务 <code>d_qk = d_v = 512</code>、<code>h_k = 1</code> 的 MQA 形态，KV cache 一律量化成 FP8（528 B/token）或 FP4（288 B/token），CUDA 侧只编 SM100/SM103，Ascend 侧用 <code>.asc</code> 源码另写一套。这个 commit 已不是 2025 年那个「Hopper 上的 MLA 解码内核」。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：175 files / 129 code_files / 29674 code_lines；<code>csrc</code> 145 个文件，分 <code>api/</code>（分派）、<code>cuda_kernels/{sm100,smxx}</code>、<code>ascend_kernels/prefill/sparse</code>、<code>3rdparty/{cutlass,kerutils}</code>。</li>
+<li>构建：<code>setup.py:41-70</code> 显式列出所有要编的 <code>.cu</code>（dense FMHA fwd/bwd、sparse prefill head64、head128 的 prefill/decode/splitkv、head64 decode 的 fp8/fp4 × split/no-split、fused kernel 的全组合、两个权重 permute kernel）；<code>setup.py:26</code> 注释写明用 <code>sm_100a</code>/<code>sm_103a</code> 而非通用 <code>-gencode</code>。</li>
+<li>测试：<code>tests/test-sparse-decode.py</code>、<code>test-sparse-prefill.py</code>、<code>test-fused-norm-rope-attn-rope-cast.py</code>、<code>test_fmha_sm100.py</code>，另有 <code>quant.py</code>（KV 量化/反量化参考）、<code>ref.py</code>、<code>kernelkit/</code>、<code>lib.py</code>。</li>
+<li>许可：MIT。文档：<code>docs/</code> 下三篇 deep-dive（20250422 新 kernel、20250929 Hopper FP8 sparse、20260930 Ascend prefill，中英文各一）。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>flash_mla/flash_mla_interface.py:39-52</code> <code>get_mla_metadata</code> — 现在<strong>只返回一个空的 <code>FlashMLASchedMeta</code></strong>，注释明说「actual scheduling metadata will be generated during the first invocation of flash_mla_with_kvcache」，<code>*args/**kwargs</code> 仅为兼容旧接口保留。</li>
+<li><code>flash_mla/flash_mla_interface.py:139-181</code> — 首次调用时用 <code>q/k_cache/indices</code> 的形状填 <code>Config</code> 并置 <code>have_initialized=True</code>；之后逐字段断言一致（batch、s_q、h_q、page_block_size、h_k、causal、is_fp8、enable_batch_invariant、topk、extra_topk），最后 <code>_backend.sparse_decode_fwd(...)</code> 返回新的 <code>tile_scheduler_metadata/num_splits</code> 并写回。</li>
+<li><code>csrc/cuda_kernels/kv_cache_format.h:5-20</code> — KV 格式的唯一权威定义：<code>D_QK=512</code>、<code>D_ROPE=64</code>、<code>QUANT_TILE_SIZE = IS_FP4 ? 16 : 32</code>、<code>NUM_SCALES_EACH_TOKEN = D_QK / QUANT_TILE_SIZE</code>（FP8 16 个 / FP4 32 个）、<code>QUANT_BYTES = D_FP4/2 + D_FP8</code>、<code>BYTES_PER_TOKEN = QUANT_BYTES + NUM_SCALES_EACH_TOKEN</code>（528 / 288）。即 <strong>FP8 的 scale 是 ue8m0、FP4 的 scale 反而是 e4m3</strong>，两者不对称。</li>
+<li><code>csrc/cuda_kernels/kv_cache_format.h:24-35</code> — <code>KVCachePart&lt;F, NUM_CTAS, CTA&gt;</code>：2-CTA cluster 时把 token 切成两半，CTA0 的 scale 单独取（<code>SEPARATE_SCALES</code>），CTA1 的 TMA 视图顺带带上尾部 scale；<code>RAW_TOKEN_DATA_BYTES</code> 据此增减。</li>
+<li><code>csrc/api/sparse_decode.cpp:50-82</code> — <code>SparseDecode_Sm100_Head64_Impl</code>：<code>get_meta</code> 返回 <code>{max(num_sms/s_q, 1), /*fixed_overhead_num_blocks=*/5, /*block_size_topk=*/64}</code>，<code>run_</code> 里 <code>STD_TORCH_CHECK(params.h_q == 64)</code>，按 <code>KVFormatPair&lt;V41&gt;</code> 或 <code>&lt;V41, V41_FP4&gt;</code> 分派到 <code>head64::run_flash_splitkv_mla_fp8_sparse_kernel</code>。</li>
+<li><code>csrc/api/sparse_decode.cpp:86-121</code> — <strong>head128 的 decode 直接复用 prefill 的 small-topk kernel</strong>：<code>run_sparse_fwd_for_small_topk_phase1_kernel&lt;get_decode_fwd_mode&lt;ENABLE_SPLIT_KV&gt;(), ...&gt;</code>，<code>num_sm_parts = max(num_sms/s_q/2, 1)</code>（每 query 占 2 个 SM），<code>fixed_overhead_num_blocks=3</code> 且标了 <code>// TODO Tune</code>。</li>
+<li><code>csrc/api/sparse_decode.cpp:129-171</code> — Ascend 实现：<code>get_meta</code> 直接返回 <code>{0,0,0}</code>，注释「Return whatever we like since this impl doesn't support splitKV」；<code>run_</code> 固定 <code>SparseAttnFwdMode::Decode</code>、block 640、按 <code>HAVE_ATTN_SINK</code> 分派到 <code>ascend::prefill::sparse_fwd::run_sparse_fwd_kernel</code>。</li>
+<li><code>csrc/cuda_kernels/smxx/decode/get_decoding_sched_meta/get_decoding_sched_meta.cu:26-80</code> — split-KV 调度元数据 kernel：<strong>grid=[1,1,1]、block=[32,1,1]，只有一个 warp</strong>。先 32 lane 并行算每个 request 的 block 数（<code>cur_s_k==0</code> 时强制为 1 保证主循环非空），用 <code>__shfl_xor_sync</code> 做总和，再由 <code>elect_one_sync</code> 选出的单线程做贪心装箱：<code>payload = ceil_div(total_num_blocks, num_sm_parts) + fixed_overhead_num_blocks</code>，顺序扫 request 填 <code>DecodingSchedMeta{begin_req_idx, begin_block_idx, begin_split_idx, is_first_req_splitted}</code>。</li>
+<li><code>csrc/cuda_kernels/sm100/prefill/sparse/fused_norm_rope_attn_rope_cast_fwd/</code> — 融合 kernel：<code>core_attn/</code> 下 12 个实例（fp8/fp4 × h64/h128 × prefill/decode × norm/nonorm），另有 <code>permute_q_b_proj/kernel.cu</code> 与 <code>permute_wv_proj/kernel.cu</code> 两个权重预排 kernel。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>decode：<code>flash_mla_with_kvcache(q, k_cache, block_table, cache_seqlens, head_dim_v, tile_scheduler_metadata, ...)</code> → Python 侧断言（<code>indices</code> 必须提供、<code>causal</code> 必须 False、<code>is_fp8_kvcache</code> 必须 True）→ 首次调用顺带跑 <code>get_mla_metadata_kernel</code> 生成 split 计划 → 主 kernel（head64 专用 / head128 走 prefill small-topk）按 indices 用 TMA 拉 KV → 反量化（FP8 按 32 维一组 ue8m0、FP4 按 16 维一组 e4m3）→ QK^T、softmax、PV → split-KV 时由 <code>smxx/decode/combine/combine.cu</code> 合并。
+prefill：<code>flash_mla_sparse_fwd(q, kv, indices, sm_scale, d_v=512, ...)</code>，KV 是 BF16（<code>flash_mla/flash_mla_interface.py:199</code>），indices 为 <code>[s_q, h_kv, topk]</code>，无效值可以是 -1 或 ≥ s_kv（与 decode 的「只认 -1」不同）。
+batch 不变性：<code>enable_batch_invariant=True</code> 时关闭 split-KV，结果不再依赖 batch 如何切分；但该标志被写进 <code>Config</code> 并在复用时强校验。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：<code>tests/test-sparse-decode.py:235</code> <code>achieved_tflops = flops_and_mem_vol.flop / e2e_time_usage_s / 1e12</code>，<code>:244</code> 打印单例 TFlops，<code>:351-354</code> 对 <code>&gt;0.1</code> 的用例取几何平均打印 <code>TFlops geomean</code>——性能数字有可执行的测量路径。</li>
+<li>实际未跑：本机无 SM100/SM103 GPU、无昇腾 NPU、未装 TileLang/TileKernels/DeepGEMM，未编译、未跑任何测试。</li>
+<li>最小可信运行路径（README 逐字）：<code>python tests/test-sparse-decode.py</code>；融合 kernel 的测试 <code>python tests/test-fused-norm-rope-attn-rope-cast.py</code> <strong>额外要求 TileLang、Tile-Kernels、DeepGEMM（Ascend 上要 DeepGEMM-Ascend）三个包</strong>。</li>
+<li>阻塞点：<code>csrc/3rdparty/cutlass</code> 与 <code>kerutils</code> 为外部依赖；无 B200/昇腾 950 无法复现 README 的 1350/1024/1460 TFlops。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:3 的 Breaking change 称「removed support for the Hopper architecture and for earlier models ... changed the FP8/FP4 KV cache format」；<code>setup.py:26</code> 只用 <code>sm_100a/sm_103a</code>，<code>csrc/cuda_kernels/</code> 下只有 <code>sm100</code> 与 <code>smxx</code> 两个目录，<code>kv_cache_format.h</code> 只剩 <code>ModelType::V41</code> 与 <code>V41_FP4</code> 两种格式。结论：<strong>一致</strong>，且删得干净（<code>sm90</code> 字样只残留在 <code>3rdparty/kerutils</code> 的头文件里）。</li>
+<li>README:7 称融合 kernel「fuses Q-norm, Q-RoPE, core attention, O-RoPE (conjugate) and the cast to FP8 ... at the cost of having to permute the <code>q_b_proj</code> and <code>wv_proj</code> weights in advance (only CUDA needs this permutation)」；<code>setup.py:69-70</code> 确实把 <code>permute_q_b_proj/kernel.cu</code>、<code>permute_wv_proj/kernel.cu</code> 编进去，且 Ascend 目录下没有对应 permute。结论：<strong>一致</strong>。</li>
+<li>README:71 称 sparse prefill「up to 1350 TFlops on B200」、decode「up to 1024 TFlops」；<code>tests/test-sparse-decode.py:235,351-354</code> 有完整的 TFlops 计算与几何平均输出，且把 splitkv 与 combine 两段 kernel 时间分开统计。结论：<strong>有 benchmark 代码支撑</strong>，但注意「up to」是单用例最大值，而脚本默认汇总的是几何平均，两者不是同一个数。</li>
+<li>README:19 称 Ascend prefill「up to 425 TFlops (98.5% hardware peak)」、decode「372 TFlops (86.1%)」；Ascend 侧 <code>SparseDecodeImpl::get_meta</code> 返回全 0（<code>sparse_decode.cpp:143-148</code>），说明<strong>昇腾 decode 没有 split-KV</strong>，其 decode 性能口径与 CUDA 不可直接对齐；且 425/432 ≈ 98.4% 与 DeepGEMM-Ascend 的 BF16 峰值 432.5 TFLOPS 数量级吻合，但本仓没有写出该峰值的计算式。结论：<strong>性能数字无法源码验证</strong>，split-KV 缺失是源码可证的差异。</li>
+<li><code>flash_mla/flash_mla_interface.py:102-104</code> 明确「decoding kernel treats an index as invalid only when it is exactly -1; it performs no upper-bound check」，README 未提。结论：<strong>源码比文档更危险</strong>——越界正索引会产生越界 TMA 地址。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>csrc/cuda_kernels/kv_cache_format.h:16-19</code> — 528/288 字节格式的编译期推导。</li>
+<li><code>csrc/api/sparse_decode.cpp:63-70</code> — head64 decode 的 <code>num_sm_parts = max(num_sms/s_q, 1)</code> 与 <code>fixed_overhead_num_blocks=5</code>。</li>
+<li><code>csrc/api/sparse_decode.cpp:99-106</code> — head128 decode 的 <code>num_sms/s_q/2</code> 与 <code>// TODO Tune</code>。</li>
+<li><code>csrc/api/sparse_decode.cpp:143-148</code> — Ascend 不支持 split-KV（meta 全 0）。</li>
+<li><code>csrc/cuda_kernels/smxx/decode/get_decoding_sched_meta/get_decoding_sched_meta.cu:64-65</code> — 单线程贪心装箱的 payload 公式。</li>
+<li><code>csrc/cuda_kernels/smxx/decode/get_decoding_sched_meta/get_decoding_sched_meta.cu:45</code> — <code>cur_s_k == 0</code> 强制为 1，保证主循环非空。</li>
+<li><code>flash_mla/flash_mla_interface.py:44-52</code> — <code>get_mla_metadata</code> 退化成空壳。</li>
+<li><code>flash_mla/flash_mla_interface.py:88-93</code> — 复用 metadata 时 <code>topk_length/extra_topk_length</code> 不做运行期检查，会静默沿用旧的 split 计划。</li>
+<li><code>flash_mla/flash_mla_interface.py:114-117</code> — V4.1 FP8/FP4 的逐字节布局说明。</li>
+<li><code>setup.py:41-70</code> — 实际参与编译的 <code>.cu</code> 清单，可用来核对哪些 kernel 真的存在。</li>
+<li><code>tests/test-sparse-decode.py:235</code> — TFlops 的测量口径（端到端时间，非纯 kernel 时间）。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>API 契约脆弱：<code>FlashMLASchedMeta</code> 的复用检查只看形状与 topk，不看 <code>topk_length</code> 的值（<code>flash_mla/flash_mla_interface.py:88-93</code> 自己承认「values are NOT checked at runtime」），在动态 topk 场景下会静默算错。</li>
+<li>稀疏索引不做上界检查：非法正索引直接变成越界 TMA 地址，调试成本极高。</li>
+<li>只支持 MQA + 量化 KV：<code>h_k</code> 必须为 1、<code>causal</code> 必须为 False、<code>is_fp8_kvcache</code> 必须为 True，稠密路径只剩 <code>test_fmha_sm100.py</code> 对应的 SM100 FMHA（CUDA only，Ascend 不支持）。</li>
+<li>新旧版本完全断裂：旧模型（V3/V3.2/V4.0）与 Hopper 必须切到 <code>ba89a346</code> 那个 commit，本仓不提供任何兼容层。</li>
+<li>成熟度：面向 DeepSeek-V4.1 的生产内核，工程化程度高（特性矩阵用 <code>DECLARE_SUPPORTED_FEATURES</code> 显式声明、按 KV 格式对做模板分派），但 head128 复用 prefill kernel + <code>csrc/api/sparse_decode.cpp:99-106</code> 的 <code>// TODO Tune</code> 说明仍在调优中。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><code>kv_cache_format.h:24-35</code> 的 <code>KVCachePart</code> 展示了「2-CTA cluster 下如何把 scale 并入其中一个 CTA 的 TMA 视图」，做量化 KV 的 cluster 加载时可直接借鉴。</li>
+<li><code>get_decoding_sched_meta.cu:26-80</code> 的单 warp 贪心 split-KV 装箱只有 148 行，是理解「如何在不回读 host 的情况下做负载均衡」的最短样本。</li>
+<li><code>enable_batch_invariant</code> 通过「关掉 split-KV」换 batch 不变性，并把该开关纳入 metadata 复用校验，是推理框架做确定性输出的实用范式。</li>
+<li>引用本仓性能数据时区分「单例最大值（up to）」与「脚本输出的几何平均」，并把 splitkv/combine 两段耗时分开看。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

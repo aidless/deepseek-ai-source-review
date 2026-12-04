@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-Coder 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-Coder · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-Coder">GitHub ↗</a></div><h1 id="deepseek-coder">DeepSeek-Coder 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-Coder 是 DeepSeek 的代码专用模型族（1B/5.7B/6.7B/33B，2T token、87% 代码、16K 窗口、支持 FIM）；本仓是 G1 中唯一真正带评测代码的仓库：<code>Evaluation/</code> 下有 HumanEval/MBPP/DS-1000/LeetCode/PAL-Math 五套脚本与数据，另有全参微调脚本与 Gradio demo，但仍不含预训练代码与模型定义。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：109 个文件、32 个代码文件、5669 行代码、约 47.8MB；stars 24414，最后提交 2025-11-11。<code>Evaluation/</code> 含 30 个 <code>.py</code> 与 28 个 <code>.jsonl</code>，并混入了 <code>__pycache__/*.pyc</code> 与 <code>javatuples-1.2.jar</code> 二进制。</li>
+<li>构建/依赖：根 <code>requirements.txt:1</code> 为 <code>torch&gt;=2.0</code>、<code>transformers==4.35.0</code>（<code>:3</code>）、<code>accelerate</code>、<code>sympy==1.12</code>、<code>pebble</code>、<code>timeout-decorator</code>、<code>attrdict</code>；微调侧 <code>finetune/requirements.txt:1</code> 锁 <code>torch==2.0.1</code>、<code>deepspeed==0.12.2</code>（<code>:8</code>）。</li>
+<li>测试/CI：0 个测试文件、无 <code>.github/</code>；<code>Evaluation/HumanEval/test_config.yaml</code> 是 accelerate 启动配置，不是单元测试。</li>
+<li>许可：代码 MIT（<code>LICENSE-CODE:1</code>），权重 DeepSeek Model License（<code>LICENSE-MODEL:1</code>），与 README 双许可声明一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>finetune/finetune_deepseekcoder.py:121</code>：<code>train()</code> 主入口；<code>:144</code> 用 <code>AutoModelForCausalLM.from_pretrained(..., torch_dtype=torch.bfloat16)</code> 加载模型，没有 LoRA/QLoRA 分支，是纯全参微调。</li>
+<li><code>finetune/finetune_deepseekcoder.py:153</code>：<code>load_dataset('json', data_files=data_args.data_path)</code>，只接受 JSON/JSONL 指令数据；<code>:162</code> 的 map 用 <code>batch_size=3000, num_proc=32</code>，面向大语料批处理。</li>
+<li><code>finetune/finetune_deepseekcoder.py:185</code>：HF <code>Trainer</code> + <code>DataCollatorForSupervisedDataset</code>；<code>:187</code>-<code>:189</code> 训练后保存 state 与模型。</li>
+<li><code>finetune/configs/ds_config_zero3.json:24</code>：ZeRO stage 3，<code>:26</code> 起把 optimizer 与 param offload 到 CPU，适配大模型全参微调。</li>
+<li><code>Evaluation/HumanEval/eval_instruct.py:14</code>：<code>build_deepseekcoder_instruction</code> 生成固定英文指令模板；<code>:30</code> 用 <code>&lt;|EOT|&gt;</code> 作为停止 token；<code>:33</code> 调用 <code>model.generate</code>，<code>max_new_tokens=1024</code>、<code>do_sample=False</code>（greedy）。</li>
+<li><code>Evaluation/HumanEval/eval_instruct.py:80</code>：<code>evaluate_functional_correctness(..., n_workers=8, timeout=3.0, ...)</code>，即生成后真正执行代码，单样本 3 秒超时、8 并发。</li>
+<li><code>Evaluation/HumanEval/eval.sh:1</code>：默认 <code>MODEL_NAME_OR_PATH="deepseek/deepseek-coder-1b"</code>，<code>:4</code> 用 <code>accelerate.commands.launch</code> 启动 <code>eval_pal.py</code>。</li>
+<li><code>demo/app.py:26</code>：默认加载 <code>deepseek-ai/deepseek-coder-6.7b-instruct</code>；<code>:33</code> 的 <code>@spaces.GPU</code> 装饰器表明它面向 Hugging Face Spaces GPU 环境，CPU 不可用。</li>
+<li><code>Evaluation/DS-1000/README.md:25</code>：DS-1000 结果表把最小档写作 1.3B，与主 README 的 1B 口径不同。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>评测链路：<code>Evaluation/*/data/*.jsonl</code>（HumanEval 还打包了 C++/C#/Go/Java/PHP/TS 等多语言版本）→ 指令模板（<code>Evaluation/HumanEval/eval_instruct.py:14</code>）→ 模型 greedy 生成（<code>Evaluation/HumanEval/eval_instruct.py:33</code>）→ 提取代码块 → <code>evaluate_functional_correctness</code> 在子进程中执行并比对测试用例（<code>Evaluation/HumanEval/eval_instruct.py:80</code>）。这是仓内唯一端到端可运行的链路，但依赖各语言编译器/运行时，requirements 没有声明这些系统依赖。微调链路：JSON 指令数据 → tokenize → Trainer + DeepSpeed ZeRO-3（<code>finetune/configs/ds_config_zero3.json:24</code>）→ 保存权重。预训练链路（2T token、87% 代码、FIM 目标）完全不在仓内；模型结构依赖 HF 权重自带的 <code>modeling_*.py</code>，本仓无模型定义。</p>
+<p>从复现角度看，本仓真正可复用的是评测协议而不是模型训练。固定指令模板、EOT 停止符、greedy 解码与 1024 token 上限共同决定输出；只替换模型却改动其中任何一项，都不应直接与 README 表格比较。功能正确性执行还会引入编译器版本、运行依赖与超时抖动，因此 3 秒超时和 8 并发是工程参数，不是模型能力参数。微调脚本只覆盖指令微调：输入为 JSON/JSONL，模型以 BF16 全参加载，ZeRO-3 负责分片与 CPU offload；它没有预训练数据清洗、代码去重、FIM 采样或长上下文扩展实现。与 Coder-V2 的纯模型卡策略相比，本仓至少保留了生成与执行评测骨架，但模型定义仍在 HF 权重仓，审计时必须把权重仓的 config 与 modeling 文件另列为证据，不能只审计本仓库。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无单测、无 CI；HumanEval 评测会真实执行生成代码，且附带多语言数据与 jar，运行门槛不只是 pip。</li>
+<li>实际未跑：未安装依赖、未构建、未跑评测或微调；本卡不声称任何脚本已验证。</li>
+<li>最小可信运行路径：根目录 <code>pip install -r requirements.txt</code> 后按 <code>Evaluation/HumanEval/eval.sh</code> 启动（<code>Evaluation/HumanEval/eval.sh:4</code>），需要 GPU 与对应语言工具链；微调按 README 的 <code>deepspeed finetune/finetune_deepseekcoder.py ...</code> 命令（<code>README.md:295</code>），需要多卡。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称最小模型为 1B（<code>README.md:21</code>），DS-1000 子目录结果表写 1.3B（<code>Evaluation/DS-1000/README.md:25</code>）。结论：口径不一致，同一仓库两套命名。</li>
+<li>README 称提供可复现的评测代码（<code>README.md:320</code>）；<code>Evaluation/</code> 确实有脚本与数据，但系统级依赖（C++/Java/Go 等工具链）未声明，且 <code>Evaluation/HumanEval/eval.sh:1</code> 使用 <code>deepseek/deepseek-coder-1b</code> 而非官方 org <code>deepseek-ai</code>。结论：部分一致，直接照跑会遇到路径/环境问题。</li>
+<li>README 称 2T token、87% 代码、16K+FIM（<code>README.md:13</code>、<code>README.md:25</code>）；仓内无预训练代码、无数据配比文件、无 FIM 采样脚本。结论：未实现/不可复现。</li>
+<li>README 的微调示例要求 3 epoch、max_len 1024、lr 2e-5、ZeRO-3（<code>README.md:295</code>）；源码确实是全参 Trainer + DeepSpeed（<code>finetune/finetune_deepseekcoder.py:144</code>、<code>finetune/configs/ds_config_zero3.json:24</code>）。结论：一致。</li>
+<li>README 的微调命令在 <code>README.md:293</code> 定义 <code>MODEL="deepseek-ai/deepseek-coder-6.7b-instruct"</code>，却在 <code>README.md:296</code> 引用未定义的 <code>$MODEL_PATH</code>。结论：文档错误，照抄命令会把空字符串传给 <code>--model_name_or_path</code>。</li>
+<li>README 声明代码 MIT、模型单独许可（<code>README.md:423</code>）；与 <code>LICENSE-CODE:1</code>、<code>LICENSE-MODEL:1</code> 一致。结论：一致。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>finetune/finetune_deepseekcoder.py:144</code> — BF16 全参加载，无 LoRA 分支。</li>
+<li><code>finetune/finetune_deepseekcoder.py:153</code> — 仅从 JSON/JSONL 读训练数据。</li>
+<li><code>finetune/configs/ds_config_zero3.json:24</code> — DeepSpeed ZeRO-3 + CPU offload。</li>
+<li><code>Evaluation/HumanEval/eval_instruct.py:33</code> — greedy 生成、1024 token 上限。</li>
+<li><code>Evaluation/HumanEval/eval_instruct.py:80</code> — 8 并发、3 秒超时的功能正确性执行评测。</li>
+<li><code>Evaluation/HumanEval/eval.sh:1</code> — 默认模型名 <code>deepseek/deepseek-coder-1b</code>，org 与 README 不同。</li>
+<li><code>Evaluation/DS-1000/README.md:25</code> — 1.3B 口径。</li>
+<li><code>requirements.txt:3</code> — <code>transformers==4.35.0</code>。</li>
+<li><code>demo/app.py:33</code> — <code>@spaces.GPU</code>，CPU 不可用。</li>
+<li><code>LICENSE-CODE:1</code>、<code>LICENSE-MODEL:1</code> — 双许可。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>工程卫生一般：<code>__pycache__</code> 与 <code>.pyc</code> 被提交进版本库，评测目录混入 jar 与大量数据文件；<code>eval.sh</code> 的模型 org 与 README 不一致。依赖包含 <code>attrdict</code> 等维护不活跃的包，<code>transformers==4.35.0</code> 与 <code>torch==2.0.1</code> 都很旧。功能正确性评测会执行模型生成的代码，3 秒超时只是超时控制，不是沙箱隔离，直接在不隔离环境运行有风险。预训练与模型结构未开源，无法复现 2T token 的训练结论。仓库最后提交在 2025-11，主要是评测数据维护。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><code>Evaluation/HumanEval/</code> 的“生成→提取代码→子进程执行→功能正确性”链路可直接改造成代码模型评测脚手架，但要把执行放进容器。</li>
+<li><code>finetune/finetune_deepseekcoder.py</code> + <code>ds_config_zero3.json</code> 是全参 ZeRO-3 微调的简洁样例，适合对照 MoE 仓的 LoRA 版本。</li>
+<li><code>Evaluation/*/data/*.jsonl</code> 的多语言 HumanEval 数据可复用；注意本仓只覆盖代码模型，不代表通用 LLM 评测。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

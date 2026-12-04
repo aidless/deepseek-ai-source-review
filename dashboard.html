@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek-AI 47 仓选型台</title>
+<style>
+:root{--bg:#0b0e14;--panel:#121722;--panel2:#171e2b;--line:#273044;--text:#e7ecf5;--muted:#8b98ad;--accent:#4da3ff;--accent2:#7ee787;--warn:#ffb86b;--danger:#ff7b72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1000px 500px at 15% -10%,#17304f 0%,transparent 55%),var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.5}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 22px 60px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:clamp(26px,3vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:900px;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{border:1px solid var(--line);background:var(--panel);padding:7px 10px;border-radius:8px;font-size:12px;color:var(--text)}
+.links a:hover{border-color:var(--accent);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+.stat{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+.panels{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h2{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.bar{display:grid;grid-template-columns:150px 1fr 80px;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.bar .track{height:7px;background:#0a0e16;border-radius:99px;overflow:hidden}.bar .fill{height:100%;background:linear-gradient(90deg,var(--accent),#8bd5ff);border-radius:99px}
+.bar .num{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;position:sticky;top:8px;z-index:5;backdrop-filter:blur(8px)}
+input[type=search],select{background:#0b1019;border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px;font-size:13px;outline:none}
+input[type=search]{min-width:260px;flex:1}input[type=search]:focus,select:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:#0b1019;color:var(--muted);padding:7px 10px;border-radius:99px;font-size:12px;cursor:pointer;user-select:none}
+.chip.on{border-color:var(--accent);color:#dff0ff;background:#123052}
+label.toggle{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#3e5f86;transform:translateY(-1px)}.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px #1b4d7d inset}
+.card h3{margin:0 0 3px;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .stars{font-size:12px;color:var(--star,#ffd479);white-space:nowrap;font-variant-numeric:tabular-nums}
+.card p{margin:0 0 9px;color:var(--muted);font-size:12px;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:10.5px;color:#b9c6da;background:#0c121d;border:1px solid #263147;padding:2px 7px;border-radius:99px}
+.tag.cat{border-color:#2d4f78;color:#a9d1ff}.tag.zero{border-color:#5a3c22;color:var(--warn)}.tag.rt{border-color:#314a3a;color:#9be0ae}
+.detail{position:sticky;top:86px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:320px}
+.detail h2{margin:0 0 4px;font-size:20px;line-height:1.2}.detail .desc{color:var(--muted);font-size:13px;margin:8px 0 14px}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:7px 10px;font-size:12.5px;margin:8px 0}.kv dt{color:var(--muted)}.kv dd{margin:0}
+.detail .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.btn{display:inline-block;background:#123052;border:1px solid #2d5b8c;color:#dff0ff;padding:8px 10px;border-radius:8px;font-size:12px}
+.btn.ghost{background:#0b1019;border-color:var(--line);color:var(--text)}
+.note{color:var(--muted);font-size:11.5px;margin-top:14px;line-height:1.6}
+.empty{color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+footer{margin-top:26px;color:var(--muted);font-size:11.5px;line-height:1.7}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.detail{position:relative;top:0}.panels{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.wrap{padding:18px 12px 40px}.bar{grid-template-columns:110px 1fr 64px}.controls{position:relative;top:0}input[type=search]{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>DeepSeek-AI 47 仓选型台</h1>
+    <div class="sub">按目标筛选 47 个公开仓库：看源码规模、许可、运行门槛和成熟度信号。数据快照 2026-12-04；星标是注意力，不是质量。</div>
+  </div>
+  <div class="links">
+    <a href="reports/executive-summary-en.html">English</a>
+    <a href="reports/overview.html">六项总览</a>
+    <a href="reports/source-deep-read.html">总报告</a>
+    <a href="reports/engineering-patterns.html">工程模式</a>
+    <a href="reports/paper-lineage.html">论文谱系</a>
+    <a href="reports/harness-dd.html">harness 尽调</a>
+    <a href="reports/org-compare.html">横向对比</a>
+  </div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="panels">
+  <div class="panel"><h2>按类别</h2><div id="catBars"></div></div>
+  <div class="panel"><h2>四家开源面（总★）</h2><div id="orgBars"></div><div class="note">只比 GitHub 开源面；DeepSeek 用本页 47 仓快照，其余为同轮 API 快照；不是模型能力评测。</div></div>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="搜索仓库、描述、类别、运行门槛…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+  <select id="license"><option value="all">全部许可</option></select>
+  <label class="toggle"><input id="withSource" type="checkbox"> 只看有源码</label>
+  <select id="sort">
+    <option value="stars">按星标</option>
+    <option value="source">按源码行</option>
+    <option value="created">按创建时间</option>
+    <option value="name">按名称</option>
+  </select>
+</section>
+
+<main class="layout">
+  <div class="grid" id="grid"></div>
+  <aside class="detail" id="detail"></aside>
+</main>
+
+<footer>
+  源码行口径：git-tracked、非测试、非生成、排除 vendor/third_party/build 等；含注释与空行，是规模信号不是生产力。运行门槛为静态判断，未在本机逐仓构建。<br>
+  数据：<code>evidence/repo_meta.json</code>、<code>evidence/line-stats.json</code>、<code>evidence/org-compare.json</code>；生成器：<code>build_dashboard.py</code>。
+</footer>
+</div>
+
+<script>
+const DATA = {"rows":[{"name":"DeepSeek-LLM","desc":"DeepSeek LLM: Let there be answers","stars":7294,"forks":1207,"lang":"Makefile","license":"MIT","created":"2023-11-29","pushed":"2024-02-04","cat":"模型与训练研究","source":0,"test":0,"runtime":"模型卡","url":"https://github.com/deepseek-ai/DeepSeek-LLM","card":"reports/cards/DeepSeek-LLM.html"},{"name":"DeepSeek-MoE","desc":"DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models","stars":2006,"forks":319,"lang":"Python","license":"MIT","created":"2024-01-02","pushed":"2024-01-16","cat":"模型与训练研究","source":322,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-MoE","card":"reports/cards/DeepSeek-MoE.html"},{"name":"DeepSeek-V2","desc":"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model","stars":5055,"forks":550,"lang":"—","license":"MIT","created":"2024-04-22","pushed":"2024-09-25","cat":"模型与训练研究","source":0,"test":0,"runtime":"模型卡","url":"https://github.com/deepseek-ai/DeepSeek-V2","card":"reports/cards/DeepSeek-V2.html"},{"name":"DeepSeek-V3","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":104966,"forks":16739,"lang":"Python","license":"MIT","created":"2024-12-26","pushed":"2025-08-28","cat":"模型与训练研究","source":1397,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-V3","card":"reports/cards/DeepSeek-V3.html"},{"name":"DeepSeek-V3.2-Exp","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":1685,"forks":202,"lang":"Python","license":"MIT","created":"2025-09-29","pushed":"2025-11-18","cat":"模型与训练研究","source":1483,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-V3.2-Exp","card":"reports/cards/DeepSeek-V3.2-Exp.html"},{"name":"DeepSeek-R1","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":92064,"forks":11651,"lang":"—","license":"MIT","created":"2025-01-20","pushed":"2025-06-27","cat":"模型与训练研究","source":0,"test":0,"runtime":"模型卡","url":"https://github.com/deepseek-ai/DeepSeek-R1","card":"reports/cards/DeepSeek-R1.html"},{"name":"DeepSeek-Coder","desc":"DeepSeek Coder: Let the Code Write Itself","stars":24414,"forks":2949,"lang":"Python","license":"MIT","created":"2023-10-20","pushed":"2025-11-11","cat":"模型与训练研究","source":5670,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-Coder","card":"reports/cards/DeepSeek-Coder.html"},{"name":"DeepSeek-Coder-V2","desc":"DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence","stars":7046,"forks":1120,"lang":"—","license":"MIT","created":"2024-06-14","pushed":"2025-11-11","cat":"模型与训练研究","source":0,"test":0,"runtime":"模型卡","url":"https://github.com/deepseek-ai/DeepSeek-Coder-V2","card":"reports/cards/DeepSeek-Coder-V2.html"},{"name":"DeepSeek-Math","desc":"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models","stars":3523,"forks":605,"lang":"Python","license":"MIT","created":"2024-02-05","pushed":"2024-04-15","cat":"模型与训练研究","source":4558,"test":0,"runtime":"CPU","url":"https://github.com/deepseek-ai/DeepSeek-Math","card":"reports/cards/DeepSeek-Math.html"},{"name":"DeepSeek-Math-V2","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":1629,"forks":158,"lang":"Python","license":"Apache-2.0","created":"2025-11-27","pushed":"2025-12-01","cat":"模型与训练研究","source":990,"test":0,"runtime":"API","url":"https://github.com/deepseek-ai/DeepSeek-Math-V2","card":"reports/cards/DeepSeek-Math-V2.html"},{"name":"DeepSeek-Prover-V1.5","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":599,"forks":250,"lang":"Python","license":"MIT","created":"2024-08-15","pushed":"2024-08-16","cat":"模型与训练研究","source":2523,"test":0,"runtime":"GPU/Lean","url":"https://github.com/deepseek-ai/DeepSeek-Prover-V1.5","card":"reports/cards/DeepSeek-Prover-V1.5.html"},{"name":"DeepSeek-Prover-V2","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":1333,"forks":118,"lang":"—","license":"NOASSERTION","created":"2025-04-30","pushed":"2025-07-18","cat":"模型与训练研究","source":0,"test":0,"runtime":"模型卡","url":"https://github.com/deepseek-ai/DeepSeek-Prover-V2","card":"reports/cards/DeepSeek-Prover-V2.html"},{"name":"ESFT","desc":"Expert Specialized Fine-Tuning","stars":758,"forks":270,"lang":"Python","license":"MIT","created":"2024-07-04","pushed":"2025-05-22","cat":"模型与训练研究","source":3446,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/ESFT","card":"reports/cards/ESFT.html"},{"name":"Engram","desc":"Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models","stars":4852,"forks":379,"lang":"Python","license":"Apache-2.0","created":"2026-01-12","pushed":"2026-01-14","cat":"模型与训练研究","source":423,"test":0,"runtime":"CPU demo","url":"https://github.com/deepseek-ai/Engram","card":"reports/cards/Engram.html"},{"name":"DeepSeek-VL","desc":"DeepSeek-VL: Towards Real-World Vision-Language Understanding","stars":4195,"forks":603,"lang":"Python","license":"MIT","created":"2024-03-07","pushed":"2024-04-24","cat":"多模态与生成","source":4868,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-VL","card":"reports/cards/DeepSeek-VL.html"},{"name":"DeepSeek-VL2","desc":"DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding","stars":5420,"forks":1810,"lang":"Python","license":"MIT","created":"2024-12-13","pushed":"2025-02-26","cat":"多模态与生成","source":6810,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-VL2","card":"reports/cards/DeepSeek-VL2.html"},{"name":"Janus","desc":"Janus-Series: Unified Multimodal Understanding and Generation Models","stars":17774,"forks":2230,"lang":"Python","license":"MIT","created":"2024-10-18","pushed":"2025-02-01","cat":"多模态与生成","source":6639,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/Janus","card":"reports/cards/Janus.html"},{"name":"DeepSeek-OCR","desc":"Contexts Optical Compression","stars":24216,"forks":2218,"lang":"Python","license":"MIT","created":"2025-10-17","pushed":"2026-01-27","cat":"多模态与生成","source":3200,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-OCR","card":"reports/cards/DeepSeek-OCR.html"},{"name":"DeepSeek-OCR-2","desc":"Visual Causal Flow","stars":3571,"forks":334,"lang":"Python","license":"Apache-2.0","created":"2026-01-27","pushed":"2026-02-03","cat":"多模态与生成","source":3037,"test":0,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSeek-OCR-2","card":"reports/cards/DeepSeek-OCR-2.html"},{"name":"DreamCraft3D","desc":"[ICLR 2024] Official implementation of DreamCraft3D: Hierarchical 3D Generation with Bootstrapped Diffusion Prior","stars":3048,"forks":360,"lang":"Python","license":"MIT","created":"2023-10-23","pushed":"2025-04-22","cat":"多模态与生成","source":45018,"test":79,"runtime":"GPU","url":"https://github.com/deepseek-ai/DreamCraft3D","card":"reports/cards/DreamCraft3D.html"},{"name":"3FS","desc":"A high-performance distributed file system designed to address the challenges of AI training and inference workloads.","stars":10539,"forks":1172,"lang":"C++","license":"MIT","created":"2025-02-27","pushed":"2026-11-28","cat":"训练/推理基础设施","source":137003,"test":32090,"runtime":"集群","url":"https://github.com/deepseek-ai/3FS","card":"reports/cards/3FS.html"},{"name":"smallpond","desc":"A lightweight data processing framework built on DuckDB and 3FS.","stars":5043,"forks":458,"lang":"Python","license":"MIT","created":"2025-02-24","pushed":"2025-03-05","cat":"训练/推理基础设施","source":12886,"test":3110,"runtime":"CPU","url":"https://github.com/deepseek-ai/smallpond","card":"reports/cards/smallpond.html"},{"name":"DeepEP","desc":"DeepEP: an efficient expert-parallel communication library","stars":10499,"forks":1582,"lang":"Cuda","license":"MIT","created":"2025-02-17","pushed":"2026-11-27","cat":"训练/推理基础设施","source":17693,"test":3757,"runtime":"GPU/多卡","url":"https://github.com/deepseek-ai/DeepEP","card":"reports/cards/DeepEP.html"},{"name":"DeepEP-Ascend","desc":"A high-performance communication library for machine learning training and inference on Huawei Ascend NPUs.","stars":369,"forks":80,"lang":"C++","license":"NO LICENSE","created":"2026-09-30","pushed":"2026-11-27","cat":"训练/推理基础设施","source":14691,"test":3665,"runtime":"NPU","url":"https://github.com/deepseek-ai/DeepEP-Ascend","card":"reports/cards/DeepEP-Ascend.html"},{"name":"DeepGEMM","desc":"DeepGEMM: clean and efficient BLAS kernel library on GPU","stars":9259,"forks":1576,"lang":"Cuda","license":"MIT","created":"2025-02-13","pushed":"2026-11-26","cat":"训练/推理基础设施","source":36181,"test":5553,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepGEMM","card":"reports/cards/DeepGEMM.html"},{"name":"DeepGEMM-Ascend","desc":"DeepGEMM-Ascend: clean and efficient matrix multiplication kernel library for Huawei Ascend NPUs","stars":675,"forks":106,"lang":"C++","license":"MIT","created":"2026-09-29","pushed":"2026-11-26","cat":"训练/推理基础设施","source":22867,"test":6072,"runtime":"NPU","url":"https://github.com/deepseek-ai/DeepGEMM-Ascend","card":"reports/cards/DeepGEMM-Ascend.html"},{"name":"DeepInfer","desc":"DeepInfer: High-performance, large-scale inference framework for DeepSeek models","stars":27729,"forks":3424,"lang":"Python","license":"Apache-2.0","created":"2026-10-16","pushed":"2026-12-02","cat":"训练/推理基础设施","source":65325,"test":3891,"runtime":"GPU/NPU","url":"https://github.com/deepseek-ai/DeepInfer","card":"reports/cards/DeepInfer.html"},{"name":"DeepSpec","desc":"DeepSpec: a full-stack codebase for training and evaluating speculative decoding algorithms","stars":7351,"forks":709,"lang":"Python","license":"MIT","created":"2026-06-26","pushed":"2026-07-09","cat":"训练/推理基础设施","source":11488,"test":0,"runtime":"GPU/多卡","url":"https://github.com/deepseek-ai/DeepSpec","card":"reports/cards/DeepSpec.html"},{"name":"DeepSelect","desc":"DeepSelect: TopK kernels for DeepSeek Sparse Attention (DSA) and Samplers","stars":566,"forks":90,"lang":"C++","license":"MIT","created":"2026-09-09","pushed":"2026-11-26","cat":"训练/推理基础设施","source":7746,"test":1337,"runtime":"GPU","url":"https://github.com/deepseek-ai/DeepSelect","card":"reports/cards/DeepSelect.html"},{"name":"DeepJIT","desc":"A lightweight library for xPU kernel JIT compilation","stars":486,"forks":91,"lang":"C++","license":"MIT","created":"2026-09-08","pushed":"2026-12-04","cat":"训练/推理基础设施","source":4606,"test":7981,"runtime":"CPU 子集","url":"https://github.com/deepseek-ai/DeepJIT","card":"reports/cards/DeepJIT.html"},{"name":"FlashMLA","desc":"FlashMLA: Efficient Multi-head Latent Attention Kernels","stars":13338,"forks":1296,"lang":"C++","license":"MIT","created":"2025-02-21","pushed":"2026-12-02","cat":"训练/推理基础设施","source":23834,"test":2941,"runtime":"GPU","url":"https://github.com/deepseek-ai/FlashMLA","card":"reports/cards/FlashMLA.html"},{"name":"TileKernels","desc":"A kernel library written in tilelang","stars":2110,"forks":249,"lang":"Python","license":"MIT","created":"2026-04-22","pushed":"2026-11-27","cat":"训练/推理基础设施","source":19394,"test":8118,"runtime":"GPU/NPU","url":"https://github.com/deepseek-ai/TileKernels","card":"reports/cards/TileKernels.html"},{"name":"DualPipe","desc":"A bidirectional pipeline parallelism algorithm for computation-communication overlap in DeepSeek V3/R1 training.","stars":3042,"forks":343,"lang":"Python","license":"MIT","created":"2025-02-26","pushed":"2026-01-14","cat":"训练/推理基础设施","source":1390,"test":0,"runtime":"多卡","url":"https://github.com/deepseek-ai/DualPipe","card":"reports/cards/DualPipe.html"},{"name":"EPLB","desc":"Expert Parallelism Load Balancer","stars":1488,"forks":221,"lang":"Python","license":"MIT","created":"2025-02-26","pushed":"2025-03-24","cat":"训练/推理基础设施","source":164,"test":0,"runtime":"CPU","url":"https://github.com/deepseek-ai/EPLB","card":"reports/cards/EPLB.html"},{"name":"LPLB","desc":"An early research stage expert-parallel load balancer for MoE models based on linear programming.","stars":554,"forks":47,"lang":"Python","license":"MIT","created":"2025-11-19","pushed":"2025-11-19","cat":"训练/推理基础设施","source":1836,"test":346,"runtime":"GPU/多卡","url":"https://github.com/deepseek-ai/LPLB","card":"reports/cards/LPLB.html"},{"name":"profile-data","desc":"Analyze computation-communication overlap in V3/R1.","stars":1212,"forks":158,"lang":"—","license":"NO LICENSE","created":"2025-02-26","pushed":"2025-03-21","cat":"训练/推理基础设施","source":0,"test":0,"runtime":"CPU","url":"https://github.com/deepseek-ai/profile-data","card":"reports/cards/profile-data.html"},{"name":"clangd-ascend","desc":"Clangd for Ascend for Code Lint & Code Completion","stars":41,"forks":12,"lang":"C++","license":"NOASSERTION","created":"2026-05-28","pushed":"2026-09-29","cat":"训练/推理基础设施","source":7468,"test":578,"runtime":"NPU/aarch64","url":"https://github.com/deepseek-ai/clangd-ascend","card":"reports/cards/clangd-ascend.html"},{"name":"deepseek-harness","desc":"DeepSeek Harness: Everything is a Plugin.","stars":290802,"forks":36469,"lang":"TypeScript","license":"MIT","created":"2026-08-13","pushed":"2026-11-28","cat":"Agent 与应用","source":809143,"test":1104161,"runtime":"CPU","url":"https://github.com/deepseek-ai/deepseek-harness","card":"reports/cards/deepseek-harness.html"},{"name":"deepseek-recipe","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":2962,"forks":474,"lang":"Rust","license":"MIT","created":"2026-09-10","pushed":"2026-10-19","cat":"Agent 与应用","source":23639,"test":1171,"runtime":"CPU","url":"https://github.com/deepseek-ai/deepseek-recipe","card":"reports/cards/deepseek-recipe.html"},{"name":"chat-demo","desc":"Chat Demo","stars":5642,"forks":1371,"lang":"TypeScript","license":"MIT","created":"2026-11-12","pushed":"2026-11-24","cat":"Agent 与应用","source":19787,"test":0,"runtime":"浏览器","url":"https://github.com/deepseek-ai/chat-demo","card":"reports/cards/chat-demo.html"},{"name":"dsh-libreoffice-kit","desc":"An internal component used by DeepSeek Harness","stars":242,"forks":24,"lang":"JavaScript","license":"MPL-2.0","created":"2026-09-30","pushed":"2026-12-01","cat":"Agent 与应用","source":20035,"test":18946,"runtime":"CPU","url":"https://github.com/deepseek-ai/dsh-libreoffice-kit","card":"reports/cards/dsh-libreoffice-kit.html"},{"name":"dsh-node-addon-require-builtin","desc":"An internal component used by DeepSeek Harness","stars":27,"forks":20,"lang":"C++","license":"MIT","created":"2026-09-30","pushed":"2026-10-12","cat":"Agent 与应用","source":7617,"test":1525,"runtime":"CPU","url":"https://github.com/deepseek-ai/dsh-node-addon-require-builtin","card":"reports/cards/dsh-node-addon-require-builtin.html"},{"name":"dsh-superagent-prototype","desc":"Towards a More Autonomous Agent System","stars":25124,"forks":3179,"lang":"TypeScript","license":"MIT","created":"2026-10-31","pushed":"2026-11-03","cat":"Agent 与应用","source":15604,"test":14960,"runtime":"Node","url":"https://github.com/deepseek-ai/dsh-superagent-prototype","card":"reports/cards/dsh-superagent-prototype.html"},{"name":"awesome-deepseek-agent","desc":"无 GitHub 描述（模型卡/清单/内部组件）","stars":6508,"forks":812,"lang":"—","license":"NO LICENSE","created":"2026-04-27","pushed":"2026-09-17","cat":"索引与清单","source":0,"test":0,"runtime":"文档","url":"https://github.com/deepseek-ai/awesome-deepseek-agent","card":"reports/cards/awesome-deepseek-agent.html"},{"name":"awesome-deepseek-coder","desc":"A curated list of open-source projects related to DeepSeek Coder","stars":846,"forks":226,"lang":"—","license":"NO LICENSE","created":"2023-11-06","pushed":"2025-11-11","cat":"索引与清单","source":0,"test":0,"runtime":"文档","url":"https://github.com/deepseek-ai/awesome-deepseek-coder","card":"reports/cards/awesome-deepseek-coder.html"},{"name":"awesome-deepseek-integration","desc":"Integrate the DeepSeek API into popular software","stars":40120,"forks":4380,"lang":"—","license":"CC0-1.0","created":"2024-01-11","pushed":"2026-11-13","cat":"索引与清单","source":0,"test":0,"runtime":"文档","url":"https://github.com/deepseek-ai/awesome-deepseek-integration","card":"reports/cards/awesome-deepseek-integration.html"},{"name":"open-infra-index","desc":"Production-tested AI infrastructure tools for efficient AGI development and community-driven innovation","stars":8143,"forks":308,"lang":"—","license":"CC0-1.0","created":"2025-02-21","pushed":"2025-05-15","cat":"索引与清单","source":0,"test":0,"runtime":"文档","url":"https://github.com/deepseek-ai/open-infra-index","card":"reports/cards/open-infra-index.html"}],"agg":{"模型与训练研究":{"count":14,"stars":257224,"source":20812},"多模态与生成":{"count":6,"stars":58224,"source":69572},"训练/推理基础设施":{"count":17,"stars":94301,"source":384572},"Agent 与应用":{"count":6,"stars":324799,"source":895825},"索引与清单":{"count":4,"stars":55617,"source":0}},"org":[{"name":"DeepSeek","stars":790165,"repos":47},{"name":"Qwen","stars":208510,"repos":59},{"name":"Z.ai","stars":207803,"repos":53},{"name":"Moonshot","stars":58151,"repos":43}],"totals":{"repos":47,"stars":790165,"source":1370781,"test":1220281,"zero":10}};
+const rows = DATA.rows;
+const state = {cat:"全部", q:"", lic:"all", withSource:false, sort:"stars", sel:null};
+
+const fmt = n => n.toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CATS = [...new Set(rows.map(r => r.cat))];
+const LICS = [...new Set(rows.map(r => r.license))].sort();
+
+function renderStats(){
+  const t = DATA.totals;
+  document.getElementById("stats").innerHTML = [
+    [t.repos, "公开仓库"], [fmt(t.stars), "总星标"], [fmt(t.source), "源码行"],
+    [fmt(t.test), "测试行"], [t.zero, "零源码仓"]
+  ].map(([v,k]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+}
+
+function bars(el, items, valueKey, labelKey, suffix=""){
+  const max = Math.max(...items.map(x => x[valueKey]), 1);
+  el.innerHTML = items.map(x => `<div class="bar"><span>${esc(x[labelKey])}</span><div class="track"><div class="fill" style="width:${Math.max(2, x[valueKey]/max*100)}%"></div></div><span class="num">${fmt(x[valueKey])}${suffix}</span></div>`).join("");
+}
+
+function renderCharts(){
+  const cats = Object.entries(DATA.agg).map(([name,v]) => ({name, count:v.count, stars:v.stars, source:v.source}));
+  bars(document.getElementById("catBars"), cats, "count", "name", " 仓");
+  const org = DATA.org.map(x => ({name:x.name, stars:x.stars, repos:x.repos}));
+  bars(document.getElementById("orgBars"), org, "stars", "name");
+}
+
+function renderChips(){
+  const el = document.getElementById("chips");
+  el.innerHTML = ["全部", ...CATS].map(c => `<button class="chip ${state.cat===c?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => { state.cat = b.dataset.cat; renderChips(); render(); });
+}
+
+function renderLicense(){
+  const sel = document.getElementById("license");
+  sel.innerHTML = `<option value="all">全部许可</option>` + LICS.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+  sel.value = state.lic;
+}
+
+function filtered(){
+  let out = rows.filter(r => {
+    if (state.cat !== "全部" && r.cat !== state.cat) return false;
+    if (state.lic !== "all" && r.license !== state.lic) return false;
+    if (state.withSource && r.source === 0) return false;
+    const q = state.q.trim().toLowerCase();
+    if (q && !(`${r.name} ${r.desc} ${r.cat} ${r.runtime} ${r.license}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const key = state.sort;
+  out.sort((a,b) => key === "name" ? a.name.localeCompare(b.name) : key === "created" ? b.created.localeCompare(a.created) : (b[key] - a[key]) || a.name.localeCompare(b.name));
+  return out;
+}
+
+function card(r){
+  return `<article class="card ${state.sel===r.name?"sel":""}" tabindex="0" data-name="${esc(r.name)}">
+    <h3><span>${esc(r.name)}</span><span class="stars">★ ${fmt(r.stars)}</span></h3>
+    <p>${esc(r.desc)}</p>
+    <div class="meta">
+      <span class="tag cat">${esc(r.cat)}</span>
+      <span class="tag rt">${esc(r.runtime)}</span>
+      <span class="tag">${esc(r.license)}</span>
+      <span class="tag ${r.source===0?"zero":""}">${r.source?fmt(r.source)+" 行":"零源码"}</span>
+    </div>
+  </article>`;
+}
+
+function detail(r){
+  if (!r) return `<div class="note">选择左侧任意仓库查看详情。</div>`;
+  return `<h2>${esc(r.name)}</h2>
+    <div class="desc">${esc(r.desc)}</div>
+    <dl class="kv">
+      <dt>类别</dt><dd>${esc(r.cat)}</dd>
+      <dt>运行门槛</dt><dd>${esc(r.runtime)}</dd>
+      <dt>许可</dt><dd>${esc(r.license)}</dd>
+      <dt>星标 / fork</dt><dd>${fmt(r.stars)} / ${fmt(r.forks)}</dd>
+      <dt>语言</dt><dd>${esc(r.lang)}</dd>
+      <dt>源码 / 测试</dt><dd>${fmt(r.source)} / ${fmt(r.test)} 行</dd>
+      <dt>创建 / 推送</dt><dd>${esc(r.created)} / ${esc(r.pushed)}</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn" href="${esc(r.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="btn ghost" href="${esc(r.card)}">本地深读卡</a>
+      <a class="btn ghost" href="reports/source-deep-read.html">总报告</a>
+    </div>
+    <div class="note">源码行不含测试/生成/vendor；运行门槛来自静态判断，未在本机构建。星标是注意力，不是成熟度。</div>`;
+}
+
+function render(){
+  const out = filtered();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = out.length ? out.map(card).join("") : `<div class="empty">没有匹配的仓库。清空搜索或切换类别。</div>`;
+  grid.querySelectorAll(".card").forEach(el => {
+    const choose = () => { state.sel = el.dataset.name; render(); };
+    el.onclick = choose;
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } };
+  });
+  if (!state.sel && out.length) state.sel = out[0].name;
+  const cur = rows.find(r => r.name === state.sel);
+  document.getElementById("detail").innerHTML = detail(cur);
+  if (cur) document.querySelector(`.card[data-name="${CSS.escape(cur.name)}"]`)?.classList.add("sel");
+}
+
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+document.getElementById("license").addEventListener("change", e => { state.lic = e.target.value; render(); });
+document.getElementById("withSource").addEventListener("change", e => { state.withSource = e.target.checked; render(); });
+document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+renderStats(); renderCharts(); renderChips(); renderLicense(); render();
+</script>
+</body>
+</html>

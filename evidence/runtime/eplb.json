@@ -1,0 +1,15 @@
+{
+  "repo": "EPLB",
+  "commit": "d52c72d5b2f2fb4c41afbf8eb21366820239913d",
+  "python": "3.12.3",
+  "torch": "2.14.1+cu130",
+  "device": "cpu",
+  "checks": {
+    "readme_example_match": true,
+    "random_and_edge_cases": 35,
+    "deterministic": true,
+    "shape_and_roundtrip": true
+  },
+  "seconds": 0.109,
+  "ok": true
+}

@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DualPipe 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DualPipe · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DualPipe">GitHub ↗</a></div><h1 id="dualpipe">DualPipe 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DualPipe 是 DeepSeek-V3/R1 训练用的<strong>双向流水并行调度器</strong>：同一 step 内让网络两端的 rank 各自跑一个方向（正向与反向互为镜像），把"一个方向的 forward microbatch"与"另一个方向的 backward microbatch"配成对提交，从而在计算流与 P2P 通信流之间做重叠，并把 bubble 压到 README 表格里的 <code>(PP/2-1)(F&amp;B+B-3W)</code>；仓内是约 1.4k 行的参考实现加两个多卡自检示例，<strong>没有训练循环、没有测试框架、没有与 DeepSeek 内部训练栈的接线</strong>。DualPipeV 是同一调度的"切半"变体：用一半的设备承载同样多的流水级。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：11 个文件、8 个代码文件、1398 行代码、约 54KB（<code>evidence/anatomy.json</code>）。代码全部在 <code>dualpipe/</code>（<code>dualpipe.py</code> 440 行、<code>dualpipev.py</code> 411 行、<code>utils.py</code> 80 行、<code>comm.py</code> 38 行、<code>__init__.py</code> 17 行）、<code>examples/</code>（202 + 183 行）与 <code>setup.py</code>（19 行）；其余是 README、LICENSE 与两张调度示意图。</li>
+<li>构建/依赖：<code>setup.py:17</code> 用 <code>version="1.0.0" + rev</code> 拼上 git short rev（<code>setup.py:8-9</code>），<code>setup.py:18</code> 只打包 <code>dualpipe</code> 一个包，<strong>没有 <code>install_requires</code></strong>；依赖完全靠环境：README 只要求 PyTorch 2.0+，实际还隐含 CUDA/NCCL（示例 <code>backend='nccl'</code>）。</li>
+<li>测试/CI：<strong>无</strong> <code>tests/</code>、<strong>无</strong> <code>.github/</code>、无 CI 配置；<code>examples/example_dualpipe.py</code> 与 <code>examples/example_dualpipev.py</code> 是带断言的"可执行自检"，不是 pytest 用例（函数名 <code>test_dualpipe</code>/<code>test_dualpipev</code> 只被 <code>__main__</code> 调用）。</li>
+<li>许可：<code>LICENSE:1</code> 为 MIT License，与 <code>evidence/repo_meta.json</code> 的 <code>spdx_id: MIT</code> 一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>dualpipe/dualpipe.py:11</code>：<code>class DualPipe(nn.Module)</code>，构造参数是 <code>(modules: Tuple[nn.Module, nn.Module], batch_dim, process_group, rank_mapping)</code>——<strong>每个 rank 持有两个 module</strong>（stage i 与镜像 stage PP-1-i），这是"参数每设备 2×"的源码来源；<code>dualpipe/dualpipe.py:21</code> 直接断言 <code>next(modules[0].parameters()).device == torch.device(torch.cuda.current_device())</code>，即模块必须已在当前 CUDA 设备上。</li>
+<li><code>dualpipe/dualpipe.py:23</code>：<code>self.overlapped_forward_backward = type(modules[0]) == type(modules[1]) and hasattr(type(modules[0]), "overlapped_forward_backward")</code>——<strong>重叠是可选能力</strong>，两个 module 同类型且类上实现了该钩子才启用。</li>
+<li><code>dualpipe/dualpipe.py:44</code>+<code>dualpipe/dualpipe.py:45</code>：<code>is_in_second_half</code>（<code>rank &gt;= num_ranks // 2</code>）与 <code>is_middle_rank</code>；方向不是参数，而是每处计算前用 <code>phase ^= self.is_in_second_half</code>（<code>dualpipe/dualpipe.py:68</code>、<code>dualpipe/dualpipe.py:91</code>、<code>dualpipe/dualpipe.py:232</code>）翻转发散，让<strong>同一段代码在前后两半 rank 上跑相反方向</strong>。</li>
+<li><code>dualpipe/dualpipe.py:75</code>：<code>is_last_stage = (self.is_first_rank and phase == 1) or (self.is_last_rank and phase == 0)</code>——双向的含义落在这里：首 rank 的 phase1 与末 rank 的 phase0 才是 loss 阶段，两个方向各有一个"末级"。</li>
+<li><code>dualpipe/dualpipe.py:121</code>：<code>_forward_backward_compute_chunk(phase0, phase1)</code> 是重叠单元；<code>dualpipe/dualpipe.py:126-129</code> 若未实现钩子则退化为 <code>_forward_compute_chunk(phase0)</code> 再 <code>_backward_compute_chunk(phase1)</code> 的顺序执行；<code>dualpipe/dualpipe.py:168-171</code> 才是调用 <code>type(module0).overlapped_forward_backward(module0, inputs0, criterion0, labels0, module1, loss1, outputs1, output_grads1)</code> 的地方。</li>
+<li><code>dualpipe/dualpipe.py:285</code>：<code>_commit_and_wait_comm()</code> 把本 chunk 累积的 P2P 请求一次性 <code>dist.batch_isend_irecv(self.comm_ops)</code> 提交，再逐个 <code>req.wait()</code>，然后清空并释放已发送张量；<code>dualpipe/dualpipe.py:225</code> 的 <code>_free_tensors</code> 断言 <code>tensor._base is None</code>——<strong>流水级输出不允许是 view</strong>。</li>
+<li><code>dualpipe/dualpipe.py:294</code>：<code>step(*inputs, num_chunks, criterion, labels, return_outputs)</code> 是总入口；<code>dualpipe/dualpipe.py:332-333</code> 断言 <code>num_ranks % 2 == 0</code> 且 <code>num_chunks</code> 为正偶数、<code>&gt;= num_ranks * 2</code>；<code>dualpipe/dualpipe.py:345</code> 用 <code>scatter</code> 把整批切成 <code>half_num_chunks</code>（每方向一半）。</li>
+<li><code>dualpipe/dualpipe.py:358-425</code>：八步调度（nF0 / nF0F1 / nB1W1F1 / nF0B1F1B0 / nB1F1B0 / nB1B0 / nWB0 / nW），步长全部由 <code>half_rank</code> 与 <code>num_chunks</code> 算出（如 <code>step_4 = half_num_chunks - num_ranks + half_rank + 1</code>）；<code>dualpipe/dualpipe.py:425</code> 断言 <code>WeightGradStore.funcs_queue.empty()</code>，即所有被延迟的 dW 必须恰好被执行完。</li>
+<li><code>dualpipe/utils.py:8</code>：<code>class WeightGradStore</code>（<strong>类级</strong> <code>cache</code>/<code>funcs_queue</code>）；<code>dualpipe/utils.py:19</code> flush 把 dW 闭包入队、<code>dualpipe/utils.py:24</code> pop 依次执行（注释明确"Assume FIFO"）；<code>dualpipe/utils.py:36</code> <code>run_backward</code> 直接调 <code>Variable._execution_engine.run_backward(...)</code>（私有 API，<code>keep_graph=False</code>、<code>accumulate_grad=True</code>）。</li>
+<li><code>dualpipe/comm.py:11</code>/<code>dualpipe/comm.py:16</code>：<code>set_p2p_tensor_shapes</code>/<code>set_p2p_tensor_dtype</code> 写<strong>模块级全局</strong> <code>TENSOR_SHAPES</code>/<code>TENSOR_DTYPE</code>；<code>dualpipe/comm.py:21</code> 用这对全局值预分配 <code>torch.empty(..., device="cuda", requires_grad=True)</code> 的接收 buffer；<code>dualpipe/comm.py:25</code> <code>append_irecv</code> 先把 group rank 转成 global rank 再建 <code>dist.P2POp</code>。</li>
+<li><code>dualpipe/dualpipev.py:11</code>：<code>class DualPipeV</code>；<code>dualpipe/dualpipev.py:80</code> 是"切半"的落点——末 rank 在 phase0 算完的输出 <code>output.detach().requires_grad_()</code> 后被塞进 <code>input_chunks[1]</code> 当 phase1 的输入，于是 8 个流水级由 4 个进程承载；<code>dualpipe/dualpipev.py:318</code> 只要求 <code>num_chunks &gt;= num_ranks * 2</code>（不再要求偶数）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>调用顺序固定为：进程侧 <code>dist.init_process_group(backend='nccl', init_method="env://")</code> → <code>set_p2p_tensor_shapes([(micro_bs, seq, hidden)])</code> 与 <code>set_p2p_tensor_dtype(torch.float32)</code>（<code>examples/example_dualpipe.py:112</code>、<code>:124-125</code>）→ <code>DualPipe.step(...)</code>。</p>
+<p><code>step</code> 内部链路：断言环境（<code>dualpipe/dualpipe.py:325-326</code> 要求 shape/dtype 已设置）→ <code>scatter</code> 整批 → 按"首 rank 收正向输入、末 rank 收反向输入"布置 <code>input_chunks/labels</code>（<code>dualpipe/dualpipe.py:349-357</code>）→ 八步调度 → <code>_commit_and_wait_comm</code> 收尾 → 首/末 rank <code>torch.stack(self.loss_chunks)</code> 得 loss、<code>gather</code> 得输出（<code>dualpipe/dualpipe.py:431-436</code>）。</p>
+<p>每个 microbatch 的执行流：<code>_forward_chunk</code> = <code>_recv_forward</code>（irecv 入队）→ <code>_commit_and_wait_comm</code>（批量提交、等待）→ 计算 → <code>_send_forward</code>（isend 入队）；<code>_forward_backward_chunk</code> = 收正向输入/反向梯度 → 提交等待 → <code>_forward_backward_compute_chunk</code> → 发正向输出/反向输入梯度（<code>dualpipe/dualpipe.py:186-211</code>）。注意<strong>通信是"提交后立即 wait"</strong>：所谓 overlap 来自 NCCL 在 <code>wait()</code> 前的异步执行窗口，以及模块钩子内部把"另一方向的 backward"排进同一 CUDA 流，调度器本身不持有独立的通信线程。</p>
+<p>双向的配对关系由示例给出：首 rank 取 <code>full_x.chunk(2)[0]</code> 配 <code>full_l.chunk(2)[1]</code>，末 rank 取另一半的交叉组合（<code>examples/example_dualpipe.py:146-150</code>），因此一个全局 batch 的前半输入走正向、后半输入走反向，两条方向的 loss 都只落在各自"末级"上；测试正是靠这个交叉来断言两条方向的 loss 分别等于参考实现的两半（<code>examples/example_dualpipe.py:160-162</code>）。</p>
+<p>zero-bubble 链路：backward chunk 在 <code>enable_zb=True</code> 时把 <code>WeightGradStore.enabled</code> 置真（<code>dualpipe/dualpipe.py:100</code>），Autograd 的 dW 由示例里的 <code>LinearFunc</code> 改成"注册闭包"（<code>examples/example_dualpipe.py:22-29</code>），随后 W chunk 调 <code>_weight_chunk</code> → <code>WeightGradStore.pop()</code>（<code>dualpipe/dualpipe.py:223</code>）把 dW 实际算掉。<code>enable_zb</code> 只在 Step3、Step6 后半、Step7 打开（<code>dualpipe/dualpipe.py:374-419</code>），所以 W 的延迟窗口是调度表写死的，不是运行时自适应。</p>
+<p>DualPipeV 的链路差异：只有首 rank 有输入（<code>examples/example_dualpipev.py:143-145</code>），末 rank 用 phase0 输出喂 phase1（<code>dualpipe/dualpipev.py:80</code>），phase1 的输入梯度再回填给 phase0 的输出梯度（<code>dualpipe/dualpipev.py:115-116</code>）；示例用 <code>pp_size * 2</code> 个 stage 切成 <code>pp_size</code> 个进程（<code>examples/example_dualpipev.py:136-141</code>），与 README 表里"设备数 PP/2"对应。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests 目录、无 CI、无 pytest；自检全部写在 examples 的 <code>__main__</code> 里。<code>examples/example_dualpipe.py:195-202</code> 用 <code>torch.multiprocessing.spawn</code> 从"最大的偶数 GPU 数"开始逐级减 2 试跑；<code>examples/example_dualpipev.py:180-183</code> 从全部 GPU 数逐级减 1 试跑。每轮都构造单卡参考 <code>ref_step</code>（<code>examples/example_dualpipe.py:90-101</code>），断言 loss 与参考<strong>逐元素相等</strong>、梯度 cos 距离 <code>&lt; 1e-13</code>（<code>:176</code>），并对推理路径单独断言（<code>:180-189</code>）。</li>
+<li>一个真实的静默假阳性：<code>num_gpus = torch.cuda.device_count() // 2 * 2</code> 若为 0（纯 CPU 机器），<code>range(0, 0, -2)</code> 为空，脚本<strong>不跑任何测试也以 0 退出</strong>；DualPipeV 的 <code>range(0, 0, -1)</code> 同理。因此"示例能跑过"本身不构成正确性证据，必须看是否真的 spawn 了进程。</li>
+<li>实际未跑：本卡只做静态阅读与行数/行号核对，未安装依赖、未构建、未在多卡环境执行 <code>python examples/example_dualpipe.py</code>，因此不声称该调度在真实硬件上正确或达到 README 的 bubble 数字。</li>
+<li>最小可信运行路径（README 逐字）：<code>python examples/example_dualpipe.py</code> 与 <code>python examples/example_dualpipev.py</code>（<code>README.md:43-44</code>）。静态阅读提示这条命令不完整：示例用 <code>init_method="env://"</code>（<code>examples/example_dualpipe.py:112</code>）却未设置 <code>MASTER_ADDR</code>/<code>MASTER_PORT</code>/<code>RANK</code>/<code>WORLD_SIZE</code>，而 <code>torch.multiprocessing.spawn</code> 不会替你注入这些变量，所以要么外部 env 已备好，要么需要改 <code>init_method</code>；需要的硬件是 ≥2 张同机 NCCL GPU（DualPipe 要求偶数 rank 数，<code>dualpipe.py:332</code>），单卡跑不起来。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称"achieves full overlap of forward and backward computation-communication phases"（<code>README.md:3</code>）；源码实际只在 module 类实现 <code>overlapped_forward_backward</code> 时把 forward 与 backward 放进同一段（<code>dualpipe/dualpipe.py:126-129</code> 先给了顺序回退），且 P2P 仍是"提交后立刻 wait"（<code>dualpipe/dualpipe.py:285-292</code>）。结论：<strong>有条件成立，README 有夸大</strong>——重叠质量取决于用户实现的钩子与 NCCL 异步窗口，调度器不保证通信被计算完全遮住。</li>
+<li>README 表称 DualPipe 参数每设备 2×、DualPipeV 设备数 PP/2（<code>README.md:30-31</code>）；源码一致：<code>DualPipe</code> 构造固定收两个 module（<code>dualpipe/dualpipe.py:11</code>），<code>DualPipeV</code> 用末 rank 输出回灌实现 stage 数减半（<code>dualpipe/dualpipev.py:80</code>）。</li>
+<li>README 称真实场景需要自定义 <code>overlapped_forward_backward</code>（<code>README.md:47</code>）；源码一致（<code>dualpipe/dualpipe.py:23</code> 的 hasattr 判定 + 顺序回退），这条是<strong>诚实披露</strong>。</li>
+<li>README 的 quick start 是裸 <code>python examples/...</code>（<code>README.md:42-45</code>）；源码示例依赖 <code>env://</code> 且不自行设置 master 地址（<code>examples/example_dualpipe.py:112</code>）。结论：<strong>过时/不完整</strong>，与 README 的"Requirements: PyTorch 2.0 and above"（<code>README.md:51</code>）一样没有覆盖实际的多进程前置条件。</li>
+<li>论文侧（README 引 arXiv 2412.19437）：仓内没有任何论文实验配置、profile 数据或损失曲线；README 提到的 profile 放在另一个仓（<code>README.md:3</code>）。结论：本仓是<strong>算法参考实现</strong>，不复现论文的训练收益数字。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>dualpipe/dualpipe.py:11</code> — <code>DualPipe</code> 类与"每 rank 两个 module"的构造签名。</li>
+<li><code>dualpipe/dualpipe.py:23</code> — 重叠能力由 module 类型 + 钩子决定，不是调度器内建。</li>
+<li><code>dualpipe/dualpipe.py:44</code> — <code>is_in_second_half</code> / 双向分界；与 <code>dualpipe/dualpipe.py:68</code> 的 phase 翻转配套。</li>
+<li><code>dualpipe/dualpipe.py:126-129</code> — 无钩子时的顺序 forward→backward 回退。</li>
+<li><code>dualpipe/dualpipe.py:285</code> — P2P 批量提交 + 等待 + 释放的真实实现。</li>
+<li><code>dualpipe/dualpipe.py:332-333</code> — 偶数 rank、偶数且 ≥2×rank 的 chunk 数硬约束。</li>
+<li><code>dualpipe/dualpipe.py:358-425</code> — 八步调度表全貌与 W 延迟的上界断言。</li>
+<li><code>dualpipe/utils.py:8</code> — <code>WeightGradStore</code> 的类级队列（FIFO 语义在 <code>dualpipe/utils.py:24</code>）。</li>
+<li><code>dualpipe/comm.py:21</code> — 全局 shape/dtype 预分配接收 buffer。</li>
+<li><code>dualpipe/dualpipev.py:80</code> — DualPipeV 的"切半"数据流：输出 detach 后当下一 phase 输入。</li>
+<li><code>examples/example_dualpipe.py:146-150</code> — 两个方向的输入/标签交叉配对。</li>
+<li><code>examples/example_dualpipe.py:176</code> — 梯度正确性判据 <code>&lt; 1e-13</code>。</li>
+<li><code>examples/example_dualpipe.py:195-202</code> — spawn 逐级试跑；GPU 数为 0 时空循环。</li>
+<li><code>setup.py:17</code> — 版本号 = <code>1.0.0</code> + git short rev。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>成熟度：研究/参考实现。无测试目录、无 CI、无发布自动化；最近一次提交（2025-12-26）只改 <code>__all__</code> 元素类型，说明代码已冻结在"示例级"。</li>
+<li>硬件绑定硬：CUDA + NCCL + 每 rank 两份权重（显存 2×），且模块必须在 <code>torch.cuda.current_device()</code> 上（<code>dualpipe/dualpipe.py:21</code>），无法在 CPU 上验证；bubble 公式还假设 F、B、W 三段耗时可分离（<code>README.md:33-36</code>），真实 MoE/Attention 层不满足。</li>
+<li>状态是全局的：<code>comm.TENSOR_SHAPES</code>/<code>TENSOR_DTYPE</code> 是模块级变量（<code>dualpipe/comm.py:7-8</code>），<code>WeightGradStore</code> 是类级队列（<code>dualpipe/utils.py:8</code>）——同一进程内不能并存两条形状不同或并发的流水线，且每次 <code>step</code> 前必须重设 shape/dtype（<code>dualpipe/dualpipe.py:325</code>）。</li>
+<li>约束容易踩：stage 输出不能是 view（<code>dualpipe/dualpipe.py:227</code>）；<code>num_chunks</code> 必须偶数且 ≥2×rank（<code>dualpipe/dualpipe.py:333</code>）；DualPipeV 则允许奇数 chunk（<code>dualpipe/dualpipev.py:318</code>），两者接口相似但约束不同，混用会直接断言失败。</li>
+<li>依赖私有 API：<code>dist.distributed_c10d._get_default_group()</code>（<code>dualpipe/dualpipe.py:25</code>）、<code>Variable._execution_engine.run_backward</code>（<code>dualpipe/utils.py:36</code>），跨 PyTorch 版本升级有断裂风险；README 的"2.0+"没有任何版本门禁代码。</li>
+<li>许可：MIT，允许商用与改写；但仓内不含 V3 的 Attention/MoE 重叠实现，照搬到自有模型需要自己写钩子并对梯度做数值验证（示例给出的 1e-13 判据可复用）。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>把 <code>dualpipe/dualpipe.py:358-425</code> 的八步表当作"可执行版"的 V3 调度图：读源码比读论文 Figure 更能确认哪一步开 W、哪一步只是 F1B0 配对。</li>
+<li><code>WeightGradStore</code> + <code>LinearFunc</code> 的 dW 延迟是独立的 zero-bubble 技巧，可抽出用于任何 1F1B 变体；但它是进程级全局状态，接入现有训练栈时要保证一个进程只有一条流水线。</li>
+<li>本机只有单卡时不要试图把示例改造成单进程流水线（<code>num_ranks % 2 == 0</code> 与 <code>is_middle_rank</code> 的逻辑都假设 ≥2 rank）；如需复现，至少两台/两张同机 NCCL GPU，并自行补齐 <code>MASTER_ADDR</code> 等 env 后再跑示例。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-V2 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-V2 · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-V2">GitHub ↗</a></div><h1 id="deepseek-v2">DeepSeek-V2 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-V2 是 236B 总参数、21B 激活参数的 MoE 语言模型，核心创新是 Multi-head Latent Attention（MLA）与 DeepSeekMoE，主打“训练成本省 42.5%、KV cache 减 93.3%、吞吐提升 5.76 倍”；本仓是纯模型卡仓库：只有 README、52 页技术报告 PDF 和图片，没有任何模型定义、推理脚本或训练代码。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：根目录 4 个文件（README、技术报告 PDF、两份 license），另有 <code>figures/</code> 下 12 个静态资产，共 16 个受版本控制文件；0 个代码文件、0 行代码、约 1.33MB；stars 5055，最后提交 2024-09-25。</li>
+<li>构建/依赖：无 Makefile、无 requirements、无 setup.py，仓内没有可构建目标；<code>figures/.gitignore</code> 是空文件，说明 <code>figures/</code> 只是静态展示资产。</li>
+<li>测试/CI：0 个测试文件，无 <code>.github/</code>，无 CI。</li>
+<li>许可：代码 MIT（<code>LICENSE-CODE:1</code>），权重受 DeepSeek Model License（<code>LICENSE-MODEL:1</code>）；README 末尾同样声明双许可。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>README.md:58</code>：给出核心指标——236B 总参数/21B 激活、训练成本省 42.5%、KV cache 减 93.3%、最大吞吐提升 5.76 倍；这是全仓唯一的产品级 summary。</li>
+<li><code>README.md:67</code>：训练数据量 8.1T tokens，流程为预训练 + SFT + RL；未给数据配比与 RL 算法细节。</li>
+<li><code>README.md:80</code>：模型族表：DeepSeek-V2-Lite 16B/2.4B 激活/32K 上下文，DeepSeek-V2 236B/21B 激活/128K 上下文。</li>
+<li><code>README.md:87</code>：自述 Hugging Face 实现比内部实现慢，推荐 vLLM/SGLang 部署；这等于承认官方仓不提供高性能推理路径。</li>
+<li><code>README.md:203</code>：架构段落点名 MLA 与 DeepSeekMoE 两大组件，但没有公式、没有超参、没有层数。</li>
+<li><code>deepseek-v2-tech-report.pdf:4</code>（第 4 页）：技术报告正文确认“236B 总参数、21B 激活”并引出 MLA；与 README:58 的数字一致。</li>
+<li><code>deepseek-v2-tech-report.pdf:7</code>（第 7 页）：Figure 3 对比 MHA/GQA/MQA/MLA 四种注意力，是仓内唯一能读到 MLA 结构示意的位置（图片，不可执行）。</li>
+<li><code>README.md:223</code>：BF16 推理需要 8×80GB GPU；<code>README.md:237</code> 给出 <code>device_map="sequential"</code>、每卡 <code>max_memory</code> 75GB 的 transformers 加载示例。</li>
+<li><code>README.md:296</code>：推荐 SGLang 部署，并给出 <code>python3 -m sglang.launch_server --model-path deepseek-ai/DeepSeek-V2-Chat --tp 8</code> 类命令；仓内无该命令的封装脚本。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>本仓没有可执行链路。文档描述的推理链路是：Hugging Face 权重（外部）→ tokenizer（外部）→ transformers（<code>trust_remote_code</code> 加载 HF 上的 <code>modeling_deepseek.py</code>）或 vLLM/SGLang → 生成。训练链路是 8.1T token 预训练 → SFT → RL，全部在内部完成，仓内没有任何数据、配置或日志。技术报告 PDF 是唯一的一手架构材料，但它描述的是论文实验，不是可运行实现。换言之，读者能从这里获得“模型是什么”的说明，不能获得“模型怎么跑”的代码。</p>
+<p>深读判断：V2 仓的正确用法是“论文入口”，不是“代码入口”。MLA 的核心思想是把 KV 投影到低秩潜空间再还原，DeepSeekMoE 的核心思想是细粒度专家划分加共享专家隔离；这两点只能从 PDF 的图与公式理解，仓内没有任何张量形状或层配置可以交叉验证。对工程读者，仓内最有操作价值的是硬件门槛与部署建议：BF16 需要 8×80GB，官方明确不推荐 HF transformers 作为性能路径。若只想要 V2 的能力，应直接使用 vLLM/SGLang 的模型支持；若想做架构研究，应把 PDF 与 DeepSeek-V3 仓的 <code>inference/model.py</code> 对照阅读，因为后者给出了 MLA 与 MoE 的具体 PyTorch 实现。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无 CI、无依赖清单、无入口脚本；<code>figures/.gitignore:1</code> 为空，仓库没有任何构建产物或配置。</li>
+<li>实际未跑：未安装依赖、未构建、未跑推理或评测；本卡无法给出任何运行验证。</li>
+<li>最小可信运行路径：只能按 <code>README.md:296</code> 使用外部 SGLang + HF 权重，需要 8×80GB（<code>README.md:223</code>）；仓内不提供 tokenizer、config 或 generation 参数，chat template 行为需以 HF 模型卡为准（本仓未包含）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称 236B/21B、128K 上下文（<code>README.md:58</code>、<code>README.md:82</code>）；仓内无 config，技术报告第 4 页只确认参数规模，未见 128K 的配置实现。结论：参数规模文档间一致，128K 仅文档自述、无法源码验证。</li>
+<li>README 称训练成本省 42.5%、KV cache 减 93.3%、吞吐 5.76×（<code>README.md:58</code>）；仓内无 benchmark 脚本与原始日志。结论：论文数字，无法复算。</li>
+<li>README 称“HF 实现比内部实现慢、推荐 vLLM/SGLang”（<code>README.md:87</code>）；这与其自身只发文档、不发实现的定位一致。结论：一致（同时也说明官方不提供生产级推理代码）。</li>
+<li>README 称 8.1T tokens 预训练（<code>README.md:67</code>）；仓内 0 行训练代码、0 份数据清单。结论：未实现/不可复现。</li>
+<li>README 末尾声明代码 MIT + 模型许可（<code>README.md:372</code>）；与 <code>LICENSE-CODE:1</code>、<code>LICENSE-MODEL:1</code> 一致。结论：一致。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:58</code> — 236B/21B、42.5%、93.3%、5.76× 四项核心指标。</li>
+<li><code>README.md:80</code> — Lite 16B/2.4B/32K 与 V2 236B/21B/128K 的型号表。</li>
+<li><code>README.md:87</code> — 官方承认 HF 实现慢、推荐 vLLM/SGLang。</li>
+<li><code>README.md:223</code> — BF16 需 8×80GB。</li>
+<li><code>deepseek-v2-tech-report.pdf:4</code>（第 4 页）— 技术报告确认 236B/21B 并引出 MLA。</li>
+<li><code>deepseek-v2-tech-report.pdf:7</code>（第 7 页）— Figure 3 的 MLA 结构对比图。</li>
+<li><code>LICENSE-CODE:1</code> — MIT 代码许可。</li>
+<li><code>LICENSE-MODEL:1</code> — DeepSeek Model License 权重许可。</li>
+<li><code>figures/logo.svg:1</code> — SVG 资产头，佐证仓库只含展示图。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>这是“论文 + 模型卡”型仓库，代码价值为零；任何部署都必须依赖 HF 远端代码或 vLLM/SGLang，版本兼容性不受本仓控制。README 自认 HF 路径慢，实际生产要另找推理栈。8×80GB 的硬件门槛高，128K 上下文与 5.76× 吞吐均无仓内复现材料。许可上权重不是 MIT，商用需逐条核对 LICENSE-MODEL；仓库无 release、无 issue 管理痕迹，维护已冻结。另外，仓内没有 config.json，无法确认 128K 是原生长度还是 YaRN 外推；技术报告虽描述训练过程，但不提供可执行配置，所有效率数字都只能引用，不能复算。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>把 <code>deepseek-v2-tech-report.pdf</code> 第 4–7 页当作 MLA/DeepSeekMoE 的原始设计说明，用于写架构综述时引用，但不要当作实现规范。</li>
+<li>若要实际部署 V2，直接走 SGLang/vLLM 的官方模型支持，不要尝试在本仓找脚本。</li>
+<li><code>README.md:80</code> 的型号-上下文-激活参数表可作为选型对照表；注意 Lite 与 236B 的能力差距需另找评测。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

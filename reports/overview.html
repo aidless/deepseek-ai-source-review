@@ -1,0 +1,283 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-AI 47 仓：六项后续总览 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">六项交付物的入口、关键结论与运行边界。</div><h1 id="deepseek-ai-47">DeepSeek-AI 47 仓：六项后续总览</h1>
+<blockquote>
+<p><strong>定位</strong>：<code>47 仓源码级深读</code> 之后的六项后续，一次看完全部交付物、结论和边界。<br />
+<strong>快照</strong>：2026-12-04（America/Los_Angeles）。<br />
+<strong>主报告</strong>：<a href="source-deep-read.html"><code>2026-12-04-deepseek-ai-源码级深读.md</code></a> · <strong>交互选型台</strong>：<a href="../dashboard.html"><code>deepseek-ai-deep/dashboard.html</code></a> · <strong>English</strong>：<a href="executive-summary-en.html"><code>executive summary</code></a>。</p>
+</blockquote>
+<h2 id="_1">先看结论</h2>
+<ol>
+<li><strong>47 仓已全部读完并落卡</strong>：47/47 卡、47/47 覆盖矩阵、0 error；机器可读审计在 <code>evidence/card-audit.json</code>。  </li>
+<li><strong>运行级只验证了两个最小面</strong>：EPLB 官方示例完整通过；DeepJIT 的 header-only executor 测试通过。其余 45 仓没有构建/运行，不能把静态结论当运行结论。  </li>
+<li><strong>harness 不建议作生产依赖</strong>：不是“跑不起来”，而是项目自述未安全审计、API pre-stable、沙箱只治理文件效果，本机 Node 版本也不满足。  </li>
+<li><strong>论文谱系是 22 篇、53 条内部引用边</strong>：四条主线清晰，但 IFEval/AlignBench 是 benchmark，不是技术祖先。  </li>
+<li><strong>四家组织不是同一维度竞争</strong>：DeepSeek 基础设施深度、Qwen 模型族宽度、Z.ai Apache + 中文 Agent、Moonshot 研究密度。  </li>
+<li><strong>选型台可按类别/许可/源码量/运行门槛筛选 47 仓</strong>：离线单文件，直接打开 <code>dashboard.html</code> 即可用。  </li>
+</ol>
+<h2 id="_2">六项交付物</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>交付物</th>
+<th>路径</th>
+<th>一句话结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>47 仓源码级总报告</td>
+<td><a href="source-deep-read.html"><code>2026-12-04-deepseek-ai-源码级深读.md</code></a></td>
+<td>47 仓分 14/6/17/6/4；源码 1,370,781 行、测试 1,220,281 行；没有公开 V4 仓</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>运行级验证</td>
+<td><a href="../evidence/runtime"><code>evidence/runtime/</code></a></td>
+<td>EPLB 35 组检查全过；DeepJIT executor 测试通过；故障注入被 <code>libdwfl</code> 缺失阻断</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>harness 生产化尽调</td>
+<td><a href="harness-dd.html"><code>2026-12-04-deepseek-harness-尽调.md</code></a></td>
+<td>架构 A-/B+，产品稳定性 D，安全 D；不建议生产依赖</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>论文谱系</td>
+<td><a href="paper-lineage.html"><code>2026-12-04-deepseek-ai-论文谱系.md</code></a></td>
+<td>22 篇、53 条内部引用边；LLM/MoE/V2/V3/R1 主线最密</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>四组织横向对比</td>
+<td><a href="org-compare.html"><code>2026-12-04-四家开源模型组织对比.md</code></a></td>
+<td>DeepSeek 790,165★ / Qwen 208,510★ / Z.ai 207,803★ / Moonshot 58,151★</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>47 仓选型台</td>
+<td><a href="../dashboard.html"><code>deepseek-ai-deep/dashboard.html</code></a></td>
+<td>搜索、类别、许可、源码门槛、排序、详情；单文件离线</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>英文摘要</td>
+<td><a href="executive-summary-en.html"><code>2026-12-04-deepseek-ai-executive-summary-en.md</code></a></td>
+<td>面向英文读者的 executive summary</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>
+<h3 id="eplb">EPLB：通过</h3>
+<ul>
+<li>脚本：<code>notes/deepseek-ai-deep/evidence/run_eplb_check.py</code>。  </li>
+<li>commit：<code>d52c72d5b2f2fb4c41afbf8eb21366820239913d</code>。  </li>
+<li>结果：<code>ok=true</code>；官方 README 示例张量完全匹配；35 组随机/边界配置；确定性 true；形状/roundtrip true；0.109s。  </li>
+<li>证据：<a href="../evidence/runtime/eplb.json"><code>eplb.json</code></a>。  </li>
+<li><strong>不能推出</strong>：多卡真实 EP 通信、性能、group-limited routing 的生产行为。</li>
+</ul>
+<h3 id="deepjitexecutor">DeepJIT：executor 通过，故障注入被环境阻断</h3>
+<ul>
+<li>commit：<code>c1d103f455beace5b3d79f94581acbd88877f1e7</code>。  </li>
+<li><code>tests/test_executor.py</code> 输出 <code>Executor tests passed</code>，rc=0。  </li>
+<li><code>tests/test_fault_injection --case cache_regression</code> 失败：编译 <code>cache.cpp</code> 时缺 <code>elfutils/libdwfl.h</code>（<code>include/deep_jit/utils/exception.hpp:3</code>），本机没有 <code>libdw-dev</code>，未擅自装系统包。  </li>
+<li><code>tests/test_cuda.py</code>/<code>test_ascend.py</code> 因无 nvcc/CANN 未跑。  </li>
+<li>证据：<a href="../evidence/runtime/deepjit.txt"><code>deepjit.txt</code></a>。  </li>
+</ul>
+<h3 id="_3">资源边界</h3>
+<ul>
+<li>运行前 <code>scripts/resource-guard.py --check</code> exit 1（warn）：内存余 1.12G、磁盘 90.87%、GPU 80°C、CPU 90.25°C；未 crit。  </li>
+<li>所有命令用 <code>OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 19</code>，只做 CPU 小任务。  </li>
+</ul>
+<h2 id="2-harness">2. harness 尽调：为什么不建议生产依赖</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>判定</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构</td>
+<td>强</td>
+<td>event-sourced session、capability seams、插件化 agent-loop</td>
+</tr>
+<tr>
+<td>API 稳定性</td>
+<td>弱</td>
+<td><code>0.2.3-alpha.3</code>；README 明确会有 breaking changes</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>未达标</td>
+<td><code>SAFETY.md:7</code> 自述未做安全审计、不能当 production-ready</td>
+</tr>
+<tr>
+<td>沙箱</td>
+<td>只治理文件</td>
+<td><code>docs/subsystems/sandbox.md:11</code>：网络/进程可见性不在 <code>SandboxMode</code> 词汇表</td>
+</tr>
+<tr>
+<td>构建</td>
+<td>本机不满足</td>
+<td><code>package.json:9</code> 要求 Node <code>^24.22.3</code>，本机 24.20.0；pnpm pin 11.28.5，本机 12.25.1</td>
+</tr>
+<tr>
+<td>可观测/测试</td>
+<td>强</td>
+<td>2,286 个 spec、23 个 CI workflow、session log 单一事实源</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：适合读架构、做内部原型、受控单机工具；不适合直接承载生产权限。若要上线，最小方案是“容器/独立用户 + 只读工作区 + 禁网 + 人工审批 + 独立审计日志”，但这仍不等于项目自身安全。</p>
+<h2 id="3-22-53">3. 论文谱系：22 篇、53 条边</h2>
+<ul>
+<li>数据：<code>evidence/paper-graph/openalex.json</code>（1,087,255 bytes）、<code>edges.csv</code>（53 条）。  </li>
+<li>四条主线：<br />
+  1. LLM → MoE → V2 → V3 → R1（最密）；<br />
+  2. VL → VL2 → Janus/JanusFlow/Janus-Pro → OCR/OCR-2；<br />
+  3. EAGLE-3 → DFlash/DSpark → DeepSpec（推测解码）；<br />
+  4. DreamCraft3D → DreamCraft3D++（3D 生成）。  </li>
+<li><strong>图上的边是“论文引用”，不是“代码依赖”</strong>；IFEval/AlignBench 是评测基准，EAGLE-3 是外部方法，不能画成 DeepSeek 技术祖先。  </li>
+<li>被引最高：R1 20,188、Math 13,916、V3 10,213、Coder 2,606、IFEval 2,446。  </li>
+</ul>
+<h2 id="4">4. 四组织：四种不同的开源策略</h2>
+<table>
+<thead>
+<tr>
+<th>组织</th>
+<th style="text-align: right;">仓</th>
+<th style="text-align: right;">总★</th>
+<th style="text-align: right;">中位★</th>
+<th style="text-align: right;">2026 新建/推送</th>
+<th>许可特征</th>
+<th>关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">790,165</td>
+<td style="text-align: right;">4,195</td>
+<td style="text-align: right;">17 / 24</td>
+<td>MIT 34</td>
+<td>基础设施深度</td>
+</tr>
+<tr>
+<td>Qwen</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">208,510</td>
+<td style="text-align: right;">487</td>
+<td style="text-align: right;">26 / 40</td>
+<td>Apache 26、无 24</td>
+<td>模型族宽度</td>
+</tr>
+<tr>
+<td>Z.ai</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">207,803</td>
+<td style="text-align: right;">1,072</td>
+<td style="text-align: right;">14 / 26</td>
+<td>Apache 43</td>
+<td>中文 Agent + 老资产</td>
+</tr>
+<tr>
+<td>Moonshot</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">58,151</td>
+<td style="text-align: right;">217</td>
+<td style="text-align: right;">15 / 24</td>
+<td>无 16、MIT 13</td>
+<td>研究密度</td>
+</tr>
+</tbody>
+</table>
+<p><strong>选型</strong>：读推理栈看 DeepSeek；要文本+视觉+语音+代码全覆盖看 Qwen；中文企业/手机 Agent 看 Z.ai；长上下文/线性注意力研究看 Moonshot。星标是注意力，不是质量。</p>
+<h2 id="5">5. 选型台怎么用</h2>
+<p>打开 <a href="../dashboard.html"><code>dashboard.html</code></a>，支持：</p>
+<ul>
+<li>搜索仓库名/描述/类别/运行门槛；  </li>
+<li>类别 chips（模型/多模态/基础设施/Agent/清单）；  </li>
+<li>许可筛选（MIT/Apache/CC0/MPL/NO LICENSE）；  </li>
+<li>“只看有源码”（37 个）；  </li>
+<li>排序（星标/源码行/创建时间/名称）；  </li>
+<li>点卡片看详情、GitHub、本地深读卡、总报告。  </li>
+</ul>
+<p>数据内嵌，不依赖网络；适合直接发给同事或放进静态站点。</p>
+<h2 id="6">6. 校验命令与当前结果</h2>
+<pre><code class="language-bash">cd &lt;workspace&gt;
+python3 notes/deepseek-ai-deep/audit_cards.py          # 47/47, 0 error
+python3 notes/deepseek-ai-deep/verify_report.py        # exit 0, errors=[]
+python3 notes/deepseek-ai-deep/build_dashboard.py      # rows=47
+</code></pre>
+<ul>
+<li><code>audit_cards.py --self-test</code>：4/4 反证 PASS（缺卡/commit 不符/锚点不存在均能红）。  </li>
+<li><code>verify_report.py</code>：47 表行、47 卡、全部本地链接、源码/测试/生成总数、每行源码数、10 个零源码仓、harness 59.0%、仪表盘 47 行与 totals、论文 53 边、四组织键。  </li>
+<li>仪表盘已用 Chrome headless 截图并通过 CDP 交互检查：初始 47 卡、搜索 OCR 得 2 卡、清空回 47、只看源码 37、Agent 类 6、空结果提示正常。  </li>
+</ul>
+<h2 id="7">7. 边界与未完成</h2>
+<ul>
+<li><strong>未做</strong>：45 仓的安装/构建/运行；完整训练/推理/多卡 benchmark；权重下载；其他三组织源码审计；每个模型卡的商用条款核验。  </li>
+<li><strong>DeepJIT 故障注入</strong>：被 <code>libdwfl</code> 缺失阻断，属于环境缺口，不是代码结论。  </li>
+<li><strong>星标快照</strong>：DeepSeek 用 47 仓主快照 790,165；<code>org-compare.json</code> 的 deepseek-ai 字段是稍后一次 API 拉取（790,270，差 105★），横向对比文档已注明。  </li>
+<li><strong>运行门槛</strong>：仪表盘中的 CPU/GPU/多卡/NPU 是静态映射，不是实测；以单仓卡和 README 为准。  </li>
+</ul>
+<h2 id="_4">一句话</h2>
+<p><strong>这轮把“47 仓有什么”推进到了“哪些能跑、哪些能借、哪些不能上生产、四家怎么选”；能运行的部分只到 EPLB 和 DeepJIT executor，剩下的结论都明确标了静态边界。</strong></p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

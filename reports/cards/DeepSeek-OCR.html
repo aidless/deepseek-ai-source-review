@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-OCR 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-OCR · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-OCR">GitHub ↗</a></div><h1 id="deepseek-ocr">DeepSeek-OCR 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-OCR（2025-10）是「用视觉 token 压缩文本」的工程化落地：把整页文档渲染成图，用 SAM-B + CLIP-L 双塔编码 + DeepSeek-V2 MoE 语言模型，把一页 A4 压到几百到几千个视觉 token 再解码成 Markdown。仓里最值得读的不是模型本身（权重在 HF），而是 <strong>vLLM 侧的接入方式</strong>：用一个 fake 的 <code>DeepseekOCRProcessingInfo</code> 覆盖 vLLM 的 token 计数、用 <code>_pixel_values_to_embedding</code> 自建嵌入合并、用 <code>NoRepeatNGramLogitsProcessor</code> 抑制表格的重复退化。它是后续 DeepSeek-OCR-2 的基线，两者的差异几乎全部集中在「视觉 token 怎么排」这一件事上。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files 17 / code_files 13 / code_lines 3211，代码全部在子目录 <code>DeepSeek-OCR-master/</code> 下分两套：<code>DeepSeek-OCR-vllm/</code>（vLLM 推理，主线）与 <code>DeepSeek-OCR-hf/</code>（transformers 推理，附带）。随仓分发 <code>DeepSeek_OCR_paper.pdf</code>（7.6MB）。</li>
+<li>构建/依赖：无 <code>pyproject.toml</code>/<code>setup.py</code>，只有 <code>requirements.txt</code>（<code>transformers==4.46.3, tokenizers==0.20.3, PyMuPDF, img2pdf, einops, easydict, addict, Pillow, numpy</code>）；README:<code>81-86</code> 另要求手动装 <code>vllm-0.8.5+cu118</code> 的预编译 whl 与 <code>flash-attn==2.7.3</code>。这不是 pip 可复现的项目，是「按 README 手装 CUDA 环境」的脚本集。</li>
+<li>测试/CI：anatomy <code>tests: []</code>、<code>ci: []</code>，无 tests 目录、无 <code>.github/</code>。</li>
+<li>许可：API 报 MIT，仓内 <code>LICENSE</code> 为 MIT。</li>
+<li><strong>仓库卫生</strong>：<code>git ls-files</code> 里没有任何测试或样例输出，但 <code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:40-42</code> 在<strong>模块导入时</strong>就执行 <code>AutoTokenizer.from_pretrained('deepseek-ai/DeepSeek-OCR')</code>——即 <code>import config</code> 就会联网，无法离线静态检查。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:8-17</code>：全局常量 <code>BASE_SIZE=1024, IMAGE_SIZE=640, CROP_MODE=True, MIN_CROPS=2, MAX_CROPS=6, MAX_CONCURRENCY=100, NUM_WORKERS=64, MODEL_PATH='deepseek-ai/DeepSeek-OCR'</code>；<code>:24-27</code> <code>INPUT_PATH</code>/<code>OUTPUT_PATH</code> 为空串、<code>PROMPT='&lt;image&gt;\n&lt;|grounding|&gt;Convert the document to markdown.'</code>。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:40-42</code>：模块级 <code>TOKENIZER = AutoTokenizer.from_pretrained(MODEL_PATH)</code>——所有脚本的公共依赖，也是「clone 下来不能离线跑」的根因。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:50-106</code> <code>DeepseekOCRProcessingInfo.get_num_image_tokens</code>：<code>:75-93</code> crop 模式下按 <code>count_tiles</code> 决定 tile 数，<code>:95</code> <code>h = w = ceil((base_size // patch_size) / downsample_ratio)</code>（1024/16/4 = 16），<code>:99</code> <code>global_views_tokens = h * (w + 1)</code> = <strong>272</strong>，<code>:101</code> 局部 <code>(num_h*h2)*(num_w*w2+1)</code>（640→10，2×2 时 21×20=420），<code>:106</code> 总数再 <strong>+1</strong>（view_seperator）。这个函数是给 vLLM 的调度器看的「我要占多少 context」。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:364-438</code> <code>_pixel_values_to_embedding</code>：<code>:397</code> <code>local_features_2 = self.vision_model(patches, local_features_1)</code>（CLIP 吃 SAM 的特征），<code>:400</code> <code>local_features = cat((local_features_2[:, 1:], local_features_1.flatten(2).permute(0,2,1), dim=-1)</code>→<code>:401</code> <code>projector</code>；<code>:423-429</code> 全局视角每行补 <code>image_newline</code>；<code>:432-436</code> 局部 tile 先 <code>(H,W,h2,w2,d)-&gt;(H*h2, W*w2, d)</code> 重排再补行尾；<code>:438</code> <code>cat([local_features, global_features, self.view_seperator[None,:]])</code>——<strong>顺序是「局部在前、全局在后」，与 VL2 的 <code>[global, sep, local]</code> 相反</strong>，这是 OCR 特有的偏好（局部切片承载文字细节，放前面）。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:508-528</code> <code>get_input_embeddings</code>：<code>:520</code> <code>merge_multimodal_embeddings(...)</code> 按 <code>image_token_id</code> 逐一替换；<code>:564-576</code> <code>load_weights</code> 把 <code>sam_model/vision_model/projector/image_newline/view_seperator</code> 去掉 <code>model.</code> 前缀、其余加 <code>language.</code> 前缀——<strong>这是自建 vLLM 模型类的成本所在，权重命名映射必须手写</strong>。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/image_process.py:111-142</code> <code>DeepseekOCRProcessor</code>：硬编码 <code>patch_size=16, downsample_ratio=4</code>；<code>:89-108</code> <code>ImageTransform</code> 只有 ToTensor + Normalize(0.5,0.5,0.5)（与 VL2 同款极简预处理）。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/image_process.py:330-435</code> <code>tokenize_with_images</code>：<code>:341</code> <code>conversation = PROMPT</code>（<strong>把 prompt 写死，函数入参的 conversation 被忽略</strong>）；<code>:363-375</code> ≤640 走单 tile、否则 <code>dynamic_preprocess</code> 切块；<code>:386-388</code> 全局视角 <code>ImageOps.pad</code> 到 1024 并用 <code>image_mean*255</code> 填边；<code>:424-435</code> 拼 image token：<code>([id]*num_queries_base + [id]) * num_queries_base</code>（272）+ 局部 <code>([id]*(num_queries*nw) + [id]) * (num_queries*nh)</code>——<strong>这里没有为 view_seperator 预留位置</strong>。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/ngram_norepeat.py:7-40</code> <code>NoRepeatNGramLogitsProcessor</code>：在 window 内若同一 ngram 前缀已出现，则把重复结尾 token 置 <code>-inf</code>，<code>whitelist_token_ids</code>（<code>{128821, 128822}</code> = <code>&lt;td&gt;</code>/<code>&lt;/td&gt;</code>）豁免——专治表格列名反复。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py:45-57</code> <code>re_match</code>：正则 <code>(&lt;\|ref\|&gt;(.*?)&lt;\|/ref\|&gt;&lt;\|det\|&gt;(.*?)&lt;\|/det\|&gt;)</code> 把 grounding 输出切成 <code>&lt;|ref|&gt;image&lt;|/ref|&gt;</code>（图内子图）与其它对象两类；<code>:60-70</code> <code>extract_coordinates_and_label</code> 用 <strong><code>eval(ref_text[2])</code></strong> 解析坐标数组；<code>:73-140</code> <code>draw_bounding_boxes</code> 把 0–999 的相对坐标按 <code>int(x1/999*image_width)</code> 折算；<code>:225-245</code> 落盘 <code>result_ori.mmd</code>、把 <code>&lt;|ref|&gt;image...</code> 替换成 <code>![](images/n.jpg)</code>、删除其它 ref 块。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py:32-54</code>：<code>LLM(block_size=256, max_model_len=8192, swap_space=0, max_num_seqs=MAX_CONCURRENCY, gpu_memory_utilization=0.9)</code>，<code>:46</code> <code>NoRepeatNGramLogitsProcessor(ngram_size=20, window_size=50, whitelist={...})</code>；<code>:64-95</code> PyMuPDF <code>dpi=144</code> 渲染每页。<strong>注意 image 脚本用 30/90、pdf 脚本用 20/50、README:<code>147-157</code> 又说 30/90——三处口径不一。</strong></li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>PDF → PyMuPDF 144dpi 渲染成 PNG → <code>DeepseekOCRProcessor.tokenize_with_images</code>：全局视角 pad 到 1024、局部按 640 切块（<code>dynamic_preprocess</code> 决定 2–6 块）→ <code>pixel_values</code> 形状 <code>[1 + n_local, 3, 640, 640]</code> 与 <code>[1, 3, 1024, 1024]</code> → <code>_pixel_values_to_embedding</code>：SAM-B 出 <code>[1,256,1024]</code> 特征，CLIP-L 再吃这份特征出 <code>[1,256,1024]</code>，二者 <code>cat</code> 成 2048 维过 <code>projector</code> 到语言模型宽度 → 每行补 <code>image_newline</code>、块间由 <code>view_seperator</code> 分隔 → <code>merge_multimodal_embeddings</code> 替换 <code>image_token_id</code> → DeepSeek-V2 MoE 自回归出 Markdown（含 <code>&lt;|ref|&gt;</code>/<code>&lt;|det|&gt;</code> 结构）→ <code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py</code> 的 <code>re_match</code> + <code>eval</code> + <code>draw_bounding_boxes</code> 把坐标画回原图、把子图抽取落盘。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests、无 CI、无 lint。三个入口脚本都有 <code>if __name__ == "__main__":</code> 保护（<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py:204</code>、<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py:233</code>、<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_eval_batch.py:91</code>），但真正的阻塞在 <code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:40</code>：任何 <code>from config import ...</code> 都会触发 <code>AutoTokenizer.from_pretrained</code> 联网。</li>
+<li>实际未跑：<strong>未装 vLLM 0.8.5 / flash-attn / CUDA 11.8、未下载 6.9B 权重、未跑任何 OCR</strong>。权重在 HF，仓内零 checkpoint；<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:40</code> 的模块级 <code>from_pretrained</code> 使离线静态导入都会失败。</li>
+<li>最小可信运行路径（README:<code>81-86</code>、<code>:98-106</code>）：先 <code>pip install -r requirements.txt</code> + 手装 <code>vllm-0.8.5+cu118</code> whl + <code>flash-attn==2.7.3</code>，再 <code>python run_dpsk_ocr_image.py</code> / <code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py</code> / <code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_eval_batch.py</code>。需 A100 级 40GB 显存（README:<code>100</code> 的口径）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li><strong>视觉 token 数的口径差异</strong>：README:<code>190-198</code> 列 Base 1024→<strong>256</strong> tokens、Large 1280→400、Gundam n×640+1×1024。源码 <code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:99</code> 的 <code>global_views_tokens = h * (w + 1)</code> 是 16×17=<strong>272</strong>（多出的 16 个是每行末尾的 <code>image_newline</code>）。README 报的是纯 patch token 数（(1024/16/4)²=256），代码报的是含行分隔符的实际 context 占用。结论：<strong>口径不同但都对</strong>，属文档未说明差异，不算夸大。</li>
+<li><strong>grounding prompt 与实现</strong>：README:<code>134</code> 给的简写是 <code>&lt;image&gt;\nFree OCR.</code>、<code>:202-208</code> 列了 <code>&lt;|grounding|&gt;</code>/<code>&lt;|ref|&gt;</code> 用法；<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:26</code> 的默认 PROMPT 是 <code>&lt;image&gt;\n&lt;|grounding|&gt;Convert the document to markdown.</code>，<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/image_process.py:341</code> 又把 <code>conversation</code> 直接覆盖成 <code>PROMPT</code>。结论：<strong>简化示例可用，但「传什么 prompt」在源码里其实不可配置</strong>——README 让人以为可选，<code>tokenize_with_images</code> 却把 prompt 写死。</li>
+<li><strong>token 计数 vs 占位符数量不一致（源码内部缺陷）</strong>：<code>get_num_image_tokens</code>（<code>:106</code>）返回 <code>272 + local + 1</code>，<code>_pixel_values_to_embedding</code>（<code>:438</code>）确实拼了 1 个 <code>view_seperator</code>；但 <code>tokenize_with_images</code>（<code>:428-432</code>）拼出的 <code>tokenized_image</code> 只有 <code>272 + local</code>、<strong>没有末尾分隔符</strong>。vLLM 主路径靠 <code>_get_prompt_updates</code> 用 <code>get_num_image_tokens</code> 重新生成等量占位符（<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:221</code>）才把数量对齐，HF/dummy 路径若直接用 processor 的输出就会少 1 个 token。结论：<strong>实现缺陷</strong>（数量必须严格相等才能 <code>masked_scatter</code>，此处靠 vLLM 的占位符覆盖掩盖了）。</li>
+<li><strong>速度声明</strong>：README:<code>100</code> 称 A100-40G 上 pdf 并发约 2500 tokens/s。仓内无 benchmark 脚本、无日志、无复现命令。结论：<strong>未验证的声明</strong>（既不能证实也不能证伪，属厂商自报）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py:40</code> — <code>TOKENIZER = AutoTokenizer.from_pretrained(MODEL_PATH)</code> 模块级联网。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:99</code> — <code>global_views_tokens = h * (w + 1)</code>，272 的来源。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:406</code> — <code>global_features = cat((global_features_2[:,1:], global_features_1.flatten(2).permute(0,2,1), dim=-1)</code>，SAM+CLIP 特征拼接。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:438</code> — <code>cat([local_features, global_features, view_seperator])</code>，OCR 特有的「局部在前」顺序。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/image_process.py:428</code> — <code>tokenized_image = ([id]*num_queries_base + [id]) * num_queries_base</code>，缺 sep 的占位符拼装。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/ngram_norepeat.py:20-38</code> — ngram 抑制与白名单豁免的实现。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py:65</code> — <code>cor_list = eval(ref_text[2])</code>，模型输出直接进 eval。</li>
+<li><code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py:46</code> — <code>ngram_size=20, window_size=50</code>，与 image 脚本的 30/90 不一致。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>这是六仓里<strong>工程最「脏」但产量最高</strong>的一个：24k stars，全部代码按「跑一次就出稿」写，没有任何可复用的接口层。<code>eval()</code> 解析模型输出（<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py:65</code>）是明确的安全缺陷——OCR 输出里若出现精心构造的字符串即可执行任意代码。<code>tokenize_with_images</code> 忽略入参 prompt、<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py</code> 导入即联网、<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_*.py</code> 无 <code>__main__</code> 保护，三者共同使它无法被任何上游系统安全 import。<code>requirements.txt</code> 不含 vLLM 与 flash-attn，README 要求手装特定 CUDA whl——环境几乎不可重建。token 计数差 1 的缺陷靠 vLLM 侧覆盖掩盖，一旦换推理后端就暴露。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><strong>NoRepeatNGramLogitsProcessor 是最有价值的可复用件</strong>（<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/ngram_norepeat.py</code>，40 行）：窗口内 ngram 去重 + 白名单豁免，是长文档 OCR 里抑制表格退化的标准技巧，可直接移植到任何 HF/vLLM 采样链。</li>
+<li><strong>「fake ProcessingInfo + 自建 embedding 合并」是接入新多模态模型到 vLLM 的完整模板</strong>：<code>DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py:50-106</code>（钉 token 数）+ <code>:364-438</code>（视觉塔→projector→拼接）+ <code>:508-528</code>（散射）+ <code>:564-576</code>（权重名映射）四段合起来就是一份可照抄的 vLLM 接入手册。</li>
+<li><strong>不要复用 <code>eval()</code> 解析</strong>：坐标串的解析应改 <code>json.loads</code> 或正则提取数字，<code>extract_coordinates_and_label</code> 是反面教材。</li>
+<li>权重在 HF（<code>deepseek-ai/DeepSeek-OCR</code>，约 6.9B MoE），本机 6GB 显存不可跑。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

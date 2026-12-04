@@ -1,0 +1,391 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-AI 论文谱系与“论文→源码”映射 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">22 篇论文、53 条内部引用边、四条技术主线。</div><h1 id="deepseek-ai">DeepSeek-AI 论文谱系与“论文→源码”映射</h1>
+<blockquote>
+<p><strong>口径</strong>：22 篇论文（20 篇已核 arXiv + 3 篇 Janus 去重后合计 22），用 OpenAlex 2026-12-04 快照取标题、引用数、<code>referenced_works</code>、作者机构；22 篇之间的内部引用边 <strong>53 条</strong>。<br />
+<strong>注意</strong>：引用数是 OpenAlex 合并版本后的计数（R1 合并到 Nature 正式版），<strong>不是</strong> arXiv 单版计数；不能拿它当“论文质量分数”。<br />
+<strong>配套</strong>：全量仓表见<a href="source-deep-read.html">源码级总报告</a>；原始数据在 <a href="../evidence/paper-graph/openalex.json"><code>paper-graph/openalex.json</code></a>、<a href="../evidence/paper-graph/edges.csv"><code>paper-graph/edges.csv</code></a>。</p>
+</blockquote>
+<h2 id="_1">结论先行</h2>
+<ol>
+<li><strong>DeepSeek 的论文谱系不是一棵树，而是四条弱相连的线</strong>：语言模型主线（LLM→MoE→V2→V3→R1）、多模态线（VL→VL2→Janus/OCR）、推理加速线（EAGLE-3→DFlash→DSpark→DeepSpec）、3D 生成线（DreamCraft3D→++）。  </li>
+<li><strong>V3 是主线的枢纽</strong>：它引用 LLM、MoE、Coder、Coder-V2、V2、Math、IFEval，又被 R1、OCR、OCR2、DSpark、EAGLE-3 引用；V2 是 MoE 路线的工程转折点，R1 是“RL 推理”路线的外溢点。  </li>
+<li><strong>多模态不是 V3 的下游</strong>：VL/VL2 自成一系，Janus 与 VL2 互相引用但走“解耦视觉编码”，OCR 系列再引用 VL2/V3；不要把它画成 V3→VL2 的单线。  </li>
+<li><strong>DeepSpec 的论文血统主要来自外部</strong>：DSpark 引用 EAGLE-3 与 DFlash，DFlash 引用 R1；这条线是“把推测解码做成训练问题”，不是 DeepSeek 基础模型线的自然延伸。  </li>
+<li><strong>高引用不等于核心论文</strong>：IFEval（2,446）与 AlignBench（184）是被引用的评测基准，不是 DeepSeek 技术路线的祖先；画图时必须用虚线区分。  </li>
+<li><strong>论文数与仓数严重不对齐</strong>：47 仓里大量基础设施（3FS、DeepEP、DeepGEMM、FlashMLA、DeepJIT、TileKernels）没有对应论文；14 个模型仓也没有训练论文的实现。谱系图只能解释“研究叙事”，不能解释“工程全貌”。</li>
+</ol>
+<h2 id="_2">引用关系图</h2>
+<blockquote>
+<p>实线＝论文间引用；虚线＝评测基准；灰色＝外部方法。节点后的数字是 OpenAlex 引用数（2026-12-04）。</p>
+</blockquote>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph L[&quot;语言模型主线&quot;]
+    LLM[&quot;DeepSeek LLM&lt;br/&gt;1,552&quot;]
+    MoE[&quot;DeepSeekMoE&lt;br/&gt;1,734&quot;]
+    Math[&quot;DeepSeekMath&lt;br/&gt;13,916&quot;]
+    Coder[&quot;DeepSeek-Coder&lt;br/&gt;2,606&quot;]
+    CoderV2[&quot;DeepSeek-Coder-V2&lt;br/&gt;710&quot;]
+    V2[&quot;DeepSeek-V2&lt;br/&gt;2,151&quot;]
+    V3[&quot;DeepSeek-V3&lt;br/&gt;10,213&quot;]
+    R1[&quot;DeepSeek-R1&lt;br/&gt;20,188&quot;]
+  end
+  subgraph M[&quot;多模态与生成&quot;]
+    VL[&quot;DeepSeek-VL&lt;br/&gt;1,339&quot;]
+    VL2[&quot;DeepSeek-VL2&lt;br/&gt;1,044&quot;]
+    Janus[&quot;Janus&lt;br/&gt;690&quot;]
+    JanusFlow[&quot;JanusFlow&lt;br/&gt;307&quot;]
+    JanusPro[&quot;Janus-Pro&lt;br/&gt;1,135&quot;]
+    OCR[&quot;DeepSeek-OCR&lt;br/&gt;452&quot;]
+    OCR2[&quot;DeepSeek-OCR 2&lt;br/&gt;128&quot;]
+  end
+  subgraph S[&quot;推测解码&quot;]
+    Eagle3[&quot;EAGLE-3&lt;br/&gt;540&quot;]
+    DFlash[&quot;DFlash&lt;br/&gt;257&quot;]
+    DSpark[&quot;DSpark&lt;br/&gt;138&quot;]
+  end
+  subgraph G[&quot;3D 生成&quot;]
+    DC3D[&quot;DreamCraft3D&lt;br/&gt;206&quot;]
+    DC3Dpp[&quot;DreamCraft3D++&lt;br/&gt;12&quot;]
+  end
+  subgraph B[&quot;评测基准（非技术祖先）&quot;]
+    IFEval[&quot;IFEval&lt;br/&gt;2,446&quot;]
+    Align[&quot;AlignBench&lt;br/&gt;184&quot;]
+  end
+
+  R1 --&gt; IFEval
+  R1 --&gt; Math
+  R1 --&gt; V2
+  R1 --&gt; V3
+  Math --&gt; LLM
+  Math --&gt; Coder
+  V3 --&gt; IFEval
+  V3 --&gt; Coder
+  V3 --&gt; Math
+  V3 --&gt; V2
+  V3 --&gt; CoderV2
+  V3 --&gt; MoE
+  Coder --&gt; LLM
+  V2 --&gt; IFEval
+  V2 --&gt; LLM
+  V2 --&gt; Math
+  V2 --&gt; Align
+  V2 --&gt; MoE
+  MoE --&gt; LLM
+  LLM --&gt; IFEval
+  LLM --&gt; Align
+  VL --&gt; LLM
+  JanusPro --&gt; LLM
+  JanusPro --&gt; VL2
+  JanusPro --&gt; Janus
+  VL2 --&gt; VL
+  VL2 --&gt; V2
+  VL2 --&gt; MoE
+  VL2 --&gt; Janus
+  VL2 --&gt; JanusFlow
+  CoderV2 --&gt; Coder
+  CoderV2 --&gt; Math
+  CoderV2 --&gt; V2
+  CoderV2 --&gt; Align
+  Janus --&gt; LLM
+  Janus --&gt; VL
+  Eagle3 --&gt; V3
+  Eagle3 --&gt; R1
+  OCR --&gt; V2
+  OCR --&gt; VL2
+  OCR --&gt; V3
+  JanusFlow --&gt; LLM
+  JanusFlow --&gt; VL
+  JanusFlow --&gt; Janus
+  DFlash --&gt; R1
+  DSpark --&gt; MoE
+  DSpark --&gt; V3
+  DSpark --&gt; DFlash
+  DSpark --&gt; Eagle3
+  OCR2 --&gt; V2
+  OCR2 --&gt; V3
+  OCR2 --&gt; OCR
+  DC3Dpp --&gt; DC3D
+
+  classDef bench fill:#f6f6f6,stroke:#999,stroke-dasharray:4 3,color:#555;
+  classDef ext fill:#eef3f8,stroke:#668,color:#234;
+  class IFEval,Align bench;
+  class Eagle3,DFlash ext;
+</code></pre>
+<p><strong>图读法</strong>：
+- 从 <code>LLM</code> 往右上是“稠密→MoE→MLA→RL”的主线；<code>Math</code> 与 <code>Coder</code> 是两条能力支线，最后都汇入 V3/R1。
+- <code>VL2</code> 是多模态的第二个枢纽：它引用 VL、V2、MoE、Janus、JanusFlow，又被 Janus-Pro、OCR 引用。
+- <code>OCR2</code> 只引用 V2/V3/OCR，说明它是“OCR 路线 + V3 底座”的合流，不是独立基础模型。
+- <code>DSpark</code> 同时引用 MoE/V3/DFlash/EAGLE-3，是“内部底座 + 外部推测解码”的混合体；这也是为什么 DeepSpec 仓同时支持 DSpark 与 Eagle3。
+- <code>IFEval</code>/<code>AlignBench</code> 入边很多，但它们是评测，不是祖先；图中用虚线/灰底，避免“引用=继承”的误读。</p>
+<h2 id="22">22 篇论文与仓库映射</h2>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>论文</th>
+<th style="text-align: right;">引用</th>
+<th>对应仓</th>
+<th>仓内实际内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2401.02954">DeepSeek LLM</a></td>
+<td style="text-align: right;">1,552</td>
+<td><code>DeepSeek-LLM</code></td>
+<td>模型卡 + 评测 JSONL，无训练代码</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2401.06066">DeepSeekMoE</a></td>
+<td style="text-align: right;">1,734</td>
+<td><code>DeepSeek-MoE</code></td>
+<td>单文件 finetune + 量化脚本，无预训练</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2402.03300">DeepSeekMath</a></td>
+<td style="text-align: right;">13,916</td>
+<td><code>DeepSeek-Math</code></td>
+<td>评测/预测产物，无 GRPO 训练</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2401.14196">DeepSeek-Coder</a></td>
+<td style="text-align: right;">2,606</td>
+<td><code>DeepSeek-Coder</code></td>
+<td>唯一带完整评测脚手架的模型仓</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2406.11931">DeepSeek-Coder-V2</a></td>
+<td style="text-align: right;">710</td>
+<td><code>DeepSeek-Coder-V2</code></td>
+<td>纯模型卡，无代码/评测</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2</a></td>
+<td style="text-align: right;">2,151</td>
+<td><code>DeepSeek-V2</code></td>
+<td>纯模型卡 + 技术报告 PDF</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3</a></td>
+<td style="text-align: right;">10,213</td>
+<td><code>DeepSeek-V3</code>、<code>DualPipe</code></td>
+<td>1,402 行推理 demo，无训练</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://doi.org/10.1038/s41586-025-09422-z">DeepSeek-R1</a></td>
+<td style="text-align: right;">20,188</td>
+<td><code>DeepSeek-R1</code></td>
+<td>纯模型卡 + 6 个蒸馏模型说明</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2403.05525">DeepSeek-VL</a></td>
+<td style="text-align: right;">1,339</td>
+<td><code>DeepSeek-VL</code></td>
+<td>可读的多模态拼装代码</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2412.10302">DeepSeek-VL2</a></td>
+<td style="text-align: right;">1,044</td>
+<td><code>DeepSeek-VL2</code></td>
+<td>2D token 排布 + 增量预填充</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2410.13848">Janus</a></td>
+<td style="text-align: right;">690</td>
+<td><code>Janus</code></td>
+<td>解耦视觉编码器，可读</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2411.07975">JanusFlow</a></td>
+<td style="text-align: right;">307</td>
+<td><code>Janus</code></td>
+<td>rectified flow 分支</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://arxiv.org/abs/2501.17811">Janus-Pro</a></td>
+<td style="text-align: right;">1,135</td>
+<td><code>Janus</code></td>
+<td>1B/7B 统一多模态</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://arxiv.org/abs/2510.18234">DeepSeek-OCR</a></td>
+<td style="text-align: right;">452</td>
+<td><code>DeepSeek-OCR</code></td>
+<td>vLLM 接入 + 视觉压缩</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://arxiv.org/abs/2601.20552">DeepSeek-OCR 2</a></td>
+<td style="text-align: right;">128</td>
+<td><code>DeepSeek-OCR-2</code></td>
+<td>Visual Causal Flow</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://arxiv.org/abs/2607.05147">DSpark</a></td>
+<td style="text-align: right;">138</td>
+<td><code>DeepSpec</code></td>
+<td>DSpark draft 训练/评测</td>
+</tr>
+<tr>
+<td>2026</td>
+<td><a href="https://arxiv.org/abs/2602.06036">DFlash</a></td>
+<td style="text-align: right;">257</td>
+<td><code>DeepSpec</code></td>
+<td>DFlash 配置变体</td>
+</tr>
+<tr>
+<td>2025</td>
+<td><a href="https://arxiv.org/abs/2503.01840">EAGLE-3</a></td>
+<td style="text-align: right;">540</td>
+<td><code>DeepSpec</code></td>
+<td>外部方法，仓内支持 Eagle3</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2310.16818">DreamCraft3D</a></td>
+<td style="text-align: right;">206</td>
+<td><code>DreamCraft3D</code></td>
+<td>分层 3D 生成</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://doi.org/10.1109/tpami.2025.3598772">DreamCraft3D++</a></td>
+<td style="text-align: right;">12</td>
+<td><code>DreamCraft3D</code></td>
+<td>多平面重建扩展</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><a href="https://arxiv.org/abs/2311.07911">IFEval</a></td>
+<td style="text-align: right;">2,446</td>
+<td>无</td>
+<td>外部评测基准</td>
+</tr>
+<tr>
+<td>2024</td>
+<td><a href="https://arxiv.org/abs/2311.18743">AlignBench</a></td>
+<td style="text-align: right;">184</td>
+<td>无</td>
+<td>外部中文对齐基准</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>说明</strong>：R1 的 OpenAlex 记录合并到 Nature 正式版，所以 DOI 不是 arXiv；论文表仍保留 arXiv 链接便于读预印本。<br />
+<strong>说明</strong>：<code>DeepSeek-V3.2-Exp</code>、<code>DeepSeek-Math-V2</code>、<code>Engram</code>、<code>TileKernels</code> 等没有进入这 22 篇集合（要么仓内无 arXiv 链接，要么本次未验号）；不要用这张表假装覆盖全部研究。</p>
+</blockquote>
+<h2 id="_3">四条线的读法</h2>
+<h3 id="a-llm-moe-v2-v3-r1">A. 语言模型主线：LLM → MoE → V2 → V3 → R1</h3>
+<ul>
+<li><strong>LLM（2023）</strong>：67B dense，2T token，确立“开放权重 + 模型卡”模式。</li>
+<li><strong>MoE（2024）</strong>：16.4B，细粒度专家 + 共享专家；它不是 V2 的规模前身，而是“专家路由”的方法前身。</li>
+<li><strong>V2（2024）</strong>：MLA + DeepSeekMoE，236B/21B；工程上第一次把“推理成本”作为核心叙事。</li>
+<li><strong>V3（2024）</strong>：671B/37B、14.8T token、FP8、MTP、auxiliary-loss-free；把 V2 的架构推到大规模，并给出 2.788M H800 小时的训练账。</li>
+<li><strong>R1（2025）</strong>：R1-Zero 纯 RL 涌现推理，R1 加 cold start；它是 V3 的后训练外溢，不是新底座。</li>
+</ul>
+<p><strong>读法</strong>：先读 V2 的 MLA/MoE 章节，再读 V3 的 FP8/MTP/负载均衡，最后读 R1 的 RL 与蒸馏。不要从 R1 倒着读，否则会把“后训练技巧”误当“预训练架构”。</p>
+<h3 id="b-vl-vl2-janus-ocr">B. 多模态线：VL → VL2 → Janus / OCR</h3>
+<ul>
+<li><strong>VL（2024）</strong>：双塔 + 投影，建立最小可读的“图像 token 拼进 LLM”骨架。</li>
+<li><strong>VL2（2024）</strong>：MoE VLM，2D token 排布 + 增量预填充；是这条线最干净的工程参考。</li>
+<li><strong>Janus（2024–2025）</strong>：解耦视觉编码，理解用语义编码器、生成用 VQ/VAE；JanusFlow 加 rectified flow，Janus-Pro 做数据/模型 scaling。</li>
+<li><strong>OCR（2025–2026）</strong>：视觉文本压缩，Gundam 模式 + vLLM 接入；OCR2 用 Visual Causal Flow 做固定 token 视觉接口。</li>
+</ul>
+<p><strong>读法</strong>：把 VL2 的 <code>modeling_deepseek_vl_v2.py:410-454</code> 与 <code>processing_deepseek_vl_v2.py:568-574</code> 对照读，先理解“2D 图像如何线性化成 1D 序列”；再看 Janus 的双编码器与 OCR 的固定 token 接口。三条线共享“占位符↔视觉 token 对偶”，但训练目标不同。</p>
+<h3 id="c-eagle-3-dflash-dspark-deepspec">C. 推测解码线：EAGLE-3 → DFlash → DSpark → DeepSpec</h3>
+<ul>
+<li><strong>EAGLE-3</strong>：外部方法，训练时测试（training-time test）提升 draft 接受率。</li>
+<li><strong>DFlash</strong>：块扩散式 draft，强调并行生成。</li>
+<li><strong>DSpark</strong>：置信度调度 + 半自回归，仓内是主实现；DFlash 在源码里是 DSpark 的配置变体（<code>config/dflash/dflash_qwen3_4b.py:25-38</code>）。</li>
+<li><strong>DeepSpec</strong>：把数据准备、draft 实现、训练、评测串起来；默认 target cache 约 38TB，单机 8 GPU。</li>
+</ul>
+<p><strong>读法</strong>：不要把 DSpark/DFlash/EAGLE-3 当三条互斥路线；DeepSpec 的工程价值在“同一套训练/评测框架支持多种 draft”，而不是某个算法独占。</p>
+<h3 id="d-3d-dreamcraft3d-dreamcraft3d">D. 3D 线：DreamCraft3D → DreamCraft3D++</h3>
+<ul>
+<li><strong>DreamCraft3D</strong>：分层 3D 生成 + bootstrapped diffusion prior；ICLR 2024。</li>
+<li><strong>DreamCraft3D++</strong>：多平面重建，效率提升；TPAMI 2025。</li>
+<li>这条线与语言/多模态主线没有代码依赖，是独立的 3D 生成研究。</li>
+</ul>
+<h2 id="_4">论文与源码的四个错位</h2>
+<ol>
+<li><strong>“论文有，代码无”</strong>：R1 的 GRPO/奖励模型、V3 的预训练、Math 的 GRPO、Prover-V2 的子目标分解，仓内都没有训练实现。  </li>
+<li><strong>“代码有，论文无”</strong>：3FS、DeepEP、DeepGEMM、FlashMLA、DeepJIT、TileKernels、DeepSelect、EPLB/LPLB 等基础设施，多数没有对应论文；它们的“论文”是 README + 设计文档 + 源码。  </li>
+<li><strong>“论文引用≠技术继承”</strong>：IFEval/AlignBench 是高被引评测，不是祖先；EAGLE-3 是外部方法，不是 DeepSeek 内部路线。  </li>
+<li><strong>“同一论文多仓”</strong>：V3 对应 <code>DeepSeek-V3</code> + <code>DualPipe</code>；Janus 三篇对应一个 <code>Janus</code> 仓；DeepSpec 三篇对应一个 <code>DeepSpec</code> 仓。按“论文数=仓数”统计会错。</li>
+</ol>
+<h2 id="_5">证据与边界</h2>
+<ul>
+<li><strong>数据</strong>：OpenAlex 22 条记录，<code>referenced_works</code> 共 53 条内部边；引用数取 OpenAlex <code>cited_by_count</code>（2026-12-04）。  </li>
+<li><strong>验号</strong>：20 个 arXiv 标题此前已用 arXiv API/abs 页核对；Janus 三篇用 OpenAlex 标题核对。R1 的 DOI 使用 Nature 正式版。  </li>
+<li><strong>未验证</strong>：论文 PDF 正文未逐篇精读；引用边只代表参考文献列表，未区分“背景引用/对比引用/方法继承”。  </li>
+<li><strong>不可比</strong>：OpenAlex 会把预印本/正式版合并，R1 的 20,188 不能与 arXiv 单版直接比；引用数还受领域、年份、曝光影响。</li>
+</ul>
+<h2 id="_6">一句话</h2>
+<p><strong>DeepSeek 的论文谱系是“一个语言模型主轴 + 三条相对独立的应用/加速支线”，V3 是主轴枢纽，R1 是外溢点，多模态与推测解码各有自己的祖先；把 53 条引用边全画成技术继承，会读出一棵假树。</strong></p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

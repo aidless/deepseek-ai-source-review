@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSelect 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSelect · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSelect">GitHub ↗</a></div><h1 id="deepselect">DeepSelect 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSelect 是给 DSA（DeepSeek Sparse Attention）的 Lightning Indexer 和采样器（sampler）用的 <strong>TopK 选择算子</strong>：输入 <code>[batch, vocab]</code> 的 bf16/fp32 打分，输出 top-k 的值与索引；同一套 Python API 下挂 CUDA（TMA + 多 warp 分段扫描 + 两段式 16-bit radix 直方图）与 Ascend（AscendC）两条实现，README 自述服务于 V3.2/V4/V4.1 的稀疏注意力与线上采样的 top-k logits 抽取。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：145 文件 / 135 代码文件 / 10,778 行（anatomy.json）。构成：88 个 <code>.cu</code>（模板显式实例化，避免运行期模板膨胀）、12 <code>.cuh</code>、18 <code>.h</code>、16 <code>.py</code>；另含 <code>docs/</code>、<code>assets/</code> 性能图与 <code>tests/</code>。</li>
+<li>构建/依赖：单一 <code>setup.py</code>（setuptools + 定制的 <code>torch.utils.cpp_extension</code> 子类）。两条互斥分支：<code>build_on_cuda_platform</code>（<code>setup.py:110</code>）解析 nvcc 版本、按 <code>-gencode</code> 列表编译 88 个源、<code>NVCC_THREADS</code> 默认 16；<code>build_on_ascend_platform</code>（<code>setup.py:196</code>）把 <code>CXX/CC</code> 换成 bisheng、编 <code>csrc/ascend_kernels/{bf16,fp32}/kernel.asc</code>、链接 <code>ascendcl</code>/<code>torch_npu</code>、定义 <code>DEEP_SELECT_IS_BUILD_ON_ASCEND</code> 并加 <code>-mllvm -cce-aicore-dcpreload-args=false</code>。平台选择可被 <code>DEEP_SELECT_BUILD_TARGET_PLATFORM</code> 覆盖（<code>setup.py:268</code>），非法值直接 <code>ValueError</code>（<code>setup.py:275</code>）。构建期还有寄存器溢出门：检测到 register spilling 就以 <code>RuntimeError</code> 中止。</li>
+<li>测试/CI：<code>tests/test.py</code> 是唯一入口，内含正确性 case 与性能 case（<code>tests/test.py:241</code> 的 <code>performance_cases</code>），测试参数/输入生成在 <code>tests/lib.py</code>，计时复用自带 <code>tests/kernelkit</code>。<strong>无 CI</strong>：仓库根无 <code>.github/</code>，anatomy 扩展名统计里没有 <code>.yml/.yaml</code>。</li>
+<li>许可：根 <code>LICENSE</code> 为 MIT（Copyright 2025 DeepSeek），与 <code>repo_meta.json</code> 的 MIT 一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>deep_select/interface.py:10</code> — <code>_IS_ASCEND = os.path.exists("/dev/davinci_manager")</code>：靠设备节点探测决定载入 <code>deep_select_npu</code> 还是 <code>deep_select_cuda</code>，这是全仓唯一的后端发现逻辑（<code>deep_select/interface.py:13</code>/<code>deep_select/interface.py:17</code> 组装模块名与错误提示）。</li>
+<li><code>deep_select/interface.py:34</code> — 公共 API <code>topk(...)</code>，13 个可调参数（<code>begin/end/indices_type/sorted_index/output_idx/output_idx_offset/oob 填充值/return_value/abort_when_nan_found</code>）；<code>deep_select/interface.py:80</code> 的 <code>get_empty_and_aligned_tensor</code> 按 32 字节对齐分配输出 stride（Ascend 侧 DMA 对齐要求），<code>deep_select/interface.py:110</code> 才是真正的 <code>_backend.topk(*backend_args)</code>。</li>
+<li><code>csrc/api.cpp:37</code> — C++/pybind 入口 <code>topk(...)</code>；<code>:57</code>/<code>:58</code> 先做 <code>topk &gt; 0</code> 与 <code>topk &lt;= 4096</code> 的硬校验，<code>:62</code> 再拒绝 <code>sorted_value &amp;&amp; sorted_index</code> 同时为真。<code>:293</code> 起 <code>PYBIND11_MODULE</code> 只导出 <code>topk</code> 与 <code>get_alignment_requirement</code> 两个符号。</li>
+<li><code>csrc/api.cpp:157</code> — bf16 的 <strong>cluster 特化</strong>分支：条件是 <code>batch_size &lt;= 6 &amp;&amp; vocab_size &gt;= 512*1024 &amp;&amp; topk &lt;= 1024</code>（源码行尾注明该阈值待调），随后 <code>csrc/api.cpp:161</code> 以 <code>topk_select_bf16_cluster::run_topk_select_kernel&lt;...1024,256,1,4096,4096,16,512,16&gt;</code> 启动；这是「小 batch + 大 vocab」的唯一专用路径。</li>
+<li><code>csrc/api.cpp:246</code> — Ascend fp32 的模板阶梯：<code>Config{512|1024|4096, kSortedIndex, kSortedValue, OUT_IDX_INT64}</code>（<code>csrc/api.cpp:252</code>/<code>csrc/api.cpp:255</code>/<code>csrc/api.cpp:258</code>），外层用 <code>BOOL_SWITCH</code> 组合三种排序模式；bf16 侧只允许 <code>SORTED_INDEX</code> 且索引必须是 int32。</li>
+<li><code>csrc/cuda_kernels/v3/topk_select.cuh:122</code> — <code>run_topk_select_kernel</code>：<code>KU_ASSERT</code> 校验 Config 与运行期开关一致、<code>cudaFuncSetAttribute</code> 申请动态共享内存、<code>make_topk_tensor_map</code> 生成 TMA descriptor，最后 <code>:141</code> 以 <code>dim3(batch_size)</code> 网格、<code>NUM_THREADS</code> 线程启动（一个 block 负责一行 batch）。</li>
+<li><code>csrc/cuda_kernels/common_parts.cuh:855</code> — <code>TopkSelectKernelBF16Base</code>：双缓冲 survivor 计划（<code>SharedMemoryPlanBase</code>，<code>:439</code>）与所有 radix 阶段共用；<code>:901</code> 的 <code>histogram_radix_msb</code>、<code>:931</code> 的 <code>histogram_radix_lsb_for_pivot_msb</code>、<code>:1145</code> 的 <code>scan_segs</code>、<code>:1325</code> 的 <code>reconstruct</code> 构成主循环骨架。</li>
+<li><code>csrc/cuda_kernels/bit_utils.cuh:34</code> — <code>distort()</code>：把 IEEE-754 位模式单调映射到无符号整数序（正数翻符号位、负数翻全部位），使 bf16x2 成对比较退化为两次 32-bit 整数比较；<code>csrc/cuda_kernels/bit_utils.cuh:53</code> 的 <code>distort_x2</code> 是向量化版本，<code>csrc/cuda_kernels/bit_utils.cuh:74</code> 的 <code>un_distort</code> 是精确逆。</li>
+<li><code>csrc/ascend_kernels/fp32/kernel_body.h</code>（1152 行）/<code>bf16/kernel_body.h</code>（962 行）— AscendC 内核体，配置枚举在各自的 <code>config.h</code>（bf16 版 417 行）；<code>.asc</code> 文件是昇腾侧编译入口（本卡未打开该扩展名文件的正文，见「实际未跑」）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<ol>
+<li>Python 侧 <code>deep_select/interface.py:34</code> 收参 → 分配对齐输出（<code>deep_select/interface.py:80</code>）→ <code>deep_select/interface.py:110</code> 进 pybind。</li>
+<li><code>csrc/api.cpp:37</code> 做 dtype/设备/stride 校验（<code>csrc/api.cpp:80</code> 起校验输出 shape，<code>csrc/api.cpp:98</code> 的 <code>check_dim0_stride</code> 用 <code>std::format</code> 报「行 stride 字节数必须整除对齐要求」）。</li>
+<li>依 dtype 选 kernel 族：bf16 → 三档 waves/TMA 组合（waves 为 1 时 512 线程/occupancy 1；否则 256 线程/occupancy 2），topk≤512 与 ≤1024 两档；<code>topk&gt;1024</code> 走「correctness-only」档（<code>csrc/api.cpp:185</code> 处注释自述不做 wave split）；fp32 另有 topk≤128 的极小档（<code>sorted_index</code> 时用 RT=4096/TMA2）。</li>
+<li><code>csrc/cuda_kernels/v3/topk_select.cuh:58</code> 先短路：若 <code>end_vocab_idx &lt;= topk</code>，无需扫描直接进 epilogue（填 oob 值）；否则 <code>scan_segs&lt;false&gt;</code>（<code>:81</code>）在 <code>perm</code> 伪随机前缀（<code>PERM_MUL_PRIME % perm_len</code>，<code>csrc/cuda_kernels/common_parts.cuh:1190</code>）+ tail 顺序后缀（<code>csrc/cuda_kernels/common_parts.cuh:1145</code> 注释说明）上做分段扫描，<code>elect_one_sync</code> 发首轮 TMA 并预取（<code>:1231</code>）。</li>
+<li>每轮按 128-bit 元素切给线程（<code>csrc/cuda_kernels/common_parts.cuh:1265</code>），统计 <code>cnt_gt/cnt_eq/cnt_nan</code>，<code>__syncthreads_or</code> 汇总 NaN（<code>csrc/cuda_kernels/v3/topk_select.cuh:103</code>）后由 <code>take_action_when_have_nan</code> 决定截断。</li>
+<li>定位 pivot：MSB 直方图（<code>:901</code>）→ 选高 8 位 → LSB 直方图（<code>:931</code>）→ <code>compute_equal_quota_and_prefix</code>（<code>csrc/cuda_kernels/common_parts.cuh:485</code>）用 <code>__reduce_add_sync</code> 在等值元素上分配配额，避免 tie 破坏选择正确性（<code>csrc/cuda_kernels/v3/topk_select.cuh:2</code> 头注释明确「tie 时不得假设会选前缀索引」）。</li>
+<li>幸存者收拢：<code>copy_selected_pairs_to_survivor</code>（<code>:1007</code>）/<code>append_selected_pairs_from_registers</code>（<code>:1051</code>）把命中元素写入 survivor buffer（空位填 <code>-inf</code>，<code>:599</code>）；下一轮只在 survivor 上重扫，<code>reconstruct</code>（<code>:1325</code>）从旧 survivor + 新流入者重选并写另一个 buffer；<code>num_survivors = min(topk, num_real_init_elems)</code>（<code>:1230</code>）。</li>
+<li>Epilogue：<code>BlockRadixSort::SortDescending</code>（<code>:246</code>）排序后按 <code>sorted_index</code> 决定是否再按索引序输出，<code>stage_output_and_epilogue</code>（<code>csrc/cuda_kernels/v3/topk_select.cuh:109</code>）写出 value/index。</li>
+<li>Ascend：<code>csrc/api.cpp:247</code> 的 Config 阶梯直接调 <code>topk_select_ascend_fp32|bf16::run_topk_select_kernel</code>，内核体在 <code>csrc/ascend_kernels/*/kernel_body.h</code>；能力子集由 <code>csrc/api.cpp:149</code> 与 <code>csrc/api.cpp:272</code> 的 <code>TORCH_CHECK</code> 约束。</li>
+</ol>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：测试文件齐备（<code>tests/test.py</code> 入口、<code>tests/lib.py</code> 提供 <code>TestParam</code>（<code>tests/lib.py:191</code>）与 <code>generate_testcase</code>（<code>tests/lib.py:230</code>），并保留 <code>tests/lib.py:171</code> 的 <code>num_pivots</code> 热点分布注入，用于压等值/tie 边界）；<code>tests/test.py:160</code> 以 <code>torch.topk</code> 为对照并打印 TB/s 与 speedup（<code>tests/test.py:170</code>）。没有 CI，故「测试存在」不等于「每次提交都跑过」。</li>
+<li>实际未跑：未执行 <code>pip install</code>、未编译任何 <code>.cu</code>、未运行 <code>tests/test.py</code>、未在 CUDA 或 NPU 上执行；本卡全部结论来自静态阅读。Ascend 侧 <code>.asc</code> 真源为二进制安全策略拦截的扩展名，未读其正文，只按 <code>kernel_body.h</code>/<code>config.h</code> 存在与行数记录，不推断其内部实现细节。</li>
+<li>最小可信运行路径（README 逐字）：<code>python3 tests/test.py --perf-only</code>（README 第 30 行），前提是按 <code>setup.py</code> 构建好 <code>deep_select_cuda</code> 且有 NVIDIA GPU；Ascend 需 CANN + bisheng + <code>torch_npu</code>，并以 <code>DEEP_SELECT_BUILD_TARGET_PLATFORM=ASCEND</code> 构建出 <code>deep_select_npu</code>。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「主要针对 <code>topk=512</code> 优化」（V4 的 topk），源码实际是 512/1024/4096 三档且 <code>topk&gt;1024</code> 档在 <code>csrc/api.cpp:180</code> 明确自述为仅保正确性。结论：<strong>基本一致但偏乐观</strong>——「覆盖」不等于「优化」。</li>
+<li>README 称 Ascend 上 bf16 只支持 <code>torch.int32</code> 索引且不能按值排序、fp32 才额外支持 int64 与 <code>sorted=True</code>；源码 <code>csrc/api.cpp:271</code>-<code>csrc/api.cpp:272</code>（bf16 只接 int32、禁按值排序）与 <code>csrc/api.cpp:245</code>/<code>csrc/api.cpp:263</code>（fp32 支持 int64 与 sorted_index）的断言完全对应。结论：<strong>一致</strong>。</li>
+<li>README 称 <code>2 ~ 20x</code> 相对 <code>torch.topk</code>；源码里没有内嵌结论性数据，只有 <code>tests/test.py:170</code> 在运行时打印 speedup，性能图放在 <code>assets/</code>。结论：<strong>声明可复现，本卡未复现</strong>（无 GPU 实测）。</li>
+<li>README 称 <code>batch_size</code> 支持 1 到无穷；源码对 <code>batch&lt;=6</code> 额外开了 cluster 特化（<code>csrc/api.cpp:157</code>）。结论：<strong>一致</strong>，特化是叠加优化而非覆盖限制。</li>
+<li><code>deep_select/interface.py:55</code>-<code>deep_select/interface.py:70</code> 的 docstring 自述 <code>begin</code> 不支持、<code>end[i]&lt;=topk</code> 时补 oob 值、NaN 时 CUDA 只写 <code>output_idx[b][0]</code> 而 Ascend 整行写 <code>0x3F3F3F3F</code>。结论：<strong>接口承诺与实现口径存在平台差异</strong>，跨平台代码不能假设 NaN 行为一致。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>deep_select/interface.py:10</code> — 设备节点探测选后端。</li>
+<li><code>deep_select/interface.py:80</code> — 输出 tensor 的 32B 对齐分配。</li>
+<li><code>csrc/api.cpp:37</code> — pybind 入口 <code>topk</code> 的完整签名。</li>
+<li><code>csrc/api.cpp:57</code> — <code>topk &lt;= 4096</code> 的硬上限。</li>
+<li><code>csrc/api.cpp:157</code> — bf16 cluster 特化条件（batch≤6 且 vocab≥512K 且 topk≤1024）。</li>
+<li><code>csrc/api.cpp:246</code> — Ascend fp32 命名空间与 Config 阶梯起点。</li>
+<li><code>csrc/cuda_kernels/v3/topk_select.cuh:58</code> — <code>end &lt;= topk</code> 时跳过扫描的短路。</li>
+<li><code>csrc/cuda_kernels/v3/topk_select.cuh:141</code> — 网格为 <code>dim3(batch_size)</code>、每 block 一行。</li>
+<li><code>csrc/cuda_kernels/common_parts.cuh:901</code> — MSB 8-bit 直方图。</li>
+<li><code>csrc/cuda_kernels/common_parts.cuh:1145</code> — <code>scan_segs</code> 的 perm/tail 分段策略。</li>
+<li><code>csrc/cuda_kernels/common_parts.cuh:1325</code> — survivor 重建（下一轮重扫范围收缩）。</li>
+<li><code>csrc/cuda_kernels/bit_utils.cuh:34</code> — 单调 distort 映射。</li>
+<li><code>setup.py:196</code> — Ascend 构建分支（bisheng + ascendcl）。</li>
+<li><code>tests/test.py:160</code> — 以 <code>torch.topk</code> 为对照基准。</li>
+<li><code>README.md:30</code> — 基准命令与「有效内存带宽」口径。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li><strong>硬件绑定深</strong>：CUDA 路径依赖 TMA descriptor 与动态共享内存尺寸，<code>num_sm</code>/<code>sharedMemPerBlockOptin</code> 全部运行期查询；Ascend 路径依赖 bisheng + CANN 目录布局，二者都难以在黑盒 GPU 上「近似」验证。</li>
+<li><strong>构建重</strong>：88 个显式实例化 <code>.cu</code>，默认 16 线程 nvcc 仍可能耗时数十分钟；寄存器溢出直接 fail-closed，改动模板参数易触发。</li>
+<li><strong>质量门薄</strong>：只有自建测试脚本，无 CI、无 release 产物、无版本矩阵；升 README 上的 2–20x 数字需要同架构同 batch 复现。</li>
+<li><strong>Ascend 支持滞后</strong>（README News：2026-09-30 才有 Ascend TopK，2026-11-26 v1.1.0 才加 fp32），bf16 缺按值排序，跨平台抽象目前是「同签名不同能力」。</li>
+<li>已知接口缺口：<code>begin</code>/<code>hint</code> 未实现（<code>deep_select/interface.py:96</code> 断言 None 即拒），NaN 语义两平台不一致。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>复用 <code>csrc/cuda_kernels/bit_utils.cuh:34</code> 的单调映射 + 两段 8-bit radix 直方图 + survivor 收缩（<code>csrc/cuda_kernels/common_parts.cuh:901</code>/<code>:1325</code>），可在 CPU/Ascend 侧独立实现「大 vocab 精确 top-k」而无需 torch 后端支持。</li>
+<li>复用 <code>tests/lib.py:171</code> 的热点分布 + 等值注入生成器，构建 top-k 的 tie/NaN 边界回归集。</li>
+<li>若要在本机 RTX 3060 上验证，只能走 CUDA 路径，且需先确认 <code>setup.py</code> 的 <code>-gencode</code> 列表是否包含 sm_86（TMA 依赖 sm_90+，未验证）。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

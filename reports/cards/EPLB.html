@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPLB 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">EPLB · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/EPLB">GitHub ↗</a></div><h1 id="eplb">EPLB 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>EPLB 是 DeepSeek-V3 论文里"冗余专家 + 启发式打包"那套 <strong>MoE 专家并行负载均衡规划器</strong>的部署版：吃一张"每层每个逻辑专家的历史负载"统计表，吐出"物理专家→逻辑专家"映射（哪些专家被复制、复制几份、每份放哪张卡/哪个节点），并且借 group-limited routing 的"同组专家同节点"性质减少跨节点流量。它<strong>只做计划</strong>，不做运行时 token 路由，也不做负载预测；整仓就是一个 164 行的单文件。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：5 个文件、<strong>1 个代码文件</strong>、165 行代码、约 52KB（其中 <code>example.png</code> 占 ~44KB）。代码只有 <code>eplb.py</code> 164 行；其余是 <code>README.md</code>（67 行）、<code>LICENSE</code>（21 行）、<code>.gitignore</code>（174 行，标准 Python 模板）与一张输出示意图 <code>example.png</code>。<code>evidence/anatomy.json</code> 的 <code>tests</code> 与 <code>ci</code> 都是空数组。</li>
+<li>构建/依赖：<strong>没有</strong> <code>setup.py</code>、<code>pyproject.toml</code>、<code>requirements.txt</code>、<code>Makefile</code>——它不是一个可安装包，唯一的用法是 <code>import eplb</code>（README:41 的示例把仓库根当作 sys.path 就能 import）。运行期只依赖 <code>torch</code>（<code>eplb.py:3</code>）；算法本身跑在 CPU 上（<code>eplb.py:149</code> 显式 <code>.cpu()</code>）。</li>
+<li>测试/CI：<strong>无</strong> <code>tests/</code>、无 <code>.github/</code>、无 pytest/CI 配置；README 第 55-56 行给了一段"期望输出"可当作手写金标准，但仓内没有把它落成测试。</li>
+<li>许可：<code>LICENSE:1</code> 是 MIT License，与 <code>evidence/repo_meta.json</code> 的 <code>spdx_id: MIT</code> 一致；README 第 67 行也写了 MIT。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>eplb.py:131</code>：唯一公开入口 <code>rebalance_experts(weight, num_replicas, num_groups, num_nodes, num_gpus)</code>；<code>eplb.py:149</code> 先把 <code>weight</code> 转 <code>float</code> 并搬到 CPU，<code>eplb.py:150</code> 按 <code>num_groups % num_nodes == 0</code> 分流到两种策略，<code>eplb.py:157-161</code> 用 <code>maxlogcnt</code> 与 <code>scatter_</code> 拼出稠密的 <code>[layers, num_logical, X]</code> 反向映射，<code>eplb.py:164</code> 的 <code>__all__</code> 只导出这一个函数。</li>
+<li><code>eplb.py:5</code>：<code>balanced_packing(weight, num_packs)</code> 是全局唯一的装箱原语；<code>eplb.py:27</code> 按权重降序排序（<code>sort(-1, descending=True).indices.cpu()</code>），<code>eplb.py:34-38</code> 每次把当前对象放进"已装权重最小且未满"的桶（<code>min(..., key=pack_weights.__getitem__)</code>），<code>eplb.py:22-25</code> 对"每桶一个"的情形直接返回 <code>arange</code>。这是 <strong>LPT（longest-processing-time-first）贪心</strong>，无最优性保证。</li>
+<li><code>eplb.py:44</code>：<code>replicate_experts(weight, num_phy)</code> 处理冗余专家；<code>eplb.py:60-63</code> 先让每个逻辑专家占一个物理槽，<code>eplb.py:66-70</code> 在剩余 <code>num_phy - num_log</code> 个槽里逐轮复制"当前 <code>weight/logcnt</code> 最大"的专家（<code>(weight / logcnt).max(dim=-1).indices</code>），并同步 <code>rank</code>（副本序号）与 <code>logcnt</code>。这就是"把最热的专家多复制一份，直到预算用完"的贪心。</li>
+<li><code>eplb.py:74</code>：<code>rebalance_experts_hierarchical(weight, num_physical, num_groups, num_nodes, num_gpus)</code> 是分层策略主体，内部三段：<code>eplb.py:104-107</code> 先按"组"汇总 token 数并把<strong>整组打包到节点</strong>（<code>tokens_per_group = weight.unflatten(-1, (num_groups, group_size)).sum(-1)</code>），<code>eplb.py:106-107</code> 用 <code>log2mlog</code>/<code>mlog2log</code> 完成"组内专家→节点内专家号"的重编号；<code>eplb.py:112-113</code> 在每个节点内部调用 <code>replicate_experts</code>；<code>eplb.py:117-120</code> 再按"每副本平均负载"<code>tokens_per_mlog/mlogcnt</code> 把副本打包到 GPU，并用 <code>phy2pphy</code>/<code>pphy2phy</code> 换回全局编号；<code>eplb.py:98</code> 的 <code>inverse()</code> 是这些置换的通用逆映射（<code>scatter_</code> 实现）。</li>
+<li><code>eplb.py:92</code>：分层策略的硬前置断言 <code>num_groups % num_nodes == 0</code>；同段还有 <code>eplb.py:90</code>、<code>eplb.py:94-95</code> 的"专家数整除组数、GPU 数整除节点数、物理专家数整除 GPU 数"四条断言，任何一条不满足都在入口处直接抛断言，不会静默降级。</li>
+<li>全局策略不是独立函数：<code>eplb.py:154-156</code> 把 <code>(num_groups, num_nodes)</code> 强制成 <code>(1, 1)</code> 再调同一个 <code>rebalance_experts_hierarchical</code>，于是"全局复制"= 单组单节点的退化情形，代码里没有第二套逻辑。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>输入链路：调用方提供 <code>weight</code>（<code>[num_moe_layers, num_logical_experts]</code> 的负载统计，来自滑动平均或其它估计，README:11-13 明说预测方法不在本仓范围）→ <code>rebalance_experts</code> → <code>weight.float().cpu()</code>。</p>
+<p>分层策略链路（<code>num_groups % num_nodes == 0</code> 时）：
+1. 组级汇总：<code>weight.unflatten(-1, (num_groups, group_size)).sum(-1)</code> 得每层每组的 token 数（<code>eplb.py:104</code>）；
+2. 组→节点：<code>balanced_packing(tokens_per_group, num_nodes)</code>（<code>eplb.py:105</code>），桶容量 = <code>groups_per_node</code>，因此一个节点拿到的是<strong>整组</strong>，同组专家不会被拆到两个节点——这正是 group-limited routing 的收益来源；
+3. 重编号：<code>log2mlog = (pack_index * groups_per_node + rank_in_pack) * group_size + arange(group_size)</code>（<code>eplb.py:106-107</code>），把"全局逻辑专家号"变成"节点内逻辑专家号"，<code>mlog2log</code> 是其逆；
+4. 节点内复制：把 <code>weight</code> 按 <code>mlog2log</code> gather 成 <code>[layers*num_nodes, num_log_per_node]</code>，调 <code>replicate_experts(..., num_physical//num_nodes)</code>（<code>eplb.py:112-113</code>）；
+5. 副本→GPU：每副本负载 = <code>tokens_per_mlog / mlogcnt</code>（<code>eplb.py:117</code>），<code>balanced_packing(..., num_gpus//num_nodes)</code>（<code>eplb.py:118</code>），<code>phy2pphy = pack_index * phy_experts_per_gpu + rank_in_pack</code>（<code>eplb.py:119</code>）；
+6. 回全局号：<code>pphy2log = mlog2log.gather(-1, pphy2mlog)</code>、<code>pphyrank</code>、<code>logcnt</code>（<code>eplb.py:123-128</code>），三件套一起返回。</p>
+<p>全局策略链路：<code>eplb.py:156</code> 以 <code>(1, 1, num_gpus)</code> 调同一函数，此时 <code>group_size = num_logical</code>、<code>groups_per_node = 1</code>，第 2、3 步退化为"全部专家一组、放一个节点"，只在第 4、5 步做全局复制与全局打包。</p>
+<p>出口链路：<code>eplb.py:157-161</code> 以 <code>maxlogcnt = logcnt.max()</code> 建 <code>[layers, num_logical, maxlogcnt]</code> 的 <code>log2phy</code>，用 <code>scatter_(-1, phy2log * maxlogcnt + phyrank, arange(num_replicas))</code> 一次写入所有副本槽位，空槽保持 <code>-1</code>。调用方拿到三件套后自己决定怎么把映射交给 dispatch/combine kernel——仓内没有任何分布式通信、没有 <code>torch.distributed</code>、没有 CUDA，纯 CPU 张量运算。</p>
+<p>一个容易被忽略的语义：<code>phy2log</code> 是"每张卡上物理专家的排布顺序"，<code>log2phy</code> 才是"路由时要查的副本表"，<code>logcnt</code> 是"每个逻辑专家有几份"。EPLB 的"同组同节点"保证只作用于 <code>phy2log</code> 的组级打包那一步；节点内的复制和 GPU 级打包是<strong>按负载贪心</strong>的，组内专家仍可能被分散到同节点不同 GPU。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无 CI、无 lint 配置；<code>README.md:43-56</code> 给的 2 层 × 12 专家 / 16 副本 / 4 组 / 2 节点 / 8 GPU 例子带期望 <code>phy2log</code>，可以当金标准，但没有任何自动化把它跑起来。</li>
+<li>实际未跑：本卡只做静态阅读与行号核对，未 <code>import eplb</code>、未执行 README 示例，因此不声称那段期望输出可复现；<code>example.png</code> 也没被解析成数值（它是 README 的图示，不是证据文件）。</li>
+<li>最小可信运行路径（README 逐字）：<code>pip install torch</code> 后把仓库根加入 <code>sys.path</code>，再按 <code>README.md:39-57</code> 的片段调用 <code>eplb.rebalance_experts(weight, 16, 4, 2, 8)</code>；<strong>不需要 GPU、不需要多卡、不需要构建</strong>，这是本组三仓里唯一能在纯 CPU 上静态推理即可验证接口形状的仓库。若要把它变成可回归的测试，把 <code>README.md:55-56</code> 的期望张量写成 <code>torch.equal</code> 断言即可（尚未实现）。</li>
+<li>已知的运行前提：<code>num_logical % num_groups == 0</code>、<code>num_groups % num_nodes == 0</code>（分层策略）、<code>num_gpus % num_nodes == 0</code>、<code>num_physical % num_gpus == 0</code>（<code>eplb.py:90-95</code>），以及 <code>num_physical &gt;= num_logical</code>（<code>replicate_experts</code> 的 <code>assert num_redundant &gt;= 0</code>，<code>eplb.py:60</code>）。参数不满足这些整除关系时入口直接断言失败，README 未提示。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称"当服务器节点数整除专家组数时用分层策略"（<code>README.md:21</code>）；源码判据是 <code>num_groups % num_nodes == 0</code>（<code>eplb.py:150</code>），措辞方向相反但数学等价。结论：<strong>一致</strong>。</li>
+<li>README 称全局策略"无视专家组、全局复制并打包到各 GPU"（<code>README.md:29-31</code>）；源码没有独立实现，而是把 <code>(num_groups, num_nodes)</code> 置为 <code>(1, 1)</code> 复用分层函数（<code>eplb.py:156</code>）。结论：<strong>行为一致，实现上是退化调用</strong>——读代码时不要去找第二个函数。</li>
+<li>README 称"尽可能把同组专家放到同一节点"（<code>README.md:7-8</code>）；源码只在组级 <code>balanced_packing</code> 里整组打包（<code>eplb.py:104-107</code>），节点容量满时只能近似，"whenever possible" 精确对应这个贪心。结论：<strong>一致（有"尽可能"限定）</strong>。</li>
+<li>README 称"算法基于估计负载计算复制与放置计划，负载预测不在本仓范围"（<code>README.md:10-13</code>）；源码只接收 <code>weight</code> 张量、不做任何预测（<code>eplb.py:131</code>、<code>eplb.py:149</code>）。结论：<strong>一致</strong>。</li>
+<li>论文（DeepSeek-V3 技术报告）里的 EPLB 描述与本节的分层/全局两策略、冗余专家复制对应；但论文报告的负载均衡收益需要真实 MoE 训练来测，本仓不含量测脚本，<code>example.png</code> 只是 12 专家例子的一张排布图。结论：<strong>算法可对照，收益数字不可复现</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>eplb.py:5</code> — 唯一装箱原语 <code>balanced_packing</code> 的定义。</li>
+<li><code>eplb.py:27</code> — 降序排序（LPT 贪心的第一步）。</li>
+<li><code>eplb.py:34</code> — 选"当前最轻且未满"的桶，贪心规则本体。</li>
+<li><code>eplb.py:44</code> — <code>replicate_experts</code> 的签名与"复制到 num_phy"语义。</li>
+<li><code>eplb.py:67</code> — 每轮选 <code>weight/logcnt</code> 最大的专家复制。</li>
+<li><code>eplb.py:74</code> — 分层策略主体；<code>eplb.py:92</code> 是 <code>num_groups % num_nodes</code> 断言。</li>
+<li><code>eplb.py:104</code> — 组级 token 汇总（<code>unflatten(...).sum(-1)</code>）。</li>
+<li><code>eplb.py:112</code> — 节点内复制的输入构造。</li>
+<li><code>eplb.py:118</code> — 副本→GPU 的第二次装箱。</li>
+<li><code>eplb.py:131</code> — 公开入口与参数名。</li>
+<li><code>eplb.py:150</code> — 两种策略的分流判据。</li>
+<li><code>eplb.py:156</code> — 全局策略 = 单组单节点退化调用。</li>
+<li><code>eplb.py:157</code> — <code>maxlogcnt</code> 与稠密 <code>log2phy</code> 的构造。</li>
+<li><code>README.md:21</code> — README 对分层策略触发条件的表述（对照用，不作实现证据）。</li>
+<li><code>LICENSE:1</code> — MIT 许可声明。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>体量定位要如实说：这是<strong>单文件 165 行的参考实现</strong>，不是库也不是服务；没有版本号、没有打包、没有 API 文档、没有单元测试。它的价值在于把论文里的一段启发式算法原样公开，而不是工程完备性。</li>
+<li>算法本身有明确的理论缺口：<code>balanced_packing</code> 是 LPT 贪心，不保证最优（没有 LP/ILP、没有局部搜索）；<code>replicate_experts</code> 逐轮贪心复制，副本数与 <code>num_phy</code> 绑死，不能自适应；两者叠加后"最大负载最小"只是近似。若把 <code>num_replicas</code> 设得很大，副本会集中到最热专家，冷专家永远只有一份。</li>
+<li>布局假设硬：分层策略要求 <code>num_groups % num_nodes == 0</code>，否则必须退回全局策略；全局策略会牺牲"同组同节点"，跨节点流量上升（README 没量化这个代价）。</li>
+<li>数值/索引细节需自查：<code>log2phy</code> 的空槽是 <code>-1</code>（<code>eplb.py:158-159</code>），下游 kernel 必须能处理 <code>-1</code>；<code>phy2log</code>/<code>log2phy</code>/<code>logcnt</code> 三者的索引基（全局 vs 节点内）在分层路径里经过多次重编号，接入自家 dispatch 前应先用小例子（如 README 的 12 专家）逐元素对一遍。</li>
+<li>维护状态：2025-03-24 之后无提交（HEAD 是 "Fix missing device for pphy2mlog tensor"，说明作者确实在后处理 device 放置），open issues 11 个；作为"部署算法公开"的定位，冻结是合理的，但不要指望它跟进 V3.2/V4 的 EP 变化。</li>
+<li>许可：MIT，可自由改写；无专利/权重问题（仓内不含权重）。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>若只要"给定负载统计 → 专家复制+放置方案"，直接抄 <code>rebalance_experts</code> 的三件套语义即可，它不依赖任何 DeepSeek 内部组件；在自有集群上把 <code>num_nodes</code>/<code>num_gpus</code> 换成实际拓扑，并先验四条整除断言（<code>eplb.py:90-95</code>）。</li>
+<li>想验证正确性：把 <code>README.md:43-56</code> 的例子落成一个 <code>torch.equal(phy2log, expected)</code> 断言（含 <code>logcnt</code> 与 <code>log2phy</code> 的对称性检查），这是本仓最便宜的可回归测试，成本远低于搭建 MoE 训练。</li>
+<li>若需要"动态/按 batch"均衡，EPLB 不够（它只做静态计划），应转向 LPLB 那类每 batch 求解的方案；但 EPLB 的组级打包仍是 LPLB 的前置重排步骤（LPLB 仓内直接嵌了一份 <code>lplb/eplb.py</code>）。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dsh-node-addon-require-builtin 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">dsh-node-addon-require-builtin · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/dsh-node-addon-require-builtin">GitHub ↗</a></div><h1 id="dsh-node-addon-require-builtin">dsh-node-addon-require-builtin 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>用 Node-API 做「外壳」，在运行时<strong>动态解析 Node/V8 的私有 C++ ABI 符号、读 Realm 指针、反汇编 getter 机器码拿到字段偏移</strong>，从而在不加 <code>--expose-internals</code> 的情况下拿到 <code>requireBuiltin()</code>；拿到后再用 JS 层的名字校验、<code>internal/bootstrap/realm</code> 自引用 smoke test 和目标模块加载做「失败即关闭」，绝不在偏移猜错时硬用。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>commit <code>a58d3599a2e551d7d706d1ff796c9fd4bbaff63c</code>（2026-10-08，release 0.1.9），工作树干净。</li>
+<li>规模：212 files / 94 code_files / 9,212 code_lines（anatomy.json）；C++ <code>.cc</code> 33 个、<code>.h</code> 14 个、JS 24 个、<code>.mts</code> 24 个；MIT。</li>
+<li>结构：<code>packages/native</code>（C++ addon）、<code>packages/{require-builtin,internal-loader}/entry</code>（两个产品的 JS 入口）、<code>packages/loader</code>（共享的二进制解析与加载器）、九个平台包（darwin-arm64/x64、linux-{arm64,x64}-{gnu,musl}、win32-{arm64,ia32,x64}-msvc）、<code>hmr-comparison</code>（对照实验，非产品）、<code>test/</code>、<code>docs/</code>。</li>
+<li>版本/工具链：根 <code>package.json</code> 0.1.9，<code>pnpm@9.15.9</code>，<code>node-addon-api ^8.9.0</code>、<code>node-gyp 12.4.0</code>、TypeScript 5.9；N-API 目标固定 <code>napi-v9</code>。</li>
+<li>测试：<code>test/</code> 下 9 个测试文件（<code>libc.test.js</code>、<code>backend.test.js</code>、<code>require-parity.test.js</code>、<code>musl.test.js</code>、<code>product.js</code>、<code>electron-main.js</code>、两个 C++ selftest、<code>getter_fixtures.inc</code>），脚本按产品/后端组合跑（<code>test:products</code>、<code>test:parity:products</code>、<code>test:nodeabi</code>、<code>test:optional</code>、<code>test:electron</code>、<code>test:all</code>）。</li>
+<li>CI：<code>.github/workflows/ci.yml</code>、<code>distro-node.yml</code>、<code>prebuild-musl.yml</code>、<code>packages.yml</code>、<code>release.yml</code> 五套；<code>distro-node.yml</code> 覆盖 Fedora/Debian/Rocky/Alma/Amazon/openSUSE/Ubuntu 的发行版 Node。</li>
+<li>许可：MIT；<code>docs/support-matrix.md:3</code> 明确写「The package is experimental and should be treated as best-effort before 1.0」。</li>
+</ul>
+<h2 id="js">入口与核心模块：两个产品与 JS 入口</h2>
+<ul>
+<li><code>packages/require-builtin/entry/index.ts:5-12</code> — 从 <code>node-addon-native-custom-loader</code> 取 <code>createEntryApi</code>，再 <code>createEntryApi(path.resolve(__dirname, '..'))</code>；<code>:14-24</code> 只导出 <code>requireBuiltin</code>、<code>isAllowedInternalId</code>、<code>getBindingInfo</code> 三个函数。<code>packages/internal-loader/entry/index.ts</code> 是同一份代码的另一产品入口。</li>
+<li><code>packages/native/src/product_config.h:27-37</code> — 编译期 <code>NARB_PRODUCT</code> 决定策略：<code>require-builtin</code> 的 <code>kEnforceWhitelist=false</code>、<code>isAllowedInternalId</code> 恒真；<code>internal-loader</code> 的 <code>kEnforceWhitelist=true</code>。<code>:16-18</code> 默认是受限产品，未配置的构建自动 fail-closed。</li>
+<li><code>packages/native/src/require_builtin_probe.cc:114-119</code> — <code>RunStatus</code> 第一步就做 <code>IsAllowedInternalId(state_.target)</code>，不允许的 id 直接返回 <code>kUnsupportedDisallowedTarget</code>，<strong>在调用 Node 内部函数之前</strong>拦截。</li>
+<li><code>packages/native/src/node_api_addon.cc:117-124</code> — <code>Init</code> 只挂三个函数；<code>:130-134</code> <code>NODE_API_MODULE(require_builtin, Init)</code> 是 N-API 入口。<code>requireBuiltin</code> 不是「调公开 API 拿内置模块」，而是 <code>RequireBuiltinProbe(env, info[0], true)</code> 后 <code>probe.Run()</code>（<code>:86-87</code>），状态非 <code>kSupported</code> 或 <code>target_exports</code> 为空就 <code>ThrowUnsupported</code>（<code>:89-91</code>），错误对象带 <code>code</code> 与完整 <code>diagnostics</code>（<code>:62-76</code>）。</li>
+</ul>
+<h2 id="_3">数据/执行链路：私有运行时探测链路</h2>
+<ul>
+<li><code>packages/native/src/require_builtin_probe.cc:36-45</code> — <code>ResolveRequireBuiltin</code> 调 <code>ProbeRuntimeRequireBuiltin(env_)</code>，把版本相关的脏活全部隔离到 backend。</li>
+<li><code>packages/native/src/runtime_compat_napi.cc:19-27</code> — 注释直说这些是「Private C++ ABI symbols... not part of Node-API stability; looked up at runtime」；三个符号是 <code>_ZN2v87Isolate10GetCurrentEv</code>、<code>_ZN2v87Isolate17GetCurrentContextEv</code>、<code>_ZN2v87Context29GetNumberOfEmbedderDataFieldsEv</code>。</li>
+<li><code>runtime_compat_napi.cc:31-107</code> — <code>ReadCurrentContext</code>：动态取 Isolate/Context 函数指针 → 调 <code>GetCurrent</code> 得 isolate → 校验指针对齐 → 读 context 与 embedder data 字段数 → 用 runtime profile 的 ABI 读 Realm 指针 → 校验 Realm 对齐。任何一步缺失/不对齐都返回 <code>kUnsupportedNoContext</code>/<code>kUnsupportedNoRealm</code>。</li>
+<li><code>packages/native/src/runtime_context/embedder_data.cc:22-51</code> — 从 V8 Context 的 embedder data 槽（<code>kRealmSlot</code>）取 Realm：tagged ABI 走 <code>GetAlignedPointerFromEmbedderData(context, slot, tag)</code>，untagged 走慢速版本；找不到符号即 <code>unavailable</code>。注释解释 V8 15.5 把 tagged 入口移出内联、slow helper 改收 <code>CppHeapPointerTag</code>，所以必须按 profile 分派。</li>
+<li><code>packages/native/src/runtime_probe/helper.cc:15-16</code> — 再解析 <code>node::PrincipalRealm::builtin_module_require()</code> 的符号 <code>_ZNK4node14PrincipalRealm22builtin_module_requireEv</code>；<code>:25-52</code> <code>ReadRealmVptr</code> 先做指针下限/对齐/可读性检查再 <code>memcpy</code> vptr；<code>:70-78</code> 用 vptr 与 getter 做「同一个 Node image」校验；<code>:80-119</code> 按解析出的 <code>offset</code> 从 realm 读候选 handle，再<strong>实际调用 getter</strong> 取另一个候选，两者必须相等，否则 fail。</li>
+<li><code>packages/native/src/runtime_probe/getter_decoder.cc</code>（未逐行展开，约千行级）— 反汇编 <code>builtin_module_require</code> getter 的机器码，识别 <code>direct</code>/<code>sret</code> 调用模式与 <code>mov [reg+offset]</code> 的字段偏移；<code>docs/support-matrix.md:73-90</code> 记录了 Fedora 发行版 Node 因 branch protection 生成 28 字节函数体、需要 16→32 字节双窗口匹配的实测差异。</li>
+<li>拿到 getter 后 <code>require_builtin_probe.cc:47-56</code> 先校验 JS 函数 <code>name === 'requireBuiltin'</code>；<code>:71-94</code> 再跑 smoke test <code>requireBuiltin('internal/bootstrap/realm')</code>，要求返回对象且其 <code>require</code>/<code>requireBuiltin</code> 属性严格等于同一个函数；<code>:96-112</code> 最后才加载目标模块，失败时清掉 pending exception 并降级为 <code>kPartialRequireBuiltinOnly</code>。</li>
+</ul>
+<h2 id="_4">失败即关闭的具体表现</h2>
+<ul>
+<li>加载器 <code>packages/loader/index.ts:534-552</code> — <code>loadPrebuild</code> 读 <code>prebuilds.json</code>，按 <code>backendPreference</code> 选候选；候选为空直接抛 <code>No prebuilt binary candidate ...</code>，不尝试本地编译。</li>
+<li><code>packages/loader/index.ts:546-551</code> 之前还有 <code>validateLoadedBinding</code>（<code>:453-503</code>）：要求 binding 导出三个函数、<code>getNativeBindingInfo()</code> 的 <code>product</code> 与包名匹配、<code>backend</code> 属于 <code>napi|nodeabi</code>、<code>abi</code> 与当前 Node 的 <code>NODE_MODULE_VERSION</code>/<code>napi-v9</code> 匹配，任何不符都抛错。<code>:505-532</code> 再校验预编译清单里的 backend/abi 与 binding 自报一致。</li>
+<li>二进制物化（<code>:138-203</code>）：缓存路径由包名/版本/平台决定，内容哈希只用于校验已有文件；命中损坏缓存就回退原路径，不覆盖、不「修复」。<code>:158-163</code> 与 <code>:188-198</code> 都是「哈希不符 → 用原文件」。</li>
+<li>Linux libc 判定（<code>:238-356</code>）：先读 Node 二进制 ELF <code>PT_INTERP</code>，再读 <code>/proc/self/maps</code>，最后才用 <code>process.report.getReport()</code>；注释说明最后这个兜底会枚举每个 CPU 的 sysfs 频率、在多核机器上可能卡数秒，所以放在最后。这个细节对「require 一个包导致启动慢几秒」是直接解释。</li>
+<li>运行时 <code>getBindingInfo</code> 暴露 <code>mode</code>、<code>product</code>、<code>backend</code>、<code>abi</code>、<code>bindingSource</code>、<code>bindingPath</code>（README 与 <code>node_api_addon.cc:107-115</code>），出问题时可定位是哪一个二进制被加载。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「These are not pure public Node-API implementations. Each addon is loaded through a stable N-API v9 entry point, but the useful work probes private Node/V8 runtime state and validates the result at runtime. If a runtime does not match the expected invariants, the addon must fail closed instead of guessing offsets」；源码逐条对应：<code>runtime_compat_napi.cc:19-27</code> 的私有符号、<code>packages/native/src/runtime_context/helper.cc:25-52</code> 的指针校验、<code>require_builtin_probe.cc:121-139</code> 的失败路径、<code>node_api_addon.cc:62-76</code> 的诊断错误。结论：<strong>一致</strong>，而且 README 没有把「N-API」包装成「跨版本安全」——它明确说私有 ABI 会变。</li>
+<li>README 称「<code>node-addon-internal-loader</code> only allows <code>internal/modules/cjs/loader</code> and <code>internal/modules/esm/loader</code>; the allowlist is enforced in the native addon before calling Node's internal <code>requireBuiltin()</code>」；<code>product_config.h:36</code> 的 <code>kEnforceWhitelist=true</code> 与 <code>require_builtin_probe.cc:115-119</code> 的早拦截一致。结论：<strong>一致</strong>。</li>
+<li>README 称「Each entry package requires a CI-validated current-platform optional package. If no compatible optional prebuild is available, installation fails closed instead of compiling an unvalidated local binary」；<code>packages/loader/index.ts:546-552</code> 与 <code>package.json</code> 无 <code>install</code>/<code>postinstall</code> 脚本一致，源码构建只在 <code>pnpm build</code> 开发流程里发生。结论：<strong>一致</strong>。</li>
+<li>README 的 Support Status 表称 Node 20/22/24/26 全平台支持、Windows ia32 只到 22；<code>docs/support-matrix.md:9-14</code> 与 <code>:52-62</code> 同表，CI workflow 也存在。但本次<strong>没有跑 CI、没有安装任何预编译包</strong>，所以「这些格子真的绿」只能算文档声明，<strong>未验证</strong>。</li>
+<li>README 称 Electron 43/44/44.7/45-alpha 在真实主进程跑过；<code>docs/support-matrix.md:34-45</code> 有版本与 V8 对照表，<code>test/electron-main.js</code> 存在。结论：<strong>有实现与测试入口</strong>，但运行时结果<strong>无法源码验证</strong>。</li>
+</ul>
+<h2 id="_5">证据锚点</h2>
+<ul>
+<li><code>packages/native/src/node_api_addon.cc:117-124</code> — N-API 导出面。</li>
+<li><code>packages/native/src/require_builtin_probe.cc:36-45</code> — 私有运行时解析入口。</li>
+<li><code>packages/native/src/require_builtin_probe.cc:114-139</code> — 白名单 → 解析 → 名字校验 → smoke → 目标加载。</li>
+<li><code>packages/native/src/runtime_compat_napi.cc:19-27</code> — 私有 V8 符号清单与注释。</li>
+<li><code>packages/native/src/runtime_context/embedder_data.cc:22-51</code> — Realm 从 embedder data 槽读出。</li>
+<li><code>packages/native/src/runtime_probe/helper.cc:25-52</code> — Realm vptr 的可读性/对齐校验。</li>
+<li><code>packages/native/src/runtime_probe/helper.cc:80-119</code> — 字段读值与 getter 调用值必须一致。</li>
+<li><code>packages/native/src/product_config.h:27-37</code> — 两产品的策略常量。</li>
+<li><code>packages/loader/index.ts:534-552</code> — 无候选即抛错，不本地编译。</li>
+<li><code>packages/loader/index.ts:453-503</code> — binding 的 product/backend/abi 校验。</li>
+<li><code>packages/loader/index.ts:238-356</code> — libc 探测顺序与性能注释。</li>
+<li><code>README.md:8-12</code> — 「不是纯公开 Node-API、失败即关闭」。</li>
+<li><code>README.md:48-50</code> — 无兼容预编译包时安装失败而非本地编译。</li>
+</ul>
+<h2 id="_6">测试与可运行性</h2>
+<p>本次<strong>没有 <code>pnpm install</code>、没有 <code>pnpm build</code>、没有 <code>node-gyp</code> 编译、没有加载任何 <code>.node</code> 二进制、没有跑 <code>test/*.js</code>、没有跑 Electron 或 musl 容器</strong>。因此「私有符号在当前 Node 24 上能否命中」「getter decoder 在 Fedora 的 28 字节函数体上是否真的切到 32 字节窗口」「预编译包是否与 0.1.9 的 loader 匹配」都只能从源码与文档推断，不能声称实测。仓库有 9 个测试文件与多套 CI，但「有测试」不等于「我执行过」。</p>
+<h2 id="_7">风险与成熟度</h2>
+<p>这是<strong>研究性/实验性</strong>代码，不是生产级基础设施。它依赖 Node/V8 的私有 C++ 符号名、对象布局与 getter 机器码，任何一个 Node 小版本改变内联方式、寄存器分配或 hardened 编译参数，都可能让解析失败；作者用「失败即关闭 + 诊断」而不是「猜偏移」来兜底，这一点做得对，但代价是支持矩阵必须逐版本、逐发行版验证。安全上，<code>require-builtin</code> 产品把任意字符串 id 转发给 Node，等于把 Node 内部模块全部暴露给调用方；<code>internal-loader</code> 的白名单是更安全的默认。方法上，<code>Isolate::GetCurrent</code>/<code>GetCurrentContext</code> 这类私有符号通过 <code>dlsym</code> 取址并跨 API 边界调用，属于典型的「ABI 黑客」，只适合受控环境。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li>「动态符号 + 指针可读性校验 + 双来源一致性校验（字段读值 vs getter 返回值）」是探测私有布局的通用安全模式，比直接 <code>reinterpret_cast</code> 稳得多。</li>
+<li><code>packages/loader/index.ts</code> 的「确定性缓存路径 + 内容哈希只做校验 + 损坏回退原路径」值得借鉴，避免了缓存投毒与哈希路径过长两类问题。</li>
+<li>若要在本机试，最小路径是 <code>pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm test:products</code>；本机是 Linux x64 glibc + Node 24，对应 <code>linux-x64-gnu</code> 的 <code>napi-v9</code> 预编译包，但本次未安装，无法验证。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

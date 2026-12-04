@@ -1,0 +1,303 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek / Qwen / Z.ai / Moonshot：GitHub 开源面横向对比 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek / Qwen / Z.ai / Moonshot 的开源面差异。</div><h1 id="deepseek-qwen-zai-moonshotgithub">DeepSeek / Qwen / Z.ai / Moonshot：GitHub 开源面横向对比</h1>
+<blockquote>
+<p><strong>口径</strong>：2026-12-04 GitHub API 快照；只统计<strong>非 fork、非 archived</strong> 的 public repos；星标是注意力指标，不是模型质量或代码质量。<br />
+<strong>边界</strong>：只对比 GitHub 开源面（仓库、许可、活跃度、头部项目），<strong>没有</strong>对四家模型做同题评测，也没有逐仓读源码；Qwen/Z.ai/Moonshot 的代码质量未经本工作区审计。<br />
+<strong>数据</strong>：<a href="../evidence/org-compare.json"><code>org-compare.json</code></a>，含四组织全部 public repos 原始 JSON。DeepSeek 的星标采用 47 仓主快照 <strong>790,165</strong>；该 JSON 的 <code>deepseek-ai</code> 字段来自稍后一次 API 拉取（790,270，差 105★），Qwen/Z.ai/Moonshot 取该文件。</p>
+</blockquote>
+<h2 id="_1">结论先行</h2>
+<ol>
+<li><strong>DeepSeek 是“少而重”</strong>：47 仓、790,165★、repo 星标中位数 4,195，单仓平均 16.8k★；星标高度集中在 harness/V3/R1，基础设施仓占比高，许可最清晰（MIT 34/47）。  </li>
+<li><strong>Qwen 是“宽而快”</strong>：59 仓、208,510★，2026 年新建 26 仓、40 仓在 2026 有推送；模型族覆盖文本/多模态/代码/语音/图像，Agent 侧有 <code>qwen-code</code>/<code>Qwen-Agent</code>，但 24 仓无 license（多为模型卡仓）。  </li>
+<li><strong>Z.ai 是“老牌资产 + Agent 转向”</strong>：53 仓、207,803★，但头部仍是 ChatGLM-6B（40.8k）等 2023 资产；2026 的增量在 Open-AutoGLM、ZCode、GLM-5、GLM-OCR，Apache 占比最高（43/53）。  </li>
+<li><strong>Moonshot 是“研究型精品”</strong>：43 仓、58,151★，中位 217★；Kimi-K2/K3、kimi-code、Kimi-Audio、MoBA、Moonlight、Attention-Residuals 显示“架构/长上下文/训练方法”导向，但许可最杂（16 仓无 license）。  </li>
+<li><strong>四家都在 2026 把“coding agent / harness”推到头部位</strong>：DeepSeek harness、Qwen qwen-code、Z.ai ZCode、Moonshot kimi-code；竞争已经从“模型权重”扩展到“agent 入口”。  </li>
+<li><strong>不要用总星标排名代替选型</strong>：DeepSeek 的总星标是 Qwen 的 3.8 倍，但 Qwen 的模型族宽度、2026 发布密度、Apache 许可覆盖都更强；选型要按“你要权重、要推理栈、要 agent、还是要许可确定性”分开看。</li>
+</ol>
+<h2 id="_2">数据总表</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">DeepSeek</th>
+<th style="text-align: right;">Qwen</th>
+<th style="text-align: right;">Z.ai</th>
+<th style="text-align: right;">Moonshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>非 fork/非 archive 仓</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td>总★</td>
+<td style="text-align: right;">790,165</td>
+<td style="text-align: right;">208,510</td>
+<td style="text-align: right;">207,803</td>
+<td style="text-align: right;">58,151</td>
+</tr>
+<tr>
+<td>总 fork</td>
+<td style="text-align: right;">102,972</td>
+<td style="text-align: right;">19,409</td>
+<td style="text-align: right;">24,749</td>
+<td style="text-align: right;">5,833</td>
+</tr>
+<tr>
+<td>星标中位数</td>
+<td style="text-align: right;">4,195</td>
+<td style="text-align: right;">487</td>
+<td style="text-align: right;">1,072</td>
+<td style="text-align: right;">217</td>
+</tr>
+<tr>
+<td>单仓平均★</td>
+<td style="text-align: right;">16,812</td>
+<td style="text-align: right;">3,534</td>
+<td style="text-align: right;">3,921</td>
+<td style="text-align: right;">1,352</td>
+</tr>
+<tr>
+<td>followers</td>
+<td style="text-align: right;">117,619</td>
+<td style="text-align: right;">20,963</td>
+<td style="text-align: right;">6,716</td>
+<td style="text-align: right;">10,284</td>
+</tr>
+<tr>
+<td>2026 新建仓</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>2026 有推送仓</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>MIT</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>Apache-2.0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>无 license</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>NOASSERTION</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">CC0 2 + MPL 1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">GPL-3.0 2</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注：DeepSeek 的 4 个“无 license”是 awesome 清单/模型卡类仓；Qwen 的 24 个“无 license”多为模型权重仓，使用前必须回到 HF 模型卡看模型许可，不能把 GitHub 仓无 LICENSE 当“可任意使用”。</p>
+</blockquote>
+<h2 id="_3">四家画像</h2>
+<h3 id="deepseek">DeepSeek：基础设施是护城河，模型仓是“结果展示”</h3>
+<ul>
+<li><strong>头部</strong>：<code>deepseek-harness</code> 290,859★、<code>DeepSeek-V3</code> 104,967★、<code>DeepSeek-R1</code> 92,062★、<code>awesome-deepseek-integration</code> 40,121★、<code>DeepInfer</code> 27,752★。</li>
+<li><strong>结构</strong>：47 仓里 17 个基础设施/训练推理栈（3FS、DeepEP、DeepGEMM、FlashMLA、DeepJIT、DualPipe、EPLB/LPLB、TileKernels、DeepSelect、DeepSpec、DeepInfer），14 个模型/训练仓，6 个多模态，6 个 Agent/应用，4 个清单。</li>
+<li><strong>强项</strong>：MoE 通信、MLA kernel、JIT、分布式文件系统、推理框架；工程含量高，很多仓可以直接读实现。</li>
+<li><strong>弱项</strong>：模型仓多数没有训练代码；harness/DeepInfer 都是 preview/受限支持；39/47 无 tag。</li>
+<li><strong>许可</strong>：34 MIT，最适合“读代码 + 局部复用”；模型权重另受 Model Agreement 约束。</li>
+</ul>
+<h3 id="qwen">Qwen：模型族最宽，发布节奏最快</h3>
+<ul>
+<li><strong>头部</strong>：<code>qwen-code</code> 31,117★、<code>Qwen3</code> 27,799★、<code>Qwen</code> 22,108★、<code>Qwen3-VL</code> 20,301★、<code>Qwen-Agent</code> 17,309★、<code>Qwen3-Coder</code> 16,873★、<code>Qwen3-TTS</code> 14,877★、<code>Qwen-Image</code> 8,517★、<code>Qwen3.8</code> 4,514★。</li>
+<li><strong>结构</strong>：文本（Qwen3/3.8）、多模态（Qwen3-VL）、代码（Qwen3-Coder）、语音（Qwen3-TTS）、图像（Qwen-Image）、Agent（Qwen-Agent/qwen-code）全线铺开。</li>
+<li><strong>强项</strong>：模型族覆盖最全；2026 新建 26 仓、40 仓有推送，迭代最快；Apache 许可覆盖 26 仓，比 DeepSeek 的 MIT 更适合企业法务快速过。</li>
+<li><strong>弱项</strong>：24 仓无 GitHub license；模型仓与代码仓混在一起，选型时要逐个看 HF 模型卡；星标中位数 487，注意力不如 DeepSeek 集中。</li>
+<li><strong>适合</strong>：需要“一个厂商覆盖文本/视觉/语音/代码”的团队；需要 Apache 许可，且能接受快速版本迭代。</li>
+</ul>
+<h3 id="zaichatglm-2026-agent">Z.ai：ChatGLM 老资产 + 2026 Agent 转向</h3>
+<ul>
+<li><strong>头部</strong>：<code>ChatGLM-6B</code> 40,814★、<code>Open-AutoGLM</code> 26,721★、<code>ChatGLM2-6B</code> 15,471★、<code>ChatGLM3</code> 13,623★、<code>CogVideo</code> 13,247★、<code>ZCode</code> 9,056★、<code>CodeGeeX</code> 8,803★、<code>GLM-5</code> 7,514★、<code>GLM-OCR</code> 7,622★。</li>
+<li><strong>结构</strong>：老 ChatGLM/GLM 系列仍是星标主体；2026 增量集中在 Agent（Open-AutoGLM 手机 agent、ZCode coding harness）、GLM-5、GLM-OCR、CogVideo。</li>
+<li><strong>强项</strong>：Apache 43/53，许可最统一；中文生态与 Agent 应用落地强；CodeGeeX/ZCode 有 coding 工具链传统。</li>
+<li><strong>弱项</strong>：头部星标老化（ChatGLM-6B 2024 后不再推送）；2026 新建 14 仓，发布密度低于 Qwen；Agent 仓多为应用/框架，未做源码审计。</li>
+<li><strong>适合</strong>：中文企业应用、手机/桌面 agent、需要 Apache 许可且偏好国内生态。</li>
+</ul>
+<h3 id="moonshot">Moonshot：研究型精品，架构/长上下文导向</h3>
+<ul>
+<li><strong>头部</strong>：<code>Kimi-K2</code> 11,124★、<code>Kimi-K3</code> 9,155★、<code>kimi-code</code> 8,359★、<code>Kimi-Audio</code> 4,754★、<code>Attention-Residuals</code> 3,589★、<code>Kimi-k1.5</code> 3,466★、<code>Kimi-K2.5</code> 2,319★、<code>MoBA</code> 2,199★、<code>Kimi-Linear</code> 1,647★、<code>Moonlight</code> 1,564★。</li>
+<li><strong>结构</strong>：Kimi K2/K3/K2.5 模型族 + kimi-code Agent + 音频 + 长上下文（MoBA）+ 训练方法（Moonlight/Muon、Attention-Residuals）。</li>
+<li><strong>强项</strong>：研究密度高，长上下文/线性注意力/训练优化有独立仓；Kimi-K3 与 kimi-code 说明其在“前沿模型 + agent 入口”同时下注。</li>
+<li><strong>弱项</strong>：总星标最低（58k），中位 217；16 仓无 license，5 仓 NOASSERTION；模型仓多为权重说明，训练代码不公开。</li>
+<li><strong>适合</strong>：研究长上下文/线性注意力/MoE 训练，或需要 Kimi 模型 API/权重；不适合把 GitHub 仓当完整训练栈。</li>
+</ul>
+<h2 id="_4">三条关键差异</h2>
+<h3 id="1-vs">1. “深度” vs “宽度”</h3>
+<ul>
+<li>DeepSeek 把星标集中在少数基础设施/模型仓，单仓平均 16.8k★；Qwen 有 59 仓、模型族最宽，但单仓平均 3.5k★。</li>
+<li>这不是“谁更强”：DeepSeek 的星标包含大量“来看 harness/DeepEP 源码”的开发者；Qwen 的星标分散在“每个模型都要一个仓”的发布模式。</li>
+<li>若你要<strong>读一套完整推理栈</strong>，DeepSeek 的仓更集中；若你要<strong>一个厂商覆盖多模态/语音/图像</strong>，Qwen 的仓更全。</li>
+</ul>
+<h3 id="2">2. 许可确定性</h3>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>优先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码可改可分发、法务最简</td>
+<td>DeepSeek（MIT 34）或 Z.ai（Apache 43）</td>
+</tr>
+<tr>
+<td>模型权重可商用（需看模型卡）</td>
+<td>Qwen（Apache 多）&gt; Z.ai（Apache 多）&gt; DeepSeek（MIT 代码 + Model Agreement）&gt; Moonshot（许可最杂）</td>
+</tr>
+<tr>
+<td>不想碰“无 license”仓</td>
+<td>DeepSeek（4 个，且多为清单）&gt; Z.ai（7）&gt; Moonshot（16）&gt; Qwen（24）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>“无 license”不等于“不可用”，但默认是“保留所有权利”；企业选型必须逐个回到模型卡/权重许可，不能只看 GitHub。</p>
+</blockquote>
+<h3 id="3-agent">3. Agent 入口竞争</h3>
+<p>四家 2026 的头部都出现 coding agent/harness：</p>
+<ul>
+<li>DeepSeek：<code>deepseek-harness</code>（290.9k★，developer preview，everything-is-a-plugin）+ <code>dsh-superagent-prototype</code>（25.1k★）。</li>
+<li>Qwen：<code>qwen-code</code>（31.1k★，terminal coding agent）+ <code>Qwen-Agent</code>（17.3k★，function calling/MCP/code interpreter）。</li>
+<li>Z.ai：<code>ZCode</code>（9.1k★，coding agent harness）+ <code>Open-AutoGLM</code>（26.7k★，phone agent）。</li>
+<li>Moonshot：<code>kimi-code</code>（8.4k★，Kimi Code CLI）。</li>
+</ul>
+<p><strong>判断</strong>：DeepSeek 的 harness 星标最高，但它是 preview 且明确会 breaking；Qwen/Z.ai/Moonshot 的 agent 更偏“产品入口”，代码开放度与稳定性各不相同。不要用星标高低下注，先看许可、API 稳定性、是否绑定自家模型。</p>
+<h2 id="_5">选型建议</h2>
+<table>
+<thead>
+<tr>
+<th>你的需求</th>
+<th>首选</th>
+<th>理由</th>
+<th>但要接受</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读一套 MoE/MLA/EP 推理栈</td>
+<td>DeepSeek</td>
+<td>DeepEP/DeepGEMM/FlashMLA/DeepInfer/3FS 成体系</td>
+<td>多数是研究/预览，硬件门槛高</td>
+</tr>
+<tr>
+<td>一个厂商覆盖文本+视觉+语音+代码</td>
+<td>Qwen</td>
+<td>模型族最宽、Apache 多、迭代快</td>
+<td>版本多、许可要逐仓看</td>
+</tr>
+<tr>
+<td>中文企业应用/手机 Agent</td>
+<td>Z.ai</td>
+<td>Apache 统一、中文生态、Open-AutoGLM/ZCode</td>
+<td>老仓多、新仓成熟度待验</td>
+</tr>
+<tr>
+<td>长上下文/线性注意力研究</td>
+<td>Moonshot</td>
+<td>MoBA/Kimi-Linear/Moonlight/Attention-Residuals</td>
+<td>许可杂、训练代码不全</td>
+</tr>
+<tr>
+<td>需要最清晰的代码许可</td>
+<td>DeepSeek 或 Z.ai</td>
+<td>MIT 34 / Apache 43</td>
+<td>模型权重仍另算</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">证据与边界</h2>
+<ul>
+<li><strong>数据源</strong>：GitHub API <code>orgs/&lt;org&gt;/repos</code> 全量分页，过滤 <code>fork=false &amp;&amp; archived=false</code>；快照 2026-12-04。  </li>
+<li><strong>未做</strong>：没有对 Qwen/Z.ai/Moonshot 的仓做源码级审计；没有跑模型；没有比较同题准确率/吞吐；没有核验每个模型卡的商用条款。  </li>
+<li><strong>星标偏差</strong>：DeepSeek 的 harness 单仓 290k★ 会把总星标抬高；Qwen 的 59 仓会拉低中位数；Moonshot 的 43 仓里模型卡多，星标天然分散。  </li>
+<li><strong>结论强度</strong>：本报告只支持“开源面策略差异”的判断，不支持“哪家模型更强”的结论。</li>
+</ul>
+<h2 id="_7">一句话</h2>
+<p><strong>DeepSeek 用基础设施深度换注意力，Qwen 用模型族宽度换覆盖，Z.ai 用 Apache + 中文 Agent 换落地，Moonshot 用研究密度换前沿；四家不是在同一个维度竞争，选型必须先说清你要的是权重、推理栈、Agent 还是许可。</strong></p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

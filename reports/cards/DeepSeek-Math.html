@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-Math 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-Math · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-Math">GitHub ↗</a></div><h1 id="deepseek-math">DeepSeek-Math 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeekMath 7B 的<strong>评测与预测产物仓</strong>：11 份数学/形式化数据集、vLLM 生成脚本、答案抽取与判分器、104MB 的 <code>outputs.zip</code>；训练（含 GRPO）完全未开源，形式化分支的 Isabelle 指标是恒真桩。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files=52，code_files=30，code_lines=4586（<code>evidence/anatomy.json</code>）。最大文件 <code>evaluation/outputs.zip</code> 104,503,185 字节。</li>
+<li>构建：无 <code>pyproject.toml</code>/<code>setup.py</code>；<code>evaluation/environment.yml:1</code> 是名为 <code>vllm020</code> 的 conda 环境，<code>cog.yaml</code> 另声明 GPU=true、<code>torch==2.0.1</code>、<code>transformers==4.37.2</code>、<code>accelerate==0.27.0</code>。</li>
+<li>测试/CI：无 <code>tests/</code>、无 CI；<code>test_count=0</code>。仓内所有 “test” 都是数据集划分，不是单元测试。</li>
+<li>许可：GitHub 报 MIT；仓内 <code>LICENSE-CODE</code> 与 <code>LICENSE-MODEL</code> 分离，MIT 不覆盖权重。</li>
+<li>最新提交 2024-04-15，维护已停。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>evaluation/submit_eval_jobs.py:4</code>–<code>37</code> 定义 Base/Instruct/RL 三组配置：<code>:6</code> Base 用 few-shot，<code>:18</code> Instruct、<code>:28</code> RL 用 zero-shot；<code>:39</code> 解包三配置。</li>
+<li>但 <code>submit_eval_jobs.py:48</code> 写死 <code>conf = base_conf # TODO: your conf here</code>，<code>:61</code> 固定 <code>--rank 0</code>。默认只评 Base，想评 Instruct/RL 必须手改源码；<code>configs/few_shot_test_configs.json</code> 有 12 项，<code>zero_shot_test_configs.json</code> 4 项。</li>
+<li><code>evaluation/run_subset_parallel.py:43</code> 按 <code>n_procs = ngpus // ngpus_per_model</code> 分组；<code>:148</code> 只有 70B/33B/34B 才 4 卡/模型，7B 为 1 卡/模型；<code>:57</code>–<code>60</code> 以子进程启动 <code>infer/{code_fname}.py</code>，<code>:55</code> 每进程一份日志。</li>
+<li><code>evaluation/infer/run_cot_eval.py:75</code> 构造 vLLM <code>LLM</code>，<code>:80</code> <code>SamplingParams(temperature=..., top_p=1.0, max_tokens=1024)</code>；<code>:96</code> 起按 batch 写 <code>predictions.json</code>。</li>
+<li><code>evaluation/infer/run_tool_integrated_eval.py:92</code> 创建 <code>PythonExecutor(get_answer_from_stdout=True)</code>；<code>:161</code> <code>executor.batch_apply(codes)</code> 真正执行模型生成的 Python，而不是字符串匹配。</li>
+<li><code>evaluation/eval/python_executor.py:42</code> 执行器类，<code>:135</code> 批量执行；<code>:60</code> 起为子进程池，单样本超时会杀掉。</li>
+<li><code>evaluation/data_processing/answer_extraction.py:177</code> 抽 <code>\boxed{}</code>；<code>:245</code> <code>extract_math_answer</code> 汇总分数/根式/区间等答案归一。</li>
+<li><code>evaluation/eval/eval_script.py:46</code> <code>eval_math</code>、<code>:72</code> <code>eval_last_single_answer</code> 是主判分函数；<code>:171</code>–<code>172</code> 的 <code>eval_minif2f_isabelle</code> 直接 <code>return True</code>。</li>
+<li><code>evaluation/summarize_results.py:92</code>–<code>99</code> 只有传 <code>--eval-atp</code> 才调 <code>unsafe_score_minif2f_isabelle.py</code>。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p><code>configs/*.json</code> 为每份数据指定 <code>test_path/process_fn/answer_extraction_fn/eval_fn/few_shot_prompt</code> → <code>submit_eval_jobs.py</code> 拼命令行 → <code>run_subset_parallel.py</code> 按 GPU 分组并起多个 infer 子进程 → CoT 走 vLLM 整解生成，tool 走“生成 Python→执行→从 stdout 抽答案”→ <code>eval_fn</code> 写 <code>predictions.json</code> 与 <code>metrics.json</code> → <code>summarize_results.py</code> 汇总成 <code>evaluation_results.json</code>。
+数据实测：MATH 5000、GSM8K 1319、CMATH 1098、miniF2F test/valid 各 244，11 个 jsonl 共 11946 行。<code>outputs.zip</code> 内按 <code>outputs/{模型}/{数据集}/results/{cot|tool}/metrics.json</code> 组织；解压清单里 DeepSeekMath-RL 的 math-test 同时有 cot 与 tool 两套结果，每个 infer 分片另有 <code>samples/predictions.json</code>。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>无单测/CI；<code>environment.yml</code> 锁到具体 build 号并含 CUDA 11.7，需按 <code>evaluation/README.md:7</code> 改 <code>prefix</code>；<code>unsafe_score_minif2f_isabelle.py:22</code> 依赖环境变量 <code>PISA_PATH</code>。</li>
+<li><strong>未安装、未构建、未跑测试，也未跑 vLLM、PISA 或 Isabelle</strong>；所有结论来自源码、json/jsonl 与 zip 清单。</li>
+<li>最小可信路径：<code>conda env create -f environment.yml</code> → <code>python submit_eval_jobs.py --n-gpus 8</code> → <code>python summarize_results.py [--eval-atp]</code>。默认只评 Base，且 Isabelle 必须显式 <code>--eval-atp</code>。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称 RL 模型用 “Group Relative Policy Optimization (GRPO)”（<code>README.md:100</code>）；全仓搜 <code>grpo|group relative|ppo|reinforce</code> 无命中，也没有训练循环/optimizer/rollout。结论：<strong>未实现（训练代码未发布）</strong>。</li>
+<li>README 称 Base 也做 “formal theorem proving”（<code>README.md:74</code>）；<code>eval_script.py:171</code>–<code>172</code> 恒真，签入的 <code>evaluation_results.json</code> 因此把 miniF2F-Isabelle test/valid 记成 1.0。结论：<strong>夸大</strong>，该 1.0 是桩产物。</li>
+<li>README 的评测脚本宣称可评 Base/Instruct/RL 三模型；<code>submit_eval_jobs.py:48</code> 只取 <code>base_conf</code>。结论：<strong>与描述不一致</strong>，另外两组配置存在但默认不可达。</li>
+<li>README 称 MATH 51.7%（<code>README.md:64</code>）；<code>outputs.zip</code> 内 <code>DeepSeekMath-RL/math-test/results/cot/metrics.json</code> 实测 <code>{"accuracy":0.517,"n_samples":5000}</code>。结论：<strong>一致</strong>，但这是签入预测的复算，不是独立重跑。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>evaluation/submit_eval_jobs.py:39</code>、<code>:48</code>、<code>:61</code> — 三配置解包、写死 Base、rank 0。</li>
+<li><code>evaluation/run_subset_parallel.py:43</code>、<code>:148</code>、<code>:57</code>–<code>60</code> — GPU 分组与子进程启动。</li>
+<li><code>evaluation/infer/run_cot_eval.py:75</code>、<code>:80</code> — vLLM 与采样参数。</li>
+<li><code>evaluation/infer/run_tool_integrated_eval.py:92</code>、<code>:161</code> — 代码执行器与批量执行。</li>
+<li><code>evaluation/eval/eval_script.py:46</code>、<code>:72</code>、<code>:171</code>–<code>172</code> — 判分函数与恒真 Isabelle 桩。</li>
+<li><code>evaluation/summarize_results.py:92</code>–<code>99</code> — Isabelle 是可选分支。</li>
+<li><code>evaluation/data_processing/answer_extraction.py:177</code>、<code>:245</code> — boxed 抽取与答案归一。</li>
+<li><code>evaluation/datasets/math/test.jsonl</code>、<code>evaluation/datasets/gsm8k/test.jsonl</code> — 实测 5000/1319 行。</li>
+<li><code>evaluation/outputs.zip</code> — RL/MATH 的 cot <code>metrics.json</code> 为 0.517。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>维护停在 2024-04；conda+vLLM 旧栈、PISA/Isabelle2022 外依赖。最大引用风险是把 <code>evaluation_results.json</code> 的 Isabelle 1.0 当真实形式化能力；其次是“训练方法公开”被误读成“训练代码公开”。另外 <code>submit_eval_jobs.py</code> 的写死配置会让“我跑了三模型”成为未发生的声明。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li>离线判分可复用 <code>eval_math</code> 与 <code>extract_math_answer</code>，但必须绕开 <code>eval_minif2f_isabelle</code> 的恒真桩。</li>
+<li>引用数字只取有 <code>n_samples</code> 的 <code>metrics.json</code> 字段；Isabelle 结果一律要求补 <code>--eval-atp</code> 与 PISA 日志。</li>
+<li>研究 GRPO 请换仓；本仓只提供评测与预测，不提供任何训练实现。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

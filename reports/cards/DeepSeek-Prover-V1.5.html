@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-Prover-V1.5 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-Prover-V1.5 · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-Prover-V1.5">GitHub ↗</a></div><h1 id="deepseek-prover-v15">DeepSeek-Prover-V1.5 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>Lean 4 定理证明的<strong>推理/证明搜索仓</strong>：RMaxTS 树搜索 + Lean REPL 验证 + vLLM 采样，配套 miniF2F/ProofNet 数据；训练（SFT/RLPAF）没有开源实现。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：files=29，code_files=19，code_lines=2536（<code>evidence/anatomy.json</code>）。核心在 <code>prover/</code>，另有 <code>configs/</code>、<code>datasets/</code>、<code>quick_start.py</code>。</li>
+<li>构建/依赖：<code>requirements.txt</code> 固定 <code>torch==2.2.1</code>、<code>transformers==4.40.1</code>、<code>vllm==0.4.1</code>、<code>flash_attn==2.6.3</code>、<code>numpy==1.26.4</code>；Lean 侧要求 Lean 4 + lake，<code>mathlib4/</code> 是 git submodule（<code>.gitmodules</code> 指向 <code>https://github.com/xinhjBrant/mathlib4.git</code>，branch <code>deepseek</code>）。</li>
+<li>测试/CI：无 <code>tests/</code>、无 CI；<code>test_count=0</code>。</li>
+<li>许可：GitHub 报 MIT；仓内 <code>LICENSE-CODE</code> 与 <code>LICENSE-MODEL</code> 分离，模型权重不自动继承代码 MIT。</li>
+<li>最新提交：2024-08-16 <code>upload files</code>。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>prover/launch.py:39</code> 创建 <code>Lean4ServerScheduler(max_concurrent_requests=cfg.lean_max_concurrent_requests, ...)</code>；:<code>47</code> 创建 <code>ProcessScheduler</code>；:<code>48</code>–<code>58</code> 每 GPU 一个 <code>GeneratorProcess</code>；:<code>62</code> 组装 <code>Scheduler</code>；:<code>79</code>–<code>85</code> 启动/join 搜索进程。</li>
+<li><code>configs/RMaxTS.py:17</code> 模型 <code>deepseek-ai/DeepSeek-Prover-V1.5-RL</code>；:<code>26</code> <code>n_search_procs=256</code>；:<code>27</code>–<code>34</code> RMaxTS：<code>gamma=0.99</code>、<code>sample_num=6400</code>、<code>concurrent_num=32</code>、<code>ckpt_interval=128</code>。</li>
+<li><code>prover/lean/verifier.py:25</code> <code>verify_lean4_file(...)</code>；:<code>38</code> 用 <code>subprocess.run([lake_path, "exe", "repl"], stdin=temp_file, cwd=lean_workspace, timeout=timeout)</code> 与 Lean REPL 交互；:<code>52</code>–<code>53</code> 用 errors/sorries/warning 判 <code>pass</code> 与 <code>complete</code>。</li>
+<li><code>prover/lean/proof.py:60</code> <code>segmentation()</code> 从 REPL 的 <code>ast.tactics</code> 抽 tactic 段；:<code>120</code>–<code>124</code> 把 <code>stateAfter</code> 写成 <code>/- tactic state: ... -/</code> 注释；:<code>146</code> <code>ProofSummarizer</code> 拼 header+formal_statement+code。</li>
+<li><code>prover/algorithms/rmax_tree_search.py:190</code> <code>_tree_update</code> 用 tactic goal 作树边；:<code>209</code> <code>_select_node</code> 用 Hoeffding UCB；:<code>256</code> 内在奖励 <code>node.update_reward(int(len(self.node_list) &gt; num_nodes_before), gamma=self.gamma)</code>；:<code>291</code> 只 yield <code>complete</code> 的证明。</li>
+<li><code>prover/workers/generator.py:32</code> <code>LLM(model=self.model_path, max_num_batched_tokens=8192, trust_remote_code=True)</code>。</li>
+<li><code>quick_start.py:12</code> vLLM 加载模型，:<code>14</code> <code>Lean4ServerScheduler(max_concurrent_requests=1, timeout=300, memory_limit=10)</code>，:<code>64</code> 从 ```lean4 代码块抽证明并提交验证。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p><code>datasets/minif2f.jsonl</code> 每行含 <code>name/split/informal_prefix/formal_statement/goal</code>（实测 488 行，首行 <code>amc12a_2019_p21</code>，<code>split=valid</code>）；<code>datasets/proofnet.jsonl</code> 371 行；<code>minif2f_valid_few_shot.jsonl</code> 67 行。<code>DataLoader</code> 按 <code>split</code> 过滤（<code>prover/workers/data_loader.py:34</code>）。
+流程：config 的 <code>mode='cot'</code> 选 <code>MODEL_FORMAT['cot']['prompt']</code>（<code>prover/utils.py:28</code>–<code>33</code>，要求每行代码前有解释性注释）→ Generator 用 vLLM 从当前树节点续写 → <code>ProofSummarizer.analyze</code> 拼完整 Lean 代码并提交 REPL → 解析 sorries/errors/tactics → 按 goal 变化扩展树 → 只有 <code>complete</code> 的证明进入输出/next round。树搜索每 128 个样本存 checkpoint，可在 <code>sample()</code> 里从 <code>checkpoint.pkl</code> 恢复。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无单测/CI；<code>mathlib4/</code> 在快照里是空目录，<code>git submodule status</code> 显示 <code>-2f65ba7...</code>（未初始化）；<code>prover/lean/verifier.py:21</code>–<code>22</code> 默认 lake 路径 <code>~/.elan/bin/lake</code>、工作目录 <code>mathlib4/</code>。</li>
+<li>实际未跑：<strong>未安装、未构建 mathlib4、未跑测试、未跑 vLLM/Lean REPL/搜索</strong>。因此“REPL 协议能工作”“63.5% 可复现”均未验证。</li>
+<li>最小可信运行路径（逐字引自 <code>README.md</code>）：安装 Lean 4、<code>git clone --recurse-submodules</code>、<code>pip install -r requirements.txt</code>、<code>cd mathlib4 &amp;&amp; lake build</code>；然后 <code>python quick_start.py</code> 或 <code>python -m prover.launch --config=configs/RMaxTS.py --log_dir=logs/RMaxTS_results</code>，最后 <code>python -m prover.summarize --config=configs/RMaxTS.py --log_dir=...</code>。RMaxTS 配置需要 256 个搜索进程、64 个并发 Lean 请求、每 GPU 一个 vLLM；这是多卡/大内存任务。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称模型经 “reinforcement learning from proof assistant feedback (RLPAF)” 精炼，并报 miniF2F 63.5%、ProofNet 25.3%（<code>README.md:61</code>）；源码只有推理与树搜索，<code>grep -rn "RLPAF|PAF|process supervision|reward"</code> 除 README 外只命中 RMaxTS 的 <code>_discounted_rewards</code>，没有训练循环、reward model 或 RL 数据管线。结论：<strong>未实现（训练代码未发布）</strong>；63.5/25.3 也<strong>未验证</strong>（仓内无评测日志/结果文件）。</li>
+<li>README 的 RMaxTS 描述与源码一致：确实以“是否新增树节点”为内在奖励、用 UCB 选节点（<code>rmax_tree_search.py:209</code>、<code>:256</code>）。结论：<strong>一致</strong>。</li>
+<li>README 的 Lean 交互不是摆设：<code>verifier.py:38</code> 真的启动 <code>lake exe repl</code> 并解析 JSON，<code>proof.py:120</code> 真的把 tactic state 写回 prompt。结论：<strong>一致</strong>。</li>
+<li>README 说 <code>quick_start.py</code> 可直接试（<code>README.md:135</code>）；但 <code>mathlib4</code> 子模块未随快照初始化，必须先 <code>lake build</code>，否则 REPL 找不到环境。结论：<strong>过时/环境依赖强</strong>，不是开箱即用。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>prover/launch.py:39</code>、<code>:62</code>、<code>:79</code> — REPL 调度器与搜索进程的真实编排。</li>
+<li><code>configs/RMaxTS.py:17</code>、<code>:26</code>–<code>34</code> — 模型、256 搜索进程、RMaxTS 参数。</li>
+<li><code>prover/lean/verifier.py:25</code>、<code>:38</code>、<code>:52</code>–<code>53</code> — Lean REPL 子进程协议与 complete 判据。</li>
+<li><code>prover/lean/proof.py:60</code>、<code>:120</code>–<code>124</code> — tactic 分段与 state comment 格式。</li>
+<li><code>prover/algorithms/rmax_tree_search.py:190</code>、<code>:209</code>、<code>:256</code>、<code>:291</code> — 树更新、UCB、内在奖励、只输出完整证明。</li>
+<li><code>prover/utils.py:28</code>–<code>33</code> — CoT 提示词要求逐行注释。</li>
+<li><code>datasets/minif2f.jsonl</code>、<code>datasets/proofnet.jsonl</code> — <code>wc -l</code> 实测 488/371 行。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>这是 2024-08 的推理参考实现，不是端到端可复现包：无训练代码、无结果日志、无 CI；<code>mathlib4</code> 子模块未初始化；RMaxTS 的资源需求（256 进程 + 64 Lean 并发 + 每 GPU vLLM）远超单机。<code>Proof.segmentation</code> 依赖 Lean 返回的 <code>ast.tactics</code>，REPL 版本/协议变化会直接破坏解析。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li>若要做 Lean 证明搜索，<code>verifier.py</code> + <code>proof.py</code> 的 REPL/分段协议是可读的起点，但先固定 Lean/Mathlib 版本并自建镜像。</li>
+<li>单机复现请把 <code>n_search_procs</code>、<code>lean_max_concurrent_requests</code>、<code>sample_num</code> 全部降两个数量级做 smoke，再谈 63.5%。</li>
+<li>研究内在奖励树搜索可直接读 <code>rmax_tree_search.py:249</code>–<code>262</code>；不要期待找到 RLPAF 训练实现。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

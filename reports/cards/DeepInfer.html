@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepInfer · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepInfer">GitHub ↗</a></div><h1 id="deepinfer">DeepInfer 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 自研的大规模推理引擎：Python 侧保留 vLLM 形态的 <code>LLM</code>/<code>LLMEngine</code> 接口（可离线批量也可起服务），真正的调度器用 C++ 重写（<code>csrc/engine/scheduler.hpp</code>，支持 chunked prefill、prefill/decode 分离、零开销调度、MTP/nextn 与专家并行），计算侧靠 vendor 的 FlashMLA/DeepGEMM/DeepEP/DeepSelect 与自研 TileLang/ascendc kernel，只服务一个模型架构 <code>DeepseekV41ForCausalLM</code>（DeepSeek-V4.1 系列）。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：380 files / 342 code_files / 69074 code_lines（anatomy.json），<code>.py</code> 300、<code>.hpp</code> 22、<code>.cpp</code> 19、<code>.sh</code> 11；C++ 集中在 <code>csrc/</code>（调度器、cache ops、custom allreduce 等），Python 是主体。</li>
+<li>构建/依赖：两段式——<code>build.sh:5</code> 先强制 <code>DEEPINFER_ACCELERATOR=nvidia|ascend</code>，<code>:13</code> 装对应 <code>requirements-${ACCELERATOR}.txt</code>，<code>:19</code> 调 <code>scripts/build_vendor.sh</code> 编译并安装 vendor 子模块，<code>:22</code> 调 <code>scripts/build.sh build</code> 编译 <code>csrc/</code>。<code>requirements-nvidia.txt:1-3</code> 钉 <code>torch==2.13.0+cu132</code>、<code>flash-attn-4[cu13]==4.0.0b39</code>；<code>requirements.txt:16-17</code> 另有 <code>tilelang==0.1.15</code> 与 <code>tile-kernels @ git+https://github.com/deepseek-ai/TileKernels.git@370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18</code>。Python 版本 &gt;=3.12。</li>
+<li>测试/CI：<code>tests/</code> 27 个测试文件，<code>pyproject.toml</code> 的 pytest 配置给出五个 marker：<code>ci</code>、<code>ci_npu</code>、<code>benchmark</code>、<code>long_context</code>、<code>gpu</code>，说明仓库内部有 NVIDIA 与 Ascend 两条流水线；但<strong>仓库内没有 <code>.github/</code> 目录</strong>，CI 定义不在开源仓里，外部只能看到 marker 约定。</li>
+<li>许可：<code>LICENSE</code> 为 Apache License 2.0 全文，与 repo_meta 的 <code>apache-2.0</code> 一致；<code>pyproject</code> 亦写 <code>license = "Apache-2.0"</code>，classifiers 标 <code>Development Status :: 4 - Beta</code>。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>deepinfer/entrypoints/llm.py:23</code> <code>class LLM</code> — 离线推理入口，<code>:54 __init__</code> 里 <code>kwargs.setdefault("offline_inference", True)</code> 后构造 <code>EngineArgs</code> 并 <code>LLMEngine.from_engine_args(engine_args)</code>；<code>:90 generate</code> 支持 <code>prompt_token_ids</code>（<code>list[list[int]] | list[np.ndarray[np.int32]]</code>），<code>:146 _add_request</code> 逐条入队，<code>:170 _run_engine</code> 驱动 <code>step()</code> 直到全部完成。</li>
+<li><code>deepinfer/engine/llm_engine.py:131</code> <code>class LLMEngine</code> — 引擎主体：<code>:156 __init__</code> 一开始就把 <code>engine_type</code>、<code>model</code>、<code>expert_parallel_size</code>、<code>context_parallel_size</code>、<code>chunked_prefill</code>、<code>zero_overhead_scheduling</code> 等打进一条初始化日志（排障时一眼看全配置），并从 <code>CUDA_VISIBLE_DEVICES</code> 取 <code>driver_gpu_id</code>；<code>:308 _create_scheduler</code>、<code>:439 _init_cache</code>、<code>:484 from_engine_args</code>、<code>:495 add_request</code>、<code>:830 init_pd_split</code>（PD 分离入口）、<code>:844 do_save_kvcache</code>（KV 落盘/复用入口）。</li>
+<li><code>deepinfer/engine/llm_engine.py:889</code> <code>step()</code> — 一次迭代的完整流水：<code>:914 self.scheduler.schedule(self.sequence_metadata_pool)</code>（调度在 C++ 里）、<code>:922 clone_and_zero_states_and_blocks_on_default_stream</code>（为异步执行复制状态）、<code>:932 post_schedule</code>、<code>:936-952</code> 处理调度器返回的 <code>FINISHED_SO_FAILED</code> 等状态、<code>:955 copy_decode_states</code>、<code>:958</code> 多模态数据取用、<code>:966</code> PROMPT 引擎断言本步必须是纯 prefill、<code>:971 _execute_model_async_step</code>、<code>:1003 post_process</code>（含 <code>pe_do_save_kvcache</code> 与 <code>:1018 scheduler.update_mtp_runtime</code>）。</li>
+<li><code>csrc/engine/scheduler.hpp:81</code> <code>struct Scheduler</code> — 真正的调度策略所在：持有 <code>block_size</code>、<code>BlockManager</code>/<code>state_manager</code>、<code>dp_group</code>、<code>chunked_prefill</code>、<code>engine_type</code>、<code>prefill_max_sum_seqlen_k</code>、<code>engram_lookup_table</code>、MTP varlen 的 DP 同步算法；构造期就做配置合法性拦截，例如 <code>TORCH_CHECK(engine_type != EngineType::COMPLETION || stop_preempted_request, "COMPLETION engine cannot recompute preempted requests (no prefill channel)...")</code>——这是把「部署组合非法」提前到启动期而不是运行期崩。文件共 1431 行，<code>csrc/engine/scheduler.hpp:44 struct SchedulerOutputs</code> 是每次 <code>schedule()</code> 的输出载体。</li>
+<li><code>deepinfer/engine/engine_type.py:5</code> <code>enum EngineType</code>（NORMAL / PROMPT / COMPLETION）— Python 与 C++ 的枚举约定，docstring 明写「请和 csrc/engine/scheduler.hpp 中的 enum class EngineType 保持一致」，<code>:14 default_zero_overhead_scheduling</code> 只在 NORMAL/COMPLETION 下默认开启零开销调度（PROMPT 引擎没有 decode 段，开了没意义）。</li>
+<li><code>deepinfer/worker/worker.py:52</code> <code>class Worker(WorkerBase)</code>，<code>:90 execute_model_step</code> — 单步执行的注释即执行顺序：「Forward current step / Post-process previous step / Sample current step / Post-process current step；ZOS（零开销调度）下把后处理推迟到下一步以与 forward 重叠」，<code>:124 model_runner.execute_main_model</code>、<code>:156 model_runner.execute_sample</code>。</li>
+<li><code>deepinfer/worker/cache_engine.py:249</code> <code>class KVCacheManager</code> — KV 块的分配/换入换出（<code>:145 class KVCache</code> 是单块，<code>:321 process</code> 处理块级操作，<code>:485 GPUCacheInterface</code> 是 GPU 侧接口，<code>:797 class CacheEngine</code> 是引擎级封装）。</li>
+<li><code>deepinfer/model_executor/models/v4_modules/attn.py:243</code> <code>class V4Attention(V4AttentionBase)</code> — V4 注意力：<code>:254 kv_compress_ratio</code>（KV 压缩比）、<code>:260 is_yoco_hidden_consumer_layer</code>、<code>:266 use_shared_kv</code>（层间共享 KV）、<code>:285</code> 断言 <code>sink_mode == "swa"</code>（滑窗注意力作为 sink），<code>:292 init_v41f_qkv_lora</code>；<code>:982 DFlashAttention</code> 是投机解码用的变体。同类模块 <code>:69 V4AttentionBase</code> 定义公共骨架。</li>
+<li><code>deepinfer/model_executor/eplb/__init__.py:45</code> <code>class ExpertLoadBalancer</code> 与 <code>:408 ExpertLoadBalancerManager</code> — 专家并行的负载均衡：复制冗余专家后按统计重排物理→逻辑映射（<code>:34 get_initial_global_physical_to_logical_map</code>、<code>:24 resolve_num_extra_experts</code>），搬运策略在 <code>deepinfer/model_executor/eplb/policy.py:55 schedule_experts</code>，落地靠 <code>deepinfer/model_executor/eplb/shuffle_ops.py:59 IpcShuffleOps</code>（GPU 间 IPC）与 <code>:94 NpuUdmaShuffleOps</code>（Ascend UDMA）。</li>
+<li>模型白名单：<code>deepinfer/model_executor/models/__init__.py:15-17</code> <code>_MODELS = {"DeepseekV41ForCausalLM": ("deepseek_vl", "DeepseekVLForCausalLM")}</code>，<code>deepinfer/hugging_face/config.py:252 if hf.get("model_type") != "deepseek_v41": raise ValueError(...)</code>——整个引擎只认一个架构。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>请求侧：<code>LLM.generate</code>（<code>deepinfer/entrypoints/llm.py:90</code>）→ <code>_add_request</code>（<code>:146</code>）把 prompt token ids 包成 <code>Sequence</code> 入 <code>LLMEngine</code> → <code>step()</code>（<code>deepinfer/engine/llm_engine.py:889</code>）→ <code>scheduler.schedule(...)</code> 在 C++ 里选 batch：prefill 侧按 <code>prefill_max_sum_seqlen_k</code> 与 chunked prefill 切块，decode 侧按 <code>max_num_seqs</code> 组批，并在显存水位（<code>GPU_CACHE_PREFILL_WATERMARK = 0.9f</code>）附近做抢占决策；输出 <code>SchedulerOutputs</code> → Python 侧 <code>clone_and_zero_states_and_blocks_on_default_stream</code>（<code>:922</code>）把状态复制到执行用张量（异步执行必须，否则下一步调度会改到正在算的状态）→ <code>_execute_model_async_step</code> → <code>_run_workers("execute_model_step", ...)</code>（<code>:1038</code>）→ 每个 worker 的 <code>execute_model_step</code>（<code>deepinfer/worker/worker.py:90</code>）按「forward 当前步、后处理上一步、采样当前步、后处理当前步」四段执行，模型 forward 落到 <code>V4Attention</code>/MoE 模块 → 采样结果回到引擎 <code>post_process</code>（<code>:1003</code>）→ 命中 <code>pe_do_save_kvcache</code> 时把 KV 交给外部缓存系统（接口在仓内，服务不在仓内）。PD 分离：<code>init_pd_split</code>（<code>:830</code>）按 <code>EngineType</code> 决定本进程只做 prefill 还是只做 decode，<code>EngineType.COMPLETION</code> 因无 prefill 通道被强制要求 <code>stop_preempted_request=true</code>（<code>csrc/engine/scheduler.hpp</code> 构造期 TORCH_CHECK）。专家并行：<code>expert_parallel_size</code> 在 <code>LLM.__init__</code> 就传入，EPLB 在运行期按专家命中统计重排（<code>ExpertLoadBalancerManager</code>），搬运走 IPC/UDMA，避免重启进程。多模态：<code>LLMEngine.__init__</code> 里按 <code>hasattr(model_class, "multi_modal_mapper")</code> 且 <code>engine_type != COMPLETION</code> 才构造 <code>MultimodalProcessor</code>，图片 token 偏移由 <code>full_cfg.image_token</code> 决定。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：27 个测试文件，<code>tests/conftest.py:12</code> 是 autouse 的环境快照夹具（每个测试前后保存/恢复 <code>os.environ</code>，并对 <code>deepinfer.environ</code> 调 <code>rearm_all()</code>），说明大量行为由环境变量驱动；<code>pyproject.toml</code> 的 <code>--import-mode=importlib</code> 是为避开 <code>deepinfer/model_executor/layers/tilelang_ops/*.py</code> 触发 <code>deep_gemm</code> 重依赖导入而专门设的。测试目录有 engine（prefill SO/ZOS、sequence、flops_estimator）、models（offline_inference、kl、sampler、eplb_policy、batch_invariant）、worker、unit、distributed，另有 <code>tests/test_cuda_sync_guards.py</code> 这类静态守卫测试。仓库内<strong>没有 CI 定义文件</strong>，只有 marker 约定（<code>ci</code>/<code>ci_npu</code>/<code>gpu</code> 等）。</li>
+<li>实际未跑：<strong>未安装、未构建、未跑测试</strong>。本次只做静态阅读（grep/head/wc 级命令），没有执行 <code>./build.sh</code>（它会 pip 安装 torch 2.13+cu132、编译 6 个 vendor 仓，需要 SM100/Ascend 硬件），也没有跑任何 <code>tests/</code> 用例。</li>
+<li>最小可信运行路径（README 给出，逐字未执行）：<code>export DEEPINFER_ACCELERATOR=nvidia; ./build.sh</code>，然后 <code>python examples/offline_inference.py</code>（<code>examples/offline_inference.py:32 def main(dp_size, dp_rank)</code>，<code>:109</code> 为 <code>__main__</code> 入口）；默认 checkpoint 由 <code>examples/_config.py:32 DEFAULT_MODEL_NAME = "deepseek-ai/DeepSeek-V4.1-Flash-1017"</code> 指定，可用 <code>DEEPINFER_HF_MODEL_DIR</code> 覆盖。硬件前提：NVIDIA SM100（4 卡 prefill / 64 卡 decode 的基准配置）或 Ascend 950（8/64）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称优化内核包含 FlashMLA、DeepGEMM、DeepEP、TileKernels、DeepSelect；源码里前四者与 DeepSelect 中的五个走子模块 vendor（<code>.gitmodules</code> 共 6 个：DeepSelect、FlashMLA、DeepEP、DeepGEMM、DeepEP-Ascend、DeepGEMM-Ascend，<code>scripts/build_vendor.sh:10</code> 的 NVIDIA 列表为 <code>DeepSelect FlashMLA DeepEP DeepGEMM</code>、<code>:15</code> 的 Ascend 列表为 <code>DeepSelect FlashMLA DeepEP-Ascend DeepGEMM-Ascend</code>），而 <strong>TileKernels 不是子模块</strong>，只是 <code>requirements.txt:17</code> 的 pip git 依赖。结论：README 的「optimized kernels」清单把两种集成方式混在一起写，vendor 仓实际是 6 个而非 6+TileKernels。</li>
+<li>README 的「Supported models」只列 <code>DeepSeek-V4.1-Flash</code>；源码把这条收得更死：<code>deepinfer/hugging_face/config.py:252</code> 拒绝任何 <code>model_type != "deepseek_v41"</code>，<code>deepinfer/model_executor/models/__init__.py:15-17</code> 的 <code>_MODELS</code> 只注册 <code>DeepseekV41ForCausalLM</code>，且 <code>deepinfer/hugging_face/config.py:257-266</code> 还要求量化配置必须是 fp8 + <code>expert_dtype=fp4</code> + <code>weight_block_size=[32,32]</code> + <code>scale_fmt=ue8m0</code>。结论：<strong>一致但更强</strong>——不是「支持这个 checkpoint」，而是「只支持这一种架构与这一种量化方案」，换任何 DeepSeek 旧模型都会在加载期直接报错。</li>
+<li>README 的「Required for a complete inference service (not included in this release)：KV cache system、VE/Prefill/Decode disaggregation（most required engine functionality already implemented）、load balancing」；源码里这三块的<strong>引擎侧接口</strong>确实存在：<code>deepinfer/engine/engine_type.py:5</code> 的 PROMPT/COMPLETION 枚举、<code>deepinfer/engine/llm_engine.py:830 init_pd_split</code>、<code>:844 do_save_kvcache</code>、<code>deepinfer/model_executor/eplb/__init__.py:45 ExpertLoadBalancer</code>。结论：<strong>部分实施</strong>——PD 分离与 KV 落盘的「调用点」在仓内，但对应的外部缓存服务、跨节点 KV 传输与全局负载均衡器不在仓内，无法从源码验证端到端可用性，README 的措辞（most ... already implemented）是准确的。</li>
+<li>README 提到的 SWA 有界重放（YOCO prefill 截断，保留 140 token）对应源码 <code>deepinfer/model_executor/models/v4_modules/attn.py:285</code> 的 <code>sink_mode == "swa"</code> 断言与 <code>:260 is_yoco_hidden_consumer_layer</code> 分支。结论：一致，机制是「滑窗注意力 + 保留开头 sink token」，不是无界重算。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>scripts/build_vendor.sh:10</code> — NVIDIA vendor 列表（4 个包）。</li>
+<li><code>scripts/build_vendor.sh:15</code> — Ascend vendor 列表（含 -Ascend 变体）。</li>
+<li><code>build.sh:5</code> — 构建必须显式选择 accelerator，否则退出。</li>
+<li><code>deepinfer/entrypoints/llm.py:54</code> — 离线 LLM 入口构造 EngineArgs 的方式。</li>
+<li><code>deepinfer/engine/llm_engine.py:889</code> — step 主循环，调度/状态复制/执行/后处理的顺序。</li>
+<li><code>csrc/engine/scheduler.hpp:81</code> — C++ 调度器结构与启动期配置拦截。</li>
+<li><code>deepinfer/engine/engine_type.py:5</code> — PD 分离的引擎类型枚举与 C++ 对齐约定。</li>
+<li><code>deepinfer/worker/worker.py:90</code> — 单步四段执行顺序与 ZOS 延迟后处理。</li>
+<li><code>deepinfer/worker/cache_engine.py:249</code> — KV 块管理器。</li>
+<li><code>deepinfer/model_executor/models/v4_modules/attn.py:243</code> — V4 注意力（KV 压缩 / SWA / 共享 KV）。</li>
+<li><code>deepinfer/model_executor/eplb/__init__.py:45</code> — 专家负载均衡器。</li>
+<li><code>deepinfer/hugging_face/config.py:252</code> — <code>model_type</code> 白名单，只接受 deepseek_v41。</li>
+<li><code>examples/_config.py:32</code> — 默认 checkpoint 名。</li>
+<li><code>.gitmodules:1</code> — vendor 子模块清单起点（共 6 个）。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>硬件绑定是硬门槛：构建期就按 NVIDIA/Ascend 二选一（<code>build.sh:5</code>），kernel 依赖 SM100 的 flash-attn-4 4.0.0b39 与 Ascend 950；没有 GPU 的环境连 import 都可能失败（<code>pyproject</code> 特意用 importlib 模式规避 tilelang_ops 的深层导入，侧面证明依赖链很重）。</li>
+<li>依赖钉得极死：torch 2.13.0+cu132、transformers 版本、flash-attn 4.0.0b39、tilelang 0.1.15、TileKernels 固定 commit——任何一处漂移都可能破坏 ABI 或 kernel 行为；这对复现是好事，对跟进上游是负担。</li>
+<li>单架构单量化：<code>deepinfer/hugging_face/config.py:252</code> 的白名单 + fp8/fp4 量化断言意味着它不是一个通用推理框架，而是「DeepSeek-V4.1 服务栈」；把它当 vLLM 替代品会立刻撞墙。</li>
+<li>可验证性缺口：仓库内无 CI 配置，27 个测试文件的 marker 依赖内部流水线；README 的吞吐数字（4 卡 prefill / 64 卡 decode）无法在开源环境复现，也没有 benchmark 脚本随仓发布。</li>
+<li>生态依赖：<code>csrc/</code> 与 Python 层通过 pybind 紧耦合（<code>Worker</code>/<code>LLMEngine</code> 都直接持有 C++ 对象），且调度器语义（COMPLETION 必须 <code>stop_preempted_request</code>）会约束部署组合，二次开发需要同时读 C++ 与 Python。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>值得直接借用的是「把配置非法性前移到启动期」的做法：<code>csrc/engine/scheduler.hpp:81</code> 在构造函数里用 <code>TORCH_CHECK</code> 拦住 COMPLETION + 可抢占 这类必然运行期失败的组合，比在请求路径上探测便宜得多；任何自建推理服务都可以照抄这条约定。</li>
+<li><code>deepinfer/engine/llm_engine.py:922</code> 的 <code>clone_and_zero_states_and_blocks_on_default_stream</code> 是异步调度器的关键不变量（调度决策与执行状态必须解耦），读这段可以理解 ZOS 为什么能重叠而不串味；若要在本机做调度实验，这一段是最小的语义切口。</li>
+<li>本机不具备 SM100/Ascend 950 与 64 卡规模，<strong>不建议</strong>尝试构建；若确需了解 EPLB 策略，可只读 <code>deepinfer/model_executor/eplb/policy.py:55 schedule_experts</code> 与 <code>shuffle_ops.py</code> 的接口，用纯 Python 复现其贪心分配逻辑做离线验证。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

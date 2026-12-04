@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TileKernels 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">TileKernels · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/TileKernels">GitHub ↗</a></div><h1 id="tilekernels">TileKernels 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>用 TileLang 写的「非 GEMM/非 attention」算子库：MoE 路由、量化/反量化、Engram 门控、mHC（流形超连接）、RoPE、随机数。它的价值不在单 kernel 极限，而在<strong>一套统一的双后端工程骨架</strong>——每个算子都是 <code>*_kernel.py</code>（参数校验 + 后端分派）+ <code>*_cuda.py</code> / <code>*_asc.py</code>（<code>@tilelang.jit</code> 工厂）三件套。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：185 files / 179 code_files / 27691 code_lines，144 个 Python 文件；<code>tile_kernels/{engram,mhc,modeling,moe,quant,rand,testing,torch,transform}</code>。</li>
+<li>实测计数：<code>T.prim_func</code> 共 53 处；<code>*_cuda.py</code> 工厂 33 个、<code>*_asc.py</code> 工厂 34 个（Engram 比 CUDA 多一个 <code>engram_hash_asc.py</code>）。README 的「dozens of kernels」与源码吻合。</li>
+<li>依赖极薄：<code>pyproject.toml</code> 的 dependencies 只有 <code>torch&gt;=2.13</code> 与 <code>tilelang&gt;=0.1.15</code>，<code>requires-python = "&gt;=3.12"</code>，分类器写着 <code>Development Status :: 3 - Alpha</code>。CUDA 后端要求 SM90/SM100 + CUDA 13.1，Ascend 后端要求 Ascend 950 + CANN 9.3.0。</li>
+<li>许可 MIT；无 CI 配置目录，但自带一套 951 行的 pytest benchmark 插件。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>tile_kernels/config.py:24-31</code> — <strong>后端识别就是一行文件探测</strong>：<code>is_ascend() = os.path.exists('/dev/davinci_manager')</code>，配 <code>@functools.lru_cache(maxsize=1)</code>。没有 torch_npu 探测、没有环境变量覆盖，同一进程内结果永久缓存。</li>
+<li><code>tile_kernels/config.py:39-46</code> <code>get_device_num_sms</code> — Ascend 取 <code>prop.cube_core_num</code>，CUDA 取 <code>prop.multi_processor_count</code>；<code>:62-71</code> 给出语义映射注释：mix kernel（AIC+AIV）用 <code>get_num_ai_cores</code>、纯 cube 用 <code>get_num_cube_cores</code>、纯 vector 用 <code>get_num_vec_cores()</code> = <code>get_num_sms()*2</code>。</li>
+<li><code>tile_kernels/moe/topk_gate_kernel.py:35-42</code> — 典型分派：<code>if is_ascend(): from ..._asc import ...</code>（<strong>延迟导入</strong>，避免无 NPU 环境加载 ascend 语言模块），否则走 CUDA 工厂。</li>
+<li><code>tile_kernels/moe/topk_gate_cuda.py:46-51</code> — <code>@tilelang.jit(pass_configs={TL_DISABLE_WARP_SPECIALIZED: True})</code>，工厂参数 <code>num_experts/num_topk/use_pdl</code> 全是编译期常量，<code>num_tokens</code> 用 <code>T.dynamic('num_tokens')</code> 保持运行时动态。</li>
+<li><code>tile_kernels/moe/topk_gate_cuda.py:8-43</code> <code>_WARP_REDUX_SRC</code> — 用 <code>T.import_source</code> 注入内联 PTX：SM100/SM103 上用 <code>redux.sync.max.f32</code> / <code>redux.sync.min.s32</code>，否则退回 5 步 <code>__shfl_xor_sync</code> 蝶形归约；注释明说「Tilelang currently lacks the proper macro condition to enable redux」，即<strong>在 DSL 缺能力时直接落到 PTX</strong>。</li>
+<li><code>tile_kernels/moe/topk_gate_cuda.py:77-95</code> — top-k 算法：先用 <code>T.alloc_reducer</code> + <code>T.device_assert</code> 做一次「输入必须有限」的延迟断言（保证加载循环可向量化），然后 <code>for k in T.unroll(num_topk)</code> 反复求全 warp max，再用 <code>tl_redux_min_s32</code> 取最小下标实现并列取小。</li>
+<li><code>tile_kernels/quant/per_token_cast_cuda.py:11-17</code> — 量化 kernel 额外开 <code>TL_ENABLE_LOWER_LDGSTG_PREDICATED</code>；<code>:29-32</code> 按 batch 大小换配置：<code>small_batch</code> 时 64 线程 × 32 元素，否则 32 线程 × 64 元素；<code>:37-49</code> 用 <code>math.gcd</code> 推 block_k/block_m，保证 block_k 是 scale 粒度的整数倍。</li>
+<li><code>tile_kernels/quant/per_token_cast_asc.py:25-28</code> — Ascend 侧硬约束远多于 CUDA：随机舍入只支持 E4M3 输出、<code>hidden % 128 == 0</code>、<code>num_per_channels</code> 只能是 32、输入 scale block 必须是 <code>(32, 32)</code>。</li>
+<li><code>tile_kernels/quant/per_token_cast_kernel.py:24,50,62</code> — 两侧 <code>small_batch</code> 的判定<strong>不一样</strong>：CUDA 是 <code>num_tokens &lt;= 4096</code>，Ascend 是 <code>stochastic_cast and num_tokens &lt;= 4096</code>（非随机舍入时 small_batch 恒 False）。</li>
+<li><code>tile_kernels/testing/precompile.py:13-42</code> — 把编译期参数序列化成 JSON（tuple/dataclass/torch.dtype/T.dtype 各有 <code>$tuple</code>/<code>$dataclass</code>/<code>$torch_dtype</code>/<code>$tl_dtype</code> 标签），用于记录并重放测试用到的编译配置，是离线预热 JIT 缓存的入口。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>以 <code>per_token_cast</code> 为例：<code>tile_kernels/quant/per_token_cast_kernel.py:27-30</code> 先把输入规范成 <code>(x, x_sf, in_config)</code> 并生成 <code>out_config</code>（含 SF 是否 TMA 对齐列主序、是否 packed UE8M0、是否 E4M3 SF）；<code>:40-65</code> 选后端工厂；<code>:67-85</code> 分配输出（<code>out_x</code> 的物理 hidden 由 <code>get_physical_hidden</code> 按目标 dtype 折算，FP4 会减半）；<code>:88</code> 启动 kernel；<code>:91</code> <code>cast_epilogue</code> 修正 SF 张量；<code>:93-99</code> 按 <code>sf_only</code> / 预计算 SF 两种模式裁剪返回值。
+量化数值策略集中在 <code>config.py:10-15</code> 的 <code>_DEFAULT_CLAMP_MIN_VALUES</code>：e4m3 非 packed 时下限 1e-4，packed UE8M0 时改成 <code>max_value(e4m3) * 2**-9</code>，e2m1 分别是 <code>max*2**-126</code> 与 <code>max*2**-9</code>——即 packed UE8M0 路线统一用 2^-9 的下限，避免 scale 次正规。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：测试是真正的 pytest 套件（35 个测试文件），<code>tests/conftest.py:9-50</code> 处理 xdist worker 的 SIGINT 与 GPU 绑定；<code>tests/conftest.py:24-28</code> 设 <code>TK_BENCHMARK_BASELINES_DIR=tests/benchmark_baselines</code>、<code>TK_BENCHMARK_FAIL_MODE=regression</code>、<code>TK_BENCHMARK_REGRESSION_THRESHOLD=0.05</code>、<code>TK_BENCHMARK_MIN_DELTA_US=0.8</code>。</li>
+<li><code>tile_kernels/testing/pytest/benchmark.py:284-304</code> — 逐条比对基线：<code>ratio = current_us / baseline_us</code>，超阈值记 regression、反之记 improvement，并单列 missing baseline；<code>:79-83</code> <code>--refresh-baseline</code> 只能从 <code>--run-benchmark</code> 的结果重建基线。</li>
+<li>实际未跑：本机无 SM90/SM100 GPU、无 Ascend 950，未装 tilelang，未编译、未跑任何测试。</li>
+<li>最小可信运行路径（README 逐字）：<code>pip install -e ".[dev]"</code> → <code>python -m pytest tests/quant/test_per_token_cast.py -n 4</code>（仅正确性）；加 <code>--run-benchmark</code> 才跑性能。</li>
+<li>阻塞点：<code>tests/benchmark_baselines/</code> 在快照中不存在，回归模式首次运行只会得到 missing baseline。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:5 称「Most kernels achieve performance close to the hardware's compute or memory bandwidth limits」；源码侧能支撑的是<strong>带宽测量与回归门禁</strong>：<code>tests/quant/test_per_token_cast.py:256-264</code> 用 <code>t_us = benchmark_timer(func)</code> 与 <code>bandwidth_gbs = num_bytes / t_us / 1e3</code> 记录带宽，<code>benchmark.py:284-304</code> 做 5% 回归判定。但全仓没有任何「硬件峰值带宽」常量或 SOL（speed-of-light）比值计算，<code>tests/benchmark_baselines/</code> 也未随仓发布。结论：<strong>夸大</strong>——有 benchmark 代码与回归门禁，没有「接近硬件上限」的可复算判据，也没有公开基线数据。</li>
+<li>README:11 称「the kernels now ship a second backend that is selected automatically at runtime, so the same Python APIs run on both NVIDIA GPUs and Huawei NPUs」；<code>config.py:24-31</code> 的自动选择只是探测 <code>/dev/davinci_manager</code>，且 <code>per_token_cast_asc.py:25-28</code> 把 scale 粒度锁死为 32、<code>per_token_cast_kernel.py:35</code> 直接 <code>assert not use_e4m3_sf or not is_ascend()</code>。结论：<strong>部分夸大</strong>——API 同名同签名，但功能子集不同，E4M3 SF、16 通道粒度在 Ascend 上是硬断言失败，不是自动降级。</li>
+<li>README:21-27 把 Engram/mHC/量化列为特性；<code>tile_kernels/engram/</code> 下确有 fwd/bwd/hash/sinkhorn/grad_w_reduce/fused_weight 六组 × 双后端，<code>tile_kernels/mhc/</code> 有 pre_big_fuse/pre_split_mixes/pre_apply_mix/head_compute_mix/post/expand/norm_fn/multilayer_recompute/sinkhorn 九组。结论：<strong>一致</strong>。</li>
+<li><code>topk_gate_kernel.py:40</code> 与 <code>per_token_cast_kernel.py:64-65</code> 都在调用处写死 <code>use_pdl=False</code> 并附注释「PDL regression: &gt;=2us slower, keep PDL off」，而 <code>config.py:7</code> 仍保留 <code>_DEFAULT_USE_PDL</code> 与对应 setter。结论：<strong>过时残留</strong>——PDL 在 DeepGEMM 里是默认开启的优化项，在这里被实测回归后逐个 kernel 关死，配置接口成了摆设。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>tile_kernels/config.py:24-26</code> — 后端探测 = 检查 <code>/dev/davinci_manager</code>。</li>
+<li><code>tile_kernels/config.py:70-71</code> — <code>get_num_vec_cores() = get_num_sms() * 2</code>（昇腾 AIV 换算）。</li>
+<li><code>tile_kernels/moe/topk_gate_cuda.py:8-28</code> — 内联 PTX <code>redux.sync.max.f32</code> 与 5 步蝶形 fallback。</li>
+<li><code>tile_kernels/moe/topk_gate_cuda.py:83</code> — <code>T.device_assert(nonfinite_result[0] == 0)</code>。</li>
+<li><code>tile_kernels/moe/topk_gate_kernel.py:28-29</code> — <code>num_topk &lt;= num_experts</code> 且 <code>&lt;= 32</code>。</li>
+<li><code>tile_kernels/quant/per_token_cast_asc.py:26-28</code> — Ascend 的三条硬断言。</li>
+<li><code>tile_kernels/quant/per_token_cast_kernel.py:50</code> vs <code>:62</code> — 两侧 small_batch 判定不一致。</li>
+<li><code>tile_kernels/config.py:10-15</code> — 四种量化格式的 clamp 下限表。</li>
+<li><code>tile_kernels/testing/pytest/benchmark.py:295-302</code> — 回归/改善的判定式。</li>
+<li><code>tests/conftest.py:26-28</code> — 回归模式与 5% / 0.8us 双阈值。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>后端探测过于简陋：只看设备节点存在与否，且 lru_cache 永久缓存；容器内挂载了 davinci 节点但没有可用 NPU 时会误判，且无法通过环境变量强制选 CUDA。</li>
+<li>双后端不是等价实现：Ascend 的粒度/dtype/随机舍入限制都以 assert 形式暴露给用户，跨平台代码需要自己做能力查询，而仓库没有提供统一的能力查询 API。</li>
+<li>无 CI、无随仓 benchmark 基线、PyPI 版本由 setuptools-scm 动态生成，性能结论只能在有卡环境自行重建。</li>
+<li>成熟度自评 Alpha，但注释里大量「实测回归所以关掉」的痕迹（PDL、warp specialization）说明它在真实负载上被反复调过，工程经验密度高。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li>「<code>*_kernel.py</code> 校验 + 分派、<code>*_{cuda,asc}.py</code> 编译期工厂」三件套是写多后端 TileLang 算子库最干净的骨架，可直接照搬。</li>
+<li><code>topk_gate_cuda.py:8-43</code> 演示了 DSL 缺指令时如何用 <code>T.import_source</code> + <code>T.call_extern</code> 落内联 PTX，同时保留语义等价的 portable fallback。</li>
+<li><code>testing/pytest/benchmark.py</code> 的「基线 + 相对阈值 + 绝对最小 delta」双条件回归判定，比单纯比时间更抗噪声，值得搬到其它 kernel 仓。</li>
+<li><code>testing/precompile.py</code> 的编译期参数 JSON 编解码可用于离线预热 JIT 缓存，避免首跑编译抖动。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

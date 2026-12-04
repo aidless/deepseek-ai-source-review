@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSpec 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSpec · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSpec">GitHub ↗</a></div><h1 id="deepspec">DeepSpec 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>投机解码（speculative decoding）draft 模型的「全栈」训练与评测仓：把数据生成（sglang 产出对话）、目标模型 hidden states 预取（target cache）、draft 训练（DSpark / DFlash / Eagle3 三种配方）、接受率评测（GSM8K/MATH/HumanEval 等 9 个任务）串成一条可执行流水线，是 DSpark（confidence-scheduled 半自回归投机解码）论文的参考实现。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：91 files / 69 code_files / 11313 code_lines（anatomy.json），<code>.py</code> 69、<code>.jsonl</code> 12（评测集，<code>eval_datasets/</code>）、<code>.sh</code> 4；<strong>没有任何测试文件</strong>（test_count = 0）。</li>
+<li>构建/依赖：无编译步骤，纯 <code>pip install -r requirements.txt</code>；<code>requirements.txt:3-4</code> 钉 <code>torch==2.9.1</code>、<code>transformers==5.10.2</code>，另需 datasets 4.8.5、openai 2.6.1（评测走 OpenAI 兼容接口打裁判模型）。入口是 <code>train.py</code> 与 <code>eval.py</code> 两个脚本，不是包安装。</li>
+<li>测试/CI：无 <code>tests/</code>、无 <code>.github/</code>。质量保证完全依赖「跑通训练脚本 + 看评测指标」，属于研究代码而非工程库。</li>
+<li>许可：<code>LICENSE</code> 为 MIT（"Copyright (c) 2026 The DeepSpec Authors"）；<code>NOTICE</code> 另声明 Eagle3 的 modeling/loss/optimizer/attention/eval 部分改编自 SpecForge（Apache-2.0），DFlash 设计来自 z-lab/dflash（MIT）——MIT 主许可 + 上游 Apache-2.0 片段，与 repo_meta 的 <code>mit</code> 一致但带归属义务。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>train.py:31</code> <code>def main(local_rank)</code> — 训练入口：读 <code>--config</code>、<code>seed_all</code>、实例化 <code>args.train.trainer_cls(local_rank, args)</code> 后 <code>trainer.train()</code>；<code>:45</code> <code>torch.multiprocessing.spawn(main, nprocs=torch.cuda.device_count())</code> 按可见 GPU 数起进程（DDP/FSDP 由 trainer 内部初始化）。</li>
+<li><code>eval.py:5</code> <code>EVALUATORS</code> 字典把模型类映射到评测器（Qwen3DSparkModel / Gemma4DSparkModel / Qwen3Eagle3Model / Gemma4Eagle3Model / Eagle3DraftModel），<code>:19</code> <code>TASKS</code> 列出 9 个任务与样本数（gsm8k 500、math500 500、aime25 30、humaneval 164、mbpp 256、livecodebench 500、mt-bench 80、alpaca 500、arena-hard-v2 500），<code>:61-64</code> 同样用 spawn 起多卡。</li>
+<li><code>deepspec/trainer/base_trainer.py:155</code> <code>class BaseTrainer</code> — 训练骨架：<code>:160 __init__</code> 做 <code>init_dist</code>、精度/ dtype 选择、<code>discover_latest_checkpoint</code>（断点续训）、<code>SuspendController</code>（抢占式暂停）、TensorBoard writer；<code>:251 build_models</code>（目标模型 + draft 模型）、<code>:287 _wrap_with_fsdp</code>、<code>:333 save_and_eval_checkpoint</code>、<code>:355 train()</code>（CUDAPrefetcher 预取、梯度累积、<code>FSDP.clip_grad_norm_</code>、按 <code>checkpointing_steps</code> 存盘）、<code>:409 clean_up</code>。</li>
+<li><code>deepspec/trainer/dspark_trainer.py:14</code> <code>class Qwen3DSparkTrainer(BaseTrainer)</code> — <code>data_collator_cls = CacheCollator</code>（直接用 target cache 的样本，不需要在线跑目标模型），<code>:19 _build_draft_model</code> 用 <code>build_qwen3_draft_config</code> 造配置再 <code>Qwen3DSparkModel(draft_config)</code>，<code>:25 run_batch</code> 把 <code>input_ids</code>/<code>target_hidden_states</code>/<code>loss_mask</code>/<code>target_last_hidden_states</code> 喂模型后交给 <code>compute_dspark_loss</code>，系数从 <code>args.model</code> 读。<code>:42 Gemma4DSparkTrainer</code> 只换 backbone。</li>
+<li><code>deepspec/trainer/eagle3_trainer.py:16</code> <code>class Qwen3Eagle3Trainer</code> — <code>:54 _build_draft_model</code> → <code>Qwen3Eagle3Model</code>，<code>:61 run_batch</code> → <code>compute_eagle3_loss(model, batch, ttt_length, step_loss_decay)</code>；Eagle3 的 TTT（test-time training）长度与逐步衰减是这条线的两个关键超参。</li>
+<li><code>deepspec/modeling/dspark/loss.py:255</code> <code>compute_dspark_loss(...)</code> — 三路损失合并：CE（next-token）、L1（hidden 对齐）、confidence（接受率预测），由 <code>loss_decay_gamma</code> 沿 draft 深度衰减；<code>deepspec/modeling/dspark/loss.py:227 _build_loss</code> 里用 all-reduce 的分母区分「全局 loss」与「本 rank loss」用于日志。</li>
+<li><code>deepspec/modeling/dspark/markov_head.py:287</code> <code>build_markov_head(config)</code> — <code>markov_rank == 0</code> 时返回 <code>None</code>（即不要 markov 头），否则按 <code>markov_head_type</code> 分派 <code>VanillaMarkov</code>（<code>:8</code>）、<code>GatedMarkovHead</code>（<code>:93</code>）、<code>RNNHead</code>（<code>:125</code>）；这是 DSpark 半自回归生成的核心组件，也是把 DSpark 退化成 DFlash 的开关。</li>
+<li><code>deepspec/modeling/dspark/qwen3/modeling.py:201</code> <code>class Qwen3DSparkModel(Qwen3PreTrainedModel)</code> — 构造期断言 <code>target_layer_ids</code>/<code>mask_token_id</code>/<code>num_anchors</code>/<code>enable_confidence_head</code>/<code>markov_rank</code> 必须存在，<code>:243 self.markov_head = build_markov_head(config)</code>，<code>:265-273</code> 按需建 <code>AcceptRatePredictor</code>（<code>input_dim = hidden_size</code> 或 <code>hidden_size + markov_rank</code>），<code>:275 initialize_embeddings_and_head</code> 从目标模型拷 embedding/lm_head 并可冻结。</li>
+<li><code>deepspec/modeling/dspark/qwen3/config.py:24</code> <code>enable_confidence_head = confidence_head_alpha &gt; 0.0</code> — 配置层的隐式开关：置信头是否存在<strong>由损失系数决定</strong>，而不是独立布尔项；<code>:30-34</code> 对 <code>markov_rank</code>/<code>markov_head_type</code> 做一致性断言，<code>:41-55</code> 把 <code>block_size</code>、<code>num_anchors</code>、<code>markov_rank</code> 写回 draft config。</li>
+<li><code>deepspec/modeling/eagle3/qwen3/modeling.py:204</code> <code>class Qwen3Eagle3Model</code> — Eagle3 线的主模型（<code>:41 Qwen3Eagle3Attention</code>、<code>:156 Qwen3Eagle3DecoderLayer</code>），<code>:271 draft_sample</code> 逐层采样、<code>:307 extend_draft_cache</code> 维护 draft 侧的 KV、<code>:324 forward</code> 接收多目标层 hidden。</li>
+<li><code>deepspec/eval/base_evaluator.py:186</code> <code>verify_draft_tokens(...)</code> — 评测期的验证核心：目标模型对 <code>draft_token_count + 1</code> 个位置做一次 forward，检查 logits 形状（rank 3）与 vocab 大小，转概率后 gather 出目标/草稿概率做拒绝采样；<code>:168 DraftProposal</code>、<code>:175 VerificationResult</code> 是它的输入输出结构，<code>:308 generate_decoding_sample</code> 是整段生成循环，<code>:444 class BaseEvaluator</code> 是通用基类。</li>
+<li><code>deepspec/data/target_cache_dataset.py:305</code> <code>class LocalTargetCacheWriter</code> — target cache 的落盘器（<code>:273 TargetCacheSampleBytes</code> 定义样本的字节布局，<code>:123 load_target_cache_manifest</code>、<code>:203 validate_train_cache</code> 做读侧校验），配套脚本 <code>scripts/data/prepare_target_cache.py:83 run_target_forward_with_hooks</code>（在目标模型指定层挂 hook 抽 hidden）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>数据侧三段：①<code>scripts/data/download_and_split.py</code> 把开源对话/推理数据切成 train/dev；②<code>scripts/data/generate_train_data.py:272 main</code> 调 sglang 服务（<code>:106 call_sglang</code>）生成回答，<code>get_random_reasoning_effort</code> 随机化推理强度，<code>:152 find_resume_offset</code> 支持断点续跑；③<code>scripts/data/prepare_target_cache.py:209 main</code> 用目标模型跑一遍前向，<code>run_target_forward_with_hooks</code> 在 <code>target_layer_ids</code> 指定的层抽 hidden states，连同 <code>target_last_hidden_states</code> 与 <code>loss_mask</code> 写成 cache 分片 + manifest。训练侧：<code>CacheDataset</code> 读 manifest → <code>CacheCollator</code> 组批 → <code>BaseTrainer.train()</code> 的循环里 <code>run_batch</code> 只跑 draft 模型（目标模型完全不参与，这是 cache 方案的价值）→ loss 反传 → 周期性 <code>save_and_eval_checkpoint</code>。评测侧：<code>eval.py</code> 按模型类选 <code>EVALUATORS</code>，加载 draft + 目标模型，生成时 draft 先 <code>_propose</code>（<code>deepspec/eval/dspark/evaluator.py:99</code>）出候选 token，再由 <code>verify_draft_tokens</code>（<code>deepspec/eval/base_evaluator.py:186</code>）用目标模型一次前向验证并按拒绝采样接受/回退，<code>generate_one_sample</code>（<code>deepspec/eval/dspark/evaluator.py:162</code>）跑完整个样本并统计接受长度——最终指标是「平均接受 token 数」与任务准确率，而不是 loss。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无 CI。唯一的「可运行性证据」是脚本串联：<code>scripts/train/train.sh:38</code> 给出完整训练命令，<code>scripts/eval/eval.sh:12</code> 给出评测命令，<code>config/</code> 下每个实验一个 <code>*_qwen3_4b.py</code> 配置（含 <code>finalize_cfg</code> 只补 checkpoint/tensorboard 目录）。评测集 <code>eval_datasets/</code> 有 12 个 jsonl（alpaca 5.4MB、livecodebench 2MB 等），是唯一随仓的数据。</li>
+<li>实际未跑：<strong>未安装、未构建、未跑测试</strong>。本次只做静态阅读；训练需要 8 卡与数十 TB 级 target cache（README 自述默认 Qwen3-4B 配置约 38 TB），评测需要目标模型推理，均远超本机条件（无该量级存储与 GPU）。</li>
+<li>最小可信运行路径（README/脚本给出，逐字未执行）：先 <code>bash scripts/data/download_and_split.sh</code> → 起 sglang 服务 → <code>python scripts/data/generate_train_data.py ...</code> → <code>python scripts/data/prepare_target_cache.py --config config/dspark/dspark_qwen3_4b.py</code>，再 <code>CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 python train.py --config config/dspark/dspark_qwen3_4b.py --opts "data.target_cache_path=..."</code>（<code>scripts/train/train.sh:38</code>），最后 <code>python eval.py --config ...</code>。默认假定单机 8 卡（README 明确「For fewer GPUs, reduce CUDA_VISIBLE_DEVICES」），但 target cache 容量是真正的门槛。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「目前包含三种 draft 模型：DSpark、DFlash、Eagle3」；源码里只有两套建模代码（<code>deepspec/modeling/dspark/</code>、<code>deepspec/modeling/eagle3/</code>），<strong>不存在 dflash 建模目录</strong>。DFlash 由 <code>config/dflash/dflash_qwen3_4b.py:3 from deepspec.trainer import Qwen3DSparkTrainer</code> + <code>:25 markov_rank=0</code>（注释 "Disable markov head"）+ <code>:28 confidence_head_alpha=0.0</code>（"Disable confidence head"）+ <code>:31-34</code> <code>ce_loss_alpha=1.0, l1_loss_alpha=0.0</code>（"CE-only loss"）+ <code>:38 trainer_cls=Qwen3DSparkTrainer</code> 实现。结论：<strong>表述夸大</strong>——DFlash 是 DSpark 模型与损失函数在「无 markov 头、无置信头、只用 CE」下的一个配置点（block_size 7、5 层 draft、512 anchors 与 DSpark 同构），不是独立算法实现；论文层面的差异（DFlash 的并行草稿构造）在这份代码里体现为同一 backbone 的不同参数化。</li>
+<li>README 强调「全栈」含训练与评测脚本；源码确实有 <code>train.py</code>、<code>eval.py</code>、<code>scripts/{data,train,eval}</code> 三层，但<strong>没有任何单元测试或回归基线</strong>，评测指标完全依赖外部裁判模型与数据集版本。结论：一致但脆弱——跑出来的接受率数字与数据集版本强耦合，<code>eval_datasets/</code> 随仓冻结算是唯一的可比性保障。</li>
+<li>README 给出的 38TB target cache 数字与源码的 cache 结构吻合：<code>deepspec/modeling/dspark/qwen3/modeling.py:201</code> 的 <code>target_layer_ids [1,9,17,25,33]</code> 意味着每 token 要存 5 层 hidden（bf16 下 5×hidden_size×2 字节），<code>deepspec/data/target_cache_dataset.py:273 TargetCacheSampleBytes</code> 按 numel×dtype 精确算字节。结论：<strong>一致</strong>，且这是该方法最现实的落地障碍——cache 比模型大三个数量级。</li>
+<li>README 把 DSpark 描述为「confidence-scheduled 半自回归生成」；源码对应三件套齐备：markov 头（<code>deepspec/modeling/dspark/markov_head.py:287</code>）、置信头（<code>deepspec/modeling/dspark/qwen3/modeling.py:265</code>）、以及评测期用置信度决定验证哪些 token 的路径（<code>deepspec/eval/dspark/evaluator.py:99 _propose</code>）。结论：一致，且「置信度调度」的收益只能在 eval 阶段观测，训练 loss 本身看不出。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>train.py:45</code> — 训练按 GPU 数 spawn 进程。</li>
+<li><code>deepspec/trainer/base_trainer.py:355</code> — 训练主循环（预取/累积/裁剪/存盘）。</li>
+<li><code>deepspec/trainer/dspark_trainer.py:25</code> — DSpark 单步损失调用点与系数来源。</li>
+<li><code>deepspec/modeling/dspark/loss.py:255</code> — 三路损失（CE/L1/confidence）合成实现。</li>
+<li><code>deepspec/modeling/dspark/markov_head.py:287</code> — markov 头可选（rank 0 即关闭）。</li>
+<li><code>deepspec/modeling/dspark/qwen3/modeling.py:243</code> — 模型按配置挂 markov 头。</li>
+<li><code>deepspec/modeling/dspark/qwen3/config.py:24</code> — 置信头由 <code>confidence_head_alpha &gt; 0</code> 隐式开启。</li>
+<li><code>deepspec/modeling/eagle3/qwen3/modeling.py:204</code> — Eagle3 draft 模型定义。</li>
+<li><code>deepspec/eval/base_evaluator.py:186</code> — 草稿验证与拒绝采样实现。</li>
+<li><code>deepspec/eval/dspark/evaluator.py:99</code> — DSpark 提案（含置信度调度）入口。</li>
+<li><code>deepspec/data/target_cache_dataset.py:305</code> — target cache 落盘器。</li>
+<li><code>scripts/data/prepare_target_cache.py:83</code> — 用 hook 抽目标模型多层 hidden。</li>
+<li><code>config/dflash/dflash_qwen3_4b.py:25</code> — DFlash 关闭 markov 头（与 DSpark 的唯一实质差别之一）。</li>
+<li><code>config/dflash/dflash_qwen3_4b.py:38</code> — DFlash 复用 <code>Qwen3DSparkTrainer</code>，无独立 trainer。</li>
+<li><code>requirements.txt:3</code> — torch 2.9.1 钉版本。</li>
+<li><code>scripts/train/train.sh:38</code> — 训练命令与 <code>--opts</code> 覆盖机制。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>零测试：没有单测、没有 CI、没有 golden 指标，任何改动只能靠一次完整训练 + 评测来发现回归；对研究复现是常态，对二次开发是高风险。</li>
+<li>数据依赖极重：跑通需要 sglang 服务、目标模型推理、以及 TB 级 target cache；README 自述默认配置约 38TB，实际落地通常要配小模型或降 <code>target_layer_ids</code>，而配置层的断言不会替你做这个取舍。</li>
+<li>版本敏感：<code>transformers==5.10.2</code> + <code>torch==2.9.1</code> 是较新组合，且 Eagle3 代码改编自 SpecForge（<code>NOTICE</code> 明列文件），上游接口变动会同时影响两条线；per-file 的归属注释是唯一线索，重构时容易丢失。</li>
+<li>命名与实现不一致：README 的三模型叙事会让读者以为有三个独立实现，实际是两套建模 + 一个配置点（<code>config/dflash/*.py</code>）。做对比实验时必须明确「DFlash = DSpark(CE-only)」，否则会把超参差异当成算法差异。</li>
+<li>评测可比性：9 个任务的样本数固定在 <code>eval.py:19</code>，但裁判模型走 OpenAI 接口（openai 2.6.1），换模型即换分布；接受率指标与数据集版本绑定，跨版本对比需要重新生成 cache 与基线。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>可复用的范式：把「目标模型 hidden 预取成磁盘 cache」与「draft 训练只读 cache」彻底解耦（<code>scripts/data/prepare_target_cache.py:83</code> + <code>deepspec/data/target_cache_dataset.py:305</code>），使训练期不再需要目标模型常驻显存——这是任何投机解码训练流水线都该考虑的第一优化，代价是存储放大（本仓是 5 层 hidden）。</li>
+<li>若要研究 DSpark 的置信度调度而不训练：可只读 <code>deepspec/eval/base_evaluator.py:186</code> 的验证循环与 <code>deepspec/eval/dspark/evaluator.py:99</code> 的提案逻辑，用公开的小模型 + 手工构造的 draft 序列复现接受率计算，成本远低于重训。</li>
+<li>配置即实验的写法值得借鉴：所有超参集中在 <code>config/&lt;algo&gt;/&lt;algo&gt;_&lt;backbone&gt;_&lt;size&gt;.py</code>，<code>finalize_cfg</code> 只补路径，训练脚本用 <code>--opts key=value</code> 覆盖（<code>scripts/train/train.sh:38</code>）——比 argparse 堆参数更容易复现实验组合，也便于把 DFlash 这类「同代码不同配置」的变体纳入同一套对比。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

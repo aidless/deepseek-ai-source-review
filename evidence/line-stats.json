@@ -1,0 +1,437 @@
+{
+  "method": "Count physical source/test/generated lines from git-tracked files.\n\nThis is deliberately stricter than `anatomy.json`: vendor/third_party/build\ntrees are excluded, tests and generated sources are counted separately, and\nonly text-like code extensions are read.  The headline metric is\n`source_lines`: non-test, non-generated physical lines (comments and blanks\nincluded).  It is a size signal, not a LOC/productivity claim.",
+  "totals": {
+    "source_files": 8100,
+    "source_lines": 1370781,
+    "test_files": 5054,
+    "test_lines": 1220281,
+    "generated_files": 11,
+    "generated_lines": 23386,
+    "skipped_vendor": 446
+  },
+  "repos": {
+    "3FS": {
+      "source_files": 912,
+      "source_lines": 137003,
+      "test_files": 185,
+      "test_lines": 32090,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 17
+    },
+    "DeepEP": {
+      "source_files": 106,
+      "source_lines": 17693,
+      "test_files": 19,
+      "test_lines": 3757,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 3
+    },
+    "DeepEP-Ascend": {
+      "source_files": 103,
+      "source_lines": 14691,
+      "test_files": 18,
+      "test_lines": 3665,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 2
+    },
+    "DeepGEMM": {
+      "source_files": 150,
+      "source_lines": 36181,
+      "test_files": 25,
+      "test_lines": 5553,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 5
+    },
+    "DeepGEMM-Ascend": {
+      "source_files": 91,
+      "source_lines": 22867,
+      "test_files": 22,
+      "test_lines": 6072,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 5
+    },
+    "DeepInfer": {
+      "source_files": 327,
+      "source_lines": 65325,
+      "test_files": 26,
+      "test_lines": 3891,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 6
+    },
+    "DeepJIT": {
+      "source_files": 37,
+      "source_lines": 4606,
+      "test_files": 72,
+      "test_lines": 7981,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 5
+    },
+    "DeepSeek-Coder": {
+      "source_files": 35,
+      "source_lines": 5670,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 17
+    },
+    "DeepSeek-Coder-V2": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-LLM": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-Math": {
+      "source_files": 30,
+      "source_lines": 4558,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-Math-V2": {
+      "source_files": 5,
+      "source_lines": 990,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-MoE": {
+      "source_files": 1,
+      "source_lines": 322,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-OCR": {
+      "source_files": 13,
+      "source_lines": 3200,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-OCR-2": {
+      "source_files": 13,
+      "source_lines": 3037,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 13
+    },
+    "DeepSeek-Prover-V1.5": {
+      "source_files": 19,
+      "source_lines": 2523,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-Prover-V2": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-R1": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-V2": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-V3": {
+      "source_files": 5,
+      "source_lines": 1397,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-V3.2-Exp": {
+      "source_files": 4,
+      "source_lines": 1483,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-VL": {
+      "source_files": 23,
+      "source_lines": 4868,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSeek-VL2": {
+      "source_files": 22,
+      "source_lines": 6810,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DeepSelect": {
+      "source_files": 112,
+      "source_lines": 7746,
+      "test_files": 11,
+      "test_lines": 1337,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 14
+    },
+    "DeepSpec": {
+      "source_files": 73,
+      "source_lines": 11488,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DreamCraft3D": {
+      "source_files": 153,
+      "source_lines": 45018,
+      "test_files": 2,
+      "test_lines": 79,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "DualPipe": {
+      "source_files": 8,
+      "source_lines": 1390,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "EPLB": {
+      "source_files": 1,
+      "source_lines": 164,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "ESFT": {
+      "source_files": 18,
+      "source_lines": 3446,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "Engram": {
+      "source_files": 1,
+      "source_lines": 423,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "FlashMLA": {
+      "source_files": 97,
+      "source_lines": 23834,
+      "test_files": 16,
+      "test_lines": 2941,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 17
+    },
+    "Janus": {
+      "source_files": 28,
+      "source_lines": 6639,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "LPLB": {
+      "source_files": 9,
+      "source_lines": 1836,
+      "test_files": 3,
+      "test_lines": 346,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "TileKernels": {
+      "source_files": 129,
+      "source_lines": 19394,
+      "test_files": 50,
+      "test_lines": 8118,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "awesome-deepseek-agent": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "awesome-deepseek-coder": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "awesome-deepseek-integration": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "chat-demo": {
+      "source_files": 159,
+      "source_lines": 19787,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "clangd-ascend": {
+      "source_files": 13,
+      "source_lines": 7468,
+      "test_files": 2,
+      "test_lines": 578,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "deepseek-harness": {
+      "source_files": 4903,
+      "source_lines": 809143,
+      "test_files": 4325,
+      "test_lines": 1104161,
+      "generated_files": 11,
+      "generated_lines": 23386,
+      "skipped_vendor": 342
+    },
+    "deepseek-recipe": {
+      "source_files": 91,
+      "source_lines": 23639,
+      "test_files": 2,
+      "test_lines": 1171,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "dsh-libreoffice-kit": {
+      "source_files": 171,
+      "source_lines": 20035,
+      "test_files": 179,
+      "test_lines": 18946,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "dsh-node-addon-require-builtin": {
+      "source_files": 85,
+      "source_lines": 7617,
+      "test_files": 12,
+      "test_lines": 1525,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "dsh-superagent-prototype": {
+      "source_files": 113,
+      "source_lines": 15604,
+      "test_files": 65,
+      "test_lines": 14960,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "open-infra-index": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "profile-data": {
+      "source_files": 0,
+      "source_lines": 0,
+      "test_files": 0,
+      "test_lines": 0,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    },
+    "smallpond": {
+      "source_files": 40,
+      "source_lines": 12886,
+      "test_files": 20,
+      "test_lines": 3110,
+      "generated_files": 0,
+      "generated_lines": 0,
+      "skipped_vendor": 0
+    }
+  }
+}

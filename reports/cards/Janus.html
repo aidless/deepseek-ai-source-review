@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janus 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">Janus · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/Janus">GitHub ↗</a></div><h1 id="janus">Janus 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>Janus（2024-10）与 JanusFlow（2024-11）、Janus-Pro（2025-01）三代统一多模态模型的同一个代码仓，核心主张是<strong>理解与生成的视觉编码器解耦</strong>：理解侧沿用 SigLIP 一类语义编码器，生成侧用一个 16384 码本的 VQ 分词器把图像压成离散 token，两条路径各走各的 embedding，却共享同一个 LLaMA 主干。因此在同一个仓里能看到三种形态：Janus（AR + VQ 自回归出图）、JanusFlow（AR + rectified flow 连续出图）、Janus-Pro（Janus 的放大与改良版）。这是 DeepSeek 栈里唯一同时具备「出图」能力的一支。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files 38 / code_files 28 / code_lines 6663；<code>janus/models/</code>（理解路径）与 <code>janus/janusflow/models/</code>（JanusFlow 路径）两套平行实现，<code>demo/</code> 下 <code>app.py</code>/<code>app_januspro.py</code>/<code>app_janusflow.py</code>/<code>app_fastapi.py</code> 四个入口，根目录 <code>inference.py</code>（理解）、<code>generation_inference.py</code>（生成）两个脚本。随仓分发 <code>janus_pro_tech_report.pdf</code>（2.8MB）。</li>
+<li>构建/依赖：<code>pyproject.toml</code> + <code>requirements.txt</code>，依赖与 DeepSeek-VL 几乎逐行相同（<code>torch==2.0.1, transformers==4.38.2, timm, accelerate, sentencepiece, attrdict, einops</code>），说明生成侧沿用了 VL1 的工程基座；README:<code>124-128</code> 与 <code>:301-306</code> 分别给出「<code>pip install -e .</code>」和「<code>pip install -e .[gradio]</code>」。</li>
+<li>测试/CI：anatomy <code>tests: []</code>、<code>ci: []</code>，仓库无 <code>tests/</code>、无 <code>.github/</code>。理解侧的正确性依赖 README:<code>69</code> 提到的 VLMEvalKit 外部仓（PR 541），仓内零回归。</li>
+<li>许可：API 报 MIT；<code>README.md:715</code> 明写「代码 MIT，模型用 DeepSeek Model License」——与 VL1 同一套双许可证结构。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<p><strong>理解路径（Janus / Janus-Pro 共用）</strong></p>
+<ul>
+<li><code>inference.py:27-34</code>：默认 <code>deepseek-ai/Janus-1.3B</code>，<code>:31-33</code> <code>AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)</code>，<code>:34</code> <code>.to(torch.bfloat16).cuda().eval()</code>（硬编码 bf16+CUDA）。</li>
+<li><code>inference.py:36-43</code>：对话模板用 <code>"role": "User"</code> / <code>"role": "Assistant"</code> 字符串（<code>:38</code>/<code>:42</code>）；<code>:47-49</code> <code>vl_chat_processor(conversations=..., images=..., force_batchify=True)</code>；<code>:52</code> <code>prepare_inputs_embeds</code>；<code>:55-74</code> <code>language_model.generate(do_sample=False, max_new_tokens=512, use_cache=True)</code>。</li>
+<li><code>janus/models/modeling_vlm.py:190-219</code> <code>MultiModalityCausalLM</code>：<code>:196</code> <code>self.vision_model</code>（SigLIP 类）+ <code>:199</code> <code>self.aligner</code>（MlpProjector）+ <code>:214</code> <code>self.gen_embed = nn.Embedding(image_token_size, n_embed)</code> + <code>:219</code> <code>self.language_model = LlamaForCausalLM(...)</code>。<strong>理解侧只用到第 1、2、5 块</strong>，生成头在理解任务里完全不参与。</li>
+<li><code>janus/models/modeling_vlm.py:221-260</code> <code>prepare_inputs_embeds</code>：与 VL1/VL2 同构的「占位符 → 视觉 embedding」散射，说明三代 VL 共用同一份拼接骨架。</li>
+<li><code>janus/models/processing_vlm.py:84-96</code> <code>VLChatProcessor.__init__</code>：<code>:88</code> <code>image_tag="&lt;image_placeholder&gt;"</code>、<code>:89-90</code> <code>image_start_tag="&lt;begin_of_image&gt;"</code>/<code>image_end_tag="&lt;end_of_image&gt;"</code>、<code>:91</code> <code>pad_tag="&lt;｜▁pad▁｜&gt;"</code>、<code>:92</code> <code>num_image_tokens=576</code>、<code>:94</code> <code>sft_format="deepseek"</code>。<code>image_start_tag</code> 是生成路径的起手符（见下）。</li>
+</ul>
+<p><strong>生成路径（Janus / Janus-Pro）</strong></p>
+<ul>
+<li><code>generation_inference.py:29-51</code>：<code>:29</code> 默认 Janus-1.3B；<code>:38-41</code> 纯文本 prompt（无 <code>&lt;image_placeholder&gt;</code>）；<code>:46-50</code> <code>apply_sft_template_for_multi_turn_prompts</code>；<code>:51</code> <code>prompt = sft_format + vl_chat_processor.image_start_tag</code>——把 <code>&lt;begin_of_image&gt;</code> 追加在模板尾部，等于让模型「接着说」图像 token。</li>
+<li><code>generation_inference.py:77-95</code>：<code>:77</code> <code>generated_tokens = torch.zeros((parallel_size, 576))</code>；<code>:79</code> 逐 token 自回归 576 步；<code>:80</code> <code>past_key_values=outputs.past_key_values if i != 0 else None</code>（KV 正确串联）；<code>:83</code> <code>logits = mmgpt.gen_head(hidden_states[:, -1, :])</code>；<code>:84-85</code> 按 <code>0::2</code>/<code>1::2</code> 切条件/无条件两路；<code>:87</code> <code>logits = logit_uncond + cfg_weight * (logit_cond - logit_uncond)</code>；<code>:90</code> <code>torch.multinomial</code>；<code>:93</code> 把同一个 token 复制两份继续喂（保持 CFG 的 batch 结构）；<code>:94-95</code> <code>prepare_gen_img_embeds(next_token).unsqueeze(1)</code>。</li>
+<li><code>generation_inference.py:98</code>：<code>mmgpt.gen_vision_model.decode_code(generated_tokens, shape=[parallel_size, 8, 384//16, 384//16])</code>——<strong>384×384、patch 16、24×24 潜网格、8 维码本嵌入</strong>，与 <code>janus/models/vq_model.py:33-34</code>（<code>codebook_size=16384</code>、<code>embed_dim=8</code>）对齐；<code>:505</code> <code>VQModel.decode_code</code>。</li>
+<li><code>generation_inference.py:54-73</code> 参数块：<code>parallel_size=16</code>、<code>cfg_weight=5</code>、<code>image_token_num_per_image=576</code>、<code>img_size=384</code>、<code>patch_size=16</code>；<code>:69-73</code> 把前 4 行 token 一遍、后 4 行置 <code>pad_id</code>，构造<strong>无条件分支</strong>的输入（这是 CFG 在 AR 生成里的实现方式：batch 翻倍，奇数行去掉文本条件）。</li>
+</ul>
+<p><strong>JanusFlow 路径（连续生成）</strong></p>
+<ul>
+<li><code>janus/janusflow/models/modeling_vlm.py:132-169</code>：生成侧不再是 VQ + 离散 token，而是 <code>vision_gen_enc_model</code>（UViT 编码器，<code>:151</code>）+ <code>vision_gen_dec_model</code>（解码器，<code>:159</code>）+ 两个 aligner；理解侧仍保留 <code>vision_und_enc_model</code>（<code>:135</code>）并新增 <code>beg_of_und_embed</code>（<code>:146</code>，在理解 embedding 前置一个可学习起手向量）。</li>
+<li><code>janus/janusflow/models/modeling_vlm.py:143/154/166-169</code>：<code>vision_und_enc_aligner = nn.Linear(1024, 2048)</code>、<code>vision_gen_enc_aligner = nn.Linear(768, 2048)</code>、<code>vision_gen_dec_aligner_norm = LlamaRMSNorm(2048)</code> + <code>vision_gen_dec_aligner = nn.Linear(2048, 768)</code>——<strong>两条路径汇合在 2048 维 LLM 隐空间，再各自投回原生维度</strong>，这是 JanusFlow 与 Janus 最大的结构差异。</li>
+<li><code>demo/app_janusflow.py:19-20</code>：<code>AutoencoderKL.from_pretrained("stabilityai/sdxl-vae")</code> 且 <code>torch_dtype=torch.bfloat16</code>（<code>:18</code> 注释明说 fp16 会 NaN）。生成不再依赖 VQ 码本，而是 SDXL VAE 的 4 通道潜空间。</li>
+<li><code>demo/app_janusflow.py:69-131</code>：<code>:69</code> <code>cfg_weight=2.0</code>、<code>:86</code> <code>z = torch.randn((5, 4, 48, 48), dtype=torch.bfloat16)</code>、<code>:96</code> <code>num_inference_steps=30</code>；<code>:100-104</code> 每步把 <code>z</code> 过 UViT 得 <code>z_emb/t_emb/hs</code>，<code>llm_emb = cat([inputs_embeds, t_emb.unsqueeze(1), z_emb], dim=1)</code>；<code>:126</code> 取 <code>hidden_states[:, -576:, :]</code> 经 dec_aligner 还原 24×24×768；<code>:128</code> <code>v = vision_gen_dec_model(hidden_states, hs, t_emb)</code>；<code>:129-131</code> <code>v = cfg_weight * v_cond - (cfg_weight-1) * v_uncond</code> 后 <code>z = z + dt * v</code>（欧拉积分）；<code>:134</code> <code>vae.decode(z / scaling_factor)</code>。</li>
+<li><code>demo/app_janusflow.py:108-117</code> 是本仓最硬的源码缺陷：<code>:108-112</code> 第 0 步前向得到 <code>outputs</code>，紧接着 <code>:113</code> <code>past_key_values = []</code>（本应是 <code>outputs.past_key_values</code>），<code>:114</code> <code>for kv_cache in past_key_values:</code> 遍历一个刚被清空的列表 → 循环体一次都不执行，<code>:118-122</code> 后续 step 传进去的是空 tuple，<strong>前缀 KV cache 实际从未复用</strong>；即便把 <code>:113</code> 改对，<code>:116</code> 在遍历的同时 <code>past_key_values.append(...)</code> 也会造成边迭代边增长的死循环。对照 <code>demo/app_januspro.py:96-102</code>（<code>pkv = outputs.past_key_values</code> 的写法才是对的），可判定这是 JanusFlow demo 单独引入的回归。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p><strong>理解</strong>：PIL → <code>VLMImageProcessor</code>（<code>janus/models/image_processing_vlm.py:204</code> 的 <code>expand2square</code> + resize + inception 归一化，默认 <code>image_size=1024</code>，见 <code>:204</code> 的 <code>__main__</code> 示例）→ SigLIP 前向 → <code>aligner</code> → 按 <code>&lt;image_placeholder&gt;</code> 展开的 576 个 id 散射进文本 embedding → LLaMA 解码。</p>
+<p><strong>生成（Janus/Pro）</strong>：纯文本 prompt → 拼 <code>sft_format + &lt;begin_of_image&gt;</code> → LLaMA 自回归 576 步，每步 <code>gen_head</code> 出一个 16384 类分布 → CFG 融合 → 采 token → <code>gen_embed</code>+<code>gen_aligner</code> 变回 embedding 继续喂 → 576 个 id 交 <code>VQModel.decode_code</code> 解成 384×384 图。</p>
+<p><strong>生成（JanusFlow）</strong>：文本 prompt → 初始化 <code>z ~ N(0,I) [5,4,48,48]</code> → 30 步欧拉积分，每步把 <code>(t, z)</code> 过 UViT 变成序列拼在 LLM 输入尾部、LLM 输出尾部 576 个位置经 dec_aligner 还原成速度场 → CFG → <code>z += dt*v</code> → SDXL VAE 解码。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests、无 CI、无 lint 配置；唯一的「验证」是 README:<code>69</code> 指向外部 VLMEvalKit，以及 <code>:71</code> 记录的 tokenizer bug 修复（历史事故：<code>tokenizer_config.json</code> 错误导致 CFG 失效、出图质量下降）。仓内没有任何可自动跑的门。</li>
+<li>实际未跑：<strong>未安装依赖、未下载 Janus-1.3B / Janus-Pro-7B / JanusFlow-1.3B 权重、未跑 <code>inference.py</code> 与三个 demo</strong>。权重全在 HuggingFace，仓内零 checkpoint（<code>grep -ci ckpt</code> 无命中），<code>janus_pro_tech_report.pdf</code> 是唯一随仓二进制。</li>
+<li>最小可信运行路径（README:<code>124-133</code>、<code>:289</code>、<code>:296-301</code>）：<code>pip install -e .</code> → 理解：<code>python inference.py</code>；生成：<code>python generation_inference.py</code>；demo：<code>pip install -e .[gradio]</code> + <code>python demo/app_janusflow.py</code>。生成侧建议 ≥16GB 显存（576 步 × parallel_size 16 的自回归），Pro-7B 更甚。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li><strong>对话角色不一致</strong>：README:<code>210</code>/<code>:213</code>（生成示例）用 <code>"role": "&lt;|User|&gt;"</code> / <code>"&lt;|Assistant|&gt;"</code>，而仓内可运行脚本 <code>inference.py:38</code>、<code>generation_inference.py:40</code> 用的是 <code>"User"</code> / <code>"Assistant"</code>（README 的理解示例 <code>:341</code>/<code>:345</code> 同样用 <code>"User"</code>/<code>"Assistant"</code>）。<code>janus/utils/conversation.py:293-309</code> 的 <code>conv_templates["deepseek"]</code> 定义的是 <code>roles=("&lt;|User|&gt;","&lt;|Assistant|&gt;")</code> 与 <code>sep_style=SeparatorStyle.DEEPSEEK</code>，但 <code>:137-177</code> 的 <code>apply_sft_template_for_multi_turn_prompts</code> 只读取 <code>message["content"]</code>、角色名由 <code>get_prompt()</code> 里的 <code>roles[i % 2]</code> 覆盖——所以两种写法的实际输出相同，README 与脚本的差异<strong>不构成行为差异，只是文档与示例不同步</strong>。结论：<strong>一致但表述混乱</strong>。</li>
+<li><strong>arXiv 编号</strong>：README:<code>58</code> 的注释块里 Janus 与 JanusFlow 都指向 <code>2410.13848</code>；<code>:67</code> 才给出 JanusFlow 的真实编号 <code>2411.07975</code>。同一行内的自相矛盾，<code>2410.13848</code> 是 Janus 的号。结论：<strong>过时/错误引用</strong>（且该行已被 <code>&lt;!-- --&gt;</code> 注释掉，属遗留）。</li>
+<li><strong>JanusFlow 的 KV 复用</strong>：README:<code>96</code> 宣称「rectified flow 可直接在 LLM 框架内训练、无需复杂架构修改」，<code>demo/app_janusflow.py:108-117</code> 的实现却把 <code>past_key_values</code> 清空后再遍历，导致 30 步积分每一步都对整段前缀重算。结论：<strong>实现与「极简」叙事不符</strong>——功能能出图，但每一步都退化成全量前向，属<strong>未优化的实现缺陷</strong>，不是文档夸大而是代码 bug。</li>
+<li>README:<code>71</code> 记录「2024-10-20 修复 tokenizer_config 使 CFG 正常」，<code>:87</code>/<code>:96</code> 分别强调 Janus 解耦编码、JanusFlow 走 rectified flow；源码 <code>janus/models/modeling_vlm.py:190-219</code> 与 <code>janus/janusflow/models/modeling_vlm.py:132-169</code> 的结构确实实现了这两点。结论：<strong>一致</strong>（这两条是少数文档与源码完全对得上的主张）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>janus/models/modeling_vlm.py:214</code> — <code>self.gen_embed = torch.nn.Embedding(image_token_size, n_embed)</code>，离散出图的唯一入口。</li>
+<li><code>janus/models/modeling_vlm.py:262-263</code> — <code>prepare_gen_img_embeds</code> 一行：<code>gen_aligner(gen_embed(image_ids))</code>。</li>
+<li><code>generation_inference.py:87</code> — CFG 融合式 <code>logit_uncond + cfg_weight * (logit_cond - logit_uncond)</code>。</li>
+<li><code>generation_inference.py:98</code> — <code>decode_code(..., shape=[parallel_size, 8, img_size//patch_size, img_size//patch_size])</code>。</li>
+<li><code>janus/models/vq_model.py:33-34</code> — <code>codebook_size: int = 16384</code> / <code>embed_dim: int = 8</code>。</li>
+<li><code>janus/janusflow/models/modeling_vlm.py:166-169</code> — <code>LlamaRMSNorm(2048)</code> + <code>nn.Linear(2048, 768)</code> 的解码侧投影。</li>
+<li><code>demo/app_janusflow.py:113</code> — <code>past_key_values = []</code>，KV 复用失效的直接证据。</li>
+<li><code>demo/app_janusflow.py:131</code> — <code>z = z + dt * v</code>，欧拉积分一步。</li>
+<li><code>janus/models/processing_vlm.py:92</code> — <code>num_image_tokens: int = 576</code> 与 <code>:89</code> 的 <code>image_start_tag</code> 共同定义生成契约。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>三代模型塞在一个仓里，<code>janus/models/</code> 与 <code>janus/janusflow/models/</code> 是两套近乎平行的实现（<code>processing_vlm.py</code> 455 行、<code>modeling_vlm.py</code> 226 行各自重复），改一处不会自动同步另一处——这是本仓最大的维护风险。JanusFlow demo 的 KV 缓存 bug 说明带 GPU 的 demo 路径缺少回归验证；<code>image_processing_vlm.py</code> 里 1024 是理解侧分辨率、384 是生成侧分辨率，两个值分别散落在 processor 与 generation_inference，没有统一配置。依赖层（torch 2.0.1 + transformers 4.38.2 + attrdict）已腐化。权重全在 HF，仓内无法自证任何数字。Janus-Pro 的优势（训练策略/数据/规模）在源码里完全不可见——仓内没有任何训练代码。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><strong>「双视觉编码器 + 单 LLM」的解耦范式</strong>是理解 Janus 家族的关键：理解用语义编码器、生成用 VQ 或 VAE，二者只在 LLM 隐空间汇合。<code>janus/janusflow/models/modeling_vlm.py:143-169</code> 的四个 Linear/Norm 就是这条范式的完整接线图，可直接作为「统一多模态模型如何不让生成拖累理解」的参考。</li>
+<li><strong>AR 生成的 CFG 实现</strong>（<code>generation_inference.py:69-95</code>：batch 翻倍 + 奇数行去条件 + 逐步复制 token）是一个通用技巧，可迁移到任何 token-level 条件生成。</li>
+<li><strong>不要把 JanusFlow demo 当参考实现</strong>：KV 那段是坏的，若要复用 JanusFlow 的 rectified flow 思路，应照 <code>app_januspro.py:96-102</code> 的写法自己补 KV 串联。</li>
+<li>本机 6GB 显存可跑 Janus-1.3B 的 384×384 生成（权重约 2.6GB bf16），是本组六仓里<strong>唯一可能在本机实际跑起来</strong>的模型；但需 HF 拉权重，本次未执行。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

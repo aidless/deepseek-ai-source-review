@@ -1,0 +1,22 @@
+{
+  "2401.14196": "DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence",
+  "2406.11931": "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence",
+  "2401.06066": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+  "2401.02954": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+  "2311.07911": "Instruction-Following Evaluation for Large Language Models",
+  "2402.03300": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+  "2408.08152": "DeepSeek-Prover-V1.5: Harnessing Proof Assistant Feedback for Reinforcement Learning and Monte-Carlo Tree Search",
+  "2501.12948": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "2405.04434": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+  "2311.18743": "AlignBench: Benchmarking Chinese Alignment of Large Language Models",
+  "2412.19437": "DeepSeek-V3 Technical Report",
+  "2412.10302": "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding",
+  "2403.05525": "DeepSeek-VL: Towards Real-World Vision-Language Understanding",
+  "2310.16818": "DreamCraft3D: Hierarchical 3D Generation with Bootstrapped Diffusion Prior",
+  "2410.12928": "DreamCraft3D++: Efficient Hierarchical 3D Generation with Multi-Plane Reconstruction Model",
+  "2510.18234": "DeepSeek-OCR: Contexts Optical Compression",
+  "2601.20552": "DeepSeek-OCR 2: Visual Causal Flow",
+  "2607.05147": "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation",
+  "2602.06036": "DFlash: Block Diffusion for Flash Speculative Decoding",
+  "2503.01840": "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test"
+}

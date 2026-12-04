@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deepseek-harness 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">deepseek-harness · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/deepseek-harness">GitHub ↗</a></div><h1 id="deepseek-harness">deepseek-harness 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 官方开源的 agent harness（命令行名 <code>dsh</code>）：用 Cordis 插件树把一个 coding agent 的模型接入、工具、会话日志、Web/TUI/ACP 等 surface 全部组装成可替换的 profile，核心价值是「组合式 agent 运行时」而不是某个模型。</p>
+<p>它要解决的问题不是「再写一个 agent 循环」，而是让同一套 agent 能力在不同交付形态（本地 Web、headless、SDK、ACP、桌面端）之间复用：surface 只负责传输与 UI，模型、工具、会话、审批、沙箱都通过命名服务在 Context 上会合。理解这一点，才能解释为什么仓库里 400 多个包却只有一个 <code>dsh</code> 可执行入口。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：19,657 files / 8,826 code_files / 1,886,385 code_lines（anatomy.json，约 148 MB）；语言分布 TS 7,308、TSX 1,011、JSON 4,248、Markdown 2,820。</li>
+<li>构建/依赖：根 <code>package.json</code> 是 private workspace（<code>pnpm@11.28.5</code>，engines <code>node ^24.22.3 || &gt;=26.13.1</code>），workspaces 覆盖 <code>vendor/*</code>、<code>packages/*/*</code>、<code>native/system</code>、<code>apps/*</code>、<code>website</code>；脚本入口 <code>build</code> / <code>build:lib</code> / <code>build:web</code> / <code>test</code>（= <code>build:native-system &amp;&amp; vitest run</code>）/ <code>typecheck</code> / <code>lint</code>。实测 <code>packages/*/*/package.json</code> 419 个、apps 下 6 个，是典型 pnpm monorepo。</li>
+<li>测试/CI：<code>.github/workflows</code> 36 个（<code>ci.yml</code>、<code>ci-master.yml</code>、<code>ci-windows.yml</code>、<code>ci-python.yml</code>、<code>e2e.yml</code>、<code>release.yml</code>、<code>desktop-*.yml</code> 等）；<code>ci.yml</code> 里确实执行 <code>pnpm install --frozen-lockfile</code>、<code>pnpm run check:ci:static</code>、<code>pnpm run check:ci:coverage-shard</code> 与分片覆盖率合并。仓内 <code>*.spec.ts</code> 实测 2,743 个。</li>
+<li>许可：根 <code>LICENSE</code> 为 MIT（Copyright 2026 DeepSeek），与 anatomy 的 MIT 一致；<code>apps/cli/package.json</code> 也声明 MIT。</li>
+</ul>
+<p>目录分层值得单独说明：<code>apps/</code> 是交付壳（<code>cli</code> 启动器、<code>web</code> 浏览器前端、<code>desktop*</code> 桌面宿主），<code>packages/core</code> 是 agent 内核（agent、agent-loop、session、tools、system-prompt），<code>packages/boot</code> 是启动与配置（app-boot、cmdline、hmr、plugin-manager），<code>packages/session</code> 是日志格式与投影，<code>packages/llm</code> 是模型适配，<code>packages/bundle</code> 则是把上述行拼成 profile 的 YAML 层。<code>native/</code> 与 <code>python/</code> 分别承载原生依赖和 Python SDK 打包，<code>vendor/cordis</code> 是随仓内置的插件框架。也就是说，这个仓库同时是框架、产品与发行流水线，读的时候必须先定位自己在哪一层。</p>
+<h2 id="_3">入口与核心模块</h2>
+<p>先给结论：真正的 CLI 入口是 <code>apps/cli/src/bin.ts</code>，真正的组装入口是 <code>packages/boot/app-boot/src/index.ts</code>，真正的 agent 循环在 <code>packages/core/agent-loop/src/agent.ts</code>，真正的会话事实源在 <code>packages/core/session/src/index.ts</code>。README 讲的「插件」不是比喻——这些类都继承 <code>Service</code> 并在构造时向 Context 注册名字。</p>
+<ul>
+<li><code>apps/cli/src/bin.ts:28</code> — <code>runCli()</code> 是 <code>dsh</code> 可执行入口；<code>:32</code> 先 <code>parseDshArgs</code>，再按 mode 分派 profile / plugin / dump-config / dump-config-schema，profile 分支动态 import <code>profile-boot</code>。</li>
+<li><code>apps/cli/src/profile-boot.ts:1</code> — 注释说明所有 surface 共用一套 profile boot：解析 profile、叠加 patch 层、挂到空 root config、fail-loud + bounded shutdown；<code>:88</code> 的 <code>PROFILE_ROOT_CONFIG</code> 就是空 entry list <code>[]</code>，即整棵树由 patch 层长出来。</li>
+<li><code>packages/boot/app-boot/src/index.ts:1277</code> — <code>const ctx = new Context()</code>，真正创建 Cordis 根上下文并驱动 Loader 直到插件树稳定；<code>:970</code> 定义全局 required id 集合（<code>agent-loop</code>、<code>tool-registry-native</code>、<code>tool-registry-ptc</code>、<code>webserver</code>、<code>web-runtime</code>、<code>modules</code>、<code>connection</code>、<code>headless-runner</code>、<code>acp</code>、<code>sdk-jsonrpc-server</code>），这些 id 激活失败会整体回滚。</li>
+<li><code>vendor/cordis/src/service.ts:12</code> — <code>export abstract class Service&lt;out T = never&gt;</code>；<code>:56-60</code> 构造器调用 <code>ctx.reflect.provide(name, self, this[Service.check])</code>，服务注册即向 Context 挂命名能力，并随所属 fiber 卸载自动注销。这是「插件/服务注册」的真实机制，不是自研注册表。</li>
+<li><code>packages/core/agent-loop/src/index.ts:289</code> — <code>AgentLoop extends Service implements AgentFactory</code>；<code>:290</code> <code>static inject = ['agents','sessions','llm','tools','systemPrompt','sessionProjections']</code>；<code>:316</code> <code>super(ctx,'agentLoop')</code>；<code>:327-336</code> 在 <code>Service.init</code> 注册投影、<code>ctx.agents.setFactory(this)</code>、注入 provider/model 模板变量。</li>
+<li><code>packages/core/agent-loop/src/agent.ts:110</code> — <code>ReactLoopAgent implements Agent</code>；<code>:314</code> <code>private async turn()</code> 是 turn 主循环；<code>:323</code> append <code>turn/start</code>；<code>:347</code> append <code>step/start</code>；<code>:422</code> <code>step(decision)</code> 内完成一次模型请求 + 工具执行。文件头注释（<code>:1-6</code>）明确「Every request is derived from the session log」。</li>
+<li><code>packages/core/session/src/index.ts:822</code> — <code>SessionStore extends Service</code>，<code>:849-851</code> <code>super(ctx,'sessions')</code>；<code>:1-5</code> 注释说明它是 event-sourced：append-only log + 内存 store + 派生 LLM 消息历史，持久化是插件职责。</li>
+<li><code>packages/session/session-persistence-jsonl/src/format.ts:59</code> — <code>generationLogFilename(version, compression)</code> 生成 <code>session.vN.jsonl[.zstd]</code> 代际文件；<code>:43</code> <code>logSuffix()</code> 决定 <code>.jsonl.zstd</code> 或 <code>.jsonl</code>；<code>:282-306</code> 路径落在 <code>sessionDir(root,cwd,id)</code>。</li>
+<li><code>packages/host/webserver/src/index.ts:432</code> — <code>export class WebServer extends Service</code>，<code>:78</code> 暴露 <code>webserver/upgrade</code> 事件，HTTP 与 WebSocket upgrade 由同一宿主分发。</li>
+<li><code>apps/web/src/main.ts:17</code> — 浏览器入口取 <code>#root</code> 并 <code>new AppWebEntry(el)</code>；<code>:44</code> <code>entry.run(...)</code>。该 Vite 入口不能独立跑：<code>packages/context/harness-dev-context/src/index.ts:49</code> 明确只有 <code>dsh web</code> 注入 <code>window.__DSH_BOOT__</code>。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>CLI：<code>dsh web</code> → <code>args.ts:13</code> 把 <code>dsh &lt;name&gt;</code> 归一为 <code>--profile &lt;name&gt;</code> → <code>profile-boot</code> 读 profile 的 bundle 列表 → 依次拼接 <code>dsh-base</code>、<code>dsh-web-app</code> 的 <code>cordis.patch.yml</code>（实测 base 102 行 entry、web-app 115 行）→ <code>app-boot</code> 建 Context 并让 Loader 逐行挂插件。</p>
+<p>Agent：一个 turn 内 <code>preStep</code> 先决定本轮输入（排队消息/唤醒），随后循环 <code>step/start</code> → 从 session log 投影消息 → <code>agent/request</code> → LLM 流式返回 assistant/attempt → 工具 <code>tool/call</code> 经 <code>tools/pre-execute</code>/<code>execute</code>/<code>post-execute</code> → <code>tool/result</code> → 需要继续则下一 step，否则 <code>agent/turn-stopping</code> → <code>turn/end</code>。session log 是唯一事实源，消息不是另一份可变状态。</p>
+<p>持久化：<code>SessionStore</code> 只管内存与事件；agent 生命周期把 writer 挂到写句柄，<code>session-persistence-jsonl</code> 以「每 session 一目录 + 不可变代际文件」落盘，代际提交用 link/rename 语义，committed generation 不会被就地改写。</p>
+<p>Web：<code>web-app</code> 插件起 <code>WebServer</code>，浏览器加载 <code>apps/web</code> 构建产物，<code>window.__DSH_BOOT__</code> 注入客户端插件清单；<code>Connection</code> 走 HTTP/WebSocket 与宿主会话控制器通信。</p>
+<p>Cordis 的关系可以概括为三层：第一层是 <code>Context</code>/<code>fiber</code>/<code>Service</code> 的依赖注入与生命周期，<code>vendor/cordis/src/service.ts</code> 只做「把实例挂到 ctx 上、卸载时移除」；第二层是 <code>Loader</code> 读取 YAML entry list，把 <code>name</code> 解析成模块并 <code>ctx.plugin()</code>；第三层才是 <code>dsh</code> 自己的 profile/bundle/patch 语义——<code>dsh-base</code> 提供共享行，<code>dsh-web-app</code> 覆盖并追加 Web 行，profile 自己的 <code>cordis.patch.yml</code> 再覆盖，home patch 与 <code>--patch</code> 最后叠加。<code>packages/bundle/base/cordis.patch.yml</code> 开头的注释明确它是「一次 insert 到空 profile root」，这解释了为什么 patch 只替换整行 <code>config</code> 而不做深合并。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：CI 真跑静态检查与分片覆盖率；单测 2,743 个 spec，覆盖 agent-loop、session、webserver、bundle patch 等；<code>apps/cli/tests/profiles/web</code> 还有 Web 启动失败矩阵的 e2e 期望文件。</li>
+<li>实际未跑：本次<strong>未安装依赖、未构建、未跑任何测试</strong>，也没有启动 <code>dsh web</code>。所有结论来自源码与配置静态阅读。由于仓库声明 Node 24/26 与原生模块构建，即便只跑单包测试也可能触发 <code>build:native-system</code>，本次刻意不执行。</li>
+<li>最小可信运行路径（README 原文）：<code>npx @deepseek-ai/dsh web</code>；源码方式为 <code>pnpm install</code> → <code>pnpm run build</code> → <code>pnpm dsh web</code>。需要 Node 24/26 与 pnpm；Web 默认 <code>http://127.0.0.1:3080</code>，<code>--no-open</code> 可不弹浏览器。未验证本机 Node 版本是否满足 engines。若要最小化验证，可先跑 <code>dsh --profile web --dump-config</code> 看组合树，再决定是否真正 bind 端口。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「everything-is-a-plugin，包括 model adapter、tool registry、session log、agent loop 本身」；源码确实把 agent-loop、session、tools、llm 都做成 <code>Service</code> 插件（<code>packages/core/agent-loop/src/index.ts:289</code>、<code>packages/core/session/src/index.ts:822</code>、<code>packages/core/tools/src/index.ts:113</code>）。但边界要说清：Cordis 内核是 <code>vendor/cordis</code> 内置依赖、<code>dsh</code> launcher 与 <code>app-boot</code> 是固定宿主，且 <code>app-boot</code> 硬编码了 10 个 required id（<code>packages/boot/app-boot/src/index.ts:970-981</code>）。结论：<strong>一致，但「无特权 core」应理解为业务能力无特权，启动器/内核仍有固定骨架</strong>。</li>
+<li>README 称 Web 默认在 3080 启动并为本地启动打开浏览器；源码 <code>packages/bundle/web-app/src/index.ts:76</code> 的 <code>openBrowser</code> 默认 <code>true</code>，<code>:212</code> 在检测到 SSH 启动时抑制打开，<code>packages/boot/cmdline/README.md:59</code> 给出 <code>port ?? 3080</code> 的 flag 覆盖示例。结论：<strong>一致</strong>。</li>
+<li>README 未强调的一点：<code>SessionStore</code> 注释（<code>packages/core/session/src/index.ts:822</code> 附近）明说「a session published outside that lifecycle persists nothing」。即「会话一定落盘」是错的，只有走 agent 生命周期的 session 才有 writer。结论：<strong>README 省略了限制，属潜在夸大</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:7</code> — 自述 everything-is-a-plugin + Cordis。</li>
+<li><code>README.md:24</code> — <code>npx @deepseek-ai/dsh web</code> 运行方式。</li>
+<li><code>apps/cli/src/bin.ts:28</code> — CLI 入口函数。</li>
+<li><code>apps/cli/src/profile-boot.ts:88</code> — 空 root config，树由 patch 组装。</li>
+<li><code>packages/boot/app-boot/src/index.ts:1277</code> — 创建 Cordis 根 Context。</li>
+<li><code>packages/boot/app-boot/src/index.ts:970</code> — 10 个 required 启动 id。</li>
+<li><code>vendor/cordis/src/service.ts:56</code> — <code>ctx.reflect.provide</code> 注册服务。</li>
+<li><code>packages/core/agent-loop/src/index.ts:290</code> — AgentLoop 的注入依赖表。</li>
+<li><code>packages/core/agent-loop/src/agent.ts:314</code> — turn 主循环。</li>
+<li><code>packages/core/session/src/index.ts:822</code> — SessionStore 服务。</li>
+<li><code>packages/session/session-persistence-jsonl/src/format.ts:59</code> — 代际 JSONL 文件名。</li>
+<li><code>packages/bundle/web-app/src/index.ts:212</code> — SSH 下不自动开浏览器。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>developer preview 自述会有破坏性变更（README:11-15），版本号仍是 <code>0.2.3-alpha.3</code>；单仓 188 万行、419 个 workspace 包，阅读与构建成本高；<code>requiredStartupEntryIds</code> 是硬编码耦合点，改 surface 组合时容易踩；<code>vendor/cordis</code> 与上游 Cordis 的同步策略需额外核对。许可干净（MIT），但仓库体量与 alpha 状态决定了它更适合「按包精读」而非整仓复现。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li>若要研究「插件化 agent runtime」，优先读 <code>packages/core/agent-loop/src/agent.ts</code> 的 turn/step 状态机与 <code>packages/core/session</code> 的事件投影，而不是从 apps 层切入。</li>
+<li>本机若要试跑，先核对 Node 版本与 pnpm，再只跑 <code>pnpm --filter @deepseek-ai/dsh-agent-loop test</code> 这类单包测试，避免全仓 build。</li>
+<li>其 <code>Service</code> + <code>static inject</code> + <code>ctx.effect</code> 的注册/注销模式可直接借鉴到需要「可热插拔能力」的 Node 服务。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

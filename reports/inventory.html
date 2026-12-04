@@ -1,0 +1,905 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deepseek-ai 全项目研究 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">上一版 47 仓目录型盘点，保留作对照。</div><h1 id="deepseek-ai">deepseek-ai 全项目研究</h1>
+<h2 id="0">0. 结论</h2>
+<ol>
+<li><strong>截至 2026-12-04，<code>deepseek-ai</code> 共有 47 个公开仓库，全部不是 fork，也没有 archived 仓库。</strong> 它已经不是“模型权重发布页”，而是一套从模型、训练系统、推理引擎、GPU/NPU 内核到 Agent Harness 的纵向开源栈。</li>
+<li><strong>真正的主线只有四条</strong>：① 基座模型与推理模型；② 多模态与文档/3D 生成；③ AI 训练/推理基础设施；④ Agent Harness 与应用工具。另有 4 个 awesome/index 清单，不计入技术主线。</li>
+<li><strong>模型架构的演进链很清楚</strong>：DeepSeek-LLM（dense）→ DeepSeekMoE（细粒度专家 + 共享专家）→ DeepSeek-V2（MLA + MoE）→ DeepSeek-V3（MLA + MoE + 无辅助损失负载均衡 + MTP + FP8）→ DeepSeek-R1（纯 RL 推理）→ DeepSeek-V3.2-Exp（DSA 稀疏注意力）。2026 年的 Engram 则在 MoE 之外提出“条件记忆”这条新稀疏轴。</li>
+<li><strong>基础设施是这 47 个仓库里最容易被低估的部分</strong>：2025 年 2 月“开源周”集中放出 FlashMLA、DeepEP、DeepGEMM、DualPipe、EPLB、3FS、smallpond、profile-data；2026 年又补上 DeepJIT、TileKernels、DeepSelect、DeepSpec、DeepInfer，形成“算子 → JIT → 通信/存储 → 推理框架”的闭环，并明显增加华为昇腾支持。</li>
+<li><strong>Agent 线在 2026 年成为流量中心</strong>：<code>deepseek-harness</code> 约 29.1 万★，是组织内星标最高的仓库；但它是 developer preview，README 明确写会有 breaking changes。<code>deepseek-recipe</code> 则是更被低估的“协议/提示词/tokenizer 适配层”，README 已直接出现 V4/V4.1 的协议支持。</li>
+<li><strong>星标高度偏斜，不能当质量指标</strong>：47 仓合计约 79.0 万★，但 harness、V3、R1 三个仓库就占了约 48.8 万★；中位数只有 4,195★。真正的研究价值要看论文、代码可复现性和维护状态，而不是单看 star。</li>
+<li><strong>许可要分开看</strong>：GitHub 元数据里 34 个 MIT、4 个 Apache-2.0、2 个 CC0-1.0、1 个 MPL-2.0、4 个无 license、2 个 NOASSERTION；模型权重还另有 Model Agreement，不能把仓库 MIT 当成权重许可。</li>
+</ol>
+<h2 id="1">1. 口径与边界</h2>
+<ul>
+<li><strong>范围</strong>：只统计 GitHub 组织 <code>deepseek-ai</code> 的公开仓库，不含 Hugging Face 上的全部模型、数据集和内部仓库。</li>
+<li><strong>数据</strong>：GitHub API 拉取 <code>public_repos=47</code>，实际分页取回 47 条，去重后仍为 47；所有仓库 <code>fork=false</code>、<code>archived=false</code>。星标、fork、push 时间都是 2026-12-04 的快照。</li>
+<li><strong>README</strong>：47/47 均成功下载，共约 604 KB；项目定位以 README 和技术报告自述为主。</li>
+<li><strong>没有做的事</strong>：没有逐个 clone、安装、跑 benchmark，也没有审计 star 真实性。因此下文“性能数字”都是官方 README/论文口径，不是本机复现值。</li>
+<li><strong>“最近推送”不等于活跃开发</strong>：可能只是 README 或元数据更新；判断维护状态还要看 commit、issue、release。</li>
+<li><strong>V4/V4.1 的边界</strong>：<code>deepseek-recipe</code> 和 <code>DeepInfer</code> 的 README 已出现 V4/V4.1 相关协议或模型名，但 47 个仓库中没有单独的 V4 模型仓库。不能据此推断 V4 权重已经公开。</li>
+</ul>
+<h2 id="2">2. 组织画像</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>公开仓库</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td>组织关注者</td>
+<td style="text-align: right;">117,609</td>
+</tr>
+<tr>
+<td>星标合计</td>
+<td style="text-align: right;">790,165</td>
+</tr>
+<tr>
+<td>fork 合计</td>
+<td style="text-align: right;">102,949</td>
+</tr>
+<tr>
+<td>星标中位数</td>
+<td style="text-align: right;">4,195</td>
+</tr>
+<tr>
+<td>2023 / 2024 / 2025 / 2026 创建</td>
+<td style="text-align: right;">4 / 11 / 15 / 17</td>
+</tr>
+<tr>
+<td>2026 年仍有推送的仓库</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>主要语言</td>
+<td style="text-align: right;">Python 22、C++ 8、TypeScript 3、Cuda 2、Rust 1、JavaScript 1、Makefile 1、无语言 9</td>
+</tr>
+<tr>
+<td>仓库 license</td>
+<td style="text-align: right;">MIT 34、Apache-2.0 4、CC0-1.0 2、MPL-2.0 1、无 4、NOASSERTION 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10">星标前 10</h3>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th style="text-align: right;">★</th>
+<th>最近推送</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-harness</a></td>
+<td style="text-align: right;">290,802</td>
+<td>2026-11-28</td>
+<td>Agent Harness，2026 年新仓</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-V3">DeepSeek-V3</a></td>
+<td style="text-align: right;">104,966</td>
+<td>2025-08-28</td>
+<td>671B/37B 基座</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-R1">DeepSeek-R1</a></td>
+<td style="text-align: right;">92,064</td>
+<td>2025-06-27</td>
+<td>推理模型与蒸馏系列</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/awesome-deepseek-integration">awesome-deepseek-integration</a></td>
+<td style="text-align: right;">40,120</td>
+<td>2026-11-13</td>
+<td>API 集成清单</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepInfer">DeepInfer</a></td>
+<td style="text-align: right;">27,729</td>
+<td>2026-12-02</td>
+<td>生产推理框架开源版</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/dsh-superagent-prototype">dsh-superagent-prototype</a></td>
+<td style="text-align: right;">25,124</td>
+<td>2026-11-03</td>
+<td>自主 coding agent 原型</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Coder">DeepSeek-Coder</a></td>
+<td style="text-align: right;">24,414</td>
+<td>2025-11-11</td>
+<td>代码模型起点</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-OCR">DeepSeek-OCR</a></td>
+<td style="text-align: right;">24,216</td>
+<td>2026-01-27</td>
+<td>视觉文本压缩</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/Janus">Janus</a></td>
+<td style="text-align: right;">17,774</td>
+<td>2025-02-01</td>
+<td>统一多模态理解/生成</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/FlashMLA">FlashMLA</a></td>
+<td style="text-align: right;">13,338</td>
+<td>2026-12-02</td>
+<td>MLA 内核</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>读法：harness 的星标是“Agent 热潮 + 官方 runtime”叠加的结果；V3/R1 的星标更接近模型本身的研究影响力。两者不可直接比较。</p>
+</blockquote>
+<h2 id="3">3. 时间线：从模型仓库到全栈组织</h2>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>代表仓库/事件</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-10</td>
+<td>DeepSeek-Coder</td>
+<td>组织最早的公开仓库，代码模型起点</td>
+</tr>
+<tr>
+<td>2023-11</td>
+<td>DeepSeek-LLM</td>
+<td>7B/67B dense 基座，2T 中英 token</td>
+</tr>
+<tr>
+<td>2024-01</td>
+<td>DeepSeek-MoE</td>
+<td>细粒度专家 + 共享专家，16.4B</td>
+</tr>
+<tr>
+<td>2024-02</td>
+<td>DeepSeek-Math</td>
+<td>以 Coder 7B 为起点继续数学预训练</td>
+</tr>
+<tr>
+<td>2024-04/05</td>
+<td>DeepSeek-V2</td>
+<td>MLA + MoE，236B total/21B active</td>
+</tr>
+<tr>
+<td>2024-06</td>
+<td>DeepSeek-Coder-V2</td>
+<td>从 V2 中间 checkpoint 继续预训练 6T token</td>
+</tr>
+<tr>
+<td>2024-07</td>
+<td>ESFT</td>
+<td>专家专业化微调</td>
+</tr>
+<tr>
+<td>2024-08</td>
+<td>DeepSeek-Prover-V1.5</td>
+<td>Lean 4 形式化证明</td>
+</tr>
+<tr>
+<td>2024-10</td>
+<td>Janus</td>
+<td>统一多模态理解与生成</td>
+</tr>
+<tr>
+<td>2024-12</td>
+<td>DeepSeek-V3 / VL2</td>
+<td>V3 671B/37B；VL2 MoE 视觉语言模型</td>
+</tr>
+<tr>
+<td>2025-01</td>
+<td>DeepSeek-R1</td>
+<td>R1-Zero 纯 RL，推理能力涌现</td>
+</tr>
+<tr>
+<td>2025-02</td>
+<td>开源周：FlashMLA、DeepEP、DeepGEMM、DualPipe、EPLB、3FS、smallpond、profile-data</td>
+<td>从模型层下沉到训练/推理系统层</td>
+</tr>
+<tr>
+<td>2025-04</td>
+<td>DeepSeek-Prover-V2</td>
+<td>递归子目标分解，7B/671B</td>
+</tr>
+<tr>
+<td>2025-09</td>
+<td>DeepSeek-V3.2-Exp</td>
+<td>DSA 稀疏注意力，长上下文效率</td>
+</tr>
+<tr>
+<td>2025-10/11</td>
+<td>DeepSeek-OCR、Math-V2、LPLB</td>
+<td>文档视觉压缩、自验证数学、LP 负载均衡</td>
+</tr>
+<tr>
+<td>2026-01</td>
+<td>Engram、OCR-2</td>
+<td>条件记忆新稀疏轴；视觉因果流</td>
+</tr>
+<tr>
+<td>2026-04/05</td>
+<td>TileKernels、clangd-ascend</td>
+<td>TileLang 内核库；昇腾 C/C++ 工具链</td>
+</tr>
+<tr>
+<td>2026-06/09</td>
+<td>DeepSpec、DeepJIT、DeepSelect、deepseek-recipe、Ascend 移植</td>
+<td>推测解码、JIT、TopK、协议适配、双硬件栈</td>
+</tr>
+<tr>
+<td>2026-08/10/11</td>
+<td>deepseek-harness、DeepInfer、chat-demo、superagent-prototype</td>
+<td>Agent runtime、生产推理框架、轻客户端、自主 agent 原型</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 四条技术主线</h2>
+<h3 id="41">4.1 基座模型与推理模型：一条“降本增效”的主线</h3>
+<p><strong>dense 起点 → MoE → MLA → V3 → R1 → DSA。</strong></p>
+<ul>
+<li><strong>DeepSeek-LLM</strong> 是 2023 年的 dense 基座，7B/67B，2T 中英 token。它证明 DeepSeek 一开始就有完整预训练能力，但架构上还没有后来那种“以系统效率换模型容量”的鲜明特征。</li>
+<li><strong>DeepSeek-MoE</strong> 是关键转折：16.4B 总参数，通过细粒度专家分割和共享专家隔离，让激活计算量远小于总参数；README 称约 40% 计算量即可对标 DeepSeek 7B/LLaMA2 7B。这套 MoE 设计后来贯穿 V2、V3、Coder-V2、VL2。</li>
+<li><strong>DeepSeek-V2</strong> 把 <strong>MLA（Multi-head Latent Attention）</strong> 和 DeepSeekMoE 结合，236B total/21B active。MLA 的核心价值是压缩 KV cache，使长上下文推理的显存和带宽成本下降；这也是后续 FlashMLA 等内核的源头。</li>
+<li><strong>DeepSeek-V3</strong> 是集大成者：671B total/37B active、128K 上下文、14.8T 训练 token、FP8 混合精度、MTP（multi-token prediction）、无辅助损失的负载均衡。README 给出的总训练成本约 <strong>2.788M H800 GPU-hours</strong>，并强调全程没有不可恢复的 loss spike 或 rollback。这些数字是官方口径，不是本机复现。</li>
+<li><strong>DeepSeek-R1</strong> 把“推理”从 SFT 数据工程变成 RL 问题：R1-Zero 不做 SFT，直接在 base model 上做 RL，出现长链推理、自我检查等行为；R1 再加入 cold start 数据，解决可读性和语言混杂。开源范围包括 R1-Zero、R1 以及 1.5B/7B/8B/14B/32B/70B 的 Qwen/Llama 蒸馏模型。</li>
+<li><strong>DeepSeek-V3.2-Exp</strong> 在 V3.1-Terminus 上引入 <strong>DSA（DeepSeek Sparse Attention）</strong>，用稀疏注意力降低长上下文训练/推理成本。README 的对照表显示多数 benchmark 基本持平，个别推理项有波动；这说明它的重点是效率而不是全面涨点。</li>
+<li><strong>Engram</strong> 是 2026 年最值得单独看的研究仓：它把经典 N-gram embedding 现代化为 O(1) 查表的“条件记忆”，与 MoE 的条件计算形成互补稀疏轴；在 iso-parameter/iso-FLOPs 约束下，Engram-27B 在知识、推理、代码、数学上优于 MoE 基线。注意 README 明确说提供的是<strong>演示实现</strong>，不是完整训练代码。</li>
+</ul>
+<p><strong>专门化分支</strong>：</p>
+<ul>
+<li><strong>Coder → Coder-V2</strong>：Coder-V2 从 V2 中间 checkpoint 继续预训练 6T token，支持 338 种语言、128K 上下文；16B/2.4B active 与 236B/21B active 两档。</li>
+<li><strong>Math → Math-V2</strong>：Math 以 Coder 7B 初始化，500B 数学 token 继续预训练，MATH 51.7%（无工具/无投票）；Math-V2 转向“自验证 + verifier 作为 reward”，强调证明的严谨性，而不只是答案匹配。</li>
+<li><strong>Prover-V1.5 → Prover-V2</strong>：V1.5 用 Lean 4 证明助手反馈、RL 和 MCTS；V2 用 V3 递归拆子目标，7B 版本基于 Prover-V1.5，671B 版本基于 V3-Base，MiniF2F-test 88.9%，PutnamBench 658 题中解出 49 题。</li>
+<li><strong>ESFT</strong>：Expert-Specialized Fine-Tuning，把 MoE 的专家按领域专业化后再微调，是 MoE 后训练的一条独立路线。</li>
+</ul>
+<h3 id="42-3d">4.2 多模态：理解、生成、文档压缩、3D 四条支线</h3>
+<ul>
+<li><strong>DeepSeek-VL → VL2</strong>：VL 是早期真实场景视觉语言模型；VL2 改用 MoE，1.0B/2.8B/4.5B 激活参数三档，覆盖 VQA、OCR、文档/表格/图表理解和视觉 grounding。</li>
+<li><strong>Janus 系列</strong>：用“解耦视觉编码”统一多模态理解与生成；JanusFlow 把自回归语言模型和 rectified flow 结合；Janus-Pro 通过训练策略、数据和模型规模扩展提升理解与文生图。仓库包含 1.3B、JanusFlow-1.3B、Janus-Pro-1B/7B。</li>
+<li><strong>DeepSeek-OCR → OCR-2</strong>：OCR 的核心不是“识别文字”，而是把文档页面当作视觉 token 做<strong>上下文光学压缩</strong>，再解码成文本；OCR-2 进一步提出 <strong>Visual Causal Flow</strong>，强调更接近人类阅读顺序的视觉编码，并支持 grounding 转 Markdown。对文档解析、PDF→结构化数据场景，这是最直接可用的项目。</li>
+<li><strong>DreamCraft3D</strong>：ICLR 2024 的分层 3D 生成，用 bootstrapped diffusion prior 做 text/image-to-3D。它更像一篇研究论文的官方实现，不是通用 3D 生产管线。</li>
+</ul>
+<h3 id="43">4.3 基础设施：从“算子”到“推理框架”的纵向整合</h3>
+<p>这是 47 个仓库中最能体现 DeepSeek 工程能力的一组，可以按依赖关系分四层：</p>
+<ol>
+<li><strong>存储与数据</strong>：3FS 提供 SSD + RDMA 的共享文件系统，支持训练数据随机读、checkpoint、KVCache；smallpond 在 3FS 上用 DuckDB 做 PB 级数据处理；profile-data 提供 V3/R1 的 PyTorch Profiler 轨迹。</li>
+<li><strong>并行与通信</strong>：DualPipe 做双向 pipeline 的计算-通信重叠；DeepEP 做 MoE expert-parallel 的 all-to-all dispatch/combine；EPLB 用冗余专家复制做静态负载均衡；LPLB 用线性规划做动态负载均衡。</li>
+<li><strong>计算内核</strong>：FlashMLA 优化 MLA attention；DeepGEMM 提供 FP8/FP4/BF16 GEMM 和融合 MoE；DeepSelect 提供 DSA/sampler 的 TopK；TileKernels 用 TileLang 写 MoE routing、Engram、量化、mHC 等算子；DeepJIT 负责 CUDA/Ascend 内核的运行时编译、缓存和加载。</li>
+<li><strong>推理框架</strong>：DeepInfer 把上述 kernel、Attention DP/CP、MoE EP+EPLB、DSpark 推测解码、SWA bounded replay、batch-invariant、确定性采样等能力集成到生产推理栈；DeepSpec 则专门做 draft model 的训练和评测。</li>
+</ol>
+<p><strong>关键判断</strong>：DeepSeek 的开源策略不是“把训练代码全放出来”，而是把<strong>可复用的系统组件</strong>逐个开源，最后用 DeepInfer 做集成。这既能建立生态影响力，又不必暴露完整训练管线。DeepInfer 只支持一个模型 checkpoint，且要求 NVIDIA SM100 或昇腾 950，说明它是“生产栈的离线切片”，不是普通开发者的通用推理框架。</p>
+<p><strong>昇腾线</strong>：2026 年新增 <code>DeepEP-Ascend</code>、<code>DeepGEMM-Ascend</code>、<code>clangd-ascend</code>，DeepInfer 也支持昇腾 950；TileKernels 同一套 Python API 可跑 NVIDIA 和昇腾后端。这个方向值得单独跟踪，因为它意味着 DeepSeek 的软件栈正在从 CUDA 单栈变成 CUDA + Ascend 双栈。</p>
+<h3 id="44-agent-harness2026">4.4 Agent Harness：2026 年的新重心</h3>
+<ul>
+<li><strong>deepseek-harness（dsh）</strong>：官方 Agent Harness，核心是 <strong>everything-is-a-plugin</strong>，底层用 Cordis 做时空可组合性；提供 Web UI、插件体系、工具调用、会话管理等。启动命令 <code>npx @deepseek-ai/dsh web</code>，默认监听 127.0.0.1:3080。README 明确是 developer preview，会有 breaking changes。它是本机正在使用的 runtime，因此“研究它”不仅是读论文，也可以直接看插件和会话实现。</li>
+<li><strong>deepseek-recipe</strong>：Rust 库 + Python 绑定，把 Messages、Chat Completions、Responses 等不同 API 请求统一成 Conversation，再渲染成 DeepSeek V4/V4.1 的 prompt，并做 tokenizer 编码和输出解析。它不负责推理、工具执行和 HTTP 传输，适合做“协议适配层”。这是 47 个仓库里最直接暴露 V4/V4.1 服务协议痕迹的项目。</li>
+<li><strong>chat-demo</strong>：纯静态聊天客户端，浏览器直接调 API；多会话、分支、流式、深度思考、搜索、附件、语音、Markdown/KaTeX/Mermaid，API key 和会话都在浏览器本地。适合做 API 行为观察和前端集成参考。</li>
+<li><strong>dsh-superagent-prototype</strong>：研究原型，不是官方产品。它监听 GitHub（可选飞书），把请求变成 work item，在独立 session/dir 执行，再回到原会话；目标是“尽量少占人类注意力”。适合研究长程 agent 的任务分解、上下文隔离和人工接管。</li>
+<li><strong>dsh-libreoffice-kit / dsh-node-addon-require-builtin</strong>：harness 的内部组件，分别解决 Office→PDF 转换和 Node 内部模块加载。它们不是独立产品，但能看出 dsh 的桌面/文档能力边界。</li>
+</ul>
+<h2 id="5-47">5. 全量 47 个仓库</h2>
+<p>分类口径：<strong>模型与研究 14 + 多模态 6 + 基础设施 17 + Agent/应用 6 + 清单/索引 4 = 47</strong>。这是本文的分析分类，不是 GitHub 官方分类。</p>
+<h3 id="51-14">5.1 模型与研究（14）</h3>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th>定位与关键点</th>
+<th style="text-align: right;">★</th>
+<th>最近推送</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-LLM">DeepSeek-LLM</a></td>
+<td>2023 年 dense 基座，7B/67B，2T 中英 token</td>
+<td style="text-align: right;">7,294</td>
+<td>2024-02-04</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-MoE">DeepSeek-MoE</a></td>
+<td>16.4B MoE，细粒度专家 + 共享专家隔离</td>
+<td style="text-align: right;">2,006</td>
+<td>2024-01-16</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-V2">DeepSeek-V2</a></td>
+<td>236B/21B，MLA + DeepSeekMoE</td>
+<td style="text-align: right;">5,055</td>
+<td>2024-09-25</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-V3">DeepSeek-V3</a></td>
+<td>671B/37B，MLA + MoE + MTP + FP8，14.8T token</td>
+<td style="text-align: right;">104,966</td>
+<td>2025-08-28</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-V3.2-Exp">DeepSeek-V3.2-Exp</a></td>
+<td>在 V3.1-Terminus 上加 DSA 稀疏注意力</td>
+<td style="text-align: right;">1,685</td>
+<td>2025-11-18</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-R1">DeepSeek-R1</a></td>
+<td>R1-Zero 纯 RL + R1 cold start，含 6 个蒸馏模型</td>
+<td style="text-align: right;">92,064</td>
+<td>2025-06-27</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Coder">DeepSeek-Coder</a></td>
+<td>代码专用 LLM 与评测，Coder 系列起点</td>
+<td style="text-align: right;">24,414</td>
+<td>2025-11-11</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Coder-V2">DeepSeek-Coder-V2</a></td>
+<td>16B/2.4B 与 236B/21B，338 语言、128K</td>
+<td style="text-align: right;">7,046</td>
+<td>2025-11-11</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Math">DeepSeek-Math</a></td>
+<td>7B 数学模型，500B 数学 token，MATH 51.7%</td>
+<td style="text-align: right;">3,523</td>
+<td>2024-04-15</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Math-V2">DeepSeek-Math-V2</a></td>
+<td>自验证数学推理，verifier 作 reward</td>
+<td style="text-align: right;">1,629</td>
+<td>2025-12-01</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Prover-V1.5">DeepSeek-Prover-V1.5</a></td>
+<td>Lean 4 形式化证明，RL + MCTS</td>
+<td style="text-align: right;">599</td>
+<td>2024-08-16</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-Prover-V2">DeepSeek-Prover-V2</a></td>
+<td>递归子目标分解，7B/671B，MiniF2F 88.9%</td>
+<td style="text-align: right;">1,333</td>
+<td>2025-07-18</td>
+<td>NOASSERTION</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/Engram">Engram</a></td>
+<td>N-gram 条件记忆，MoE 之外的新稀疏轴</td>
+<td style="text-align: right;">4,852</td>
+<td>2026-01-14</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/ESFT">ESFT</a></td>
+<td>Expert-Specialized Fine-Tuning</td>
+<td style="text-align: right;">758</td>
+<td>2025-05-22</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-6">5.2 多模态与生成（6）</h3>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th>定位与关键点</th>
+<th style="text-align: right;">★</th>
+<th>最近推送</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-VL">DeepSeek-VL</a></td>
+<td>真实场景视觉语言理解</td>
+<td style="text-align: right;">4,195</td>
+<td>2024-04-24</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-VL2">DeepSeek-VL2</a></td>
+<td>MoE VLM，1.0B/2.8B/4.5B 激活，文档/表格/grounding</td>
+<td style="text-align: right;">5,420</td>
+<td>2025-02-26</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/Janus">Janus</a></td>
+<td>解耦视觉编码，统一理解与生成；含 JanusFlow/Pro</td>
+<td style="text-align: right;">17,774</td>
+<td>2025-02-01</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-OCR">DeepSeek-OCR</a></td>
+<td>上下文光学压缩，文档页面→视觉 token→文本</td>
+<td style="text-align: right;">24,216</td>
+<td>2026-01-27</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSeek-OCR-2">DeepSeek-OCR-2</a></td>
+<td>Visual Causal Flow，grounding 转 Markdown</td>
+<td style="text-align: right;">3,571</td>
+<td>2026-02-03</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DreamCraft3D">DreamCraft3D</a></td>
+<td>ICLR 2024，分层 3D 生成</td>
+<td style="text-align: right;">3,048</td>
+<td>2025-04-22</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-17">5.3 训练/推理基础设施与内核（17）</h3>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th>定位与关键点</th>
+<th style="text-align: right;">★</th>
+<th>最近推送</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/deepseek-ai/3FS">3FS</a></td>
+<td>分布式文件系统，SSD + RDMA，训练/推理/KVCache</td>
+<td style="text-align: right;">10,539</td>
+<td>2026-11-28</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepEP">DeepEP</a></td>
+<td>MoE expert-parallel 高吞吐/低延迟 all-to-all</td>
+<td style="text-align: right;">10,499</td>
+<td>2026-11-27</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepEP-Ascend">DeepEP-Ascend</a></td>
+<td>昇腾 NPU 版 DeepEP，API 对齐</td>
+<td style="text-align: right;">369</td>
+<td>2026-11-27</td>
+<td>无</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepGEMM">DeepGEMM</a></td>
+<td>FP8/FP4/BF16 GEMM，融合 MoE、MQA、JIT</td>
+<td style="text-align: right;">9,259</td>
+<td>2026-11-26</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepGEMM-Ascend">DeepGEMM-Ascend</a></td>
+<td>昇腾版 GEMM/MoE/MQA 内核</td>
+<td style="text-align: right;">675</td>
+<td>2026-11-26</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepInfer">DeepInfer</a></td>
+<td>生产推理框架离线版，SM100/昇腾 950</td>
+<td style="text-align: right;">27,729</td>
+<td>2026-12-02</td>
+<td>Apache-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepJIT">DeepJIT</a></td>
+<td>header-only C++20 CUDA/Ascend JIT runtime</td>
+<td style="text-align: right;">486</td>
+<td>2026-12-04</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSelect">DeepSelect</a></td>
+<td>DSA/sampler 的 TopK 内核，2–20× vs torch.topk</td>
+<td style="text-align: right;">566</td>
+<td>2026-11-26</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DeepSpec">DeepSpec</a></td>
+<td>推测解码全栈：DSpark/DFlash/Eagle3</td>
+<td style="text-align: right;">7,351</td>
+<td>2026-07-09</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/DualPipe">DualPipe</a></td>
+<td>V3/R1 双向 pipeline，计算-通信重叠</td>
+<td style="text-align: right;">3,042</td>
+<td>2026-01-14</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/EPLB">EPLB</a></td>
+<td>Expert Parallelism Load Balancer，冗余专家</td>
+<td style="text-align: right;">1,488</td>
+<td>2025-03-24</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/FlashMLA">FlashMLA</a></td>
+<td>MLA attention 内核，FP8/FP4 KV、DSA decode</td>
+<td style="text-align: right;">13,338</td>
+<td>2026-12-02</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/LPLB">LPLB</a></td>
+<td>线性规划动态 EP 负载均衡，早期研究</td>
+<td style="text-align: right;">554</td>
+<td>2025-11-19</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/smallpond">smallpond</a></td>
+<td>DuckDB + 3FS 的 PB 级数据处理</td>
+<td style="text-align: right;">5,043</td>
+<td>2025-03-05</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/TileKernels">TileKernels</a></td>
+<td>TileLang 内核库，MoE/Engram/量化/mHC</td>
+<td style="text-align: right;">2,110</td>
+<td>2026-11-27</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/profile-data">profile-data</a></td>
+<td>V3/R1 PyTorch Profiler 轨迹</td>
+<td style="text-align: right;">1,212</td>
+<td>2025-03-21</td>
+<td>无</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/clangd-ascend">clangd-ascend</a></td>
+<td>昇腾 AscendC 的 clangd 补全/诊断</td>
+<td style="text-align: right;">41</td>
+<td>2026-09-29</td>
+<td>NOASSERTION</td>
+</tr>
+</tbody>
+</table>
+<h3 id="54-agent6">5.4 Agent、应用与工具（6）</h3>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th>定位与关键点</th>
+<th style="text-align: right;">★</th>
+<th>最近推送</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-harness</a></td>
+<td>官方 Agent Harness <code>dsh</code>，everything-is-a-plugin</td>
+<td style="text-align: right;">290,802</td>
+<td>2026-11-28</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/chat-demo">chat-demo</a></td>
+<td>静态浏览器聊天客户端，多会话/分支/语音</td>
+<td style="text-align: right;">5,642</td>
+<td>2026-11-24</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/deepseek-recipe">deepseek-recipe</a></td>
+<td>Rust/Python 协议、prompt、tokenizer 适配层</td>
+<td style="text-align: right;">2,962</td>
+<td>2026-10-19</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/dsh-libreoffice-kit">dsh-libreoffice-kit</a></td>
+<td>Harness 内部 Office→PDF 组件</td>
+<td style="text-align: right;">242</td>
+<td>2026-12-01</td>
+<td>MPL-2.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/dsh-node-addon-require-builtin">dsh-node-addon-require-builtin</a></td>
+<td>Harness 内部 Node 内部模块加载 addon</td>
+<td style="text-align: right;">27</td>
+<td>2026-10-12</td>
+<td>MIT</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/dsh-superagent-prototype">dsh-superagent-prototype</a></td>
+<td>面向单仓库的自主 coding agent 研究原型</td>
+<td style="text-align: right;">25,124</td>
+<td>2026-11-03</td>
+<td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-4">5.5 清单、索引与社区资源（4）</h3>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th>定位与关键点</th>
+<th style="text-align: right;">★</th>
+<th>最近推送</th>
+<th>许可</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/deepseek-ai/awesome-deepseek-agent">awesome-deepseek-agent</a></td>
+<td>DeepSeek 接入 agent/coding assistant 的指南</td>
+<td style="text-align: right;">6,508</td>
+<td>2026-09-17</td>
+<td>无</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/awesome-deepseek-coder">awesome-deepseek-coder</a></td>
+<td>Coder 生态资源、量化与社区项目</td>
+<td style="text-align: right;">846</td>
+<td>2025-11-11</td>
+<td>无</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/awesome-deepseek-integration">awesome-deepseek-integration</a></td>
+<td>DeepSeek API 接入流行软件</td>
+<td style="text-align: right;">40,120</td>
+<td>2026-11-13</td>
+<td>CC0-1.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/open-infra-index">open-infra-index</a></td>
+<td>官方 Open Infra 索引：开源周、论文、推理系统</td>
+<td style="text-align: right;">8,143</td>
+<td>2025-05-15</td>
+<td>CC0-1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>合计：14 + 6 + 17 + 6 + 4 = 47。</strong></p>
+<h2 id="6">6. 项目之间的关系</h2>
+<pre><code class="language-text">基座模型
+  DeepSeek-LLM
+      └─ DeepSeek-MoE
+            ├─ DeepSeek-V2 ── DeepSeek-Coder-V2
+            │       └─ DeepSeek-V3
+            │             ├─ DeepSeek-R1
+            │             ├─ DeepSeek-Prover-V2 (671B)
+            │             └─ DeepSeek-V3.2-Exp
+            ├─ DeepSeek-Math
+            │       ├─ DeepSeek-Math-V2
+            │       └─ DeepSeek-Prover-V1.5
+            │             └─ DeepSeek-Prover-V2 (7B)
+            └─ ESFT
+
+多模态
+  DeepSeek-VL → DeepSeek-VL2
+  Janus / JanusFlow / Janus-Pro
+  DeepSeek-OCR → DeepSeek-OCR-2
+  DreamCraft3D
+
+基础设施
+  3FS → smallpond
+  DualPipe / EPLB / LPLB
+  DeepEP → DeepEP-Ascend
+  DeepGEMM → DeepGEMM-Ascend
+  FlashMLA / DeepSelect / TileKernels / DeepJIT
+        └──────────────→ DeepInfer ← DeepSpec
+  profile-data（观测）
+
+Agent
+  deepseek-harness
+      ├─ chat-demo
+      ├─ deepseek-recipe
+      ├─ dsh-libreoffice-kit
+      ├─ dsh-node-addon-require-builtin
+      └─ dsh-superagent-prototype
+</code></pre>
+<p>几个容易被忽略的关系：</p>
+<ul>
+<li><strong>V3 是模型侧的中心节点</strong>：R1、Prover-V2-671B、V3.2-Exp 都直接建立在 V3/V3-Base 上；V3 的 MLA/MoE/MTP 也决定了后续 kernel 的设计。</li>
+<li><strong>V2 是代码侧的中心节点</strong>：Coder-V2 不是从 Coder 继续训练，而是从 V2 中间 checkpoint 继续预训练 6T token；这说明 DeepSeek 的代码能力是“通用基座 + 代码继续预训练”的路线。</li>
+<li><strong>Math 是 Prover 的前置</strong>：Prover-V1.5 基于 DeepSeekMath 7B；Prover-V2 的 7B 版本又基于 Prover-V1.5，671B 版本则回到 V3-Base。</li>
+<li><strong>DeepInfer 是基础设施的汇合点</strong>：README 明确列出 FlashMLA、DeepGEMM、DeepEP、TileKernels、DeepSelect 和自定义 TileLang kernel；它同时集成 DSpark 推测解码，而 DeepSpec 仓库提供 DSpark/DFlash/Eagle3 的训练与评测代码。两者是同一算法方向上的“训练侧”和“推理侧”，README 未声明代码级直接依赖。DeepInfer 相当于“把 2025–2026 年放出的系统组件装进一个推理框架”。</li>
+<li><strong>Engram 与 TileKernels 互相印证</strong>：TileKernels 专门提供 Engram gating kernel，说明 Engram 不是纯论文，而是已经进入内部训练/推理的算子层。</li>
+</ul>
+<h2 id="7">7. 按目标选择阅读入口</h2>
+<table>
+<thead>
+<tr>
+<th>你的目标</th>
+<th>优先读</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>快速理解 DeepSeek 做对了什么</td>
+<td>DeepSeek-V3、DeepSeek-R1、DeepSeek-V3.2-Exp</td>
+<td>架构、RL、稀疏注意力三条主线</td>
+</tr>
+<tr>
+<td>研究 MoE 架构</td>
+<td>DeepSeek-MoE、DeepSeek-V2、DeepSeek-V3、ESFT</td>
+<td>从专家分割到 MLA/MTP 的完整演进</td>
+</tr>
+<tr>
+<td>研究推理模型</td>
+<td>DeepSeek-R1、DeepSeek-Math-V2、DeepSeek-Prover-V2</td>
+<td>纯 RL、自验证、形式化证明三种推理路线</td>
+</tr>
+<tr>
+<td>做推理加速/部署</td>
+<td>DeepInfer、FlashMLA、DeepGEMM、DeepEP、DeepSelect、DeepSpec</td>
+<td>生产栈 + 内核 + 推测解码</td>
+</tr>
+<tr>
+<td>做训练系统</td>
+<td>3FS、smallpond、DualPipe、EPLB、LPLB、profile-data</td>
+<td>存储、数据、并行、负载均衡、可观测性</td>
+</tr>
+<tr>
+<td>做 Agent 产品</td>
+<td>deepseek-harness、deepseek-recipe、chat-demo、superagent-prototype</td>
+<td>runtime、协议适配、前端、长程任务</td>
+</tr>
+<tr>
+<td>做文档 AI</td>
+<td>DeepSeek-OCR-2、DeepSeek-VL2</td>
+<td>文档解析与视觉理解</td>
+</tr>
+<tr>
+<td>做多模态生成</td>
+<td>Janus、DreamCraft3D</td>
+<td>统一理解/生成、3D 生成</td>
+</tr>
+<tr>
+<td>做国产硬件适配</td>
+<td>DeepEP-Ascend、DeepGEMM-Ascend、clangd-ascend、TileKernels</td>
+<td>昇腾双栈的直接入口</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5">如果只读 5 个仓库</h3>
+<ol>
+<li><strong>DeepSeek-V3</strong>：理解 DeepSeek 的架构与训练成本控制。</li>
+<li><strong>DeepSeek-R1</strong>：理解“纯 RL 涌现推理”的范式。</li>
+<li><strong>DeepSeek-V3.2-Exp</strong>：看最新公开的 DSA 稀疏注意力。</li>
+<li><strong>DeepInfer</strong>：看这些论文如何落到生产推理栈。</li>
+<li><strong>deepseek-harness</strong>：看 DeepSeek 对 Agent runtime 的理解。</li>
+</ol>
+<blockquote>
+<p>这 5 个不是“星标最高”的简单排序，而是分别覆盖模型、推理、系统、Agent 四个层面。</p>
+</blockquote>
+<h2 id="8">8. 边界、风险与未验证项</h2>
+<ul>
+<li><strong>未做代码实测</strong>：所有性能数字来自 README/论文；3FS 的 6.6 TiB/s、DeepInfer 的吞吐、DeepSpec 的加速比都没有本机复现。</li>
+<li><strong>硬件门槛高</strong>：DeepInfer 要求 NVIDIA SM100 或昇腾 950；DeepSeek-VL2 的 small 版本推理就可能需要 80GB 显存；DeepSpec 默认单机 8 GPU，默认 target cache 约 38TB。普通开发者更适合先读论文和 kernel，而不是直接跑全栈。</li>
+<li><strong>原型/演示属性</strong>：Engram 的代码是演示实现；superagent 明确是研究原型；chat-demo 是静态客户端；harness 是 developer preview，README 明确会有 breaking changes。</li>
+<li><strong>许可不完整</strong>：<code>DeepEP-Ascend</code>、<code>profile-data</code>、<code>awesome-deepseek-agent</code>、<code>awesome-deepseek-coder</code> 在 GitHub 上没有 license 字段；<code>DeepSeek-Prover-V2</code>、<code>clangd-ascend</code> 是 NOASSERTION。商用前必须读 LICENSE 原文。</li>
+<li><strong>模型权重与代码许可分离</strong>：DeepSeek 的模型仓常见“代码 MIT + 权重 Model Agreement”组合；GitHub 的 license 字段只代表仓库代码，不代表权重。</li>
+<li><strong>“最近推送”有误导性</strong>：有些仓库只是 README 更新；判断活跃度应看 commit、issue、release，而不是单看 pushed 日期。</li>
+<li><strong>V4/V4.1 未单独开源</strong>：<code>deepseek-recipe</code> 和 <code>DeepInfer</code> 的 README 已出现相关协议/模型名，但 47 个仓库中没有 V4 模型仓；不要把工具链支持误读成权重发布。</li>
+<li><strong>星标不是质量</strong>：harness 的 29 万★ 与 V3 的 10 万★ 不可直接比较；前者受 Agent 热潮和官方 runtime 身份影响很大。</li>
+</ul>
+<h2 id="9">9. 数据与来源</h2>
+<ul>
+<li>组织与仓库元数据：<code>https://api.github.com/orgs/deepseek-ai</code>、<code>https://api.github.com/orgs/deepseek-ai/repos?per_page=100</code></li>
+<li>组织主页：https://github.com/deepseek-ai</li>
+<li>关键论文/技术报告（README 中给出的）：</li>
+<li>DeepSeek-LLM: https://arxiv.org/abs/2401.02954</li>
+<li>DeepSeek-Coder: https://arxiv.org/abs/2401.14196</li>
+<li>DeepSeek-MoE: https://arxiv.org/abs/2401.06066</li>
+<li>DeepSeek-Math: https://arxiv.org/abs/2402.03300</li>
+<li>DeepSeek-V2: https://arxiv.org/abs/2405.04434</li>
+<li>DeepSeek-V3: https://arxiv.org/abs/2412.19437</li>
+<li>DeepSeek-R1: https://arxiv.org/abs/2501.12948</li>
+<li>DeepSeek-VL: https://arxiv.org/abs/2403.05525</li>
+<li>DeepSeek-VL2: https://arxiv.org/abs/2412.10302</li>
+<li>Janus: https://arxiv.org/abs/2410.13848</li>
+<li>JanusFlow: https://arxiv.org/abs/2411.07975</li>
+<li>Janus-Pro: https://arxiv.org/abs/2501.17811</li>
+<li>DeepSeek-Prover-V1.5: https://arxiv.org/abs/2408.08152</li>
+<li>DeepSeek-OCR: https://arxiv.org/abs/2510.18234</li>
+<li>DeepSeek-OCR-2: https://arxiv.org/abs/2601.20552</li>
+<li>DeepEP 的相关工作 UltraEP（非 DeepEP 论文，README 引用）: https://arxiv.org/abs/2606.04101</li>
+<li>DSpark: https://arxiv.org/abs/2607.05147</li>
+<li>DFlash: https://arxiv.org/abs/2602.06036</li>
+<li>Eagle3: https://arxiv.org/abs/2503.01840</li>
+<li>Cordis / Harness 范式: https://arxiv.org/abs/2608.25512</li>
+</ul>
+<blockquote>
+<p>说明：部分 2025–2026 年的技术报告只有仓库内 PDF 或 README 链接，没有稳定的 arXiv 号；本文不为了凑引用而编造编号。</p>
+</blockquote>
+<h2 id="10_1">10. 一句话总结</h2>
+<p><strong>DeepSeek 的开源资产不是 47 个孤立仓库，而是一条“模型架构创新 → 自研算子/通信/存储 → 生产推理框架 → Agent Harness”的纵向路线；模型仓库负责证明能力，基础设施仓库负责证明这些能力能以低成本跑起来，Agent 仓库则在争夺下一代入口。</strong></p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

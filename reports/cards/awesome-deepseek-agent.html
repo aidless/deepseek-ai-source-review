@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>awesome-deepseek-agent 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">awesome-deepseek-agent · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/awesome-deepseek-agent">GitHub ↗</a></div><h1 id="awesome-deepseek-agent">awesome-deepseek-agent 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 官方维护的 Agent 工具接入指南清单：仓库本身没有一行代码，价值全在 24 篇双语「安装→配置→首次运行」教程与一张 23 行的工具总表，是 DeepSeek-V4 在第三方 Agent/IDE 生态里的分发入口。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：51 个文件、0 个代码文件、0 行代码，151,466 字节，扩展名清一色 <code>.md</code>（anatomy 快照）。README.md 49 行、README.zh-CN.md 49 行、CONTRIBUTING.md 103 行。</li>
+<li>构建/依赖：无构建系统，无 package.json/pyproject.toml，克隆即可读，不存在编译产物。</li>
+<li>测试/CI：无 tests、无 CI 配置（anatomy 的 tests/ci 均为空数组），质量只靠 CONTRIBUTING 的人工 review checklist。</li>
+<li>许可：GitHub API <code>license=null</code>，根目录无 LICENSE 文件，README 与 CONTRIBUTING 都未提许可。默认版权保留，整篇转载教程需先获授权。</li>
+<li>维护：6508 stars、812 forks、376 open issues；创建 2026-04-27，最后 push 2026-09-17。对 51 个文件的文档仓而言，376 个未闭 issue 说明 PR 积压明显。</li>
+<li>本 clone 为浅克隆（<code>git rev-parse --is-shallow-repository</code> → true），只有 1 条提交记录，无法据此判断真实提交频率，只能以 pushed_at 为准。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>README.md:16-40</code> — 唯一总表，23 行条目（<code>grep -c '^| \*\*' README.md</code> → 23），列为「加粗工具名 + 一句说明 + docs 跳转」。</li>
+<li><code>README.md:7-9</code> — 定位声明：a curated list of guides，称几分钟即可接上 DeepSeek-V4-Pro / V4-Flash。</li>
+<li><code>README.zh-CN.md:16-40</code> — 中文镜像表，同样 23 行（同法计数 → 23）；本卡只核对了行数，未逐条比对内容。</li>
+<li><code>CONTRIBUTING.md:11-21</code> — 收录标准：每篇必须覆盖安装、配置、首次运行；必须英中双语；新增条目要同时插进两个 README，且在表内按字母序插入。</li>
+<li><code>CONTRIBUTING.md:27-63</code> — 四项 Critical Checks：模型命名、1M 上下文、max thinking/reasoning_effort、价格快照。</li>
+<li><code>docs/</code> — 48 个 md：英文 24、中文 24（<code>ls docs/*.md | grep -v 'zh-CN' | grep -v -- '-zh.md' | wc -l</code> → 24）。单篇 18–240 行，覆盖 IDE 插件、CLI Agent、聊天客户端、Copilot 替代品四类。</li>
+<li><code>docs/deepseek-droid-guide.md:8-13</code> — 四模型配置表（V4 Pro/Flash × thinking/non-thinking），是全仓唯一一篇 Factory AI Droid 教程。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>没有运行时数据流，只有文档消费链路：README 总表 → <code>docs/&lt;tool&gt;.md</code> → 第三方工具自己的安装命令 → 在工具里填 DeepSeek API Key/Base URL → 首次对话。以 <code>docs/astrbot.md:14-27</code> 为例：<code>curl -LsSf https://docs.astrbot.app/install.sh | bash</code> 安装，<code>astrbot init</code> 初始化，<code>astrbot run</code> 启动；再到 <code>docs/astrbot.md:45-59</code> 在 WebUI 的 Providers 页选 DeepSeek、粘贴 key、设为默认模型。仓库自身不执行任何命令，所有可执行物都属于被索引的第三方项目，这也是它「零代码」却需要持续维护的原因：上游一改安装方式，教程就过期。</p>
+<p>教程的配置层可归为三类：环境变量（<code>ANTHROPIC_BASE_URL</code>/<code>OPENAI_BASE_URL</code> 一类）、工具内 Provider UI、以及 JSON/TOML/YAML 配置文件。24 篇并未统一标注自己属于哪类，读者从一个工具迁到另一个时要重读整篇，无法只改一个 base_url 就复用。这个「配置形态不统一」是清单型文档的结构性成本，不是某篇写错。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>能本地做的只有静态校验：表行数、双语文档配对、README 链接目标是否存在、Critical Check 字段是否出现。本次即用 grep/Python 完成，未安装任何工具。</li>
+<li>不能本地证明的：24 篇指南里的安装命令、截图、版本号是否仍可用；未联网核验任何外链可达性，也未执行 <code>curl | bash</code> 这类命令。</li>
+<li>最小可信运行路径（若真要跑）：选 <code>docs/astrbot.md</code>，需要本机有 Python/uv 或 Docker，不需要 GPU；按 :14 安装、:26-27 初始化并启动，再在 :45-59 配 key。风险是安装脚本来自第三方域名而非本仓，且教程未锁版本。</li>
+<li>另一个可静态检查项是「卸载/回滚」段：抽查 astrbot、cline、qoder 三篇均只写安装与配置，没有卸载步骤。这属于文档缺口，不影响首次运行，但会让读者在试错后无法干净退出。</li>
+</ul>
+<h2 id="readme-vs-readme-vs">README / 论文 vs 源码（本组口径：README/索引声明 vs 实际条目）</h2>
+<ul>
+<li>README 与 README.zh-CN 同为 23 个加粗表行（两文件 <code>grep -c</code> 均 → 23），双语索引规模一致。判定：<strong>一致</strong>（仅规模，不含逐条内容）。</li>
+<li>声明「每份指南几分钟用上 V4-Pro/V4-Flash」（<code>README.md:9</code>）vs 实际：24 篇英文指南中有 7 篇全文 0 次出现 <code>deepseek-v4</code>（<code>grep -L 'deepseek-v4'</code> 命中 astrbot、deepseek-tui、kilo_code、langcli、opencode、qoder、reasonix）；<code>docs/astrbot.md:45-59</code> 只让用户在 UI 里选名为 "DeepSeek" 的 Provider，从未指定 V4 型号。判定：<strong>夸大</strong>。</li>
+<li>总表 23 条（<code>README.md:16-40</code>）vs docs 实有 24 篇英文指南：<code>docs/deepseek-droid-guide.md</code> 有完整教程却不在任何一张总表里（<code>grep -ci droid README.md README.zh-CN.md</code> → 0/0）。判定：<strong>过时</strong>（索引未随新增指南更新）。</li>
+<li>规范要求中文名统一 <code>docs/tool_name.zh-CN.md</code>（<code>CONTRIBUTING.md:17</code>）vs 实际 droid 用 <code>deepseek-droid-guide-zh.md</code>。判定：<strong>未实现</strong>（命名规范未落实到存量文件）。</li>
+<li>规范把 1M 上下文列为 Critical Check（<code>CONTRIBUTING.md:36-44</code>）vs 实际仅 6/24 篇英文指南出现 1M 或 1000000。判定：<strong>未实现</strong>（规范高于存量）。</li>
+<li>模型命名规范禁 <code>deepseek-chat/reasoner/coder</code>（<code>CONTRIBUTING.md:30-34</code>）vs <code>docs/cline.md:39</code> 仍在教用户填 <code>deepseek-reasoner</code>/<code>deepseek-chat</code>，并说它们 "will be deprecated soon"、要等 Cline 支持 v4。判定：<strong>过时</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:9</code> — "minutes" + V4-Pro/V4-Flash 承诺</li>
+<li><code>README.md:16-40</code> — 23 行工具总表</li>
+<li><code>CONTRIBUTING.md:11-21</code> — 三条收录门槛与字母序要求</li>
+<li><code>CONTRIBUTING.md:30-34</code> — 禁用旧模型名</li>
+<li><code>docs/astrbot.md:45-59</code> — 仅按 Provider 名配置，无 V4 型号</li>
+<li><code>docs/deepseek-droid-guide.md:8-13</code> — 四模型表，但总表无入口</li>
+<li><code>docs/cline.md:39</code> — 旧模型名仍在正文</li>
+<li>复算命令：<code>grep -c '^| \*\*' README.md</code> → 23；英文指南数 → 24；英文指南无 <code>deepseek-v4</code> → 7；英文指南含 1M/1000000 → 6；英文指南含 reasoning/thinking/effort → 14。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>成熟度中低：方向明确、模板统一，但「索引 23 条 vs 实际 24 篇」说明自动校验缺位；1M 上下文只有 6/24 篇落实，规范与存量脱节；无 LICENSE 使复用边界不清；376 个 open issue 与单一维护方（官方）意味着条目更新依赖上游 PR，容易滞后。最大运行时风险是所有安装命令都是第三方脚本，读者无法从本仓获得完整性校验或版本锁。2026-09 后无 push，若 V4 型号或价格再变，价格表会先过期。许可缺失还有一层具体后果：CONTRIBUTING 没有 DCO/CLA 条款，外部贡献的教程版权归属未定义，官方日后若想改许可需要回溯全部作者，成本远高于现在补一份 LICENSE。</p>
+<p>另一个结构性风险是「教程与上游版本脱钩」：24 篇里没有一篇记录所适配的工具版本号或验证日期，读者无法判断某篇是三天前还是三个月前验过。清单仓常见的补救是给每篇加 frontmatter（tool_version、verified_at、model），再用脚本扫描过期项；本仓目前两者都没有，只能靠 issue 区被动接收「这篇过时了」的反馈。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>可直接借用 <code>CONTRIBUTING.md:27-63</code> 的四项 Critical Checks，作为我们写任何「模型接入指南」的验收清单：模型名、上下文、thinking 参数、价格快照，逐项可 grep。</li>
+<li>借用「双语 + 字母序 + 单 PR」的防冲突约定；但需补一条自动门：README 表行数必须等于 docs 英文指南数，否则 CI 失败——这正是本仓当前缺的。</li>
+<li>不建议复用其内容作为事实源：型号/价格/安装命令都应回到 DeepSeek 官方文档与工具上游复核。可复用的是「按工具分篇 + 总表索引」的组织方式。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "overview",
+    "source-deep-read",
+    "engineering-patterns",
+    "harness-dd",
+    "paper-lineage",
+    "org-compare",
+    "inventory",
+    "coverage",
+    "executive-summary-en",
+    "dashboard",
+    "index"
+  ],
+  "cards": 47,
+  "evidence": true,
+  "snapshot": "2026-12-04"
+}

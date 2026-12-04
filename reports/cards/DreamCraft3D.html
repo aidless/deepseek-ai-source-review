@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DreamCraft3D 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DreamCraft3D · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DreamCraft3D">GitHub ↗</a></div><h1 id="dreamcraft3d">DreamCraft3D 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek（High-Flyer）2023 年的单图→高质量 3D 资产生成工作，也是 DeepSeek 在多模态「生成侧」（而非理解侧）唯一公开的完整训练管线仓库。它把 threestudio 的 SDS 框架改造成「分层几何 + 纹理 + 引导模型自举（Bootstrapped Diffusion Prior, BSD）」四阶段流程：先用 NeRF/NeuS 从参考图与 Zero123 多视先验里雕塑几何，再转显式网格（TetrahedraSDFGrid）精修几何，最后固几何、用被自己「微调过」的 Stable Diffusion VSD 引导烘纹理。技术上它与 DeepSeek 主线（LLM/MoE）无关，价值在于展示了「把 2D 扩散先验当可训练教师」的工程实现。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files 178 / code_files 149 / code_lines 45064；其中 <code>threestudio/</code> 是整份 vendored 框架（含 renderer、material、geometry 全套），真正属于 DreamCraft3D 的增量是 1 个 system、4 个 config、1 个 guidance 变体与若干脚本。</li>
+<li>构建/依赖：无 <code>pyproject.toml</code>，只有 <code>requirements.txt</code> 与 <code>docs/installation.md</code>；入口是 Lightning 驱动的 <code>launch.py</code>，用 tyro 把 yaml 展开成 CLI override。<code>requirements.txt</code> 里没有 tinycudann / nvdiffrast / nerfacc——这三者由 threestudio 的安装脚本装（CUDA 扩展，必须编译）。</li>
+<li>测试/CI：无 <code>tests/</code> 目录；<code>threestudio/scripts/test_dreambooth.py</code>、<code>test_dreambooth_lora.py</code> 是 DreamBooth 教程的推理 demo，不是单测。<code>.github/workflows/</code> 有 6 个文件，全是第三方安全扫描（Anchore/Codacy/DevSkim/Pylint/Pysa/Semgrep），Pylint 那份只对少量文件跑 lint，不跑训练也不跑 3D 渲染。anatomy 的 <code>tests: []</code>、<code>ci: []</code> 与此一致。</li>
+<li>许可：API 报 MIT，仓库里 <code>LICENSE-CODE</code>（MIT，Copyright (c) 2023 DeepSeek）与 <code>LICENSE-MODEL</code>（DEEPSEEK LICENSE AGREEMENT v1.0, 23 October 2023）并存。代码走 MIT、模型走 Model License，与 DeepSeek-VL 的双许可结构同源，但本仓没有权重可授权——权重根本不在仓内。</li>
+<li>资产：<code>load/tets/{32,64,128}_tets.npz</code> 与 <code>load/zero123/</code> 的预训练配置在仓内，但 <code>load/zero123/stable_zero123.ckpt</code>（<code>configs/dreamcraft3d-coarse-nerf.yaml:103</code> 显式引用）是一个 1.4GB 量级的 checkpoint，<strong>不在仓库内</strong>——clone 后按 README 直接跑必然在 guidance 初始化处失败。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>launch.py:43</code> <code>def main(args, extras)</code>：tyro 解析 → 合并 yaml → <code>threestudio.find(cfg.system_type)</code> 实例化；<code>:109</code> 取 datamodule、<code>:120</code> 取 system、<code>:179-195</code> 交给 <code>Trainer(...).fit(system, datamodule=dm, ckpt_path=cfg.resume)</code>。四种模式（train/test/validate/predict）分别走 <code>:195-210</code>。</li>
+<li><code>threestudio/systems/dreamcraft3d.py:21-22</code> <code>@threestudio.register("dreamcraft3d-system") class ImageConditionDreamFusion(BaseLift3DSystem)</code>：本仓独有的 system 类，配置里 <code>stage</code> 取 coarse/geometry/texture（<code>:25-27</code> 注释自述论文把 coarse 与 geometry 合并为 geometry-sculpting）。</li>
+<li><code>threestudio/systems/dreamcraft3d.py:91-123</code> <code>training_substep(batch, batch_idx, guidance: str, render_type="rgb")</code>：一次训练步的核心。<code>guidance</code> 取 "ref"（参考图监督）或 "guidance"（扩散先验）；<code>:104-105</code> 在 guidance 模式下把 batch 换成 <code>batch["random_camera"]</code>（随机视角），这是「同一次渲染双监督」的关键分流。</li>
+<li><code>threestudio/systems/dreamcraft3d.py:344-379</code> <code>training_step</code>：ref/guidance 的调度（accumulate 每步都算、alternate 交替），geometry 阶段每 <code>n_rgb</code> 步切 normal/rgb（<code>:359-362</code>），显式先跑 guidance 再跑 ref（<code>:366-372</code>），避免两次前向重复渲染。</li>
+<li><code>threestudio/systems/base.py:243-286</code> <code>configure</code>：从 <code>geometry_convert_from</code> 依次加载上一阶段 ckpt 的 <code>geometry</code> 子模块（<code>:268-272</code>，<code>module_name="geometry"</code>），再用 <code>threestudio.find(geometry_type).create_from(prev_geometry, cfg, copy_net=geometry_convert_inherit_texture)</code>（<code>:278-282</code>）完成 NeRF→NeuS→显式网格的火种传递。</li>
+<li><code>threestudio/models/geometry/tetrahedra_sdf_grid.py:25-29</code> <code>@threestudio.register("tetrahedra-sdf-grid") class TetrahedraSDFGrid(BaseExplicitGeometry)</code>，<code>isosurface_resolution: int = 128</code>；<code>:72-75</code> <code>MarchingTetrahedraHelper(res, f"load/tets/{res}_tets.npz")</code> 用预切四面体网格做可变形 SDF；<code>:80-98</code> 只有在 <code>fix_geometry=False</code> 时才把 <code>sdf</code>/<code>deformation</code> 注册成可训练 Parameter——纹理阶段置 true 后它们变成 buffer。</li>
+<li><code>threestudio/models/guidance/stable_diffusion_bsd_guidance.py:38-39</code> <code>@threestudio.register("stable-diffusion-bsd-guidance") class StableDiffusionBSDGuidance</code>，<code>:44-45</code> 主模型 <code>stabilityai/stable-diffusion-2-1-base</code>、LoRA 分支 <code>stabilityai/stable-diffusion-2-1</code>；<code>:1079-1092</code> <code>forward</code> 里先判断「是否处于只用 pretrain 训练的窗口」，是则只回 <code>loss_pretrain</code> 提前返回，否则走 VSD 梯度 + <code>loss_lora</code>。</li>
+<li><code>threestudio/models/guidance/zero123_guidance.py:83-85</code> <code>cond_elevation_deg/cond_azimuth_deg/cond_camera_distance</code>；<code>:215-225</code> 把 (elevation, azimuth, distance) 编成 Zero123 的 4 维相机向量 <code>[deg2rad(90-elevation)-const, sin(Δaz), cos(Δaz), dist-1.2]</code>；<code>:256-321</code> <code>__call__</code> 里 SDS 的标准写法：latents→加噪→预测噪声→CFG→<code>w=(1-alphas[t])</code> 加权梯度→重参数化 trick 得 loss。</li>
+<li><code>threestudio/models/guidance/stable_zero123_guidance.py:147-167</code> <code>prepare_embeddings</code>：把参考图 resize 到 256×256、alpha 合成白底、<code>get_img_embeds</code> 出 <code>c_crossattn [1,1,768]</code> 与 <code>c_concat [1,4,32,32]</code>，之后每个 batch 复用。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>训练闭环（以 coarse-nerf 为例）：<code>launch.py</code> 实例化 system → <code>data</code> 里读参考图（rgba）+ depth/normal（Omnidata 预生成）+ 随机相机采样 → <code>system.training_step</code> 先 <code>self(batch)</code> 走 renderer 出 rgb/depth/normal/(mask) → 若 <code>guidance=="guidance"</code>，把渲染图投给 <code>guidance_3d</code>（stable-zero123）与 <code>guidance</code>（DeepFloyd IF）拿 SDS/VSD 梯度，若 <code>guidance=="ref"</code>，用 mse/l1 + lstsq 拟合的 depth + pearson 的 normal 做参考图监督 → <code>:321-329</code> 按 <code>lambda_sd / lambda_3d_sd / lambda_rgb / lambda_mask / lambda_depth_rel / lambda_normal_smooth / lambda_orient / lambda_sparsity / lambda_opaque / lambda_eikonal / lambda_z_variance</code> 加权汇总 → Lightning 反传。</p>
+<p>跨阶段：coarse-nerf 的 <code>last.ckpt</code> 作为 <code>system.weights</code> 进入 coarse-neus（隐式 SDF 初始化，<code>configs/dreamcraft3d-coarse-neus.yaml:42</code>）；coarse-neus 的 ckpt 作为 <code>system.geometry_convert_from</code> 进入 geometry（<code>threestudio/systems/base.py:278-282</code> 调 <code>create_from</code>）；geometry 的 ckpt 再作为 <code>geometry_convert_from</code> 进入 texture，此时 <code>isosurface_remove_outliers: true</code>（<code>configs/dreamcraft3d-texture.yaml:51</code>）与 <code>fix_geometry: true</code>（<code>:59</code>）冻结几何，只更新纹理。导出走 <code>mesh-exporter</code>（<code>threestudio/models/exporters/mesh_exporter.py:17</code>），README:<code>175</code> 给出 <code>--export --gpu 0 resume=... system.exporter_type=mesh-exporter</code>。</p>
+<p>BSD 自举细节（<code>stable_diffusion_bsd_guidance.py</code>）：<code>train_pretrain</code>（<code>:941-1015</code>）用冻结的 <code>pipe_fix</code> 以 25 步、<code>guidance_scale=7.5</code>、<code>cross_attention_kwargs={"scale":0.0}</code> 采样出图，再在这些图与渲染 latents 上训 <code>train_unet</code>；<code>train_lora</code>（<code>:896-939</code>）在当前渲染 latents 上训 <code>train_unet_lora</code>，<code>:925-926</code> 以 10% 概率把相机条件清零做无 cam 条件的鲁棒化。也就是说：<strong>「放大数据」不是离线数据集，而是训练过程中在线生成并即时蒸馏</strong>，这与 README:<code>79</code>（Janus 不相关）无关，但对应论文 Bootstrapped Prior 的核心动作。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 <code>tests/</code>，无端到端 CI；只有静态分析类 workflow。<code>requirements.txt</code> 只覆盖纯 Python 依赖，<code>tinycudann</code>、<code>nvdiffrast</code>、<code>nerfacc</code> 缺失，意味着 clone 后必须跑 threestudio 的 CUDA 扩展安装，且 <code>docs/installation.md:53</code> 自承 Dockerfile 与 nvdiffrast 的 OpenGL rasterizer 冲突。</li>
+<li>实际未跑：<strong>未安装依赖、未编译 CUDA 扩展、未下载 stable_zero123.ckpt 与 DeepFloyd IF 权重、未跑任何阶段训练或导出</strong>。本机只有 RTX 3060 Laptop 6GB，低于 README 的 20GB 与作者自述的 40G A100，本卡所有结论均来自静态阅读。</li>
+<li>最小可信运行路径（README:<code>105</code> 与 <code>:112-125</code> 逐字）：<code>python preprocess_image.py /path/to/image.png --recenter</code>；随后四行 <code>python launch.py --config configs/dreamcraft3d-{coarse-nerf,coarse-neus,geometry,texture}.yaml --train system.prompt_processor.prompt="$prompt" data.image_path="$image_path"</code>（后两阶段追加 <code>system.geometry_convert_from=&lt;上一阶段 ckpt&gt;</code>，第二行用 <code>system.weights=&lt;ckpt&gt;</code>）。该路径需要 NVIDIA GPU ≥20GB、CUDA、可联网拉 HuggingFace 权重、以及 <code>load/zero123/stable_zero123.ckpt</code>。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:<code>54</code> 称「至少 20GB VRAM」，<code>:169</code> 称「默认配置跑在 40G A100 上」，而 <code>docs/installation.md:5</code> 写「至少 6GB VRAM」。三处口径互相矛盾（6 / 20 / 40GB），源码里没有任何自动降显存开关（只有 README:<code>169</code> 建议手改 <code>data.height/width</code>）。结论：<strong>夸大 + 过时</strong>（6GB 那句是从上游 threestudio 文档继承的）。</li>
+<li>README:<code>89</code> 默认用 <code>stable-zero123.ckpt</code>（Stable Zero123），<code>:136-157</code> 的 Janus 修复流程用 Zero123++ 生成多视图再 DreamBooth LoRA 微调 DeepFloyd IF。源码确实实现了后者：<code>configs/dreamcraft3d-coarse-nerf.yaml:101-109</code> 用 <code>stable-zero123-guidance</code>，<code>threestudio/models/guidance/stable_diffusion_bsd_guidance.py:1079-1092</code> + <code>:941-1015</code> 实现在线 IF 采样与 UNet 再训练，<code>threestudio/scripts/train_dreambooth_lora.py</code> 存在。结论：<strong>一致</strong>，但权重与多视图图不在仓内。</li>
+<li><code>README.md:186-191</code> 的 TODO 只有第一项打勾，「Realse the test image data」「Provide some running results and checkpoints」未勾。源码侧可对账：README:<code>110</code> 引用的 <code>load/images/mushroom_log_rgba.png</code> 确实在 <code>git ls-files</code> 里（<code>load/images/</code> 共 30 个文件），但任何 <code>.ckpt/.pth/.safetensors</code> 都为零（<code>git ls-files | grep -ci ckpt</code> = 0，exit 1），<code>load/zero123/</code> 只有 <code>download.sh</code> 与一份 yaml 配置。结论：<strong>部分未实现</strong>——样例图数据在，权重与运行结果不在。</li>
+<li>论文称「两阶段（geometry sculpting + texture baking）」，源码是三阶段串行（coarse-nerf → coarse-neus → geometry → texture 共四个 config，其中前两者都属 sculpting）。<code>threestudio/systems/dreamcraft3d.py:25-27</code> 的注释主动解释了这一映射。结论：<strong>一致</strong>（命名差异有源码自述，不算夸大）。</li>
+<li>README:<code>67</code> 称「torch &gt;= 1.12，测过 1.12.1+cu113 与 2.0.0+cu118」，而 <code>requirements.txt</code> 钉 <code>lightning==2.0.0</code>、<code>diffusers&lt;=0.23.0</code>、<code>transformers</code> 不设上限——按 2026 年的 diffusers/transformers 版本装必然破。结论：<strong>过时</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:54</code> — 「必须 NVIDIA GPU ≥20GB VRAM」的原话，与 <code>docs/installation.md:5</code> 的 6GB 直接冲突。</li>
+<li><code>README.md:112-125</code> — 四阶段训练命令（coarse-nerf → coarse-neus → geometry → texture）与 ckpt 传递方式。</li>
+<li><code>threestudio/systems/dreamcraft3d.py:104-105</code> — guidance 模式把 batch 换成 <code>batch["random_camera"]</code>，证明双视角监督的实现方式。</li>
+<li><code>threestudio/systems/dreamcraft3d.py:596-607</code> — <code>on_save_checkpoint</code> 剔除 <code>guidance.</code> 前缀的 state_dict 键，说明被训练的 UNet/LoRA 权重不落盘。</li>
+<li><code>threestudio/systems/base.py:268-282</code> — 跨阶段 <code>geometry</code> 子模块权重加载与 <code>create_from</code> 转换。</li>
+<li><code>threestudio/models/geometry/tetrahedra_sdf_grid.py:29</code> — <code>isosurface_resolution: int = 128</code>，显式网格的默认分辨率。</li>
+<li><code>threestudio/models/guidance/stable_diffusion_bsd_guidance.py:1094-1108</code> — VSD 梯度 <code>compute_grad_vsd</code> 与 <code>train_lora</code> 在同一次 forward 里并存。</li>
+<li><code>configs/dreamcraft3d-texture.yaml:59</code> — <code>fix_geometry: true</code>，纹理阶段冻结几何的直接证据。</li>
+<li><code>configs/dreamcraft3d-coarse-neus.yaml:127</code> — <code>lambda_eikonal: 0.0</code>，system 里的 eikonal 分支默认不生效。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>硬件绑定极强：CUDA 扩展（tinycudann/nvdiffrast/nerfacc）+ A100 级显存；仓库自 vendored 整份 threestudio，与上游无 submodule 关系，上游更新无法自动继承，diffusers/transformers 版本漂移会让 guidance 模块直接 import 失败。权重（stable_zero123、DeepFloyd IF-XL、SD-2-1-base）全在仓外，<code>load/tets/*.npz</code> 与 <code>load/images/</code> 是少量静态资产。作者自述 40G A100 才能跑默认配置，README 的 20GB 与 docs 的 6GB 均不足信。维护基本停止（2025-04 之后无推送，<code>README.md:186-191</code> 的 TODO 三项未完成），无 release、无 issue 分流。可复现性差：无测试、无固定 seeds 说明、无样例输出。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><strong>在线自举蒸馏的写法可直接借用</strong>：<code>train_pretrain</code>（冻结教师采样）+ <code>train_lora</code>（学生拟合渲染图）在同一 step 里共存，对任何「用 2D 先验监督 3D/视频」的课题都是低成本模板；配合 <code>on_save_checkpoint</code> 剔除训练权重的技巧，可避免 ckpt 膨胀。</li>
+<li><strong>显式网格替代隐式 SDF 的收敛点</strong>：<code>geometry_convert_from</code> + <code>create_from(copy_net=...)</code> 提供了「隐式→显式且保留特征网格」的迁移接口，若本机要做小规模 3D 实验，可只跑 geometry→texture 两段验证接口（仍需 ≥20GB 显存，本机 6GB 不具备）。</li>
+<li><strong>直接复用有风险</strong>：建议仅把 <code>dreamcraft3d.py</code>、<code>stable_diffusion_bsd_guidance.py</code>、<code>tetrahedra_sdf_grid.py</code> 三个文件作为阅读与改造对象，不要把整个 <code>threestudio/</code> 树当依赖引入（CUDA 扩展编译成本高且与新版 diffusers 不兼容）。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

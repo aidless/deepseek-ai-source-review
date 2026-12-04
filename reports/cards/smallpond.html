@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>smallpond 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">smallpond · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/smallpond">GitHub ↗</a></div><h1 id="smallpond">smallpond 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>把「Ray 做调度、DuckDB 做单任务计算引擎、共享文件系统（3FS 挂载点 <code>/hf3fs</code>）做落盘与 shuffle 介质」拼起来的数据处理框架：逻辑层用一套可被 SQL 融合优化的 Node/DataFrame 图描述 ETL 与排序，执行层把每个 Node 变成任务、经文件系统队列分发给 Ray worker，是 DeepSeek 3FS-GraySort 那套「用文件系统当 shuffle 层」思路的可复用工程化版本。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：77 files / 60 code_files / 16056 code_lines（anatomy.json），<code>.py</code> 60、<code>.rst</code> 9（Sphinx 文档），另有 20 个测试文件。</li>
+<li>构建/依赖：<code>pyproject.toml:7</code> <code>version = "0.15.0"</code>、<code>:8</code> 自述 "A lightweight data processing framework built on DuckDB and shared file system."；<code>:24</code> <code>requires-python = "&gt;=3.8"</code>，核心依赖 duckdb&gt;=1.2.0、pyarrow~=16.1.0、polars~=0.20.9、ray[default]&gt;=2.10.0、py-libnuma&gt;=1.2、fsspec。没有编译步骤，<code>pip install -e .</code> 即装好。</li>
+<li>测试/CI：<code>tests/</code> 20 个文件（test_dataframe/test_execution/test_scheduler/test_workqueue/test_filesystem/test_deltalake/test_partition/test_plan 等）；<code>.github/workflows/ci.yml</code> 真跑测试——fmt 作业 <code>black --check --line-length=150 .</code>，test 作业矩阵 py3.9–3.12 在 self-hosted 上 <code>pytest -n 4 -v -x --timeout=600 tests/test_*.py</code> 并上传 coverage，另有 Sphinx 文档构建/部署作业。注意 <code>anatomy.json</code> 的 ci 字段为空，CI 事实只能从 <code>.github/workflows/ci.yml</code> 直接读。</li>
+<li>许可：<code>LICENSE</code> 为 MIT 全文，首行 "Copyright 2025 DeepSeek"，与 repo_meta 的 <code>mit</code> 一致；<code>pyproject</code> 未声明 classifiers，无 SPDX 字段可对。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>smallpond/__init__.py:11</code> <code>def init(job_id, job_time, job_name, data_root, num_executors, ray_address, bind_numa_node, platform, _remove_output_root=True)</code> — 唯一对外入口，返回 <code>Session</code>；用户代码的 <code>sp = smallpond.init()</code> 之后一切都在这个 session 上做。</li>
+<li><code>smallpond/session.py:29</code> <code>class SessionBase</code> — 会话与运行时资源的持有者：<code>:39-46</code> 建 <code>RuntimeContext</code>（queue/staging/temp/output 四类目录都落在 <code>data_root</code>），<code>:62-73</code> 按 <code>platform</code> 注入 jemalloc/mimalloc 的 <code>LD_PRELOAD</code>（内存分配器是性能开关，不是可选装饰），<code>:79</code> <code>self._ray_address = ray.init(address="local", num_cpus=..., _memory=...)</code>——<strong>没传 ray_address 时会在本地起一个 Ray 集群</strong>；<code>:102-105</code> 把 Ray dashboard 端口设到 8008、metrics 导出口 8080，<code>:109-110</code> <code>_start_prometheus()</code> / <code>_start_grafana()</code> 拉起监控进程。</li>
+<li><code>smallpond/dataframe.py:25</code> <code>class Session(SessionBase)</code> 与 <code>:190</code> <code>class DataFrame</code> — 用户态 API：<code>:38</code> <code>read_csv</code>、<code>:46</code> <code>read_parquet</code>；<code>DataFrame</code> 上 <code>:247 compute</code>、<code>:255 _compute</code> → <code>ray.get([task.run_on_ray() ...])</code>；<code>:262-273</code> 对 Ray 的 <code>RuntimeEnvSetupError</code> 重试 3 次，注释写明「Ray 2.11 起不再支持 py3.8，所以本仓不能升 Ray」——版本被钉死的真实原因。</li>
+<li><code>smallpond/logical/optimizer.py:5</code> <code>class Optimizer</code> — 逻辑优化器：<code>:33 visit_query_engine_node</code> 把相邻的 SqlEngineNode 融合成一个（udf 列表拼接、cpu/gpu 上限取 max、sql 包一层 <code>(child_query)</code>），这是「多段 SQL 不落盘」的关键。</li>
+<li><code>smallpond/logical/planner.py:7</code> <code>class Planner(LogicalPlanVisitor[TaskGroup])</code>，<code>:17 create_exec_plan</code> — 逻辑图到执行计划的转换：为每个命名输出建 DataSinkNode（<code>:25-38</code>），并区分 copy 与 manifest 两种 sink。</li>
+<li><code>smallpond/logical/node.py:912</code> <code>class SqlEngineNode</code> 与 <code>:1566</code> <code>default_engine_type = "duckdb"</code> — 节点可声明引擎；<code>HashPartitionNode</code> 默认 DuckDB，<code>:1581</code> 的类型约束 <code>engine_type: Literal["duckdb","arrow"]</code>，<code>:1653</code> 允许构造时覆盖。即「引擎可换」是真的（arrow 走纯 Arrow 实现），但默认全部走 DuckDB。</li>
+<li><code>smallpond/execution/task.py:977</code> <code>run_on_ray</code> — 任务提交：已存在 <code>ray_dataset_path</code> 时直接跳过（幂等重跑的依据），<code>:996</code> 定义 <code>@ray.remote</code> 的 <code>exec_task</code>，<code>:1011-1018</code> 循环重试并以 marker 文件判断是否已完成，<code>:1024</code> <code>task.exec()</code>，<code>:1030</code> 结果 <code>dump(..., atomic_write=True)</code>，<code>:1036-1045</code> 用 <code>.options(name=..., num_cpus=..., num_gpus=..., memory=...)</code> 声明资源。</li>
+<li><code>smallpond/execution/task.py:1102</code> <code>prepare_connection</code> — DuckDB 会话参数的实际设定点（threads、memory_limit、temp_directory、<code>preserve_insertion_order=false</code>、<code>max_expression_depth=10000</code>）；<code>:1140</code> <code>exec_query</code>；<code>:1766</code> <code>run()</code> 里为每个分区建内存库并从 Arrow 灌输入表；<code>:1344</code> 用 <code>duckdb.connect(database=":memory:")</code> 探测空 parquet 的 schema。</li>
+<li><code>smallpond/execution/workqueue.py:210</code> <code>class WorkQueue</code> — 跨进程任务队列抽象：<code>:247 WorkQueueInMemory</code>（单机/测试用），<code>:263 class WorkQueueOnFilesystem</code> 是生产路径，<code>:315 _pop_unbuffered</code> 用 <code>os.rename</code> 抢占（<code>:330</code>），<code>:344 _push_unbuffered</code> 先写临时文件再 rename（<code>:354</code>），16MB 缓冲批量搬运。<strong>rename 的原子性就是分布式锁</strong>，不需要额外协调服务。</li>
+<li><code>smallpond/execution/scheduler.py:56</code> <code>class RemoteExecutor</code> — 执行器：<code>:80-83 create</code> 在 <code>queue_dir</code> 下建 <code>wq</code>/<code>cq</code> 两个 <code>WorkQueueOnFilesystem</code>；<code>:342 class Scheduler</code> 管整个 DAG 的调度状态（<code>:371</code> <code>speculative_exec="enable"</code>），<code>:891 run()</code> 用 32 线程池轮询：重排 pending、下发叶子任务、回收已完成任务。</li>
+<li><code>smallpond/io/filesystem.py:14</code> <code>HF3FS_MOUNT_POINT_PREFIX = "/hf3fs"</code>、<code>:18</code> <code>on_hf3fs</code>、<code>:22</code> <code>extract_hf3fs_mount_point</code>、<code>:26-48</code> <code>remove_path</code> — 与 3FS 的真实耦合点：路径落在 <code>/hf3fs</code> 下时，删除不做递归 unlink，而是 <code>:37-45</code> 在挂载点里造一个指向 <code>&lt;mount&gt;/3fs-virt/rm-rf/&lt;basename&gt;-&lt;ns&gt;</code> 的 symlink，把「删一棵树」变成一次元数据操作；否则 <code>:48</code> 退化为 <code>shutil.rmtree</code>。<code>:58</code> <code>dump</code> 用 zstd+cloudpickle 序列化，<code>:104-110</code> <code>atomic_write</code> 用 NamedTemporaryFile + <code>os.rename</code> 保证读侧永远看到完整文件。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>读入与建图：<code>sp.read_parquet(...)</code>（<code>smallpond/dataframe.py:46</code>）→ 生成 <code>ParquetDataSet</code>（<code>smallpond/logical/dataset.py:538</code>），其 SQL 片段由 <code>:661 sql_query_fragment</code> 产出 <code>read_parquet([...])</code>，并把<strong>最大的文件挪到列表首位</strong>（注释明确：DuckDB 用第一个文件估基数，顺序影响计划质量）→ 用户接 <code>map</code>/<code>map_batches</code>/<code>repartition</code>/<code>partial_sort</code> 生成逻辑节点 → <code>DataFrame.compute</code>（<code>:247</code>）触发 <code>_get_or_create_tasks</code>（<code>:209</code>）：先 <code>Optimizer</code> 融合相邻 SQL 节点（<code>smallpond/logical/optimizer.py:33</code>），再 <code>Planner(...).visit</code>（<code>smallpond/logical/planner.py:17</code>）把每个逻辑 Node 分解成 <code>TaskGroup</code>，每个 Task 带 <code>TaskId</code> 与输入/输出路径。执行：<code>Session._compute</code> → <code>remote_executor.create</code>（<code>smallpond/execution/scheduler.py:80</code>）把 root task group 的叶子任务 enqueue 到 <code>wq</code> → <code>Scheduler.run</code>（<code>:891</code>）轮询队列，把可运行任务交给线程池 → 每个任务 <code>run_on_ray</code>（<code>smallpond/execution/task.py:977</code>）提交到 Ray，worker 内 <code>run()</code>（<code>:1766</code>）建内存 DuckDB、把输入 parquet 注册成 Arrow 表、跑 SQL/UDF、把结果以 parquet 写出（<code>atomic_write=True</code>），再在 <code>cq</code> 里写完成标记 → 上游任务在轮询中发现子任务齐了就继续。数据面：所有中间结果落在 <code>data_root</code>（3FS 挂载点）下的 staging/output 目录，任务间不通过 Ray object store 传大对象，只传「文件路径 + 度量」；这也是它能处理 110.5TiB 级排序而不爆内存的原因。收尾：<code>Session.shutdown</code>（<code>tests/test_session.py:7</code> 断言的行为）清理 queue/staging/temp 三目录并把 <code>job_status</code> 写成 success；失败路径保留现场供排查。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：20 个 pytest 文件 + CI 真跑（<code>.github/workflows/ci.yml</code> 的 test 作业有 <code>--timeout=600</code>、<code>-n 4</code> 并行、coverage 上传），测试夹具 <code>tests/conftest.py:9</code> 起 session 级本地 Ray（<code>ray.init(address="local", include_dashboard=False)</code>），<code>:17</code> 每个测试用独立 <code>data_root</code>（按测试节点名建目录）。<code>tests/test_session.py:7</code> 直接断言「shutdown 后 queue/staging/temp 目录被清理且 job_status 含 success」，属于对运行时不变量的真实断言而非冒烟。</li>
+<li>实际未跑：<strong>未安装、未构建、未跑测试</strong>。本次只读源码与 CI 配置，没有 <code>pip install</code>、没有起 Ray、没有执行任何 benchmark；<code>benchmarks/gray_sort_benchmark.py</code> 依赖外部 <code>gensort</code>/<code>valsort</code> 二进制（<code>:39-45</code> 检查其存在），更未运行。</li>
+<li>最小可信运行路径（README/CI 给出，逐字未执行）：<code>pip install -e .[dev]</code>，然后 <code>import smallpond; sp = smallpond.init(data_root=...)</code>，或按 README 的快速开始写 <code>sp.read_parquet</code>/<code>map</code>/<code>write_parquet</code>；跑测试用 CI 里的 <code>pytest -n 4 -v -x --timeout=600 tests/test_*.py</code>。完整 GraySort 复现需要 Ray 集群 + 挂载好的 3FS + gensort 数据，属于多机作业，单机只能验功能不能验性能。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「Easy operations with no long-running services」；源码 <code>smallpond/session.py:79</code> 会 <code>ray.init</code> 起本地 Ray 集群，<code>:109-110</code> 还拉起 Prometheus 与 Grafana 子进程。结论：<strong>夸大</strong>——作业期间有 Ray head/GCS、dashboard、监控三类长驻进程，"无服务"仅指「没有独立的调度服务需要用户运维」，而这些进程由 session 自己管理生命周期。</li>
+<li>README 与 <code>pyproject.toml:8</code> 都强调「built on DuckDB and 3FS」；源码里 3FS 的耦合面很窄：<code>smallpond/io/filesystem.py:14</code> 只硬编码 <code>/hf3fs</code> 前缀，<code>:26-48</code> 只用它的 <code>3fs-virt/rm-rf</code> 做快速删除，其余 IO 走 fsspec 通用路径。结论：<strong>表述偏强</strong>——DuckDB 是真正的计算引擎（<code>smallpond/logical/node.py:1566</code> 默认引擎），3FS 只是「被优化过的落盘介质」，换成本地盘/NFS 也能跑（只是删除变慢、吞吐下降）。</li>
+<li>README 的 GraySort 数字（110.5TiB / 30m14s ≈ 3.66TiB/min，50 计算节点 + 25 存储节点）在仓库内没有可执行复现脚本参数化到该规模；<code>benchmarks/gray_sort_benchmark.py</code> 只给出基准脚本，规模与硬件由调用方决定。结论：数字是<strong>自述</strong>，源码无法验证。</li>
+<li>README 把 <code>partial_sort</code>/<code>repartition</code> 当常规算子列出；源码确实有对应实现（<code>smallpond/dataframe.py:296 repartition</code>、<code>:370 partial_sort</code>），但排序能力依赖 DuckDB 的外存 spill（<code>smallpond/execution/task.py:1102</code> 设 <code>temp_directory</code>），换 arrow 引擎（<code>:1581</code>）时该路径不成立。结论：能力一致，但引擎选择会改变可用性边界，README 未提示。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>pyproject.toml:7</code> — 版本 0.15.0，唯一构建元数据来源。</li>
+<li><code>smallpond/io/filesystem.py:14</code> — <code>/hf3fs</code> 前缀硬编码，3FS 耦合的唯一入口。</li>
+<li><code>smallpond/io/filesystem.py:26</code> — 3FS 快速删除（symlink 到 <code>3fs-virt/rm-rf</code>）实现。</li>
+<li><code>smallpond/session.py:79</code> — 未给 ray_address 时启动本地 Ray 集群。</li>
+<li><code>smallpond/session.py:109</code> — 会话拉起 Prometheus（「无长驻服务」的反证）。</li>
+<li><code>smallpond/logical/node.py:1566</code> — HashPartitionNode 默认引擎是 duckdb。</li>
+<li><code>smallpond/logical/planner.py:17</code> — 逻辑图 → 执行计划入口。</li>
+<li><code>smallpond/execution/task.py:1344</code> — 任务内 DuckDB 内存库连接点。</li>
+<li><code>smallpond/execution/task.py:977</code> — 任务经 Ray 提交，含幂等跳过与重试标记。</li>
+<li><code>smallpond/execution/workqueue.py:210</code> — 文件系统任务队列（rename 抢占）。</li>
+<li><code>smallpond/execution/scheduler.py:56</code> — RemoteExecutor 定义。</li>
+<li><code>smallpond/logical/dataset.py:661</code> — parquet SQL 片段，最大文件优先以影响 DuckDB 基数估计。</li>
+<li><code>tests/conftest.py:9</code> — 测试依赖本地 Ray 会话。</li>
+<li><code>tests/test_session.py:7</code> — 断言 shutdown 后目录清理与 job_status。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>维护节奏：<code>repo_meta</code> 的 <code>pushed_at</code> 是 2025-03-05，相对 47 仓里其他 2026 年仍在推的仓库明显停滞（约 21 个月），且 36 个 open issues；版本号走到 0.15.0 说明 API 已迭代过多轮，但 0.x 语义仍不承诺稳定。</li>
+<li>依赖钉死：<code>smallpond/dataframe.py:262-273</code> 的注释直说因为 Ray 2.11 弃 py3.9 前支持而无法升级 Ray，同时 <code>pyproject.toml:24</code> 又要求 &gt;=3.8 —— 版本窗口被两侧挤压，长期是升级债。</li>
+<li>架构代价：调度状态全部编码在共享文件系统的队列目录里（<code>smallpond/execution/workqueue.py:263</code>），好处是无协调服务，代价是每次任务状态变更都是元数据操作，对底层 FS 的元数据性能极其敏感（这也解释了为什么强绑 3FS 这类有快速删除/低延迟元数据的系统）。</li>
+<li>可复现性：功能测试可单机跑（Ray local + 本地目录），但任何性能结论都需要多机 + 3FS；仓库没有 CI 跑 benchmark，README 的吞吐数字无法在本地校验。</li>
+<li>许可与合规：MIT，无第三方 vendor 代码，<code>NOTICE</code> 不存在；风险主要在依赖链（duckdb/pyarrow/ray 三者的版本兼容窗口）。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>可复用的工程范式：用「文件系统 rename 当原子锁 + 队列目录」替代 Redis/etcd 做任务队列（<code>smallpond/execution/workqueue.py:315</code>、<code>:344</code>），适合已有高性能共享 FS、又不想引入常驻协调服务的批处理场景。</li>
+<li>若要在本机做小规模试跑：<code>pip install -e .[dev]</code> 后按 <code>tests/conftest.py:9</code> 的方式起 local Ray，用 <code>smallpond.init(data_root=&lt;本地目录&gt;)</code> 跑 <code>tests/test_dataframe.py</code> 级用例即可验证功能；不要指望在没有 3FS 的环境复现 README 的排序吞吐。</li>
+<li>值得单独读的一处设计：<code>smallpond/io/filesystem.py:104-110</code> 的 <code>atomic_write</code> 与 <code>smallpond/logical/dataset.py:661</code> 的「最大文件排首位」——前者保证读者不会看到半成品文件，后者利用 DuckDB 的基数估计行为改善计划，两者都是「把引擎特性写进数据布局」的具体手法，可直接迁移到其他 DuckDB 批量 ETL。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

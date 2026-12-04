@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chat-demo 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">chat-demo · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/chat-demo">GitHub ↗</a></div><h1 id="chat-demo">chat-demo 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>一个<strong>没有应用后端</strong>的纯静态 React 聊天前端：浏览器直接以 <code>fetch</code> 调 DeepSeek 的 Anthropic 兼容 Messages / Files 接口，API Key 与偏好存 <code>localStorage</code>，会话与附件存 IndexedDB，流式响应由自写 SSE 解析器逐事件消费。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：168 files / 122 code_files / 15,192 code_lines（anatomy.json），TypeScript 76 个、TSX 46 个，<code>src/</code> 下约 120 个源文件；构建产物是 <code>dist/</code> 静态站点。</li>
+<li>构建：Rspack 2.0.2 + SWC loader，入口 <code>src/main.tsx</code>，输出 <code>dist/static/js/[name].[contenthash:8].js</code>，<code>publicPath: 'auto'</code>（为 <code>file://</code> 直接打开设计）；开发服务器默认端口 8090。</li>
+<li>测试/CI：<strong>没有测试脚本、没有测试文件</strong>（anatomy <code>tests: []</code>、<code>test_count: 0</code>）；<code>.github/workflows/pages.yml</code> 只做 <code>pnpm type</code> → <code>pnpm lint</code> → <code>pnpm build</code> → GitHub Pages 部署，不跑单测。</li>
+<li>依赖：React 18、zustand 4、idb 8、fflate 0.8、marked 系 mdast 工具链、KaTeX、Mermaid、Prism；无任何服务端依赖。</li>
+<li>许可：MIT；构建时 <code>CopyRspackPlugin</code> 把根 <code>LICENSE</code> 复制到 <code>dist/LICENSE</code>。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>src/main.tsx:11</code> — <code>createRoot(...).render(&lt;App /&gt;)</code>，唯一的浏览器入口；<code>:8-9</code> 先 <code>ensureKatex()</code>、<code>setupTheme()</code>。</li>
+<li><code>rspack.config.ts:27-30</code> — <code>createConfig({ apiOrigin = 'https://api.deepseek.com', devServer })</code>；<code>:83</code> 用 <code>DefinePlugin</code> 注入 <code>__API_ORIGIN__</code>，<code>:89</code> 开发端口 8090。这是「构建期决定 API 地址」的关键。</li>
+<li><code>src/services/api/client.ts:14</code> — <code>export const API_ORIGIN = __API_ORIGIN__</code>；<code>:16</code> <code>ANTHROPIC_BASE_URL = ${API_ORIGIN}/anthropic/v1</code>；<code>:145-159</code> <code>streamMessage</code> 向 <code>/messages</code> POST <code>{...body, stream: true}</code>，请求头 <code>x-api-key</code>、<code>Accept: text/event-stream</code>。</li>
+<li><code>src/services/api/sse.ts:20</code> — <code>ServerSentEventDecoder</code> 按 WHATWG 规范实现：字节流 → UTF-8 → CRLF/LF/CR 切行 → 字段累积 → 空行派发；<code>:105-136</code> <code>readServerSentEvents</code> 用 <code>ReadableStream.getReader()</code> 逐块读取，<code>AbortSignal</code> 触发 <code>reader.cancel()</code>。</li>
+<li><code>src/services/api/parseEvent.ts:23</code> — <code>readBlock</code> 对 <code>text</code>/<code>thinking</code>/<code>server_tool_use</code> 等块做最小字段校验；<code>:50-79</code> 只接受 <code>deepseek_web_search</code>/<code>deepseek_read_url</code> 两类服务端工具及 <code>search</code>/<code>open_page</code>/<code>read_link</code>/<code>find_in_page</code> 动作。</li>
+<li><code>src/services/chat/store.ts:43</code> — <code>const MODEL: ChatModel = 'deepseek-flash'</code>；<code>:45</code> 固定 system prompt；<code>:49</code> <code>SAFETY_CHECK = { level: 'high' }</code>；<code>:56-64</code> <code>serverTools</code> 始终带 <code>deepseek_read_url</code>，搜索开关再加 <code>deepseek_web_search</code>。</li>
+<li><code>src/services/chat/store.ts:987-1036</code> — <code>streamReply</code>：先 <code>prepareFiles</code> 补齐附件 <code>serverId</code>，<code>toRequestMessages</code> 组装消息，再 <code>streamMessage(apiKey, { model, system, messages, thinking, safety_check, tools, title })</code>。</li>
+<li><code>src/services/chat/db.ts:16-32</code> — <code>ChatDB</code> schema：<code>sessions</code>、<code>sessionSummaries</code>、<code>files</code> 三个正式 store，外加 <code>sessionsStaging</code>/<code>filesStaging</code> 两个导入暂存 store；<code>:57</code> <code>openDB('chat-demo', 11, ...)</code>。</li>
+<li><code>src/services/settings.ts:22-31</code> — 8 个 <code>chat-demo:*</code> localStorage key；<code>:90-99</code> zustand store 初始化时逐项 <code>read</code>，写操作统一 <code>write</code> + <code>setState</code>。</li>
+<li><code>src/services/chat/branches.ts:18-35</code> — <code>getVisibleMessages</code> 从 <code>rootMessageId</code> 沿 <code>selectedChildId</code> 走出当前分支；<code>:77-101</code> <code>appendBranch</code> 把新消息挂到 <code>parentId</code> 下并改写父节点 <code>selectedChildId</code>；<code>:104-117</code> <code>selectVersion</code> 只允许切换当前路径上节点的兄弟版本。</li>
+<li><code>src/services/chat/reply.ts:303-343</code> — <code>toRequestMessages</code> 只保留「提问 + 可用回答」成对轮次，失败/空回答不进上下文；<code>:312-317</code> 在分支首次出现或内容变化时插入 <code>latest_reminder</code> 快照；<code>:329-340</code> 续写时才把末尾 assistant 作为 prefill 发送。</li>
+<li><code>src/components/messages/MessageList.tsx:51</code> — 渲染层同样用 <code>getVisibleMessages(session)</code>，保证展示与请求上下文走同一条分支路径。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<ol>
+<li>用户在 <code>ChatInput</code> 提交 → <code>store.sendMessage</code> 在 <code>getVisibleMessages(current)</code> 末尾 <code>appendBranch(session, lastId, [question, reply])</code>（<code>store.ts:593-612</code>），新回复先以 <code>streaming</code> 状态入内存。</li>
+<li><code>streamReply</code>（<code>store.ts:987</code>）创建 <code>AbortController</code> 并登记到 <code>streaming[sessionId]</code>；<code>prepareFiles</code> 对没有 <code>serverId</code> 的附件先 <code>POST /anthropic/v1/files</code>，图片经 <code>resizeUploadImage</code> 压缩后再传。</li>
+<li>组装请求：<code>toRequestMessages</code> 只回传当前分支的历史 + 本轮提问 + <code>latest_reminder</code>；助手历史中的思考默认不回传，只有续写场景保留本轮思考及其 <code>signature</code>（<code>reply.ts:223-284</code>）。</li>
+<li><code>streamMessage</code> 把 SSE 事件交给 <code>applyEvent</code>（<code>reply.ts:72-160</code>）累加到 <code>AssistantMessage.blocks</code>；<code>content_block_start</code> 建立临时 index → 本地 block index 的映射，<code>content_block_delta</code> 追加文本/思考/签名，<code>message_delta</code> 更新 <code>stopReason</code> 与 usage。</li>
+<li>流式刷新用 <code>requestAnimationFrame</code> 合帧：<code>store.ts:995-1000</code> 的 <code>flush</code> 先 <code>cancelAnimationFrame</code> 再 <code>updateReply</code>；页面隐藏时直接 flush（<code>:1053-1057</code>），避免后台暂停动画帧导致界面不更新。</li>
+<li>结束/失败/停止统一走 <code>settleReply</code>；最终 <code>persist(sessionId)</code> 调 <code>db.saveSession</code>，把 <code>sessions</code>、<code>sessionSummaries</code>、<code>files</code> 放在同一个 <code>readwrite</code> 事务里写（<code>db.ts:84-102</code>），并在 <code>pagehide</code>/<code>visibilitychange</code> 时补一次落盘（<code>store.ts:235-256</code>）。</li>
+<li>分支切换：<code>MessageList</code> 里的 <code>BranchSwitcher</code> 调 <code>selectVersion</code>，改写父节点 <code>selectedChildId</code> 后 <code>persist</code>；被切走的分支节点仍完整保留在 <code>session.messages</code> 中。</li>
+</ol>
+<h2 id="_5">存储细节</h2>
+<ul>
+<li>会话与附件在 IndexedDB：<code>sessions</code> 存完整 <code>Session</code>（含消息树），<code>sessionSummaries</code> 存列表元数据并用 <code>fileIds</code> 多值索引做引用计数；删除会话时只有最后一个引用消失才删 <code>files</code> 里的原件（<code>db.ts:126-148</code>）。</li>
+<li>设置与 API Key 在 <code>localStorage</code>：key 是 <code>chat-demo:api-key</code>，值为明文；<code>ApiKeyField</code> 保存后只显示 <code>'*'.repeat(apiKey.length)</code>（<code>ApiKeyField.tsx:32</code>），输入前先用 <code>GET /models</code> 验证（<code>useApiKeyForm.ts:38</code>），验证通过才 <code>setApiKey</code>。</li>
+<li>导入导出：ZIP 用 fflate，<code>export_format_version: 3</code>；导入先写 <code>sessionsStaging</code>/<code>filesStaging</code>，全部校验通过后在一个事务里替换正式 store（<code>db.ts:26-31</code> 的注释与 <code>src/services/chat/history/README.md:20-24</code> 一致）。</li>
+</ul>
+<h2 id="_6">测试与可运行性</h2>
+<ul>
+<li>没有测试。CI 只做类型检查、lint 与构建，因此「类型能过」不等于「行为正确」；SSE 解析、分支切换、导入导出这些最容易出错的逻辑都没有自动化回归。</li>
+<li>本次<strong>未安装依赖、未 pnpm build、未启动 dev server、未在浏览器里打开</strong>；所有结论来自源码。若要验证，最小路径是 <code>pnpm install &amp;&amp; pnpm type &amp;&amp; pnpm build</code>，再静态服务器打开 <code>dist/</code>。</li>
+<li><code>file://</code> 直接打开是 README 宣称的能力：构建侧确实做了 <code>publicPath: 'auto'</code> 与 classic defer script，但浏览器对 <code>file://</code> 页面的 IndexedDB 与跨域 <code>fetch</code> 限制因浏览器而异，README 自己也加了前提，不能视为无条件可用。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「No application backend is required: the browser connects directly to the configured API service」；源码全部请求都从 <code>fetch</code> 发出（<code>client.ts:70-84</code> 是唯一 request 封装），没有任何服务端代码或代理。结论：<strong>一致</strong>，代价是必须由 API 服务放行浏览器跨域，且 API Key 暴露在前端。</li>
+<li>README 称「API key and settings are stored in the browser's localStorage. Conversations and original attachments are stored in IndexedDB」；<code>settings.ts:22-31</code> 与 <code>db.ts:16-32</code> 逐项对应。结论：<strong>一致</strong>。</li>
+<li>README 称「Chat uses deepseek-flash by default through Anthropic-compatible Messages / Files APIs」；源码 <code>store.ts:43</code> 的默认模型与 <code>client.ts:16</code> 的 <code>/anthropic/v1</code> 路径一致。但 <code>https://api.deepseek.com/anthropic/v1</code> 并不是公开文档里的标准端点，能否用真实 Key 调通<strong>无法源码验证</strong>，只能确认代码这样写。</li>
+<li>README 的 Features 列表写「streaming replies, deep thinking, smart search, link reading, source citations, stop generation or continue eligible replies」；源码分别有 <code>streamMessage</code>/<code>thinking</code> 字段、<code>deepseek_web_search</code>/<code>deepseek_read_url</code> 工具、<code>citation</code> 块、<code>AbortController</code> 与 <code>prefix</code> 续写逻辑。结论：<strong>逐项有实现</strong>，但「smart search」依赖服务端支持，不是前端本地能力。</li>
+<li>README 称「History import and export ... importing replaces all local conversations and attachments」；源码的 staging + 单事务替换与 <code>src/services/chat/history/README.md</code> 的 3 步流程一致。结论：<strong>一致</strong>，但导出明确不含 API Key/设置（<code>src/services/chat/history/README.md:49</code>），README 也写了，无夸大。</li>
+</ul>
+<h2 id="_7">证据锚点</h2>
+<ul>
+<li><code>rspack.config.ts:27</code> — <code>createConfig</code> 与默认 <code>apiOrigin</code>。</li>
+<li><code>rspack.config.ts:83</code> — <code>DefinePlugin</code> 注入 <code>__API_ORIGIN__</code>。</li>
+<li><code>src/services/api/client.ts:14-16</code> — API 根地址与 Anthropic 前缀。</li>
+<li><code>src/services/api/client.ts:145-159</code> — <code>streamMessage</code> 的 POST 与 SSE 请求头。</li>
+<li><code>src/services/api/sse.ts:20</code> — <code>ServerSentEventDecoder</code>。</li>
+<li><code>src/services/api/sse.ts:105</code> — <code>readServerSentEvents</code> 异步生成器。</li>
+<li><code>src/services/chat/store.ts:43-64</code> — 模型、system prompt、安全审核、服务端工具。</li>
+<li><code>src/services/chat/store.ts:987-1036</code> — <code>streamReply</code> 主流程。</li>
+<li><code>src/services/chat/db.ts:16-32</code> — IndexedDB schema 与 staging store。</li>
+<li><code>src/services/settings.ts:22-31</code> — localStorage key 清单。</li>
+<li><code>src/services/chat/branches.ts:18-35</code> — 分支路径遍历。</li>
+<li><code>src/services/chat/reply.ts:303-343</code> — 请求消息组装与续写。</li>
+</ul>
+<h2 id="_8">风险与成熟度</h2>
+<p>前端直连模式带来三个结构性风险：其一，API Key 明文存 <code>localStorage</code>，任何同源脚本或浏览器扩展都能读走，且没有后端可以做限流与审计；其二，浏览器必须能跨域访问 API 服务，服务端 CORS 策略一变整个应用就不可用；其三，没有测试，SSE 分帧、IndexedDB 事务、ZIP 导入这些边界只能靠人工回归。代码质量本身不低：类型定义细、错误分 <code>http</code>/<code>stream</code>/<code>network</code>/<code>interrupted</code>/<code>protocol</code> 五类、附件重传有退避上限、导入用 staging 避免半写状态——它更像一个「认真做的演示」，不是生产级客户端。</p>
+<h2 id="_9">可复用点 / 行动</h2>
+<ol>
+<li>SSE 解析器（<code>sse.ts</code>）是独立的、无框架依赖的 WHATWG 实现，可以直接抽出来给别的流式前端用。</li>
+<li>分支模型（<code>rootMessageId</code> + <code>parentId</code> + <code>selectedChildId</code>）比「数组里存多版本」更稳，导出/导入也按这棵树还原，值得借鉴。</li>
+<li>若要在本机试跑，先确认目标 API 服务是否真的暴露 <code>/anthropic/v1/messages</code> 与 <code>/anthropic/v1/files</code>；否则只能看 UI，无法真正对话。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

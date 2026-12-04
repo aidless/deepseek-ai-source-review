@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepEP-Ascend 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepEP-Ascend · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepEP-Ascend">GitHub ↗</a></div><h1 id="deepep-ascend">DeepEP-Ascend 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepEP 在华为昇腾 950（A5）上的对应实现：保留 <code>deep_ep.EPBuffer</code> 的 Python 形状，把底层换成 HCOMM 端点/Jetty + UBMEM 对称内存 + URMA 队列，kernel 用 Ascend C 的 SIMT 模式（<code>__simt_vf__</code>）手写，并在设备侧自己拼 URMA 的 SQE 描述符。它是「CUDA 通信库如何移植到 NPU」的一份完整工程样本，不是 NVIDIA 版的等价性能替身。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：126 files / 119 code_files / 18435 code_lines；<code>deep_ep/include/deep_ep/**</code> 全部是 <code>.hpp</code>（75 个），没有任何 <code>.cuh</code>/<code>.cu</code>——设备代码走 DeepJIT 运行时编译而不是构建期 nvcc。</li>
+<li>构建：<code>setup.py</code> + <code>build.sh</code> + <code>develop.sh</code> 构建 host 扩展；<code>CMakeLists.txt</code> 仅用于 IDE（README 明说 clangd 子模块与 CMake 是调试用途）。C++20（<code>std::format</code> 拼 kernel 源码）。</li>
+<li>测试：18 个脚本——bucket 6（all_gather/all_reduce/reduce_scatter/ring_send_recv/send_recv/session）、buffer 2、comm 3、ep 4（test_ep、test_lb_get_redundancy_mapping、test_prefetch_weights、test_reduce_grads）、pp 1、engram 1、utils 1。无 CI 目录。</li>
+<li>许可：仓库根目录<strong>没有 LICENSE 文件</strong>（<code>ls -a</code> 仅 build.sh/CMakeLists.txt/csrc/deep_ep/develop.sh/scripts/setup.py/tests/third-party 等），metadata 的 <code>license: null</code> 属实。这与 NVIDIA 版 DeepEP 的 MIT 不同，商用前必须确认授权。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>deep_ep/buffers/ep.py:162</code> <code>class EPBuffer(BufferBase)</code>；<code>:174</code> 构造（<code>allow_multiple_reduction</code> 必须 True，<code>:206</code>）；<code>:355</code> <code>dispatch</code>、<code>:562</code> <code>combine</code>、<code>:642</code> <code>lb_get_redundancy_mapping</code>、<code>:668</code> <code>lb_prefetch_weights</code>、<code>:704</code> <code>lb_reduce_grads</code>。</li>
+<li><code>deep_ep/buffers/ep.py:346-353</code> — <code>get_theoretical_num_sms</code> 直接 <code>return _C.get_num_ai_cores()</code>，把 NVIDIA 版那套「按带宽解析估算」全部丢弃；<code>get_theoretical_num_qps</code> 恒返回 0。即 Ascend 侧没有 SM/QP 解析模型，<code>num_sms</code> 只是「用几个 AI Core」。</li>
+<li><code>csrc/kernels/comm/hcomm.hpp:68-120</code> <code>struct HCommContext</code> — 适配层的总装配点：对称内存、scale-up/scale-out 两套 peer 指针、<code>scaleup_mem_endpoint</code>、<code>scaleup_jetty_endpoints[]</code>、<code>scaleout_jetty_endpoints[]</code> 与对应的 channel 句柄，最后把 channel 表拷进设备侧 <code>layout::DeviceContext</code>（<code>:90</code>）。</li>
+<li><code>csrc/kernels/comm/hcomm.hpp:196-244</code> — 端点发现与创建：<code>HcommEndpointGetDescNum/GetDescs</code> 枚举本地端点、<code>pick_endpoint</code> 按 EID 选、<code>HcommEndpointCreate</code> + <code>HcommMemReg(buffer_uid)</code> 注册内存、<code>HcommEndpointGetListenPort</code> 取监听端口，再用 <code>PeerEndpoints{scaleup, scaleup_mem, scaleout}</code> 三通道交换。</li>
+<li><code>csrc/kernels/comm/hcomm.hpp:381-414</code> <code>acquire_scaleout_jetties</code> — 每个 AIV 一个共享 Jetty：<code>HcommChannelConfigSetInt(HCOMM_CHANNEL_CONFIG_TYPE_IS_SHARED_QUEUE, 1)</code> + <code>CommEngine::COMM_ENGINE_AIV</code> + <code>HcommChannelCreateWithConfig</code>，peer 按「覆盖全部 scale-out peer 再交替环邻居」的方式填池（<code>:291-303</code>）。</li>
+<li><code>deep_ep/include/deep_ep/comm/handle.hpp:25-39</code> — 设备侧 URMA 描述符模板：<code>kNumMaxSGEPairsPerSQE = 6</code>、<code>kSQDepth = 32768</code>、NOP SQE 头 <code>0x0000110000000000ULL</code>、WRITE SQE 头 <code>0x0000030030010000ULL</code>、末包用 <code>odr=5|fence=1|cqe=1</code> 覆盖前序 SQE。</li>
+<li><code>deep_ep/include/deep_ep/comm/handle.hpp:57-82</code> <code>load_peer_info</code> — 直接把 HCOMM 的 <code>AscendC::ChannelEntity</code> 强转成 u64 数组，按 <code>offsetof</code> 取 <code>sqContextAddr</code>/<code>remoteBufferAddr</code>，再读 <code>ub.tokenValue</code>/<code>tokenId</code>/<code>remoteEID</code> 填进 48 字节的 <code>HcommPeerInfo</code>；<code>:106-120</code> <code>load_jetty_info</code> 同法读 SQ/CQ 的 base/tail/doorbell。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/dispatch.hpp:25-53</code> <code>DispatchUBLayout</code> — UB 内的分发表：专家/rank 直方图、<code>sgep_idx</code>/<code>sgep_to_entry</code> 反查、逻辑 SQE 计数 <code>lsqe_counter</code>、本地拷贝槽位、<code>HcommJettyInfo</code> 与每 rank 的 <code>HcommPeerInfo</code>。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/dispatch.hpp:55-74</code> <code>UBLayoutWithBuffer</code> — 把 UB 切成 workspace + metadata 多级 stage + hidden 多级 stage，stage 数由 UB 字节数与 token 布局字节数在编译期解出（<code>:62-69</code>）。</li>
+<li><code>csrc/kernels/bucket/all_reduce.hpp:37-52</code> — bucket 的 hybrid all-reduce 走 <code>__aicpu__</code> kernel（<code>{.aicpu = true}</code>），chunk 大小按 scale-out/scale-up 流量比用经验阈值 512/256/64/32 MiB 选（<code>:26-28</code>）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>dispatch：Python 组装参数（<code>do_expand=True</code>、<code>do_zero_padding</code>、<code>async_with_compute_stream</code>、<code>defer_epilogue</code>）→ host 侧 <code>csrc/buffers/ep.hpp</code> 校验并选 kernel（<code>:265-300</code>）→ DeepJIT 编译 <code>simt_persistent_worker</code> → 每 AIV 认领一段连续 token（<code>deep_ep/include/deep_ep/impls/ep/dispatch.hpp:132</code> 注释「Each AIV owns a bounded contiguous token range」）→ 组内 lane 读 <code>topk_idx</code> 做 <code>asc_atomic_add</code> 直方图、用 <code>simt::deduplicate&lt;kNumRanks&gt;</code> 在路由组内去重得到目标 rank（<code>:176-195</code>）→ 按 rank 直方图分配逻辑 SQE 段（<code>:199-208</code>）→ 跨 AIV 前缀和（<code>:227-240</code>）→ 由 SIMT warp 按模板拼 WRITE SQE 并敲 doorbell（<code>deep_ep/include/deep_ep/comm/handle.hpp:25-39</code>）→ epilogue 按 <code>TokenLayout</code> 把 hidden/SF/metadata 三段搬进接收缓冲。
+combine：反向复用 handle 里的槽位与 SGE 反查表，<code>impls/ep/combine_reduce_epilogue.hpp</code> 做归约；同样受「单 scale-out 域」限制（<code>csrc/buffers/ep.hpp:596</code> 断言）。
+FP8：<code>TokenLayout</code> 有独立 <code>num_sf_bytes</code> 段并按 <code>kNumUbAlignmentBytes</code> 对齐（<code>deep_ep/include/deep_ep/layout/ep/token.hpp:36-43</code>），dispatch 支持 FP8 + row-major scale（README 实测口径）。
+AICPU 路径：<code>deep_ep/include/deep_ep/common/aicpu.hpp:13-28</code> 用 <code>dmb sy</code> 加逐 cache line 的 <code>dc cvac</code> 把 AICPU 的写发布到本地 GM，注释明确「只能用于本地可缓存内存，绝不用于远端 UBMEM 或 MMIO」——这是 Ascend 上做 host-like 控制面必须自己处理的可见性问题。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：18 个测试脚本；<code>tests/ep/test_ep.py:49</code> 直接 <code>assert args.allow_multiple_reduction</code>，<code>:533</code> 透传该参数；<code>tests/ep/test_ep.py:67</code> 打印 <code>do_expand=1, allow_hybrid_mode=0</code>，说明测试自己就把 hybrid 关掉。</li>
+<li>实际未跑：未装 CANN 9.2.0/Bisheng、无昇腾 NPU、未编译、未跑任何测试，全部结论来自静态阅读。</li>
+<li>最小可信运行路径（README 逐字）：<code>git submodule update --init --recursive third-party/deep_jit</code> → <code>python -m pip install --no-build-isolation .</code>；开发态 <code>bash develop.sh</code>。要求 Ascend 950(A5) + UBMEM + UBC_CTP/URMA（跨域还需 UB_RTP）、偶数 rank、CANN 含 Ascend C/Bisheng/HCCL/HCOMM 头与库、Python ≥3.10、torch_npu、C++20 编译器。</li>
+<li>阻塞点：<code>third-party/deep_jit</code> 未随快照落地；且 <code>csrc/runtime/jit.hpp:10</code> 直接 <code>#include &lt;deep_jit/backend/ascend/backend.hpp&gt;</code>，缺该子模块连 host 扩展都编不过。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:74 称「<code>num_sms</code> 传 <code>0</code> 选默认」；源码只有 <code>lb_get_redundancy_mapping</code> 允许 0（<code>csrc/buffers/ep.hpp:111</code> 判 <code>&gt;= 0</code>、<code>:117</code> 用 <code>num_sms == 0 ? 全核 : num_sms</code>），而 <code>lb_prefetch_weights</code>（<code>:138</code>）、<code>lb_reduce_grads</code>（<code>:206</code>）、dispatch（<code>:644</code>）都硬断言 <code>num_sms &gt; 0</code>。结论：<strong>夸大/部分过时</strong>——0 只在 LB 规划一个入口合法，其余入口传 0 直接 assert 失败。</li>
+<li>README:9 称「所有测量走 netlayer 1，即超节点对外的 Clos 网络」，并给出 EP8–EP128 的带宽表；但本 commit 的 EP dispatch 断言 <code>num_scaleout_ranks == 1</code>（<code>csrc/buffers/ep.hpp:279-280</code>，错误串 "hybrid EP dispatch is not implemented"），combine 同样（<code>:596</code>），全仓 <code>hybrid</code> 只出现在 bucket all_reduce。<code>kNumMaxScaleupRanks = 256</code>（<code>deep_ep/include/deep_ep/common/compiled.hpp:50</code>）意味着 EP128 可以在单个 scale-up 域内成立，因此那张表<strong>不能</strong>由本 commit 的跨域路径产出。结论：<strong>口径不一致，无法源码验证</strong>——要么数字来自未公开分支，要么「netlayer 1」并非跨域链路。</li>
+<li>README:62 称「对齐 DeepEP 的 V2.5 EPBuffer API」；源码确有 <code>do_expand</code>/<code>allow_multiple_reduction</code>/<code>do_handle_copy</code> 这一代参数（<code>csrc/buffers/ep.hpp:283-284</code>），而 NVIDIA 仓当前已是 2.6.0 且彻底删掉 V1。结论：<strong>一致，但对上游已滞后一个大版本</strong>。</li>
+<li>README:83 称「EP hybrid 通信、CPU-backed Engram、graph capture 均不支持」；源码逐条对得上（<code>:279-280</code>、<code>:596</code>）。结论：<strong>一致</strong>，且是本仓最诚实的一段。</li>
+<li>README:21 称 dispatch 达「物理载荷带宽上限的 90–95%（EP≤32）」；仓库内无 benchmark 套件，<code>tests/ep/test_ep.py</code> 只做正确性断言（<code>assert args.allow_multiple_reduction</code>、handle 复用等），没有任何达标判定代码。结论：<strong>无法源码验证</strong>，只能信实测表。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>deep_ep/buffers/ep.py:346-353</code> — 解析式 SM/QP 在 Ascend 被降级成「返回 AI Core 数 / 返回 0」。</li>
+<li><code>deep_ep/buffers/ep.py:430-439</code> — 显式 QP 数直接 <code>NotImplementedError</code>，<code>do_handle_copy</code>、<code>do_expand</code> 双断言。</li>
+<li><code>csrc/buffers/ep.hpp:279-280</code> — hybrid EP dispatch 未实现（硬断言）。</li>
+<li><code>csrc/buffers/ep.hpp:596</code> — hybrid EP combine 未实现（硬断言）。</li>
+<li><code>csrc/buffers/ep.hpp:111-118</code> — LB 规划入口的 <code>num_sms == 0</code> 语义与 <code>num_vec_cores = num_sms * vec_cores_per_ai_core</code> 换算。</li>
+<li><code>csrc/kernels/comm/hcomm.hpp:381-414</code> — 每 AIV 共享 Jetty + <code>COMM_ENGINE_AIV</code> 的建链方式。</li>
+<li><code>csrc/kernels/comm/hcomm.hpp:105-117</code> — 拓扑发现一次、之后本地缓存；<code>num_scaleup_ranks % 2 == 0</code> 等硬约束。</li>
+<li><code>deep_ep/include/deep_ep/comm/handle.hpp:29-39</code> — 手写 URMA SQE 头位域（opcode 0x3/0x11、odr、fence、cqe、token_en）。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/dispatch.hpp:164-208</code> — 直方图 + 去重 + SGE 分配 + 逻辑 SQE 分段，注释标了「4K tokens 约 6 us」。</li>
+<li><code>deep_ep/include/deep_ep/common/simt.hpp:20-48</code> — <code>asc_shfl</code>/<code>asc_ballot</code>/warp 前缀和，说明用的是 CUDA 式 SIMT 而非经典 Ascend C 向量编程。</li>
+<li><code>csrc/runtime/jit.hpp:74-82</code> — <code>init_jit</code> 用 <code>deep_jit::Config(library_root, "EP", {}, {include_dir}, {"deep_ep/"})</code> 注册头文件搜索路径。</li>
+<li><code>csrc/comm/handle.hpp:36-38</code> — <code>get_logical_domain_size</code> 的 pybind lambda 忽略 <code>allow_hybrid_mode</code> 直接返回物理域大小，与 <code>deep_ep/comm/handle.py:19-29</code> 的文档语义不符（疑似未完成）。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>无 LICENSE：metadata 的 <code>license: null</code> 对应仓库真没有许可证文件，比 NVIDIA 版（MIT）保守得多，任何二次分发都要先问。</li>
+<li>直接依赖 HCOMM 内部结构体布局：<code>deep_ep/include/deep_ep/comm/handle.hpp:63-72</code> 用 <code>offsetof(AscendC::ChannelEntity, sqContextAddr)</code> 与 <code>HCOMM_URMA_DEFAULT_QP_IDX</code> 手工寻址，<code>topology.cpp:19-22</code> 甚至自己 <code>extern "C"</code> 声明 CANN 未提供头文件的 <code>TopoAddrInfoGetSize/TopoAddrInfoGet</code>。CANN 小版本升级就可能整体失效，且失败形态是设备侧 trap 而不是编译错误。</li>
+<li>功能面窄于 README 给人的印象：EP 只支持 expand、单 scale-out 域、不支持 CPU sync 与 cached handle 组合（<code>ep.hpp:289</code>），PP/Engram/Bucket 自述实验性。</li>
+<li>UB 空间是编译期常量：<code>UBLayoutWithBuffer</code> 用 <code>EP_STATIC_ASSERT(kNumAvailableMetadataBytes &gt;= 4 * kNumMetadataTokenBytes)</code>（<code>deep_ep/include/deep_ep/impls/ep/dispatch.hpp:61</code>）在编译期卡死，hidden 变大或 SF pack 变多会直接编译失败而非运行期降级。</li>
+<li>成熟度：创建于 2026-09-30，两个月内推到 18k 行，属于「跟着硬件 PoC 走」的代码，README 自己承认性能数字依赖未公开发布的 PoC HDK。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><code>deep_ep/include/deep_ep/comm/handle.hpp:25-39</code> 的 SQE 位域模板 + <code>:57-120</code> 的 ChannelEntity 解析，是 Ascend 侧「设备代码直接发 URMA」的少见公开样本，做 NPU 通信优化时可直接对照。</li>
+<li><code>UBLayoutWithBuffer</code>（<code>deep_ep/include/deep_ep/impls/ep/dispatch.hpp:55-74</code>）「按 UB 字节数在编译期解出 stage 数」的做法，可套用到任何 UB 受限的 NPU kernel 分块设计。</li>
+<li><code>deep_ep/include/deep_ep/common/aicpu.hpp:13-28</code> 的 <code>dmb sy</code> + <code>dc cvac</code> 发布序列，是 AICPU 与 AICore 共享内存时的最小正确写法，可直接抄。</li>
+<li>评估该仓时把「README 性能表」和「源码能力断言」分开引用：前者不可复现，后者（<code>ep.hpp:279/596</code>）才是本 commit 的真实能力边界。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

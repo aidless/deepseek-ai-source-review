@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESFT 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">ESFT · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/ESFT">GitHub ↗</a></div><h1 id="esft">ESFT 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>Expert-Specialized Fine-Tuning 的<strong>可运行训练/评测仓</strong>：先按领域统计 MoE gate 的 expert 得分，再用 <code>to_esft</code> 把无关 expert 冻结成 buffer，只训练任务相关 expert（含 expert-parallel 训练路径）。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：files=49，code_files=13，code_lines=3352（<code>evidence/anatomy.json</code>）。</li>
+<li>构建/依赖：无 <code>requirements.txt</code>/<code>pyproject.toml</code>；README:29 只写 <code>pip install transformers torch safetensors accelerate</code>，版本未锁。</li>
+<li>测试/CI：无 <code>tests/</code>、无 CI。</li>
+<li>许可：GitHub 报 MIT；仓内 <code>LICENSE-CODE</code> 与 <code>LICENSE-MODEL</code> 分离。</li>
+<li>最新提交：2024-09-24 <code>fix eval_multigpu.py</code>。</li>
+<li>数据：<code>datasets/train/</code> 实测 intent 7280、law 927、summary 19587、translation 11639 行；<code>datasets/eval/</code> 分别 500/100/100/100 行。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>esft.py:8</code>–<code>25</code> <code>to_buffer</code>：删掉模块参数并 <code>register_buffer(..., persistent=False)</code>，达到冻结且不落盘；:<code>28</code>–<code>40</code> <code>to_param</code> 反向还原为 <code>nn.Parameter</code>。</li>
+<li><code>esft.py:59</code>–<code>77</code> <code>to_esft</code> 就是 <strong>expert mask 的实现</strong>：<code>:60</code>–<code>63</code> 按 <code>non_expert_modules</code> 决定全模型先冻结还是先解冻；<code>:64</code>–<code>66</code> 只处理 <code>DeepseekV2MoE</code> 层；<code>:67</code>–<code>70</code> <code>shared_experts</code> 单独开关；<code>:71</code>–<code>76</code> 读 <code>adapter_config['experts'][str(idx)]</code>，对每个 expert 逐个 <code>to_param</code>/<code>to_buffer</code>。</li>
+<li><code>esft.py:101</code>–<code>111</code> <code>load_esft_model</code>：读 <code>adapter_dir/expert_cfg.json</code> + safetensors，<code>to_esft</code> 后 <code>load_state_dict</code>；<code>:119</code>–<code>131</code> 从参数名解析 <code>(layer, expert)</code>；<code>:140</code>–<code>163</code> <code>add_adapter</code> 先校验 adapter 配置与权重中的 expert 集合完全一致，否则 <code>raise ValueError</code>。</li>
+<li><code>train.py:30</code> 读 expert_config；<code>:46</code> 读 tokenizer；<code>:54</code>–<code>57</code> 拼接样本并 98/2 划分 train/valid；<code>:93</code>–<code>94</code> <code>from_pretrained</code> 后立即 <code>to_esft(model, expert_config)</code>；<code>:97</code>–<code>108</code> 用 HuggingFace <code>Trainer</code> 训练；<code>:111</code> 保存到 <code>last_checkpoint</code>。</li>
+<li><code>train_ep.py:50</code>–<code>52</code> 读 <code>ep_size</code> 并初始化 EP/EDP 进程组；<code>:104</code>–<code>105</code> 带 <code>ep_size</code> 加载模型，并把 <code>.expert</code> 参数排除出 DDP 同步；<code>:109</code> 收集 <code>expert_params</code>；<code>:115</code>–<code>121</code> 为保证各 rank 的 all2all/backward 次数一致，给最小 expert 层包一层 <code>custom_forward</code>；<code>:249</code>–<code>260</code> 自定义 <code>accelerator.backward</code>，非 sync 或 <code>edp_size=1</code> 直接返回，否则对 expert 梯度做 <code>dist.all_reduce(AVG, group=edp_group)</code>。</li>
+<li><code>train_ep.py:133</code>–<code>141</code> 自定义 <code>save_model</code>；<code>:144</code>–<code>247</code> 自定义 <code>_save</code>：非 0 EP rank 把 <code>.expert</code> state 存成 <code>expert_state_{rank}.bin</code>，rank0 汇总进 <code>original_state</code> 后调用原 <code>_save</code>，再删中间文件；<code>:190</code>–<code>230</code> 是 rank0 的汇总逻辑。</li>
+<li><code>scripts/expert/get_expert_scores.py:32</code> 用 <code>AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)</code>；<code>:33</code> 设 <code>model.config.log_expert_weights=True</code>；<code>:39</code> 设 <code>expert_log_dir</code>；<code>:40</code> 每 rank 采样 <code>n_sample_tokens // world_size</code> 个 token。</li>
+<li><code>scripts/expert/generate_expert_config.py:16</code>–<code>18</code> <code>TOP_K=6</code>、<code>N_EXPERTS=64</code>、<code>N_LAYERS=26</code>；<code>:25</code> 文件名解析层号；<code>:31</code>–<code>32</code> 分别累加 gate 权重与 token 命中（每 token 记 1/TOP_K）；<code>:57</code>–<code>61</code> 初始化 <code>experts/shared_experts/non_expert_modules</code>；<code>:76</code>–<code>87</code> 按得分降序累计到 <code>top_p</code> 选 expert；<code>:96</code>–<code>97</code> 写 json。</li>
+<li><code>configs/base.yaml</code>：<code>seq_length:4096</code>、<code>per_device_batch_size:1</code>、<code>steps:500</code>、<code>lr:1e-5</code>、<code>gradient_accumulation_steps:4</code>、<code>ep_size:2</code>、<code>bf16</code>、<code>gradient_checkpointing:true</code>。</li>
+</ul>
+<h2 id="_4">数据/执行链路：专家配置实测</h2>
+<p><code>results/expert_configs/*.json</code> 实测均为 26 层、<code>shared_experts=False</code>、<code>non_expert_modules=False</code>：intent 选 124 个 expert、law 153、summary 128、translation 83。<code>scripts/expert/get_expert_scores.py</code> 被 README 描述为“基于 eval 数据集算分”，但 <code>:73</code> 实际读的是 <code>datasets/train/{eval_dataset}.jsonl</code>；名字叫 eval，数据源是 train。
+训练链路：打分脚本产出按 rank 的 <code>layer_x_expert_y.txt</code> → <code>generate_expert_config.py</code> 汇总成 <code>summary.json</code> 与 <code>expert_cfg.json</code> → <code>to_esft</code> 按配置冻结/解冻 → <code>train.py</code>（单卡）或 <code>train_ep.py</code>（EP 多卡）训练 → 评测端 <code>add_adapter</code> 重新套同一份 expert_cfg 并加载 adapter 权重。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests/CI；<code>get_expert_scores.py</code> 依赖 <code>trust_remote_code</code> 的远端建模代码，仓内 <code>deepseek/modeling_deepseek.py</code> 没有 <code>log_expert_weights</code>/<code>expert_log_dir</code> 的读取逻辑（<code>grep -rn</code> 仅命中该脚本 <code>:33</code>/<code>:39</code>），所以打分 hook 是否真正写出 expert log 无法从本仓验证。</li>
+<li>加载链路硬依赖 <code>adapter_dir/expert_cfg.json</code>（<code>esft.py:102</code>、<code>:144</code>）；但 <code>train_ep.py</code> 没有把 <code>--expert_config</code> 复制进 checkpoint，只有 <code>scripts/train_ep.sh:16</code> 手工 <code>cp .../checkpoint-1/expert_cfg.json</code>。README:93–99 的 <code>train_ep.py</code> 用法不含这一步。</li>
+<li>实际未跑：<strong>未安装依赖、未加载权重、未训练、未评测、未跑打分/生成配置脚本</strong>；仓内 <code>results/expert_scores/*/summary.json</code> 是已提交的汇总（仅含 <code>token_scores</code>/<code>gate_scores</code>），没有 per-rank 原始日志。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:17 称 2024-08-11 发布训练代码；<code>train.py</code> 与 <code>train_ep.py</code> 确实存在且实现了 mask+训练。结论：<strong>一致</strong>。</li>
+<li>README:54–67 的 <code>get_expert_scores.py</code> 用法与脚本参数一致；但脚本设置 <code>log_expert_weights</code> 后依赖远端 <code>trust_remote_code</code> 建模代码，仓内没有对应 consumer。结论：<strong>未实现（本仓内）</strong>，打分能否产出 expert log 取决于 HF checkpoint 的 remote code。</li>
+<li>README:69–80 称用 eval 数据集算分，脚本 <code>:73</code> 实际读 <code>datasets/train/...</code>。结论：<strong>与描述不一致</strong>（数据源是 train split）。</li>
+<li>README:82–99 把 <code>train_ep.py</code> 作为主训练入口；脚本自身不落 <code>expert_cfg.json</code>，加载端又强制读取，仓内只有 <code>scripts/train_ep.sh:16</code> 补齐。结论：<strong>流程可跑但文档不完整</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>esft.py:59</code>–<code>77</code> — expert mask 的冻结/解冻逐 expert 实现。</li>
+<li><code>esft.py:102</code>、<code>:144</code>、<code>:150</code>–<code>153</code> — 加载强制读 <code>expert_cfg.json</code> 并校验一致性。</li>
+<li><code>train.py:93</code>–<code>94</code>、<code>:111</code> — 训练入口与保存位置。</li>
+<li><code>train_ep.py:105</code>、<code>:109</code>、<code>:251</code>–<code>260</code> — EP 梯度同步与 <code>.expert</code> 参数管理。</li>
+<li><code>train_ep.py:149</code>–<code>152</code>、<code>:206</code>–<code>230</code> — 分 rank 保存/rank0 汇总。</li>
+<li><code>scripts/expert/get_expert_scores.py:32</code>–<code>40</code> — 远端模型 + log hook 设置。</li>
+<li><code>scripts/expert/generate_expert_config.py:16</code>–<code>18</code>、<code>:76</code>–<code>87</code> — 64 expert/26 层与 top_p 选择。</li>
+<li><code>configs/base.yaml</code> — 500 步、ep_size 2、bf16。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>工程完成度在本组中最高：有数据、配置、适配器加载、单卡与 EP 两条训练路径。但三个关键点未被仓内证据闭合：expert 打分依赖远端代码、<code>expert_cfg.json</code> 需手工复制、无任何训练/评测结果或测试。<code>to_buffer</code> 用 <code>persistent=False</code> 让被冻结 expert 不进入 state_dict，这是省显存的关键，也意味着任何“直接 <code>load_state_dict</code> 原始 checkpoint”的用法会静默丢专家。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><code>esft.py:59</code>–<code>77</code> 可作为“按配置冻结 MoE expert”的参考实现；<code>persistent=False</code> 的 buffer 技巧值得单独测试。</li>
+<li>复现前先补 <code>expert_cfg.json</code> 落盘到 checkpoint，并确认远端 <code>trust_remote_code</code> 版本里有 <code>log_expert_weights</code> 消费逻辑。</li>
+<li>单卡 500 步、ep_size=2 的配置只能做 smoke；不要用 README 的 8 卡命令直接当单机可跑。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

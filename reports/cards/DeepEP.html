@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepEP 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepEP · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepEP">GitHub ↗</a></div><h1 id="deepep">DeepEP 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>MoE 专家并行（EP）的 all-to-all 通信库：给 dispatch / combine 两条原语提供高吞吐与低延迟两种实现，同时把「冗余专家的权重与梯度跨 NVLink 交换」做成独立通信原语，是 DeepSeek V3/R1 训练与推理里 EP 通信层的开源参考实现。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：135 files / 122 code_files / 21527 code_lines（anatomy.json）；<code>wc -l</code> 统计 Python 侧 3443 行，其余为 <code>.cuh</code> 47 个、<code>.hpp</code> 30 个。</li>
+<li>构建/依赖：<code>setup.py</code> 是真实安装入口（CUDAExtension + C++20），<code>CMakeLists.txt:1</code> 明写「this CMake is only for debugging; for setup, please use Torch extension」；通信 kernel 不在安装期编译，安装只构建 host 扩展，device 侧由 DeepJIT 运行时编译（<code>deep_ep/__init__.py:44-56</code>）。</li>
+<li>测试/CI：19 个 <code>tests/*/*.py</code>（ep 4、bucket 9、buffer 2、comm 1、engram 1、pp 1、utils 1），无 <code>.github/</code> CI 目录。</li>
+<li>许可：<code>LICENSE</code> 首行 "MIT License / Copyright (c) 2025 DeepSeek"，与 metadata 的 MIT 一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>deep_ep/__init__.py:55-56</code> — import 时先 <code>check_nccl_so()</code>（比对 <code>/proc/self/maps</code> 里的 libnccl 与实际链接的 .so 二进制是否同一文件），再 <code>init_jit()</code>；<code>:79</code> <code>__version__ = '2.6.0'</code>。</li>
+<li><code>deep_ep/buffers/ep.py:208</code> <code>class EPBuffer(BufferBase)</code> — 统一的高吞吐/低延迟入口，<code>:246</code> 构造、<code>:434</code> <code>resize</code>、<code>:594</code> <code>dispatch</code>、<code>:802</code> <code>combine</code>、<code>:890</code> <code>lb_get_redundancy_mapping</code>、<code>:916</code> <code>lb_prefetch_weights</code>、<code>:948</code> <code>lb_reduce_grads</code>。</li>
+<li><code>deep_ep/buffers/ep.py:27</code> <code>class EPHandle</code> — dispatch 的返回值即布局句柄，<code>:113</code> <code>deterministic_sort</code>、<code>:107-111</code> 用 PyTorch <code>_version</code> 检测 <code>topk_idx</code> 在使用期被改写。</li>
+<li><code>deep_ep/buffers/ep.py:463-573</code> <code>get_theoretical_num_sms</code> — 「解析式 SM 数」：按 scale-out/scale-up 流量建模求上界再乘 1.3、对齐到 4、上下夹逼。</li>
+<li><code>deep_ep/buffers/ep.py:575-592</code> <code>get_theoretical_num_qps</code> — 直连模式 <code>min(num_sms, 9)</code>，hybrid 模式 <code>num_sms * 16 + 1</code>。</li>
+<li><code>csrc/kernels/ep/dispatch.hpp:89-121</code> — 按 <code>num_scaleout_ranks == 1</code> 选 <code>dispatch_impl</code>（纯 scale-up）还是 <code>hybrid_dispatch_impl</code>（scale-out+scale-up），并用 <code>std::format</code> 拼模板参数串交 DeepJIT 编译。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/hybrid_dispatch.cuh:14-49</code> — hybrid 的 kernel 形状：notify warps + scaleout warps + forward warps 三类角色，参数全 constexpr（hidden bytes、SF packs、topk、experts、QPs、超时周期）。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/prefetch_weights.cuh:26-93</code> — 冗余专家权重推送：<code>EPLBSharedMemoryLayout::build_tasks</code> 生成任务表，warp 用 <code>tma_load_1d</code>/<code>tma_store_1d</code> 走 NVLink（<code>ncclTeamTagLsa</code>）。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/lb_get_redundancy_mapping.cuh:211-330</code> — 负载均衡规划本体：<code>lb_plan</code> 在 NVLink 域内把「超载 slot」与「亏载 slot」一一配对，<code>lb_remap</code> 逻辑见 <code>deep_ep/include/deep_ep/impls/ep/lb_get_redundancy_mapping.cuh:430</code> 把路由改指向物理专家。</li>
+<li><code>deep_ep/include/deep_ep/impls/comm/barrier.cuh:17-40</code> — GPU 侧全局 barrier：<code>kSequential</code> 时先做 scale-out barrier 再把 scale-up barrier 当作「刷掉已发 RDMA 请求」的汇合点，是 LB 交换原语能当集合操作用的前提。</li>
+<li><code>csrc/buffers/ep.hpp:460-481</code> — hybrid 模式下每个 SM 的通道数由「共享内存余量 ÷ token 布局字节数」反推，再除以 2（scale-out 与 forward 两类 warp 各占一半）、上限 <code>kNumMaxChannelsPerSM</code>；若 <code>prefer_overlap_with_compute</code> 为假则硬压到 4。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>dispatch：<code>EPBuffer.dispatch</code>（<code>ep.py:711</code>）→ <code>runtime.dispatch</code> → <code>csrc/kernels/ep/dispatch.hpp</code> 选 kernel 并 JIT 编译 → launch（<code>grid_dim(num_sms)</code>、<code>cluster_dim(2 - num_sms%2)</code>、<code>cooperative=true</code>，<code>csrc/kernels/ep/dispatch.hpp:126-131</code>）→ 核内三段：notify warps 广播各 rank 的 token 计数、scaleout warps 写发送缓冲/发 RDMA、forward warps 通过 NVLink 转发到 scale-up 域内的目标 rank（<code>hybrid_dispatch.cuh:57-89</code>）→ <code>dispatch_copy_epilogue.cuh:27-170</code> 按 <code>TokenLayout</code> 把 hidden / SF / metadata（topk_idx + weight + src rank/token）TMA 拷进接收张量 → Python 侧 <code>finalize_dispatch</code>（<code>ep.py:734-789</code>）构造 <code>EPHandle</code>、可选做确定性排序。
+combine：<code>EPBuffer.combine</code>（<code>ep.py:856-871</code>）复用 handle 里的 <code>recv_src_metadata</code> 与 <code>psum_num_recv_tokens_per_scaleup_rank</code> 逆向归约，epilogue 可用 <code>use_fp32_output</code> 输出 FP32、用 <code>bias</code> 融合 shared-expert/residual 加法。
+FP8：<code>x</code> 传 <code>(data, scale_factors)</code> 元组即进入 FP8 模式（<code>deep_ep/buffers/ep.py:621-624</code>，dtype <code>torch.float8_e4m3fn</code>），SF 在 token 布局里是独立的 <code>sf_pack_t</code> 段（<code>deep_ep/include/deep_ep/layout/ep/token.cuh:55-57</code>），<code>dispatch.py</code> 侧 <code>per_token_cast_to_fp8</code> 用 <code>448.0/amax</code> 缩放（<code>deep_ep/utils/math.py:31-38</code>）。</p>
+<p>两条路径的分工可以直接这样记：scale-out 段管跨机，scale-up 段管机内 NVLink 扇出；而 dispatch 的 copy epilogue 与 combine 的 reduce epilogue 都被允许推迟到 <code>event.current_stream_wait()</code> 才真正执行，这样框架可以把通信 kernel 与自己的计算排进两条流，重叠窗口由调用方决定而不是库内写死。缓存 handle 复用路径（<code>ep.py:684-703</code>）则跳过接收计数的 CPU 同步，代价是布局必须与上一次完全一致。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：19 个测试脚本存在；<code>deep_ep/utils/testing.py:113</code> 提供 <code>bench_kineto</code> 计时工具，<code>tests/ep/test_ep.py:276-299</code> 自己算 GB/s，说明<strong>仓库内没有独立的 benchmark 套件，吞吐数字只能靠自己跑 test_ep 得到</strong>。</li>
+<li>测试口径：<code>test_ep.py</code> 是「自洽性 + 逐元素相等」而非数值精度阈值——<code>assert torch.equal(recv_x_bf16, recv_x_twice_bf16)</code>（<code>:409</code>）、缓存 handle 前后 <code>data_ptr()</code> 相同（<code>:381</code>）、expanded 布局的对齐填充必须为 0（<code>:442-443</code>）。即测的是路由与拷贝的正确性，不测与某个参考实现的数值逼近。</li>
+<li>实际未跑：未安装 NCCL 2.32.3+/CUDA 13.1、未编译、未跑任何测试，全部结论来自静态阅读。</li>
+<li>最小可信运行路径（README 逐字）：<code>git submodule update --init --recursive</code> 后 <code>bash install.sh</code>；开发态 <code>bash develop.sh</code> 再 <code>python tests/ep/test_ep.py</code>。需要 Hopper 及以上 GPU、NVLink（intra-node）、RDMA（inter-node）。</li>
+<li>阻塞点：本快照 <code>third-party/deep_jit/</code> 为空目录（<code>.gitmodules</code> 指向 github.com/deepseek-ai/DeepJIT），不初始化 submodule 则 <code>_C.init_jit</code> 无头文件可用。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「Analytical SM &amp; QP count calculation — no more auto-tuning needed」（<code>README.md:37</code>）；源码 <code>get_theoretical_num_sms</code> 确实是解析式带宽模型，但函数体里留着三条硬限制：<code>assert num_scaleout_topk == 0</code>（<code>ep.py:490</code>）、TODO「support <code>do_expand</code> and <code>allow_multiple_reduction</code>」（<code>ep.py:483</code>）、注释「For V3.0's group-limited gate, please do not use this function」（<code>ep.py:488</code>），且最终 SM 数靠 <code>num_sms * 1.3</code> 的经验系数（<code>ep.py:562</code>）。结论：<strong>部分夸大</strong>——去掉的是 autotune 搜索，不是启发式系数；group-limited gate 场景按注释应改用手动 <code>num_sms</code>。</li>
+<li>README 称「high-throughput and low-latency ... GPU kernels」（<code>README.md:3</code>）；源码里 V1 的 <code>low_latency_mode</code> API 已被彻底删除（全仓 <code>grep -rn low_latency</code> 零命中），低延迟由「直连模式 + 8/9 个 QP」（<code>ep.py:585-586</code>）与 hybrid 的细粒度流水共同承担，不再是独立入口。结论：<strong>语义过时</strong>（对读 V1 文档的人），对 V2.6 是自洽的。</li>
+<li>README 称「EP dispatch and combine require GPU SMs; zero-SM RDMA EP is not supported」（<code>README.md:45</code>）；源码 launch 恒为 <code>grid_dim(num_sms,1,1)</code> 且 <code>cooperative=true</code>（<code>csrc/kernels/ep/dispatch.hpp:126-131</code>），无零 SM 分支。结论：<strong>一致</strong>，且这条是对 README 里被否定的 AntGroup「Normal-SMFree」分支的界桩。</li>
+<li>README 称「Same API and full performance on HUAWEI Ascend 950 NPUs」（<code>README.md:14</code>）；该声明指向另一个仓库 DeepEP-Ascend，本仓源码中没有任何 Ascend/HCCL 路径。结论：<strong>本仓未实现</strong>，属跨仓声明。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>deep_ep/buffers/ep.py:594-615</code> — dispatch 的完整签名（含 <code>do_expand</code>/<code>do_zero_padding</code>/<code>defer_epilogue</code>/<code>use_tma_aligned_col_major_sf</code>），证明统一接口而非两套 API。</li>
+<li><code>deep_ep/buffers/ep.py:462-573</code> — SM 数解析模型的全部输入与夹逼逻辑。</li>
+<li><code>csrc/kernels/ep/dispatch.hpp:89-121</code> — 直连 vs hybrid 的 kernel 选择与 JIT 模板参数展开。</li>
+<li><code>csrc/kernels/ep/dispatch.hpp:126-131</code> — launch 配置（cooperative + cluster_dim 2），证明单 kernel 占满 SM 的设计。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/hybrid_dispatch.cuh:14-34</code> — hybrid kernel 的模板参数表，可见通道数 <code>kNumChannels = kNumScaleoutWarps * kNumSMs</code> 与 <code>kScaleoutUpdateInterval = 6</code> 等固定常量。</li>
+<li><code>deep_ep/include/deep_ep/layout/ep/token.cuh:10-41</code> — 单个 token 在线路上的三段布局（hidden / SF / metadata）与 TMA/RDMA 对齐约束。</li>
+<li><code>deep_ep/include/deep_ep/comm/handle.cuh:11-35</code> — <code>NCCLGin</code> 包装：<code>ncclGin</code> + world/lsa/rail 三个 team，<code>lsa_base_ptr</code> 用于对称地址换算。</li>
+<li><code>deep_ep/include/deep_ep/impls/ep/lb_get_redundancy_mapping.cuh:211-330</code> — 贪心配对式均衡规划（surplus→deficit），非最优化求解。</li>
+<li><code>csrc/kernels/comm/context.cpp:124-146</code> — 运行时硬门槛：GIN 必须可用、必须支持 GDAKI，否则 <code>EP_HOST_ASSERT</code> 直接失败。</li>
+<li><code>deep_ep/utils/envs.py:207-235</code> — <code>get_nvlink_gbs</code> 靠 <code>nvidia-smi nvlink -s</code> 探测，<code>get_rdma_gbs</code> 见 <code>deep_ep/utils/envs.py:260-272</code> 靠 <code>ibstat</code>；解析失败即无带宽，SM 估算会退化。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>硬件绑定极强：Hopper+、CUDA 13.1+、NCCL 2.32.3+、NVLink + RDMA 双网络，缺一即 assert（<code>context.cpp:126-131</code>）。本机 RTX 3060 无 NVLink，完全不适用。</li>
+<li>依赖私有/快速演进的 NCCL Gin 接口（<code>ncclGin</code>、<code>ncclDevCommRequirements_t</code>、<code>ncclGinOptFlagsWarpGet</code>），NCCL 小版本升级就可能破坏 ABI；仓库用 import 期二进制比对（<code>deep_ep/__init__.py:37-41</code>）把这类问题变成硬失败。</li>
+<li>迭代极快且不留兼容：V2.5→V2.6 直接「Fully remove V1」（<code>README.md:24</code>），<code>do_handle_copy</code> 之类参数已退化为必须为 False 的占位（<code>ep.py:670</code>）。</li>
+<li>仓库内无 CI、无 benchmark 套件，「接近硬件上限」只能由使用者自测复现，不可引用为仓库自证。</li>
+<li><code>get_theoretical_num_sms</code> 被 <code>@weak_lru(maxsize=None)</code> 缓存（<code>ep.py:462</code>），同一 <code>(num_experts, num_topk)</code> 组合只探测一次 <code>nvidia-smi</code>/<code>ibstat</code>；换网卡、换拓扑后不会自动失效，必须销毁重建 buffer，否则 SM 预算仍按旧带宽算。</li>
+<li><code>third-party/deep_jit</code> 未随快照落地，离线环境无法构建。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><code>get_theoretical_num_sms</code>（<code>ep.py:507</code> 的 <code>get_expected_topk</code> 组合数公式）可作为「EP 通信 SM 预算」的独立估算器移植到任何 MoE 并行规划脚本，不依赖 GPU。</li>
+<li><code>TokenLayout</code>（<code>deep_ep/include/deep_ep/layout/ep/token.cuh:33-41</code>）的「数据/SF/metadata 三段对齐到 TMA 边界」是设计 MoE 跨机 wire format 时的现成模板。</li>
+<li><code>lb_plan</code> 的 surplus/deficit 配对 + <code>build_tasks</code> 的 BlockScan 压缩，可作为「专家复制任务表」的参考实现，与 EPLB/LPLB 的规划层对照阅读。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

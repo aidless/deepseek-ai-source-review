@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-MoE 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-MoE · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-MoE">GitHub ↗</a></div><h1 id="deepseek-moe">DeepSeek-MoE 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeekMoE 16B 是 DeepSeek 首个开源 MoE 语言模型（16.4B 总参数、2T 中英 token，号称只用约 40% 计算量即可对标 7B 稠密模型）；本仓实际只发布了一个指令微调脚本 <code>finetune/finetune.py</code>，模型结构定义被放在 Hugging Face 的 <code>modeling_deepseek.py</code>，仓内没有预训练、评测或模型代码。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：8 个文件、1 个代码文件、322 行代码、约 776KB；stars 2006，最后提交 2024-01-16。除微调脚本外，仓内只有 README、技术报告 PDF、requirements 与两份 license，<code>images/</code> 仅用于展示 benchmark。</li>
+<li>构建/依赖：无 pyproject/setup.py；<code>requirements.txt</code> 共 11 行，核心为 <code>torch&gt;=2.0.1</code>、<code>transformers&gt;=4.36.2</code>、<code>accelerate</code>、<code>deepspeed</code>、<code>datasets</code>、<code>peft</code>，另有冷门的 <code>attrdict</code>（<code>requirements.txt:1</code>、<code>requirements.txt:3</code>、<code>requirements.txt:8</code>、<code>requirements.txt:11</code>）。</li>
+<li>测试/CI：0 个测试文件，无 <code>.github/</code>，无 CI，脚本内无 <code>if __name__ == "__main__"</code> 之外的单测入口。</li>
+<li>许可：代码 MIT（<code>LICENSE-CODE:1</code>），权重受 DeepSeek Model License（<code>LICENSE-MODEL:1</code>）；README 声明可商用但需遵守模型许可。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>finetune/finetune.py:23</code>：<code>build_instruction_prompt(instruction)</code> 硬编码系统提示与 <code>### Instruction:</code> / <code>### Response:</code> 模板，模板中直接写入“对政治敏感问题拒绝回答”的安全句（<code>finetune/finetune.py:25</code>），README 未提及这一内嵌行为。</li>
+<li><code>finetune/finetune.py:32</code>：<code>ModelArguments</code> 数据类，默认 <code>use_lora=False</code>（<code>finetune/finetune.py:38</code>）、<code>model_name_or_path="deepseek-ai/deepseek-moe-16b"</code>（<code>finetune/finetune.py:39</code>）、<code>bits=16</code>（<code>finetune/finetune.py:50</code>）、<code>attn_implementation="flash_attention_2"</code>（<code>finetune/finetune.py:40</code>）。</li>
+<li><code>finetune/finetune.py:115</code>：<code>_tokenize_fn</code> 负责把 instruction/response 拼成 prompt 并截断到 <code>model_max_length</code>；<code>finetune/finetune.py:139</code> 的 <code>preprocess</code> 用它批量处理数据集，<code>finetune/finetune.py:154</code> 的 collator 负责 padding 与 label 掩码。</li>
+<li><code>finetune/finetune.py:182</code>：<code>build_model</code> 是唯一的模型装配入口；非 LoRA 路径断言 <code>bits in [16,32]</code>（<code>finetune/finetune.py:183</code>），然后 <code>AutoModelForCausalLM.from_pretrained</code>（<code>finetune/finetune.py:185</code>）并可按 4/8bit 注入 <code>BitsAndBytesConfig</code>（<code>finetune/finetune.py:189</code>）。</li>
+<li><code>finetune/finetune.py:212</code>：LoRA 且 <code>bits&lt;16</code> 时调用 <code>prepare_model_for_kbit_training</code>；<code>finetune/finetune.py:222</code> 从 <code>trainable</code> 参数切分 target_modules，默认覆盖 q/k/v/o/gate/down/up 七类投影（<code>finetune/finetune.py:33</code>）。</li>
+<li><code>finetune/finetune.py:250</code>：<code>train()</code> 组装 Trainer 并执行训练，脚本尾部直接调用 <code>train()</code>，没有参数校验或 dry-run 模式。</li>
+</ul>
+<p>整份脚本没有任何自定义 <code>nn.Module</code>：模型、tokenizer、Trainer、LoRA 配置全部来自 transformers/peft。这意味着本仓不能回答“DeepSeekMoE 的专家路由怎么实现”，只能回答“如何用 HF 生态微调一个 HF 上的 MoE 模型”。默认 <code>use_lora=False</code> 且非 LoRA 只允许 16/32bit，说明作者的主路径是多卡全参微调，QLoRA 是省显存的备选。prompt 模板硬编码拒答句还意味着微调数据会被统一加上这一安全前缀，复现官方 Chat 行为时不能随意替换模板。</p>
+<h2 id="_4">数据/执行链路</h2>
+<p>链路为：外部 JSON/JSONL 指令数据（<code>--data_path</code>，<code>finetune/finetune.py:56</code>）→ <code>preprocess</code> 生成 tokenized 样本 → collator 拼 batch → Trainer 训练 → 保存全参或 LoRA adapter。脚本本身不下载数据、不做数据校验，<code>data_path</code> 默认 <code>None</code>，缺省直接不可用。模型侧依赖 <code>transformers.AutoModelForCausalLM</code> 与远程 <code>modeling_deepseek.py</code>，因此“MoE 路由如何实现”在本仓无源码可读；训练框架是 Hugging Face Trainer + DeepSpeed，README 给出 zero_stage3 8×A100 40G 与 QLoRA 单卡 A100 80G 两套命令（<code>README.md:197</code>、<code>README.md:229</code>）。整个仓库没有推理脚本、没有 tokenizer 文件、没有评测脚本。数据格式上，脚本只认 instruction/output 两个字段（<code>README.md:190</code>），不提供样例文件，也没有字段校验逻辑；如果数据里混入多轮对话或 system 字段，会被静默忽略或拼接错误，复现者需要自己保证数据形状。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：只有 1 个 322 行训练脚本，无测试、无 CI、无 Makefile；脚本依赖 <code>flash_attention_2</code> 与 DeepSpeed，属于 GPU 环境强绑定。</li>
+<li>实际未跑：未安装依赖、未构建、未跑训练或推理；本卡不主张脚本可执行。</li>
+<li>最小可信运行路径：README 的全参命令（<code>README.md:205</code>）与 QLoRA 命令（<code>README.md:236</code>）都以 <code>deepspeed finetune/finetune.py</code> 开头，需要 8×A100 40G 或单卡 A100 80G；<code>requirements.txt</code> 未锁版本，<code>attrdict</code> 在新 Python 上已知易出兼容问题（未实测）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称“模型代码见 Hugging Face 的 <code>modeling_deepseek.py</code>”（<code>README.md:67</code>）；本仓无任何模型定义文件。结论：未实现（模型代码外置，仓内不可读）。</li>
+<li>README 的微调命令写 <code>fintune/finetune.py</code>（<code>README.md:182</code>，拼写少一个 <code>e</code>）；实际路径是 <code>finetune/finetune.py</code>。结论：过时/笔误，照抄 README 会找不到文件。</li>
+<li>README 称 16.4B/2T token/单卡 40GB 可部署（<code>README.md:63</code>、<code>README.md:66</code>）；仓内无 config、无权重、无显存测试代码。结论：仅文档自述，无法源码验证。</li>
+<li>README 只描述通用 instruction/response 数据格式（<code>README.md:190</code>）；源码在 prompt 模板里额外加入政治敏感拒答句（<code>finetune/finetune.py:25</code>）。结论：README 漏述，属源码与文档不一致。</li>
+<li>README 给出 QLoRA 单卡 80G 路径（<code>README.md:229</code>）；源码确实支持 <code>peft</code> + 4bit（<code>finetune/finetune.py:212</code>）。结论：一致（本仓唯一能对上的实现声明）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>finetune/finetune.py:23</code> — 指令模板构造函数。</li>
+<li><code>finetune/finetune.py:38</code> — 默认关闭 LoRA，全参微调是默认路径。</li>
+<li><code>finetune/finetune.py:183</code> — 非 LoRA 只允许 16/32bit，量化必须配 LoRA。</li>
+<li><code>finetune/finetune.py:212</code> — k-bit 训练准备，证明 QLoRA 分支真实存在。</li>
+<li><code>finetune/finetune.py:250</code> — <code>train()</code> 主入口。</li>
+<li><code>requirements.txt:8</code> — DeepSpeed 依赖，对应 README 的多卡命令。</li>
+<li><code>README.md:67</code> — 模型代码外置到 HF 的自述。</li>
+<li><code>README.md:182</code> — <code>fintune/</code> 路径笔误。</li>
+<li><code>LICENSE-CODE:1</code>、<code>LICENSE-MODEL:1</code> — 代码与权重双许可。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>仓库停在 2024-01，是典型的“论文配套微调脚本”而非可用工程：无模型代码、无数据、无评测、无测试，脚本默认参数指向 HF 模型名而非本地权重，离线环境不可用。<code>requirements.txt</code> 无版本锁，<code>attrdict</code> 与新版 Python 的兼容性未验证；训练依赖 flash-attn/DeepSpeed，硬件门槛高。由于模型代码外置到 HF，transformers 版本升级可能直接改变加载行为；只给下界的依赖声明无法判断 2026 年的 peft/transformers 是否仍兼容这份脚本。许可上代码 MIT、权重另有限制，商用前必须读 LICENSE-MODEL。README 存在路径笔误与模型名重复（<code>README.md:132</code> 写成 <code>deepseek-ai/deepseek-ai/deepseek-moe-16b-base</code>），文档质量一般。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><code>finetune/finetune.py</code> 可作为“单文件 HF Trainer + LoRA/QLoRA”模板参考，但需替换模型类与 prompt 模板，并移除硬编码拒答句。若只是想跑通指令微调，DeepSeek-Coder 仓的全参脚本更直接；本仓的独特价值只在 k-bit 量化 + LoRA 的分支写法。</li>
+<li>若要在本机验证 MoE 结构，只能去 HF 拉 <code>modeling_deepseek.py</code>，本仓无法提供；不建议把本仓当作 MoE 实现读物。</li>
+<li><code>requirements.txt</code> 的 <code>attrdict</code> 依赖建议在复用时删除或替换为 <code>SimpleNamespace</code>。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

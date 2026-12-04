@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-V3.2-Exp 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-V3.2-Exp · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-V3.2-Exp">GitHub ↗</a></div><h1 id="deepseek-v32-exp">DeepSeek-V3.2-Exp 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-V3.2-Exp 是在 V3.1-Terminus 之上引入 DeepSeek Sparse Attention（DSA）的实验版本：用 lightning indexer 做细粒度 token 选择，目标是在长上下文训练/推理上省算力而“输出质量基本不变”；本仓同样只有推理 demo（<code>inference/</code>），无训练、无评测、无权重。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：11 个文件、4 个代码文件、1486 行代码、约 698KB；stars 1685，最后提交 2025-11-18（正好是 README 记录 RoPE 修复的次日）。</li>
+<li>构建/依赖：无 Makefile/setup.py；<code>inference/requirements.txt:1</code> 只写 <code>torch</code>、<code>transformers</code>、<code>safetensors</code> 三个裸包名，另加 <code>fast_hadamard_transform</code>（<code>inference/requirements.txt:4</code>）与精确 pin 的 <code>tilelang==0.1.6</code>（<code>inference/requirements.txt:5</code>），复现性弱于 V3。</li>
+<li>测试/CI：0 个测试文件，无 <code>.github/</code>，无 CI。</li>
+<li>许可：单一 MIT 许可（<code>LICENSE:1</code>），README 末尾同样写 MIT，权重与代码同许可（与 V3 的双许可不同）。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>inference/model.py:435</code>：<code>Indexer</code> 类，是 DSA 的核心；<code>inference/model.py:439</code> 从 <code>args.index_n_heads</code> 取索引头数，<code>inference/model.py:443</code> 取 <code>index_topk</code>。</li>
+<li><code>inference/model.py:453</code>：为 indexer 注册 <code>k_cache</code>，dtype 为 <code>torch.float8_e4m3fn</code>，即索引键也走 FP8；<code>inference/model.py:457</code> 的 <code>forward</code> 计算 index score 并选出 top-k。</li>
+<li><code>inference/model.py:405</code>：<code>apply_rotary_emb(..., interleaved: bool = True)</code> 同时支持两种布局；<code>inference/model.py:418</code>-<code>inference/model.py:424</code> 实现非交错转置，<code>inference/model.py:464</code> 与 <code>inference/model.py:470</code> 对 indexer 传 <code>interleaved=False</code>，而 MLA 走交错布局。</li>
+<li><code>inference/model.py:472</code>：indexer 前向先做 Hadamard 变换（<code>inference/model.py:472</code>）、<code>act_quant</code>（<code>inference/model.py:474</code>）、<code>fp8_index</code>（<code>inference/model.py:480</code>），再 <code>topk</code>（<code>inference/model.py:483</code>），最后 all-gather 并断言形状（<code>inference/model.py:485</code>-<code>inference/model.py:486</code>）。</li>
+<li><code>inference/model.py:498</code>：<code>MLA</code> 类；<code>inference/model.py:539</code> 在 MLA 内实例化 <code>self.indexer = Indexer(...)</code>，说明 DSA 是挂在注意力内部的稀疏选择器。</li>
+<li><code>inference/model.py:582</code>：prefill 阶段构造 <code>index_mask</code>，<code>inference/model.py:599</code> 构造 decode 阶段 mask，两者共同决定每个 query 可见的 token 集合。</li>
+<li><code>inference/model.py:747</code>：<code>MoE</code> 类，结构与 V3 同源（Gate 在 <code>inference/model.py:646</code>，Block 在 <code>inference/model.py:807</code>，Transformer 在 <code>inference/model.py:854</code>）。</li>
+<li><code>inference/config_671B_v3.2.json:22</code>：<code>scale_fmt="ue8m0"</code>；<code>:23</code> <code>index_n_heads=64</code>、<code>:24</code> <code>index_head_dim=128</code>、<code>:25</code> <code>index_topk=2048</code>，这是 DSA 的三个关键超参，config 中没有 <code>max_seq_len</code> 字段。</li>
+<li><code>inference/convert.py:30</code>-<code>inference/convert.py:33</code>：新增 <code>wq_b</code>、<code>wk</code>、<code>k_norm</code>、<code>weights_proj</code> 四个 indexer 相关权重的映射；<code>inference/convert.py:57</code> 仍跳过 <code>model.layers.61</code>（MTP 层）。</li>
+</ul>
+<p>从源码看，DSA 不是另起一个完整注意力模块，而是在 MLA 内部插入“先索引、后注意力”的两段式路径。Indexer 为键维护 FP8 cache，查询与键先经过非交错 RoPE，再做 Hadamard 变换、激活量化和 FP8 索引打分；随后按 <code>index_topk</code> 选候选，并把选择结果广播到各并行 rank。prefill 与 decode 分别构造 <code>index_mask</code>，所以稀疏性最终体现为 MLA 可见位置的掩码，而不是仓内另写了一套稀疏矩阵乘法。这个区分很重要：真正的收益还依赖 TileLang、DeepGEMM、FlashMLA 等外部 kernel 如何消费 mask 与 FP8 数据，本仓的 Python 前向只能证明选择逻辑存在，不能证明端到端加速比。</p>
+<p>超参也揭示了它的工作点：64 个索引头、128 维索引头、每个位置保留 2048 个候选。<code>index_topk</code> 在代码里还会与当前 <code>end_pos</code> 取最小值，因此短序列不会凭空凑满 2048；长序列的收益则取决于候选比例、cache 布局和 kernel 实现。阅读 benchmark 时应同时看质量与效率两栏：对照表既有 Codeforces、AIME 的上升，也有 GPQA、HLE、HMMT、Aider 的下降，且仓内没有延迟、显存或吞吐日志。故“质量基本不变”只能视为作者对整体趋势的概括，“长上下文更高效”则仍是需要外部 profiling 验证的工程声明。</p>
+<h2 id="_4">数据/执行链路</h2>
+<p>链路与 V3 基本一致，只是转换时要多映射 indexer 权重：HF FP8 safetensors → <code>convert.py</code>（<code>--n-experts 256 --model-parallel MP</code>）→ <code>torchrun generate.py --config config_671B_v3.2.json</code>（<code>inference/README.md:12</code>-<code>inference/README.md:13</code>）→ <code>model.py</code> 前向时 Indexer 先算 2048 个候选的 index score，再让 MLA 只对 top-k 做注意力。仓内没有 tokenizer、没有评测、没有训练；README 的 SGLang 段落只是外部部署说明（<code>README.md:105</code> 起），不是本仓脚本。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无 CI、无 Makefile；依赖里 <code>tilelang==0.1.6</code> 是精确 pin，<code>torch</code>/<code>transformers</code> 却是裸包名，环境漂移风险高。</li>
+<li>实际未跑：未安装依赖、未构建、未跑推理或 benchmark；本卡不声称 DSA 能复现。</li>
+<li>最小可信运行路径：<code>inference/README.md:5</code>-<code>inference/README.md:13</code> 的 <code>cd inference</code> + <code>python convert.py ...</code> + <code>torchrun --nproc-per-node ${MP} generate.py ...</code>；需要多卡 H200/H100 级环境（README 的 SGLang 段落以 H200 为例），本机不可行。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 记录 2025-11-17 发现旧版 inference demo 的 indexer RoPE 布局错误：indexer 需要 non-interleaved、MLA 需要 interleaved（<code>README.md:77</code>）；源码确实同时实现两种布局并对 indexer 传 <code>False</code>（<code>inference/model.py:464</code>、<code>inference/model.py:470</code>）。结论：一致，且这是本仓最有价值的一手修复记录。</li>
+<li>README 称 DSA“首次实现细粒度稀疏注意力”，长上下文效率大幅提升且质量几乎不变（<code>README.md:50</code>）；仓内无 benchmark 脚本、无 profiler、无对照实验。结论：论文声明，无法源码验证。</li>
+<li>README 称训练配置与 V3.1-Terminus 严格对齐（<code>README.md:53</code>）；仓内 0 行训练代码。结论：未实现/不可复现。</li>
+<li>README 的对比表（<code>README.md:59</code>-<code>README.md:73</code>）中 GPQA 80.7→79.9、HLE 21.7→19.8、HMMT 86.1→83.6、Aider 76.1→74.5 均为下降，最大降 2.5 分；正文却说“on par”（<code>README.md:53</code>）。结论：表述偏乐观/口径宽泛，表内数字并不完全支持“持平”。</li>
+<li>README 全文没有给出具体上下文长度，只讲 long-context 效率；<code>inference/model.py:56</code> 的 <code>max_seq_len</code> 默认仍是 <code>4096*4</code>（16K），config 也未覆盖。结论：长上下文能力无法在仓内验证，按默认配置只能跑 16K。</li>
+<li>转换脚本对第 61 层（MTP）仍然 <code>continue</code>（<code>inference/convert.py:57</code>），与 V3 相同。结论：本仓推理同样是 671B 主模型，不含 MTP 模块。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>inference/model.py:435</code> — <code>Indexer</code> 类定义，DSA 的实现主体。</li>
+<li><code>inference/model.py:464</code> — indexer 的 RoPE 使用非交错布局（<code>False</code>）。</li>
+<li><code>inference/model.py:483</code> — <code>index_score.topk(min(self.index_topk, end_pos))</code>，稀疏选择的关键行。</li>
+<li><code>inference/model.py:539</code> — MLA 内实例化 Indexer。</li>
+<li><code>inference/config_671B_v3.2.json:25</code> — <code>index_topk=2048</code>。</li>
+<li><code>inference/convert.py:57</code> — 跳过 <code>model.layers.61</code>（MTP 层）。</li>
+<li><code>inference/README.md:13</code> — 官方 <code>torchrun generate.py</code> 启动命令。</li>
+<li><code>README.md:77</code> — RoPE 布局修复说明。</li>
+<li><code>README.md:59</code> — benchmark 对照表起始（V3.1-Terminus vs V3.2-Exp）。</li>
+<li><code>LICENSE:1</code> — MIT 许可。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>这是明确的“实验版”仓库：只有推理 demo，没有测试、没有评测、没有训练；README 的“质量几乎不变”与表格中的多处下降存在张力，且无原始日志可核。工程上依赖 <code>tilelang==0.1.6</code>、<code>fast_hadamard_transform</code> 与多卡环境，<code>max_seq_len</code> 默认 16K 与“长上下文”主题不匹配；indexer 的 FP8 cache 与 top-k 逻辑是新增复杂度，仓内没有任何正确性测试。许可为单一 MIT，商用约束比 V3 宽松，但“实验版”本身不适合生产。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><code>Indexer</code>（<code>inference/model.py:435</code>-<code>inference/model.py:486</code>）是 DSA 的官方参考实现，适合研究“轻量索引器 + top-k 稀疏注意力”的工程写法。</li>
+<li><code>apply_rotary_emb</code> 的双布局参数（<code>inference/model.py:405</code>）是排查 RoPE 布局 bug 的好案例：同一模型内 MLA 与 indexer 需要不同布局。</li>
+<li>若要复现长上下文收益，先解决 <code>max_seq_len</code> 配置与 kernel 依赖，再谈 benchmark；仓内没有可直接引用的性能数字。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

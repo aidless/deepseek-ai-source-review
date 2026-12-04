@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LPLB 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">LPLB · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/LPLB">GitHub ↗</a></div><h1 id="lplb">LPLB 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>LPLB（Linear-Programming-based Load Balancer）是 DeepSeek 在 EPLB 之后做的<strong>动态负载均衡研究原型</strong>：先用内嵌的 EPLB 把冗余专家静态重排成"每个逻辑专家最多两份副本"的拓扑，再在每个 batch 上用一个<strong>单 SM 内点法求解器</strong>（在 GPU kernel 里跑 cuSOLVERDx 的 posv 和 cuBLASDx 的矩阵乘）解一个小规模 LP，算出"每个冗余专家该承担本组多少 token"，最后按这个比例把 token 摊到副本上。它自称 "early research stage"（<code>README.md:5</code>），不是生产可用件。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：19 个文件、11 个代码文件、2174 行代码（<code>evidence/anatomy.json</code>）。主体是 <code>lplb/planner.py</code>（266 行 Python 编排）、<code>lplb/eplb.py</code>（190 行，<strong>EPLB 的嵌入副本</strong>）、<code>csrc/plugin.cpp</code>（679 行 C++/CUDA 胶水）与 <code>lplb/resources/csrc-tmpl/minilp.cu</code>（515 行 kernel 模板）；另有 <code>tests/</code>（3 个文件）、<code>scripts/run_ep16_cube8p2e.py</code>（103 行分布式脚本）与构建脚本。</li>
+<li>构建/依赖：<code>pyproject.toml:9</code> 声明 <code>dependencies = ["torch"]</code>、<code>pyproject.toml:13</code> 自报 <code>Development Status :: 3 - Alpha</code>；<code>setup.py:16-18</code> 是一个 <code>CUDAExtension(name='lplb._cpp', sources=['csrc/plugin.cpp'])</code>，链接 nvrtc / nvJitLink / cuda（<code>setup.py:19-23</code>）。外部二进制依赖要手工拉：<code>download-mathdx.sh:3</code> 固定 <code>VERSION="25.06.0"</code> 的 cuSOLVERDx，重定向解压到 <code>lplb/resources/mathdx</code>（<code>download-mathdx.sh:14-18</code>）。可选依赖 DeepEP 开启 NVSHMEM 路径：<code>setup.py:9-12</code> 在发现 <code>deep_ep_cpp</code> 时强制要求 <code>NVSHMEM_DIR</code>，否则直接 <code>KeyError</code>。</li>
+<li>测试/CI：有 <code>tests/test_solve.py</code>、<code>tests/test_idx_processing.py</code>、<code>tests/utils.py</code> 三个文件；<strong>没有</strong> <code>.github/</code>、没有 CI 配置，测试只能手动 <code>pytest tests</code>（<code>README.md:25</code>）。</li>
+<li>许可：<code>LICENSE:1</code> 为 MIT License，与 <code>evidence/repo_meta.json</code> 的 <code>spdx_id: MIT</code> 一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>lplb/__init__.py:1</code>：只导出 <code>Planner</code>，说明对外 API 面极窄。</li>
+<li><code>lplb/planner.py:38</code>：<code>class Planner</code>，构造参数 <code>(r2o, n_logical_experts, n_logical_routed_experts, ep_group)</code>。<code>lplb/planner.py:66</code> 把 <code>redundant_to_original</code> 搬到 CUDA 并转 int32，<code>lplb/planner.py:67</code> 反查 <code>original_to_redundant = r2o.argsort(-1)</code>，<code>lplb/planner.py:80</code> 用 <code>n_group = ep_size // group_size</code> 把设备数折成组数。</li>
+<li><code>lplb/planner.py:17</code>：<code>@functools.lru_cache(maxsize=None)</code> 装饰的 <code>_get_solver</code>——<strong>求解器实例按参数组合全局缓存</strong>，重复构造不会重复编译；<code>lplb/planner.py:95-102</code> 用 <code>block_dim=256</code> 建 <code>CompiledSolver</code>。</li>
+<li><code>lplb/planner.py:115-182</code>：<code>update_redundancy_mapping()</code> 是"EPLB 前置重排"的落点。<code>lplb/planner.py:120-125</code> 在没有 workload 时直接 <code>phy2log = arange(n_logical)</code>（注释 <code>nored</code>: No redundancy），即 LPLB 可以退化成无冗余；<code>lplb/planner.py:127-136</code> 有 workload 时调用内嵌 EPLB 的 <code>rebalance_experts(workload.unsqueeze(0), n_logical, n_group, max(1, ep_size // torch.cuda.device_count()), ep_size)</code>；<code>lplb/planner.py:144-147</code> 再按负载历史降序重排；<code>lplb/planner.py:150-161</code> 取每个 device 前 <code>combined * num_redundants</code> 个最热专家，用 <code>r2o</code> gather 出它们的副本；<code>lplb/planner.py:172-173</code> 断言 <code>max_logcnt == 2</code>——<strong>当前实现硬编码"每个逻辑专家恰好一份副本"</strong>，这是最关键的实现约束。</li>
+<li><code>lplb/planner.py:196</code>：<code>solve_probs(workload, avail_counter)</code>，把负载 view 成 <code>[n_group, group_size, n_local_logical]</code>，<code>lplb/planner.py:211-214</code> 在没走 DeepEP 时用 <code>torch.distributed.all_reduce</code> 汇总跨 rank 负载，然后 <code>lplb/planner.py:216</code> 调 <code>solver.solve(workload, self.r2o, self.phy2log, avail_counter)</code>。</li>
+<li><code>lplb/planner.py:184</code>：<code>count_workload()</code> 把路由索引统计成每 SM 每专家的计数（调 <code>solver.count_idx(idx, n_sms, 256)</code>）；<code>lplb/planner.py:219</code>：<code>weighted_select_target()</code> 拿 LP 比例做加权随机选副本（调 <code>solver.map_idx(...)</code>）；<code>lplb/planner.py:245</code>：<code>run()</code> 是三步串联 <code>count → solve → map</code>，<code>n_sms</code> 默认取 <code>torch.cuda.get_device_properties().multi_processor_count</code>。</li>
+<li><code>csrc/plugin.cpp:122</code>：<code>struct compiled_solver</code> 持有三个 kernel 句柄（<code>kernel_solve</code> / <code>kernel_map_idx</code> / <code>kernel_count_idx</code>）、<code>cudaLibrary_t module</code>、维度常量与 NVSHMEM 缓冲区；<code>csrc/plugin.cpp:149</code>：<code>compile_cubin</code> 用 NVRTC 编译 <code>resources/csrc-tmpl/minilp.cu</code> 并把 <code>-DGROUP_SIZE/-DDUP_PER_RANK/-DSM_Ver/-DBLOCK_DIM</code> 注入，宏来自 <code>lplb/resources/csrc-tmpl/minilp.cu:20-26</code> 的默认值（8 / 2 / 900 / 128）；<code>csrc/plugin.cpp:208</code> 的缓存目录取环境变量 <code>LPLB_CACHE_PATH</code>（否则 <code>setup.py:8</code> 定义的 <code>~/.lplb</code>），按源码+选项哈希复用 cubin；<code>csrc/plugin.cpp:329</code>：<code>prepare_module</code> 加载 cubin 并取 kernel，<code>csrc/plugin.cpp:350</code> 设置 <code>cudaFuncAttributeMaxDynamicSharedMemorySize</code>。</li>
+<li><code>lplb/resources/csrc-tmpl/minilp.cu:61-62</code>：<code>constexpr int NC = GROUP_SIZE + GROUP_SIZE * DUP_PER_RANK;</code> 与 <code>constexpr int NV = GROUP_SIZE * DUP_PER_RANK * 2 + GROUP_SIZE + 2;</code>——LP 的约束数与变量数被<strong>编译期写死</strong>，8 专家 2 副本即 NC=24、NV=42，所以这是个"小而固定"的 LP，不是通用求解器。<code>lplb/resources/csrc-tmpl/minilp.cu:28</code> 用 <code>cusolverdx::posv</code> 做高斯消元式求解，<code>lplb/resources/csrc-tmpl/minilp.cu:41</code>/<code>:51</code> 用 <code>cublasdx::MM</code> 做 <code>matmulNT</code> / <code>matmulNN</code>。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>一个 batch 的完整链路（<code>lplb/planner.py:245-266</code>）：</p>
+<ol>
+<li><strong>计数</strong>：<code>run()</code> 先拿 MoE dispatch 的路由索引 <code>idx</code>，<code>count_workload</code> → <code>solver.count_idx</code> 在 GPU 上统计每 SM 命中每个专家的次数。kernel 侧（<code>lplb/resources/csrc-tmpl/minilp.cu:410</code>）每个 block 对应一个 SM，用 <code>atomicAdd</code> 累加到共享内存，再做前缀和输出；<code>csrc/plugin.cpp:580-600</code> 以 <code>{n_sms,1,1}</code> 启动并返回 <code>(out[-1], out)</code>。</li>
+<li><strong>求解</strong>：<code>solve_probs</code> 把负载整理成 <code>[n_group, group_size, n_local_logical]</code>，跨 rank 汇总后进 <code>csrc/plugin.cpp:491</code> 的 <code>solve</code>。C++ 侧先做形状/类型断言（<code>local_workload</code> 3D int32 contiguous、<code>r2o</code> 为 <code>[group_size, dup_per_rank]</code> int32、<code>avail_num</code> 单元素 int32），算出 <code>n_experts_per_var = (phy_per_rank - logical_per_rank) / dup_per_rank</code> 与 <code>n_experts_fixed = logical_per_rank - dup_per_rank * n_experts_per_var</code>，然后以 <strong>cooperative launch</strong> 起 <code>{n_group,1,1}</code> 个 block、每 block <code>{block_dim,1,1}</code> 线程（<code>csrc/plugin.cpp:559</code>，有 NVSHMEM 时走 <code>nvshmemx_collective_launch</code>，<code>csrc/plugin.cpp:568</code>）。kernel 内（<code>lplb/resources/csrc-tmpl/minilp.cu:83</code>）：先做跨节点 NVSHMEM allreduce 并把负载归一化到 max=1（<code>:109-197</code>），再构造 <code>dup_workload</code>（<code>:203</code>）、右端项 <code>b</code>（<code>:223</code>）、约束矩阵 <code>a</code>（<code>:236</code>，含原专家分配、副本分配、slack 与 max 变量）、Big M 列（<code>:275</code>）与代价 <code>c</code>（<code>:284</code>，max 变量系数 1、Big M 取 1000）；随后是<strong>固定的 5 步内点法迭代</strong>（<code>:335-367</code>）：<code>ax2 = a*x*x</code> → <code>matmulNT</code> → <code>gaussian_elimination_solve</code> → <code>r = ax2c@a</code> → <code>alpha = 0.999/d_max</code> → <code>x *= 1-alpha*d</code>；收敛/可行性判据在 <code>:369-381</code>（<code>d_max &lt; 0.1</code> 且 <code>0 &lt;= x[NV-1] &lt; 1e-4</code> 且最大残差 <code>&lt; 0.05</code>），满足则 <code>atomicAdd</code> 计数；不可行时把结果置 0.5（<code>:397</code>），即退化成均分。</li>
+<li><strong>映射</strong>：<code>weighted_select_target</code> → <code>csrc/plugin.cpp:602</code> 的 <code>map_idx</code>，<code>{n_sms,1,1}</code> 启动、共享内存 <code>5 * n_logical_experts * sizeof(int)</code>（<code>csrc/plugin.cpp:654</code>）。kernel（<code>lplb/resources/csrc-tmpl/minilp.cu:445</code>）为每个逻辑专家建两槽 <code>log2r</code>（原专家 + 副本，<code>:471-474</code>），用 <code>expected_count = o_weight * 总负载</code> 算出期望命中数（<code>:484</code>），再用 <code>(computed_count * 499 + 41) % total</code> 这个<strong>确定性伪随机</strong>规则选槽（<code>:504-508</code>）——注意不是真随机，跨 rank 可复现但对负载尖峰不敏感。</li>
+<li><strong>回填</strong>：选中的槽位直接改写 dispatch 的目标索引，下游 combine 用同一份映射收回。</li>
+</ol>
+<p>静态配置链路在 <code>lplb/planner.py:104</code>：<code>init_from_deep_ep</code> 调 <code>solver.init_comm(cuda, not low_latency_mode, num_rdma_bytes == 0)</code>，NVSHMEM 侧建 <code>cpu_rdma_team</code> 与节点内 CUDA IPC 句柄（<code>csrc/plugin.cpp:356-456</code>，<code>csrc/deepep_rt_slim.h:1-9</code> 只声明了一个外部 <code>deep_ep::internode::cpu_rdma_team</code>，所以它<strong>复用 DeepEP 已经建好的通信子</strong>，不自建）。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：<code>tests/test_solve.py:13-23</code> 用六组参数化（CUBE_8P2E / RING_8P / HYPERCUBE_16P2E / torus_2d），容差 1.01–1.1；<code>tests/test_solve.py:58</code> 断言 <code>avail_counter == planner.n_group</code>（每个组的 LP 都必须可行）；<code>tests/test_solve.py:87-89</code> 断言 <code>balance = max/mean &lt; tolerance</code>，即只要求"最热 SM 不超过均值 1.01–1.1 倍"。<code>tests/test_idx_processing.py:12-48</code> 把 <code>count_workload</code> 与 <code>scatter_add</code> 逐元素对比，<code>tests/test_idx_processing.py:130-138</code> 断言 <code>weighted_select_target</code> 的频率误差 <code>&lt; 5e-2</code> 且映射落在 <code>log2phy</code> 的两槽之一。<code>tests/utils.py:97-119</code> 定义四种冗余拓扑矩阵。</li>
+<li>覆盖缺口：测试<strong>只覆盖 C++ 扩展暴露的三个函数与 Planner 的串联</strong>，没有覆盖 cubin 编译失败、缓存目录权限、NVSHMEM 多节点路径；<code>tests/utils.py:46</code> 的 <code>bench_kineto</code> 是 profiling 辅助，不是断言。</li>
+<li>实际未跑：本卡只做静态阅读与行号核对，未 <code>pip install</code>、未 <code>download-mathdx.sh</code>、未编译 CUDA 扩展、未 <code>pytest</code>，因此不声称测试通过、不声称 README 的 ~100 µs 数字可复现。</li>
+<li>最小可信运行路径（README 逐字）：CUDA ≥ 12.6.3 → <code>./download-mathdx.sh</code> → <code>pip install --no-build-isolation .</code>（或 <code>pip install --no-build-isolation -e .</code>）→ <code>pytest tests</code>；端到端多节点示例是 <code>torchrun</code> 跑 <code>scripts/run_ep16_cube8p2e.py:5</code>（注释要求 2 节点 × 8 GPU），它用 DeepEP <code>Buffer(WORLD, 48MB, 192MB, low_latency_mode=False, num_qps_per_rank=10)</code>（<code>scripts/run_ep16_cube8p2e.py:34</code>）并 bench <code>kernel_solve</code> 1000 次（<code>:96</code>）。<strong>单卡/无 GPU 无法验证</strong>：<code>Planner.__init__</code> 里 <code>r2o.int().cuda()</code>（<code>lplb/planner.py:66</code>）直接要 CUDA。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称 "early research stage, performance improvements still under evaluation"（<code>README.md:5</code>）；源码里 <code>pyproject.toml:13</code> 也是 Alpha，README 明说只平衡 token 数、不考虑通信开销（<code>README.md:67-71</code>）。结论：<strong>自述诚实，与源码状态一致</strong>。</li>
+<li>README 称 LPLB 在 EPLB 基础上做每 batch 的 LP（<code>README.md:59-65</code>）；源码确实是"先 <code>rebalance_experts</code> 再 <code>solve</code>"（<code>lplb/planner.py:127-136</code> 与 <code>lplb/planner.py:216</code>），并且把 EPLB 整份拷进 <code>lplb/eplb.py</code>（<code>lplb/eplb.py:151</code> 是同一入口，<code>lplb/eplb.py:181-188</code> 是同一段 <code>maxlogcnt</code>/<code>log2phy</code> 逻辑）。结论：<strong>一致，但要注意它是 vendored 副本</strong>，上游 EPLB 改动不会自动同步。</li>
+<li>README 的接口示例用 <code>r2o</code> 形状 8×2（<code>README.md:30-55</code>）；源码侧对应 <code>lplb/planner.py:172-173</code> 的 <code>max_logcnt == 2</code> 断言，以及 <code>lplb/resources/csrc-tmpl/minilp.cu:22</code> 的 <code>DUP_PER_RANK 2</code>。结论：<strong>一致</strong>；但 README 没说"必须恰好一份副本"，改 <code>r2o</code> 成 3 副本会直接断言失败，这是文档缺口。</li>
+<li>README 称单 SM 求解避免跨 SM 同步、耗时约 100 µs（<code>README.md:59-71</code>）；源码用 <code>cudaLaunchCooperativeKernel</code> 起 <code>{n_group,1,1}</code> 个 block（<code>csrc/plugin.cpp:559</code>），即"每组一个 block 独占求解"，与"单 SM 内点法"说法吻合；<strong>但没有 profile 脚本产出的数据文件</strong>，100 µs 无仓内证据。结论：<strong>机制一致，数字无证据</strong>。</li>
+<li>README 称极端不均衡时可能不如 EPLB（<code>README.md:71</code>）；源码侧的解释是 LP 只决定"副本间的分配比例"，不增加副本数，且每逻辑专家仅一份副本（<code>lplb/planner.py:172-173</code>）。结论：<strong>一致</strong>。</li>
+<li>无对应论文：README 只引用 DeepSeek-V3 的 EPLB 与 DeepEP 文档，没有 LPLB 自己的技术报告（repo description 写 "Linear-Programming-based Load Balancer"，无 arXiv 链接）。结论：<strong>仓内无论文可对照，属于预研代码</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>lplb/planner.py:38</code> — <code>Planner</code> 类与对外唯一的编排入口。</li>
+<li><code>lplb/planner.py:66</code> — <code>r2o.int().cuda()</code>：无 GPU 无法构造。</li>
+<li><code>lplb/planner.py:127-136</code> — 调用内嵌 EPLB 做静态重排（分组数 = <code>ep_size // device_count</code>）。</li>
+<li><code>lplb/planner.py:172-173</code> — <code>assert max_logcnt == 2</code>，每逻辑专家恰好一份副本的硬约束。</li>
+<li><code>lplb/planner.py:196-216</code> — <code>solve_probs</code> 的 view / all_reduce / 调 solver.solve。</li>
+<li><code>lplb/planner.py:245-266</code> — <code>run()</code> 的 count → solve → map 三步串联。</li>
+<li><code>lplb/eplb.py:151</code> — vendored EPLB 的 <code>rebalance_experts</code> 入口（<code>lplb/eplb.py:181-188</code> 是同一 <code>log2phy</code> 构造）。</li>
+<li><code>csrc/plugin.cpp:149</code> — NVRTC 编译模板 kernel + 哈希缓存（缓存目录见 <code>csrc/plugin.cpp:208</code>）。</li>
+<li><code>csrc/plugin.cpp:559</code> — cooperative launch 启动 <code>{n_group}</code> 个 block 的 LP kernel。</li>
+<li><code>csrc/plugin.cpp:654</code> — <code>map_idx</code> 的共享内存预算 <code>5 * n_logical_experts * 4</code>。</li>
+<li><code>lplb/resources/csrc-tmpl/minilp.cu:61-62</code> — <code>NC</code> / <code>NV</code> 编译期定死的 LP 规模。</li>
+<li><code>lplb/resources/csrc-tmpl/minilp.cu:335-367</code> — 固定 5 步内点法迭代主体。</li>
+<li><code>lplb/resources/csrc-tmpl/minilp.cu:369-381</code> — 可行性判据与 <code>avail_num</code> 原子计数。</li>
+<li><code>lplb/resources/csrc-tmpl/minilp.cu:504-508</code> — <code>(count*499+41)%total</code> 的确定性伪随机选槽。</li>
+<li><code>tests/test_solve.py:58</code> — 可行解计数断言；<code>tests/test_solve.py:87-89</code> 是 <code>balance &lt; tol</code>。</li>
+<li><code>tests/test_idx_processing.py:130-138</code> — 选槽频率误差 <code>&lt; 5e-2</code>。</li>
+<li><code>download-mathdx.sh:3</code> — 固定 cuSOLVERDx 版本 <code>25.06.0</code>。</li>
+<li><code>pyproject.toml:9</code> — 依赖只有 <code>torch</code>；<code>pyproject.toml:13</code> 自报 Alpha。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>定位必须如实：这是<strong>早期研究原型</strong>，不是可上生产的组件。README 自己写明（<code>README.md:5</code>）、<code>pyproject.toml:13</code> 标 Alpha、无 CI、无发布、无版本历史（唯一一次提交 "Initial commit."，2025-11-19），作者邮箱在 <code>pyproject.toml:9</code> 仍是未替换的占位符——<strong>元数据未收尾</strong>。</li>
+<li>规模错觉：2174 行里近 200 行是 vendored EPLB、500 余行是 kernel 模板、679 行是 C++ 胶水，真正的算法编排只有 <code>lplb/planner.py</code> 的 266 行；把它当"成熟库"评估会严重高估。</li>
+<li>硬约束集中：CUDA ≥ 12.6.3 + 固定版本 cuSOLVERDx（<code>download-mathdx.sh:3</code>）+ NVRTC/nvJitLink；<code>DUP_PER_RANK</code> / <code>GROUP_SIZE</code> / <code>SM_Ver</code> 编译期写死（<code>lplb/resources/csrc-tmpl/minilp.cu:20-26</code>），换硬件架构（SM_Ver 900 面向 Hopper）要改宏重编；LP 规模由 <code>NC</code>/<code>NV</code> 常量固定（<code>lplb/resources/csrc-tmpl/minilp.cu:61-62</code>），专家数/副本数变化会超出矩阵维度。</li>
+<li>数值稳健性未验证：Big M 取 1000（<code>lplb/resources/csrc-tmpl/minilp.cu:284-292</code>）在病态负载下可能让内点法不收敛；代码的兜底是"不可行就写 0.5 均分"（<code>lplb/resources/csrc-tmpl/minilp.cu:397</code>），这是<strong>静默降级</strong>——<code>avail_counter</code> 是唯一可观测信号，而 <code>tests/test_solve.py:58</code> 才断言它。接入方若不检查 <code>avail_counter</code>，退化不会被发现。</li>
+<li>通信耦合：NVSHMEM 路径复用 DeepEP 的 <code>cpu_rdma_team</code>（<code>csrc/deepep_rt_slim.h:1-9</code>），非 DeepEP 路径退化为 <code>all_reduce</code>（<code>lplb/planner.py:211-214</code>），两条路径的延迟差异 README 未量化；<code>setup.py:9-12</code> 在装了 DeepEP 却没给 <code>NVSHMEM_DIR</code> 时直接 <code>KeyError</code>，错误信息对使用者不友好。</li>
+<li>确定性伪随机选槽（<code>lplb/resources/csrc-tmpl/minilp.cu:504-508</code>）保证可复现，但对同一专家的连续命中没有抖动，可能在局部形成偏斜；README 的 <code>&lt;5e-2</code> 频率误差（<code>tests/test_idx_processing.py:130-138</code>）只验证期望频率，不验证方差。</li>
+<li>许可：MIT，可自由改写；但仓内 vendored 的 EPLB 同样 MIT，保留 LICENSE 即可。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>最有价值的不是代码而是<strong>问题分解</strong>：把"每 batch 均衡"拆成"静态拓扑（EPLB）+ 每 batch 比例（LP）+ 选槽（加权随机）"三层，这个分层可以直接搬到自己的 MoE 调度里，LP 层可换成任何小规模求解器（不必是单 SM 内点法）。</li>
+<li>若要复用 kernel：先照 <code>lplb/resources/csrc-tmpl/minilp.cu:20-26</code> 确认 <code>GROUP_SIZE</code>/<code>DUP_PER_RANK</code>/<code>SM_Ver</code> 与目标硬件匹配，并保留 <code>LPLB_CACHE_PATH</code>（<code>csrc/plugin.cpp:208</code>）以便离线编译；上线前必须把 <code>avail_counter</code> 接到监控上，否则不可行时只会静默均分。</li>
+<li>评估顺序建议：先在单机 8 卡上用 <code>tests/</code> 验证三个原语的正确性（<code>tests/test_idx_processing.py</code> 不需要多节点），再用 <code>scripts/run_ep16_cube8p2e.py</code> 在 2 节点上量 <code>kernel_solve</code> 的实际延迟，与 README 的 ~100 µs 对照；本机无 GPU，这一步只能留到有 Hopper 机器时做。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

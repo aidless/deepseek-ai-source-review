@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-V3 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-V3 · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-V3">GitHub ↗</a></div><h1 id="deepseek-v3">DeepSeek-V3 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-V3 是 671B 总参数/37B 激活的 MoE 大模型（14.8T 预训练 token、MLA、无辅助损失负载均衡、MTP、FP8 混合精度），也是本组星标最高的仓库；但仓内只发布了一套官方推理 demo（<code>inference/</code>），没有训练代码、没有权重、没有评测脚本，README 的架构与 benchmark 只能部分对照到推理实现。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：15 个文件、5 个代码文件、1402 行代码、约 102KB；stars 104966，最后提交 2025-08-27。</li>
+<li>构建/依赖：无 Makefile/setup.py；<code>inference/requirements.txt:1</code> 锁定 <code>torch==2.4.1</code>、<code>triton==3.0.0</code>、<code>transformers==4.46.3</code>、<code>safetensors==0.4.5</code> 四个精确版本。</li>
+<li>测试/CI：0 个测试文件，无 <code>.github/</code>，无 CI；<code>inference/</code> 内也没有单测。</li>
+<li>许可：代码 MIT（<code>LICENSE-CODE:1</code>），权重 DeepSeek Model License（<code>LICENSE-MODEL:1</code>）。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>inference/model.py:20</code>：<code>ModelArgs</code> 数据类，推理配置的唯一 schema；<code>inference/model.py:56</code> 的 <code>max_seq_len</code> 默认值为 <code>4096 * 4</code>（16384），<code>inference/model.py:55</code> 默认 batch 8，<code>inference/model.py:57</code> 默认 <code>dtype="bf16"</code>，而 <code>config_671B.json:21</code> 显式改为 <code>fp8</code>。</li>
+<li><code>inference/model.py:396</code>：<code>MLA</code> 类实现 Multi-head Latent Attention；<code>inference/model.py:297</code> 的 <code>precompute_freqs_cis</code> 实现 YaRN 频率缩放，<code>inference/model.py:378</code> 的 <code>apply_rotary_emb</code> 应用 RoPE。</li>
+<li><code>inference/model.py:576</code>：<code>Gate</code> 的前向逻辑——sigmoid 打分、按 <code>n_groups</code> 分组取 top-k、加 bias、sigmoid 归一、乘 <code>route_scale</code>（<code>inference/model.py:576</code> 至 <code>inference/model.py:597</code>），对应“无辅助损失”的偏置式负载均衡。</li>
+<li><code>inference/model.py:636</code>：<code>MoE</code> 类按 <code>world_size</code> 切分专家并保留 shared experts（<code>inference/model.py:649</code>-<code>inference/model.py:667</code>），前向用 gather/scatter + all_reduce 汇总（<code>inference/model.py:669</code>-<code>inference/model.py:693</code>）。</li>
+<li><code>inference/model.py:696</code>：<code>Block</code> 组装 attn+MLP/MoE；<code>inference/model.py:738</code> 的 <code>Transformer</code> 堆叠 61 层；<code>inference/model.py:773</code> 的 <code>forward</code> 是整模前向入口。</li>
+<li><code>inference/configs/config_671B.json:2</code>：词表 129280、dim 7168、61 层、前 3 层 dense、256 个 routed experts、1 个 shared expert、每 token 激活 8 个、8 组限 4 组、<code>route_scale=2.5</code>、<code>score_func=sigmoid</code>、q_lora 1536、kv_lora 512、qk_nope 128、qk_rope 64、<code>fp8=true</code>（<code>inference/configs/config_671B.json:16</code> 至 <code>inference/configs/config_671B.json:21</code>）。</li>
+<li><code>inference/convert.py:53</code>：转换脚本显式 <code>if "model.layers.61" in name: continue</code>，跳过第 62 层（MTP 模块）；<code>inference/convert.py:81</code> 按 <code>--model-parallel</code> 输出 <code>model{i}-mp{mp}.safetensors</code>。</li>
+<li><code>inference/generate.py:52</code>：生成前断言 <code>max(prompt_lens) &lt;= model.max_seq_len</code>；<code>inference/generate.py:140</code> 内置 chat template；<code>inference/generate.py:176</code>-<code>inference/generate.py:184</code> 是 CLI 参数（<code>--config</code>、<code>--model-parallel</code>、<code>--max-new-tokens</code> 等）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>权重链路：Hugging Face 的 FP8 safetensors → <code>convert.py</code> 按 MP 切分并跳过 MTP 层 → <code>torchrun generate.py --config configs/config_671B.json --model-parallel 16</code>（README 的两节点×8 卡命令，<code>README.md:296</code>）→ <code>model.py</code> 加载分片 → 逐 token 采样。<code>generate.py:61</code> 的循环每次只处理一个 token，KV cache 由 <code>MLA</code> 内部维护。仓内没有 tokenizer 文件，chat template 是 <code>generate.py:140</code> 的字符串常量；也没有评测、数据预处理或训练入口。README 描述的预训练链路（14.8T token、2.664M GPU 小时预训练 + 0.1M 后训练，<code>README.md:76</code>）在本仓完全没有实现。</p>
+<p>深读判断：这份 inference demo 的价值在于它把论文中的三个关键点落成了可读的 PyTorch：MLA 的低秩 KV 压缩、sigmoid + bias 的无辅助损失路由、以及按 block 的 FP8 缩放。Gate 的 bias 只在 <code>dim==7168</code> 时启用（<code>inference/model.py:564</code>），说明它是 671B 专用路径；MoE 按 <code>world_size</code> 切专家，意味着张量并行与专家切分耦合，不能随意改 MP 数。另一方面，demo 不是生产推理引擎：<code>generate.py</code> 逐 token 前向，没有 continuous batching、没有 paged KV、没有投机解码；MTP 被 <code>convert.py</code> 丢弃后，推理过程与论文宣称的 MTP 加速无关。</p>
+<p>关于 128K 还要单独强调：<code>model.py</code> 的 YaRN 预计算支持 <code>rope_factor</code> 等参数，但 <code>config_671B.json</code> 没有给 <code>max_seq_len</code> 或 rope scaling 配置，因此仓内不存在一份“128K 官方配置”。读者若需要长上下文，必须自己确定 <code>max_seq_len</code>、<code>rope_factor</code>、<code>beta_fast</code>/<code>beta_slow</code> 的组合，并承担与官方模型卡不一致的风险。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无测试、无 CI、无 Makefile；<code>inference/</code> 是唯一代码目录，依赖四个精确 pin 的包，Python 要求 3.10（<code>README.md:257</code>）。</li>
+<li>实际未跑：未安装依赖、未构建、未跑推理或 benchmark；本卡不声称模型可加载。</li>
+<li>最小可信运行路径：README 给出的 <code>torchrun --nnodes 2 --nproc_per_node 8 generate.py --config configs/config_671B.json</code>（<code>README.md:296</code>）需要 2 节点×8 张 H800/H100 级别 GPU；单机无法复现。仓内另有 16B/236B 的 config（<code>inference/configs/config_16B.json</code>、<code>config_236B.json</code>），但 README 主文只讲 671B。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称模型支持 128K 上下文（<code>README.md:93</code>、<code>README.md:94</code>）；<code>inference/model.py:56</code> 的 <code>max_seq_len</code> 默认仅 16384，<code>config_671B.json</code> 没有覆盖该字段，<code>generate.py:52</code> 会按 16K 断言拒绝更长 prompt。结论：夸大/配置缺失——按仓内默认启动只有 16K，128K 需自行改代码且仓内未给对应配置值。</li>
+<li>README 称总参数 685B = 671B 主模型 + 14B MTP（<code>README.md:99</code>），但 <code>convert.py:53</code> 明确跳过 <code>model.layers.61</code>，<code>model.py</code> 中没有任何 MTP 模块；README 自己也说 MTP 社区支持仍在开发（<code>README.md:103</code>）。结论：MTP 在本仓推理链路未实现，README 的总参数口径含未加载模块。</li>
+<li>README 称仅支持 FP8 权重（<code>README.md:240</code>），并给出 <code>fp8_cast_bf16.py</code> 转 BF16（<code>README.md:246</code>）；仓内确实有该脚本且 <code>config_671B.json:21</code> 设 <code>fp8=true</code>。结论：一致。</li>
+<li>README 称 Hugging Face Transformers 不直接支持、需用本仓代码（<code>README.md:250</code>）；<code>model.py</code> 是自研实现、未注册 HF 模型类。结论：一致。</li>
+<li>README 的 benchmark（MMLU 88.5、GPQA 59.1、AIME 39.2 等，<code>README.md:167</code>-<code>README.md:193</code>）与 128K NIAH（<code>README.md:161</code>）在仓内无评测脚本、无原始日志。结论：仅论文/模型卡数字，无法复算。</li>
+<li>README 称 14.8T token、2.788M H800 小时（<code>README.md:52</code>）；仓内 0 行训练代码。结论：未实现/不可复现。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>inference/model.py:56</code> — <code>max_seq_len</code> 默认 16384，是 16K 与 128K 冲突的关键行。</li>
+<li><code>inference/model.py:576</code> — Gate 的 sigmoid+分组 top-k+bias 逻辑，对应无辅助损失负载均衡。</li>
+<li><code>inference/model.py:636</code> — MoE 类与专家切分入口。</li>
+<li><code>inference/configs/config_671B.json:9</code> — <code>n_routed_experts=256</code>；<code>:11</code> 为 <code>num_experts_per_tok=8</code>。</li>
+<li><code>inference/convert.py:53</code> — 跳过 <code>model.layers.61</code>，证明 MTP 不入推理权重。</li>
+<li><code>inference/generate.py:52</code> — prompt 长度按 <code>model.max_seq_len</code> 断言。</li>
+<li><code>inference/requirements.txt:1</code> — <code>torch==2.4.1</code> 等精确依赖 pin。</li>
+<li><code>README.md:99</code> — 685B=671B+14B MTP 的总参数口径。</li>
+<li><code>README.md:296</code> — 两节点×8 卡的运行命令。</li>
+<li><code>LICENSE-CODE:1</code>、<code>LICENSE-MODEL:1</code> — 代码与权重双许可。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>仓库工程成熟度“演示级”：只有推理 demo，无测试、无 CI、无权重、无 tokenizer，且 <code>max_seq_len</code> 默认值与 README 的 128K 宣称直接冲突；MTP 被转换脚本丢弃，意味着按本仓加载的不是完整 685B 模型。硬件绑定极强（FP8 kernel 需要 Hopper 级 GPU、两节点 16 卡），本机无法验证。依赖 pin 很死，2026 年装回 torch 2.4.1/triton 3.0.0 的成本不低。许可上权重另有限制，商用需读 LICENSE-MODEL。104966 stars 与其“仅 demo”的实质不匹配，读者容易高估可复现性。另外，<code>max_batch_size</code> 默认 8，demo 的交互式生成不适合并发服务；61 层加 256 个专家意味着即使权重是 FP8，整体体积也远超单卡显存，多节点是硬约束而不是可选项。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><code>inference/model.py</code> 是 MLA + DeepSeekMoE + FP8 的官方参考实现，适合精读路由与 KV 压缩逻辑；但不要把它当作可训练代码。</li>
+<li><code>convert.py</code> 的 MP 切分与层跳过逻辑可作为“大模型权重分片转换”样例，注意第 61 层被丢弃。</li>
+<li>若要研究 128K，先确认 <code>max_seq_len</code> 与 YaRN 参数（<code>inference/model.py:297</code>）如何联动，不要直接相信 README 的上下文数字。</li>
+</ul>
+<p>精读顺序建议是先看 <code>ModelArgs</code> 与 671B config，再沿 <code>Transformer</code>→<code>Block</code>→<code>MLA</code>/<code>MoE</code> 向下追。config 中的 61 层、前三层 dense、256 个路由专家、每 token 激活 8 个专家、8 个专家分组与 <code>route_scale=2.5</code>，都能在模型类里找到对应消费点；这比只背论文名词更能说明实现边界。尤其要区分“路由分数计算”和“专家并行执行”：前者在 Gate 内完成 sigmoid、分组 top-k 与 bias 修正，后者在 MoE 内按 <code>world_size</code> 切分专家并做 gather/scatter 与归约。无辅助损失均衡只体现在路由分数与偏置上，训练时的负载统计、偏置更新和损失反传并不在仓内，因此不能把这段前向代码当成完整训练算法。</p>
+<p>对复现者更实际的是把“模型结构正确”与“官方结果可复现”拆开。仓内代码可以说明张量如何流动、权重如何分片、cache 如何组织，却没有 tokenizer、数据、评测输入和采样日志；MTP 又在转换时被跳过。因此即使未来在合适硬件上跑通 demo，也只能证明该推理图可执行，不能自动证明 14.8T 预训练、128K 长上下文、685B 全模型或 README 表格中的分数。建议把本仓作为架构参考与权重转换参考，把训练、长上下文和 benchmark 分别列为独立验证任务。</p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

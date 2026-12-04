@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepGEMM-Ascend 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepGEMM-Ascend · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepGEMM-Ascend">GitHub ↗</a></div><h1 id="deepgemm-ascend">DeepGEMM-Ascend 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepGEMM 在昇腾 950 上的完整移植：包名仍叫 <code>deep_gemm</code>，API 形状对齐 NVIDIA 版，但底层换成「对 Ascend MAD 原语的轻量封装（<code>tile_ptr</code> / <code>copy</code> / <code>sync</code>）+ Bisheng 运行时 JIT + URMA/HCCL 双后端」。与 DeepEP-Ascend 只做通信不同，这一仓把 GEMM、MQA logits、mHC prenorm、MegaMoE 全部重写了一遍。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：119 files / 111 code_files / 29007 code_lines；<code>csrc</code> 37 个 <code>.hpp/.cpp</code>，设备侧全部在 <code>deep_gemm/include/deep_gemm/**</code> 的 <code>.hpp</code>（MAD 封装、epilogue、scheduler、simd、comm 五层）。</li>
+<li>构建依赖：CANN 9.3.0（提供 <code>bin/bisheng</code>、<code>bin/ld.lld</code> 与 <code>aclnnGemmSyrk</code> 头/库）、<code>torch_npu</code>、Python ≥3.10、C++20 <code>&lt;format&gt;</code>、<code>tilelang</code>（仅 HC prenorm kernel 用）、<code>tree-sitter</code>/<code>tree-sitter-cpp</code>（从源码构建时生成类型 stub）。</li>
+<li>测试：17 个脚本（含 <code>tests/experimental/test_v41_flash.py</code>、<code>tests/huge1g.cpp</code>）；基准工具是 <code>deep_gemm/testing/bench.py</code> 的 <code>bench_msprof</code>（979 行，通过 <code>libmsprofiler.so</code> 拉起 msprof 并解析 <code>kernel_details.csv</code>）。</li>
+<li>许可：MIT（根目录有 LICENSE，这一点比 DeepEP-Ascend 明确）。</li>
+<li>版本：<code>deep_gemm/__init__.py:1</code> <code>__version__ = '0.1.6'</code>（NVIDIA 版同期已是 2.9.4），版本号不跟随上游。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>deep_gemm/__init__.py:167</code> <code>_C.init(__version__, get_library_root_path())</code>；<code>:29</code> 额外导出 <code>set_npu_arch</code>（NVIDIA 版没有），<code>:59-62</code> 导出 <code>aclnn_fp8_fp4_gemm_{nt,nn,tn,tt}</code> 与 <code>aclnn_bf16_gemm_*</code> 作为参考实现。</li>
+<li><code>csrc/apis/aclnn.hpp:366-369</code> — <code>m.attr("cublaslt_gemm_nt") = m.attr("aclnn_bf16_gemm_nt")</code>（nn/tn/tt 同法）。<strong>cuBLASLt 名字在昇腾上其实是 ACLNN 的别名</strong>，四个 <code>cublaslt_gemm_*</code> 全部被重定向到 BF16 的 ACLNN 参考算子。</li>
+<li><code>deep_gemm/include/deep_gemm/ascend.hpp:7-13</code> — 设备原语分三层的自述：<code>tile_ptr</code>（带形状的 <code>operand_ptr</code>/<code>result_ptr</code>）、<code>copy</code>（GM/L1/L0/UB 搬运 + scale-factor load + mad + quant-mode 推断）、<code>sync</code>（块内 / flag / ffts 同步）。</li>
+<li><code>deep_gemm/include/deep_gemm/ascend.hpp:17-26</code> — <code>get_replicated_args&lt;T&gt;()</code>：从 <code>launch_replicated()</code> 读本核 512B 对齐的参数切片，<code>static_assert(sizeof(T) &lt;= kArgCopyStrideBytes)</code>，避免对整个 struct 发 <code>DC_PRELOADI</code>；这是 Ascend 上「host 传参进 kernel」的专用通道。</li>
+<li><code>deep_gemm/include/deep_gemm/ascend/copy.hpp:122-226</code> — 把 <code>asc_copy_gm2l1_align</code>、<code>asc_copy_gm2l1_nd2nz</code>（分形布局转换）、<code>asc_copy_l12l0a/_transpose</code>、<code>asc_copy_l12l0a_mx</code>（MX scale 搬入 L0A）包成带形状的类型安全函数；<code>:382-389</code> <code>mad(l0c, l0a, l0b, ...)</code> 直接下调 <code>asc_mmad</code>。</li>
+<li><code>deep_gemm/include/deep_gemm/fp8_gemm.hpp:117-262</code> — 主 kernel 的软件流水：<code>l1a/l1b/l1_sfa/l1_sfb</code> 各有独立 stage 索引，按 <code>reuse_a/reuse_b</code> 决定是否跳过搬运（<code>:148-151</code>），<code>copy_l1_to_l0a_mx/l0b_mx</code> 搬 SF（<code>:222-224</code>），<code>epilogue.aic_wait_free</code>/<code>aic_store</code> 管理 L0C→UB 的 epilogue stage（<code>:203,240</code>），M-grouped 时 <code>aic_insert_padding_stages</code> 处理补齐行（<code>:261</code>）。整段没有 <code>co_await</code> 之类的协程设施，全靠手写 stage 轮转。</li>
+<li><code>csrc/jit_kernels/heuristics.hpp:52-71</code> — <code>get_hw_desc()</code> 是昇腾 950 的解析式硬件画像：GM 3500 GB/s、L2 4500 GB/s、AIC 1650 MHz、BF16 每周期 8192 FLOPs（4096 MAC）、GM→L1 256 B/cycle、L1→L0 256 B/cycle、<strong>L1→L0 的 SF 只有 32 B/cycle（注释标 Measured）</strong>、L0C→UB 128 B/cycle、32 个 AI Core、L2 128 MB。</li>
+<li><code>csrc/jit_kernels/heuristics.hpp:219-263</code> — <code>get_gemm_compute_cost</code>：先按 <code>compute_m/compute_n</code> 与 <code>num_waves</code> 算 FLOPs，再单独扣掉尾块（<code>num_tail_blocks</code>，用 <code>gcd(tail_stride, num_cores)</code> 判断哪些核对齐），最后 <code>compute_time_ns = ceil_div(compute_flops*1000, mflops)</code>。这与 NVIDIA 版 <code>heuristics/sm100.hpp</code> 的 cycles 恒 0 形成鲜明对照。</li>
+<li><code>deep_gemm/include/deep_gemm/comm/urma.hpp:9-12</code> — 通信层直接复用 DeepEP 验证过的描述符：注释「CANN 9.2 UBC_CTP descriptors, matching the validated DeepEP WRITE/NOP path」，<code>kWriteHeader = 0x0000030030010000ULL</code>、<code>kNopHeader = 0x0000110000000000ULL</code>、<code>kNumWQEBBBytes = 64</code>。</li>
+<li><code>csrc/jit_kernels/mega_moe.hpp:42-64</code> — MegaMoE 的 JIT 方式极简：<code>std::format</code> 生成一个只取模板函数地址的 <code>__instantiate()</code>，把 <code>num_ranks/num_experts/num_shared_experts/num_max_tokens_per_rank/num_topk/hidden/intermediate_hidden/is_low_latency/...</code> 全部变成模板实参，再 <code>jit-&gt;compile("mega_moe", code)</code>、<code>num_blocks = kNumAICores</code> 启动。</li>
+<li><code>csrc/jit_kernels/mega_moe.hpp:29-41</code> — <code>low_latency</code> 不传时由注册容量反推：<code>num_local_experts &lt;= kNumCompletionMBlocks</code> 且 <code>num_expected_m_blocks &lt;= kNumCompletionMBlocks</code> 才走低延迟；显式传 true 时断言 <code>num_tokens &lt;= kNumFastSrcSlotsPerExpert</code>。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>GEMM：Python API → <code>csrc/apis/gemm.hpp</code> 组装 <code>GemmDesc</code>（dtype/major/epilogue class）→ <code>heuristics.hpp</code> 的 <code>make_gemm_candidate</code> 枚举 <code>block_m/block_n/block_k</code>，按 <code>HWDesc</code> 的 L1 容量与 pipe event 数算出 <code>num_l1_stages</code>、<code>num_l0_stages</code>、<code>mad_k</code>，再用 <code>get_gemm_cost</code> 估 GM/L2 流量与 compute time 取最小 → <code>fp8_gemm.hpp</code> 的模板 kernel → Bisheng 编译。
+SF 布局：README 明确昇腾的 scale 格式与 NVIDIA 不同——K 维相邻两个 UE8M0 打包进一个 <code>int16</code>，且按 MN-major 存放；<code>transform_sf_into_required_layout</code> / <code>transform_k_grouped_sf_into_required_layout</code> 负责转换。
+MegaMoE：<code>deep_gemm/include/deep_gemm/mega_moe.hpp</code>（1301 行）把 dispatch、两个 grouped GEMM、SwiGLU、combine 融进一个 kernel；<code>advance_combine_reduce</code>（<code>:148-180</code>）做跨 rank 的归约并顺带 RMSNorm，<code>combine_ready_prefix</code>（<code>:116</code>）是跨 rank 的「已就绪前缀」信号，<code>sched::BlockPhase{kNone,kLinear1,kLinear2,kSharedLinear1,kSharedLinear2,kDone}</code>（<code>:430-540</code>）驱动任务分发。
+URMA：<code>deep_gemm/include/deep_gemm/comm/urma.hpp:18-60</code> 的 <code>Jetty</code> 把 SQE 按 stage 分组、每 stage 末槽放 NOP 模板，<code>PIPE_MTE3→PIPE_S</code> 的 <code>notify</code> 管理写回信用。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：<code>bench_msprof</code> 是真 profiler 通道（<code>deep_gemm/testing/bench.py:292</code> 定义，<code>:594</code> 起 <code>MsProfiler</code> 用 <code>libmsprofiler.so</code> 做 start/stop 并解析 <code>kernel_details.csv</code>），<code>tests/test_attention.py:234</code> 等按 <code>kernel_names='mqa_logits'</code> 过滤耗时，性能数字有可复现的测量路径。</li>
+<li>实际未跑：本机无昇腾 NPU、无 CANN 9.3.0/Bisheng，未编译、未跑任何测试。</li>
+<li>最小可信运行路径（README 逐字）：<code>git clone --recursive https://github.com/deepseek-ai/DeepGEMM-Ascend.git</code> → <code>./develop.sh</code>；或 <code>pip install . --no-build-isolation</code>。</li>
+<li>阻塞点：<code>third-party/deep_jit</code> 未随快照落地；<code>DG_JIT_LAUNCH_TIMEOUT</code> 默认 300 秒（超时会把 kernel 卡住判为失败），无 GPU 环境连 host 扩展都编不过。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:113 称 Dense GEMM「up to 99.8% of the hardware limit」，表里 Hardware limit 列为 FP4 1730 / FP8 865 / BF16 432 TFLOPS；源码 <code>heuristics.hpp:52-71</code> 的 HWDesc 恰好给出 <code>32 核 × 1650 MHz × 8192 FLOPs/cycle = 432.5 TFLOPS(BF16)</code>，按 <code>get_mad_flops_per_cycle(elem_bits) = 8192*16/elem_bits</code> 得 FP8 865.1、FP4 1730.2 TFLOPS。结论：<strong>一致，且可复算</strong>——「硬件极限」就是这份解析画像乘出来的理论峰值，利用率 = 实测 TFLOPS / 该峰值；延迟由 <code>bench_msprof</code> 实测。这是九仓里少数能把「接近硬件上限」落到具体公式的地方。</li>
+<li>README:5 称广泛使用「sparse data loading and coroutine-based pipelining」；全仓 <code>.hpp/.py</code> 里 <code>coroutin</code> 只命中 <code>deep_gemm/include/deep_gemm/comm/urma.hpp:211</code> 的一句注释（「Consume at most one completion so the caller can keep advancing other coroutines」），kernel 主循环 <code>deep_gemm/include/deep_gemm/fp8_gemm.hpp:117-262</code> 是手写 stage 轮转，没有任何协程原语。结论：<strong>夸大</strong>——「coroutine-based pipelining」是对手工多 stage 软流水的文学化描述，不是语言级协程。</li>
+<li>README:1 称「fully API-compatible with DeepGEMM」；<code>csrc/apis/aclnn.hpp:366-369</code> 把 <code>cublaslt_gemm_{nt,nn,tn,tt}</code> 直接别名到 <code>aclnn_bf16_gemm_*</code>，即这些入口在昇腾上<strong>只支持 BF16 且走的是参考算子</strong>，性能语义与 NVIDIA 侧完全不同；同时 SF 格式改为 int16 打包 + MN-major（README:56），调用方的 scale 预处理代码不能原样搬。结论：<strong>夸大</strong>——名字兼容，dtype 与布局语义不兼容。</li>
+<li>README:167 称 MQA logits「FIX-pipe bound ... saturating the FIX pipe at 99% utilization」；源码 <code>csrc/apis/attention.hpp</code> 与 <code>deep_gemm/include/deep_gemm/scheduler/mqa_logits.hpp</code> 存在，<code>tests/test_attention.py:234</code> 用 <code>bench_msprof</code> 测 <code>mqa_logits</code>，但 FIX pipe 利用率需要 profiler 的管道计数器，仓库内没有断言该 99% 的代码。结论：<strong>无法源码验证</strong>，但测量工具链齐备。</li>
+<li>README:181 称 MegaMoE「fuses EP dispatch, two grouped GEMMs, SwiGLU, and combine」；<code>mega_moe.hpp</code> 的 <code>advance_combine_reduce</code> 还把 RMSNorm 一并融了进去（<code>:148-180</code>）。结论：<strong>一致，且源码比 README 更激进</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>csrc/jit_kernels/heuristics.hpp:52-71</code> — 昇腾 950 的解析硬件画像（带宽/主频/每周期 FLOPs/L1-L0 速率）。</li>
+<li><code>csrc/jit_kernels/heuristics.hpp:219-263</code> — 带尾块扣减的 GEMM 计算代价模型。</li>
+<li><code>deep_gemm/include/deep_gemm/fp8_gemm.hpp:148-151</code> — <code>reuse_a/reuse_b</code> 决定是否跳过 GM→L1 搬运的 stage 逻辑。</li>
+<li><code>deep_gemm/include/deep_gemm/ascend.hpp:17-26</code> — <code>get_replicated_args</code> 的 512B 参数切片读取。</li>
+<li><code>deep_gemm/include/deep_gemm/ascend/copy.hpp:210-226</code> — <code>asc_copy_l12l0a_mx/l0b_mx</code>：MX scale 走独立搬运通道。</li>
+<li><code>deep_gemm/include/deep_gemm/comm/urma.hpp:9-12</code> — 与 DeepEP 完全一致的 WRITE/NOP 描述符常量。</li>
+<li><code>csrc/jit_kernels/mega_moe.hpp:29-41</code> — low_latency 的默认推导规则。</li>
+<li><code>csrc/apis/aclnn.hpp:366-369</code> — <code>cublaslt_*</code> → <code>aclnn_bf16_*</code> 的四条别名。</li>
+<li><code>deep_gemm/__init__.py:1</code> — <code>__version__ = '0.1.6'</code>。</li>
+<li><code>csrc/jit/jit.hpp:33-36</code> — <code>set_npu_arch</code> 直接改写 <code>jit-&gt;default_compiler_options.arch</code>。</li>
+<li><code>deep_gemm/testing/bench.py:292</code> — <code>bench_msprof</code> 定义点。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li>硬件画像写死：<code>HWDesc</code> 是 <code>constexpr</code>，换昇腾型号必须改源码重编，不存在运行时探测；<code>set_npu_arch</code> 只改编译目标，不改代价模型。</li>
+<li>API 别名的坑：<code>cublaslt_gemm_*</code> 在昇腾上静默退化成 BF16 ACLNN，用户按 NVIDIA 语义传 FP8 会直接 dtype 不匹配或走错路径。</li>
+<li>无 CI、版本号独立演进（0.1.6 vs 上游 2.9.4），README 的 News 只列两条（2026.09.30 首发 / 2026.11.26 更新），功能覆盖靠人维护对齐。</li>
+<li>依赖面比 NVIDIA 版更杂：除 DeepJIT 外还要 <code>tilelang</code>、<code>tree-sitter</code>、CANN 的 <code>aclnnGemmSyrk</code>，任一缺失都会卡构建。</li>
+<li>成熟度：两个月内做到 29k 行并给出可复算的性能表，工程密度高；但「接近硬件极限」的实测口径只在 Ascend 950DT + CANN 9.20 上验证过，README 的 Requirements 写 CANN 9.3.0 而 Performance 段写 CANN 9.20，两个版本号并存。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><code>csrc/jit_kernels/heuristics.hpp:52-71</code> 的 HWDesc + <code>get_gemm_compute_cost</code> 是「用解析模型选 tile」的完整范本，比 NVIDIA 版的 wave 计数排序更值得学。</li>
+<li><code>deep_gemm/include/deep_gemm/ascend/{tile_ptr,copy,sync}.hpp</code> 三层封装把分形布局与对齐细节藏在类型里，是写昇腾 kernel 时最省心的起手式。</li>
+<li><code>deep_gemm/include/deep_gemm/comm/urma.hpp</code> 与 DeepEP-Ascend 的 <code>handle.hpp</code> 描述符完全一致，两仓可以交叉验证对方的 URMA 位域假设。</li>
+<li>引用其性能数据时务必同时给出 HWDesc 峰值来源与 <code>bench_msprof</code> 的 msprof 测量方式，否则 99.8% 只是孤立的营销数字。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

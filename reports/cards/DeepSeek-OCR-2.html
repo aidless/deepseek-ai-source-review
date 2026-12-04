@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-OCR-2 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-OCR-2 · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-OCR-2">GitHub ↗</a></div><h1 id="deepseek-ocr-2">DeepSeek-OCR-2 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek-OCR-2（2026-01）是 OCR-1 的视觉前端重写版：<strong>把「SAM-B + CLIP-L 双塔」换成「SAM-B + Qwen2 解码器当编码器」的 Visual Causal Flow（VCF）结构</strong>，用可学习的 query token 让视觉特征自己「流动」成固定数量的 token，从而去掉 OCR-1 那套 <code>image_newline</code> 逐行分隔符。工程骨架（vLLM 接入、grounding 后处理、ngram 抑制）与 OCR-1 几乎逐行相同——所以这个仓的真正内容是「两个视觉编码器的差异」，其余部分是复制。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files 17 / code_files 13 / code_lines 3044；代码在 <code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/</code>（主线 vLLM）与 <code>DeepSeek-OCR2-hf/</code>（transformers 附带）两套，与 OCR-1 目录结构一一对应。随仓分发 <code>DeepSeek_OCR2_paper.pdf</code>。</li>
+<li>构建/依赖：无 <code>pyproject.toml</code>/<code>setup.py</code>，<code>requirements.txt</code> 与 OCR-1 <strong>逐行相同</strong>（<code>transformers==4.46.3, tokenizers==0.20.3, PyMuPDF, img2pdf, einops, easydict, addict, Pillow, numpy</code>），README 同样要求手装 vLLM 0.8.5+cu118 与 flash-attn 2.7.3。</li>
+<li>测试/CI：anatomy <code>tests: []</code>、<code>ci: []</code>，无 tests、无 <code>.github/</code>。</li>
+<li>许可：API 报 Apache-2.0，<code>LICENSE.txt</code> 为 Apache License 2.0。<strong>注意与 OCR-1（MIT）不同</strong>，尽管代码大面积重合。</li>
+<li><strong>仓库卫生</strong>：<code>git ls-files</code> 里有 <strong>13 个 <code>.pyc</code> 被提交</strong>（<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/__pycache__/</code>、<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/__pycache__/</code> 等），是 OCR-1 没有的脏数据；<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/config.py:30</code> 同样的模块级 <code>from_pretrained</code>。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/config.py:1-5</code>：<code>BASE_SIZE=1024, IMAGE_SIZE=768, CROP_MODE=True, MIN_CROPS=2, MAX_CROPS=6</code>——<strong>IMAGE_SIZE 从 OCR-1 的 640 提到 768</strong>，这是唯一变化的常量；<code>:27</code> 同款 grounding prompt；<code>:30</code> 模块级 tokenizer 加载。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:8-13</code> <code>class CustomQwen2Decoder</code>：注释写明「non-causal attention + causal attention，token_type_ids 0/1，1=causal」——<strong>这是 VCF 的全部秘密</strong>：前 144 或 256 个位置用 query embedding（非因果、可全局看），后段视觉 patch 走因果，于是 query 像「读者的问句」把图像内容读出来。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:247-248</code>：<code>self.query_768 = nn.Embedding(144, hidden)</code>、<code>self.query_1024 = nn.Embedding(256, hidden)</code>——两个分辨率的 query 表，768 对应 144=12²、1024 对应 256=16²。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:254-281</code> <code>forward</code>：<code>:255</code> <code>x = x.flatten(2).transpose(1,2)</code>；<code>:259-266</code> 按 token 数选 query 表并 expand 到 batch；<code>:270</code> <code>x_combined = cat([x, batch_query_imgs], dim=1)</code>；<code>:272-275</code> <code>token_type_ids</code> 前段 0、后段 1；<code>:278</code> <code>y = self.model(x_combined, token_type_ids)[0]</code>；<code>:281</code> <code>y = y[:, n_query:, :]</code>——<strong>只取后段视觉位置</strong>，query 本身不输出。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:287-300</code> <code>build_qwen2_decoder_as_encoder</code>：<code>num_hidden_layers=24, hidden_size=896, num_attention_heads=14, num_key_value_heads=2, intermediate_size=4864, attn_implementation="sdpa"</code>——一个 24 层的 Qwen2 被当作编码器用。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:291-295</code>：<code>self.sam_model = build_sam_vit_b()</code>、<code>self.qwen2_model = build_qwen2_decoder_as_encoder()</code>、<code>self.projector = MlpProjector(dict(projector_type="linear", input_dim=896, n_embed=1280))</code>——<strong>896 是 Qwen2 的宽度、1280 是语言模型宽度</strong>，投影从 2048（OCR-1 的 SAM1024+CLIP1024）降到 896。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:308-315</code>：<code>tile_tag == "2D"</code> 时<strong>只注册 <code>view_seperator</code>，<code>image_newline</code> 那行被注释掉</strong>（<code>:310</code>），<code>:312-315</code> 非 2D 直接 <code>raise ValueError("Only 2D tile_tag is supported currently")</code>——比 OCR-1 的静默 fallback 更严格。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:372-470</code> <code>_pixel_values_to_embedding</code>：<code>:401</code> <code>local_features_2 = self.qwen2_model(local_features_1)</code>、<code>:411</code> <code>global_features = self.projector(global_features_2)</code>——<strong>不再把 CLIP 输出与 SAM 特征 concat</strong>（OCR-1 的 <code>:406</code> 那一步被删掉）；<code>:442</code> <code>cat([local_features, global_features, view_seperator])</code>，无 newline；<code>:467</code> 无 crop 分支 <code>cat([global_features, view_seperator])</code>。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:64-109</code> <code>get_num_image_tokens</code>：<code>:98</code> <code>h = w = ceil((1024/16)/4) = 16</code>；<code>:102</code> <code>global_views_tokens = h * (w)</code> = <strong>256</strong>（<strong>去掉了 OCR-1 的 <code>+1</code> 行分隔符</strong>）；<code>:104</code> 局部 <code>(num_h*h2)*(num_w*w2)</code>（768→12，2×2 时 24×24=576）；<code>:109</code> 总数 <strong>+1</strong>（view_seperator）。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/image_process.py:424-435</code>：<code>tokenized_image = ([id]*num_queries_base) * num_queries_base</code>（256）+ <code>[id]</code>（sep）+ 局部 <code>([id]*(num_queries*nw)) * (num_queries*nh)</code>——<strong>与 <code>get_num_image_tokens</code> 数量严格相等</strong>，OCR-1 那个差 1 的缺陷在这里被修掉了。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_image.py:45-69</code> <code>re_match</code> + <code>extract_coordinates_and_label</code>：与 OCR-1 同款正则，<code>:64</code> 同样是 <strong><code>eval(ref_text[2])</code></strong>；<code>:163</code> <code>NoRepeatNGramLogitsProcessor(ngram_size=20, window_size=90)</code>；<code>:165-172</code> <code>temperature=0.0, max_tokens=8192</code>；<code>:226-245</code> 同款 mmd 落盘与子图替换。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>PDF/PNG → 全局视角 pad 到 1024、局部按 <strong>768</strong>（而非 OCR-1 的 640）切 2–6 块 → <code>_pixel_values_to_embedding</code>：SAM-B 出 <code>[1,256,1024]</code> → <code>qwen2_model</code>（24 层、896 宽、带 query token 与 token_type_ids 的 VCF 编码器）出 <code>[1,256,896]</code> → <code>projector</code>（linear 896→1280）→ 局部 tile 重排 <code>(H,W,h2,w2,d)-&gt;(H*h2,W*w2,d)</code> → <code>cat([local, global, view_seperator])</code> → <code>merge_multimodal_embeddings</code> 替换 → DeepSeek MoE（<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:317-330</code> 按 <code>topk_method</code>/<code>use_mla</code> 选 V3/V2/DeepseekForCausalLM）自回归出 Markdown + grounding 串 → 后处理与 OCR-1 完全相同。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests、无 CI。三个入口脚本有 <code>__main__</code> 保护，但 <code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/config.py:30</code> 的模块级 <code>from_pretrained</code> 让任何离线 import 都失败。</li>
+<li>实际未跑：<strong>未装 vLLM/flash-attn、未下载权重、未跑推理</strong>。权重在 HF（<code>deepseek-ai/DeepSeek-OCR-2</code>），仓内零 checkpoint；<code>DeepSeek-OCR2-master/DeepSeek-OCR2-hf/run_dpsk_ocr2.py:8</code> 的 <code>model_name</code> 是唯一硬编码的权重标识。</li>
+<li>最小可信运行路径（README:<code>123</code>）：<code>python run_dpsk_ocr2_image.py</code> / <code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_pdf.py</code>；HF 侧 <code>deepseek-ai/DeepSeek-OCR-2</code> + <code>model.infer(..., base_size=1024, image_size=768, crop_mode=True, save_results=True)</code>（<code>DeepSeek-OCR2-master/DeepSeek-OCR2-hf/run_dpsk_ocr2.py:8-24</code>，注意<strong>没有 OCR-1 的 <code>test_compress=True</code></strong>）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li><strong>模式与 token 数</strong>：README:<code>130-132</code> 写「<code>(0-6)×768×768 + 1×1024×1024</code> = <code>(0-6)×144 + 256 visual tokens</code>」。源码 <code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:102-109</code> 的 <code>global_views_tokens = h*w = 256</code>、局部 <code>h2*w2 = 144</code>，与 README 的数字<strong>逐项对得上</strong>（这是本组少见的完全对齐）。结论：<strong>一致</strong>。</li>
+<li><strong>「Visual Causal Flow」的定位</strong>：README:<code>43</code> 的标题与 <code>:123</code> 的参数都指向 VCF，源码 <code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:8-13</code> 的 <code>token_type_ids</code> 双注意力 + <code>:281</code> 的 <code>y[:, n_query:]</code> 确实实现了「query 读图、视觉位置因果化」。结论：<strong>一致</strong>（README 没解释机制，但机制确实在源码里）。</li>
+<li><strong>grounding 输出实现与 OCR-1 逐字相同</strong>：<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_image.py:45-69</code> 与 OCR-1 的 OCR-1 仓的 <code>run_dpsk_ocr_image.py</code> 第 45–70 行 是同一份正则 + 同一句 <code>eval(ref_text[2])</code>。结论：<strong>一致（继承）</strong>——OCR-2 没有重写 grounding，也没有修 OCR-1 的 <code>eval</code> 缺陷。</li>
+<li><strong>速度声明</strong>：README:<code>96</code> 称 pdf 速度与 DeepSeek-OCR 持平（约同一量级），但 IMAGE_SIZE 从 640 升到 768、每页局部 token 从 420 升到 576，理论上 context 与计算量都上升。仓内无 benchmark、无日志。结论：<strong>无法源码验证的声明</strong>（且与源码参数方向相反，属可疑）。</li>
+<li><strong>许可口径</strong>：OCR-1 是 MIT、OCR-2 是 Apache-2.0，但两者代码大面积重合（<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr*_image.py</code>、<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/ngram_norepeat.py</code>、<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/config.py</code> 结构几乎相同）。结论：<strong>License 变更未在 README 说明</strong>，属文档缺失。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:272-275</code> — <code>token_type_ids</code> 前 0 后 1，双注意力的开关。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:281</code> — <code>y = y[:, n_query:, :]</code>，只保留视觉位置的输出。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py:247-248</code> — <code>query_768 = nn.Embedding(144, ...)</code> / <code>query_1024 = nn.Embedding(256, ...)</code>。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:102</code> — <code>global_views_tokens = h * (w)</code>，去掉 newline 后的 256。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:310-311</code> — <code>image_newline</code> 被注释掉、只剩 <code>view_seperator</code>。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:442</code> — <code>cat([local_features, global_features, view_seperator])</code>。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/image_process.py:428-432</code> — 与 <code>get_num_image_tokens</code> 严格等量的占位符拼装。</li>
+<li><code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_image.py:64</code> — <code>cor_list = eval(ref_text[2])</code>，与 OCR-1 相同的缺陷。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>OCR-2 是 OCR-1 的<strong>前端替换版</strong>，不是重写：vLLM 接入层、grounding 后处理、ngram 抑制、PDF 渲染全部沿用，连 <code>eval()</code> 的安全缺陷都原样继承。许可从 MIT 改成 Apache-2.0 却未在 README 说明，而代码又有大量重合，合规边界模糊。仓里 13 个被跟踪的 <code>.pyc</code> 说明提交未经清理。VCF 编码器把「视觉塔」换成了一个 24 层 Qwen2，参数量与显存占用都不降反升（多了一个 896×24 层的解码器），因此「更省」的叙事只能靠 token 数减少（272→256、每块 420→576 却变多了）来支撑，并无源码证据。<code>requirements.txt</code> 与 OCR-1 完全相同却没有更新 transformers 版本要求，说明依赖验证也没做。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><strong>VCF 的双注意力机制是本仓唯一的新知识</strong>：<code>token_type_ids</code> 0/1 分段 + 只取后段输出（<code>qwen2_d2e.py:272-281</code>）是一种「用 LLM 解码器当视觉编码器、用 query 给固定输出长度」的通用技巧，可迁移到任何需要「任意分辨率→固定 token 数」的视觉前端。</li>
+<li><strong>占位符与 token 计数严格对偶的写法值得抄</strong>：<code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:102-109</code> 与 <code>DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/image_process.py:428-432</code> 在这里是一致的，而 OCR-1 是差 1 的——若要从 OCR-1 迁移到任何新后端，参考 OCR-2 的写法。</li>
+<li><strong>不要把 grounding 后处理当参考</strong>：<code>eval()</code> 缺陷两个仓都有，需要自己改成 <code>json.loads</code>/正则。</li>
+<li>权重在 HF，规模与 OCR-1 同级（MoE 6.9B 量级），本机 6GB 显存不可跑。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

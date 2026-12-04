@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dsh-superagent-prototype 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">dsh-superagent-prototype · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/dsh-superagent-prototype">GitHub ↗</a></div><h1 id="dsh-superagent-prototype">dsh-superagent-prototype 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek Harness 的一个 bundle 式应用原型：把「面向单个 GitHub 仓库的主动式 coding agent」做成可安装的 DSH 插件——监听仓库通知与可选飞书消息，按 Policy/准入表判定是显式请求还是推断候选，评估通过后建工单（Ticket），每个工单在自己的 DSH Session 和自己的工作目录里执行，结束时回到原会话回答（典型产物是 PR），Web 面板只呈现需要人处理的事。定位是研究原型而非官方产品，README 首段自述「Research prototype for reference only, not an official DeepSeek product」；在 DeepSeek 栈里它是 DSH 之上的一层应用，而不是框架本身。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：215 files / 177 code_files / 30,359 code_lines（anatomy.json，约 2.4 MB）；后缀分布 .ts 147、.tsx 30、.md 28、.json 4、.yml 2、.css 1。也就是说四分之三是 TypeScript，Markdown 占 28 个文件——文档密度高于一般原型仓。</li>
+<li>构建/依赖：根 <code>package.json</code> 是 private 包（<code>version 0.1.0</code>、<code>type: module</code>、<code>main: lib/index.js</code>），脚本 <code>build</code>=tsdown、<code>typecheck</code>=tsc --noEmit、<code>test</code>=vitest run、<code>check</code> 串起三者；engines 要求 <code>node ^22.19.0 || &gt;=24.0.0</code> 且 <code>dsh ^0.2.1-alpha.2</code>；运行时依赖只有两个（<code>proper-lockfile 4.1.2</code>、<code>zod 4.4.3</code>），其余二十余个 <code>@deepseek-ai/*</code> 全部是 0.2.1-alpha.2 的 peerDependencies——典型「宿主提供一切，插件只写业务」的形态。</li>
+<li>测试/CI：<code>tests/</code> 下 59 个 <code>*.spec.ts(x)</code> 加 6 个 fixtures；<code>vitest.config.ts</code> 只有 <code>resolve.dedupe: ['react','react-dom']</code> 与 <code>test.include: ['tests/**/*.spec.{ts,tsx}']</code>，无覆盖率阈值。仓库没有 <code>.github/</code> 目录，anatomy 的 <code>ci</code> 字段为空数组——没有任何托管 CI。测试规模不小（<code>tests/runtime.spec.ts</code> 142 KB、<code>tests/core-engine.spec.ts</code> 107 KB、<code>tests/sources.spec.ts</code> 103 KB），但「测试存在」与「每次提交都跑过」是两件事。</li>
+<li>许可：MIT。<code>package.json</code> 的 <code>license</code> 字段、根 <code>LICENSE</code>、repo_meta 的 spdx_id <code>MIT</code> 三者一致，无需修正。</li>
+<li>版本节奏：created 2026-10-31、pushed 2026-11-03，25,124 stars 与 3,179 forks 集中在这三天窗口内；此后无提交。把「3 天 3 万行 + 零 CI + 全 alpha 依赖」与「2.5 万 stars」并置，是读这个仓库的第一判据：它是发布用的研究快照，不是持续维护的产品线。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>src/index.ts:8</code> 是插件入口的 <code>inject</code> 声明（agents / sessionController / sessionPersistence / workspaceRegistry / permissionPresets / tools / systemPrompt / skills / webServer / llm / subprocess），<code>apply</code> 里先 <code>settings.configure({ auto: false })</code>（<code>src/index.ts:13</code>）关掉 DSH 自动生成的设置页，改由自带面板接管；账号配置变更时走 <code>ctx.fiber.restart()</code>（<code>src/index.ts:19</code>）整插件重启而不是热更。</li>
+<li><code>src/app/runtime.ts:88</code> 用 <code>super(ctx, 'orchestrator')</code> 把整个应用注册成 Cordis 的 <code>orchestrator</code> 服务，源插件只能通过 <code>SourceHost</code>（<code>src/sources/host.ts</code>）的 <code>sources</code> 与 <code>context(kind)</code> 两个口子接触核心——这是「源可有可无、核心不依赖具体源」的边界。</li>
+<li>单实例与状态目录：<code>src/app/runtime.ts:93</code> 用 proper-lockfile 锁住 stateDir（stale 30 s，锁被抢即 <code>stopped.abort()</code> 终止整个 lifetime），锁在开库之前拿，保证同一状态目录只有一个进程在迁移和写；库本身在 <code>src/app/store.ts:2</code> 用 Node 内置 <code>node:sqlite</code> 的 <code>DatabaseSync</code>，<code>src/app/store.ts:54</code> 注明启动时把 schema 10 迁到 11，且过新或过旧都拒绝打开、失败时数据库文件保持原样。</li>
+<li>主 Session 的身份是持久化的：<code>src/app/runtime.ts:104</code> <code>masterId = store.get(KV.runtime.masterId) ?? 'orchestrator-' + key(machine.stateDir)</code>，重启后主会话不换 id，历史消息因此不会错位。</li>
+<li>域内核：<code>src/core/engine.ts:48</code> 的 <code>receive(trigger)</code> 是唯一事件入口，<code>decide</code>（<code>src/core/engine.ts:100</code>）落评估决定，<code>report</code>（<code>src/core/engine.ts:239</code>）收 worker 结果，<code>handback</code>（<code>src/core/engine.ts:227</code>）处理退回。Engine 对外只给角色化的 <code>Pick</code> 接口，调用方拿不到全量方法。</li>
+<li>工单聚合：<code>src/core/tickets.ts:37</code> <code>create(...)</code> 由 accept 决定生成 Ticket（mandate、channels、assignments、inputs、undelivered），落库后立刻 <code>executor.start</code> 第一个 assignment；生命周期方法（bind/attach/wake/retry/stop/end）全在这个类里。</li>
+<li>源插件契约：<code>src/sources/kind.ts</code> 的 <code>SourceKind</code> 定义 kind/schema/fields/scope/channel/threadContext/find/policy/environment/facts 十来个可选面；两个实现分别是 <code>src/sources/github.ts:38</code>（githubKind）与 <code>src/sources/feishu.ts:31</code>（feishuKind）。</li>
+<li>执行器：<code>src/executor/dsh.ts:207</code> <code>DshExecutor</code>，文件头写明「one persistent worker session and workspace directory per ticket」，session id 由 <code>workerSessionId</code>（<code>src/executor/dsh.ts:24</code>）= <code>worker-&lt;ticketId&gt;</code> 决定。</li>
+<li>会话装饰：<code>src/app/sessions.ts:138</code> <code>ensure()</code> 负责「resolve 或 create session → 绑 workspace → 设角色模型 → 注入 prompt/skills → 设权限 → rename」，权限那步是 <code>ctx.permissionPresets.set(..., 'danger-full-access')</code>（<code>src/app/sessions.ts:152</code>）。</li>
+<li>控制面：<code>src/app/http.ts:151</code> 的路由表给出面板全部读写端点；<code>src/client/</code> 27 个文件是 React 面板（含 9 个 <code>panel-*.spec.tsx</code> 测试）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>按一次真实请求走完整条链路，函数名与行号均取自源码：</p>
+<ol>
+<li><strong>事件入口。</strong> GitHub 侧是自建轮询而非 webhook：<code>src/sources/github.ts:280</code> <code>pollRound</code> 一轮四段——通知（<code>notifications?all=true</code>，读失败的条目进重试表，超过 24 小时放弃）、仓库级流（issues / issue comments / review comments）、开放工单的 PR CI、已订阅 Thread；每段独立失败，最后汇总成一条 health。轮询间隔取 GitHub 返回的 <code>x-poll-interval</code> 头与配置 <code>pollSeconds</code> 的较大者，下限 60 s。</li>
+<li><strong>归一成 Trigger。</strong> <code>src/sources/github-trigger.ts:13</code> <code>githubAddress</code> 用一条正则把网页 URL 与 API URL 统一解析成 <code>{ number, pr, discussion }</code>，仓库不匹配则返回 undefined；<code>commentTrigger</code>（<code>src/sources/github-trigger.ts:65</code>）、<code>issueTrigger</code>、<code>pullTrigger</code>、<code>branchCiTrigger</code>（<code>src/sources/github-trigger.ts:98</code>）产出统一结构：id 由 <code>key(...)</code> 拼（出站去重就靠它）、threads、channel 回复地址、actor、<code>human</code>、<code>at</code>、<code>text</code>、meta。默认分支 CI 刻意不带 <code>channel</code>，源码注释给的理由是「没有可以回复的人」。</li>
+<li><strong>入库与扇出。</strong> <code>src/core/intake.ts:19</code> <code>receive</code>：同 id 直接返回 <code>duplicate</code>；<code>scope.scope(trigger)</code> 判 <code>listened</code>，否则存一条 filtered disposition 后返回 <code>filtered</code>；然后按 thread 找订阅该 thread 的工单写 <code>addInput</code>，只把「没有任何工单认领」的触发送进评估队列。人类消息能唤醒已结束的工单（条件是 <code>ended.by !== 'human'</code>），bot 与 CI 不能。</li>
+<li><strong>准入判定。</strong> <code>src/admission.ts:13</code> 的三格默认表：名单内但未 @ → <code>inferred</code>；名单外但 @ → <code>ignore</code>（可配成 <code>explicit</code>）；名单外未 @ → <code>ignore</code>。<code>AcceptMode</code>（<code>src/core/model.ts:103</code>）分 off / observe / auto 三档，observe 只写 <code>would_accept</code> 不接单——这是「先观察再放权」的开关，也是新人上手唯一安全的起手式。</li>
+<li><strong>建工单。</strong> 评估 accept 后 <code>Tickets.create</code>（<code>src/core/tickets.ts:37</code>）落 Ticket：mandate（strength / policyVersion / basis）、channels、assignments、inputs、undelivered；<code>prepareTicket</code> 回调负责算执行目录。目录由 <code>ticketExecution</code>（<code>src/executor/dsh.ts:97</code>）给出：<code>join(executionRoot(settings, stateDir), name)</code>，而 <code>executionRoot</code>（<code>src/app/execution-environment.ts:18</code>）默认是 <code>stateDir/work</code>，可用 <code>settings.executor.directory</code> 覆盖成绝对路径。</li>
+<li><strong>准备目录与启动。</strong> <code>prepareDirectory</code>（<code>src/executor/dsh.ts:247</code>）先在父目录跑 <code>sh -c &lt;executor.prepare&gt;</code>，成功后才 <code>mkdir(directory)</code> 再校验；失败抛 <code>PrepareFailed</code> 并清掉空目录，<strong>不自动重试</strong>——注释给的理由很具体：已存在的目录会被当成「已准备」，自动重试会把失败残留当可用工作区。<code>launchQueued</code>（<code>src/executor/dsh.ts:270</code>）启动前三重校验：工单仍 live、assignment id 仍是最新、state 仍是 pending。</li>
+<li><strong>建 worker Session。</strong> <code>src/app/sessions.ts:138</code> 的 <code>ensure('worker-&lt;id&gt;', ticket.directory, title, 'worker')</code>：先 <code>resolveAgent</code>，不存在才 <code>workspaceRegistry.create(cwd)</code> + <code>sessionController.create({ agentPreset: WORKER_PRESET })</code>；随后按角色设模型（worker 用 <code>settings.executor.model</code>，主 Session 用 <code>settings.eval.model</code>）、注入 system prompt section（order 9999、<code>interpolate: false</code> 以保留提示词里的字面表达式）、绑 runtime skills，最后把权限设为 <code>danger-full-access</code>。</li>
+<li><strong>执行与回报。</strong> worker 拿到的是一组工作工具加 6 个编排工具（<code>src/app/tools/executor.ts:23</code> <code>executorTools</code>）：acknowledgement、thread_unrelated、thread_follow、trigger_handback、report，以及若干读取型工具。<code>orchestrator_report</code>（<code>src/app/tools/executor.ts:75</code>）的 state ∈ progress / ready / blocked / failed / dropped，<code>human_action</code> 是一条「给人的具体问题」（长度上限 1000，<code>src/app/tools/executor.ts:80</code>），最终落成工单上的 <code>attention</code>（<code>src/core/model.ts:275</code>）。</li>
+<li><strong>回原会话。</strong> 出站消息进 outbox，<code>src/app/outbox.ts:44</code> 对同一工单、同一会话把后发消息压在前一条 pending 之后，保证会话内顺序；GitHub 发送在 <code>src/sources/github-channel.ts:18</code>（返回 <code>'sent' | 'gone'</code>，被删的会话会被识别）；工单因 PR 结束时 <code>pullEndNotices</code>（<code>src/sources/github-pull.ts:90</code>）补一条收尾消息到相关会话。</li>
+<li><strong>人工接管边界（本卡重点）。</strong> 四条都可回源：① blocked/failed 之后若没有更新的人类 input，<code>waitsForPerson</code>（<code>src/core/model.ts:349</code>）为真，执行器不再自动重试，等人；② 人显式 stop 工单等于撤回 mandate，<code>ended.by === 'human'</code> 的工单此后收不到任何消息（intake 的三个条件之一），比「暂停」更硬；③ <code>workOnly</code>（<code>src/app/sessions.ts:289</code>）给 worker 的工具守卫是「工单结束后不再接受新工作」，但<strong>保留工具</strong>——注释明说这是为了让「人可以在它的 Session 里继续」，子代理沿 parentSession 上溯最多 8 层套同一守卫（<code>src/app/sessions.ts:303</code>）；④ 槽位：<code>WorkerSlots.reserve</code>（<code>src/executor/dsh.ts:192</code>）对 <code>by === 'person'</code> 允许 <code>max()+1</code> 个额外槽，保证人的追问不排在自动任务后面。</li>
+</ol>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：59 个 spec 按模块对齐得很好——核心域有 <code>core-engine</code> / <code>policy</code> / <code>queue</code> / <code>stage</code> / <code>delivery</code> / <code>effects</code>，运行时侧有 <code>runtime</code>（并发另开 <code>runtime-concurrency</code>）/ <code>store</code> / <code>migration</code>，源侧有 <code>sources</code> / <code>github-read</code> / <code>feishu-read</code> / <code>feishu-image</code>，面板侧 9 个 <code>panel-*.spec.tsx</code>，另有 <code>docs.spec.ts</code> 与 <code>class-docs.spec.ts</code> 这种「文档与代码注释一致性」测试——这类测试在原型仓里少见，说明作者在意文档漂移。</li>
+<li>CI：无。仓库没有 <code>.github/</code>，anatomy 的 <code>ci</code> 为空数组。因此「测试存在」成立，「测试在每次提交上真实执行过」不成立且无法从仓库证明。</li>
+<li>实际未跑：本卡只做静态阅读——未 <code>pnpm install</code>、未 typecheck、未跑 vitest、未 tsdown 构建、未启动 DSH 宿主、未联网。下文「可运行」只到「源码与脚本层面自洽」，不构成已验证的运行证据。</li>
+<li>最小可信运行路径：README 的 Development 段逐字是「<code>pnpm check</code> runs the typecheck, the tests and the build.」；安装侧 README 要求让 coding agent 读 <code>SETUP.md</code> 代为配置（一次问一个问题，再给完整计划）；bundle 入口是根 <code>cordis.patch.yml</code>（插入 dsh-superagent / github-watch / feishu-watch 三个插件与 router、worker 两个 agent preset），示例 profile 在 <code>examples/profile.cordis.patch.yml</code>。前置条件都很硬：Node 22.19+ 或 24+、<code>dsh ^0.2.1-alpha.2</code> 宿主、一个能推送到目标仓库的 GitHub 账号与 <code>gh</code> 包装脚本、（可选）飞书 lark CLI。</li>
+<li>未验证项：<code>pnpm-lock.yaml</code> 里的 alpha peer 版本是否仍可解析——这些包只存在于 DSH 发布体系内，脱离宿主仓库无法离线安装，因此「clone 下来就能跑」不成立。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称「opens a work item, works on it in its own agent session and directory, and answers in the original conversation」。源码一致，但精度要补：session 是<strong>每工单一个持久 session</strong>（<code>workerSessionId</code> = <code>worker-&lt;ticketId&gt;</code>），目录是<strong>每工单一个目录</strong>（<code>ticketExecution</code> → <code>join(executionRoot, name)</code>），retry 复用同一目录与同一 session 而不是新建（<code>src/executor/dsh.ts:136</code> 的 RETRIED 文案也是「从当前 worktree、git 历史与 PR 状态继续」）。结论：一致。</li>
+<li>README 称「listens to GitHub and, optionally, Feishu」。源码一致，但两条链路机制不同：GitHub 是自建轮询 + 游标 + <code>If-None-Match</code>/304 省 rate limit（<code>src/sources/github.ts:203</code> <code>readStream</code>），飞书是事件、历史、topic page 三条读取路径归一到同一个 <code>message_id</code> 再靠 id 幂等去重（<code>src/sources/feishu-trigger.ts:31</code>、<code>src/sources/feishu-trigger.ts:74</code>）。结论：一致，但「监听」在两侧不是同一套语义，读 README 容易以为都是 webhook。</li>
+<li>README 称「A web panel shows what needs a person」。源码一致：面板数据来自 <code>/orchestrator/api/...</code> 一组路由（<code>src/app/http.ts:151</code>），「需要人」由 <code>attention</code>（<code>src/core/model.ts:275</code>）和 blocked/failed report 表达。但它是 loopback + same-origin 的本地面板（<code>src/app/http.ts</code> 文件头与 <code>sameOrigin</code> 校验），不是多用户服务。结论：README 没夸大，是读者容易误读。</li>
+<li>README 首段自述「research prototype… may still contain bugs… not production-ready」。源码侧有硬对应物，不是免责话术：无 CI、peer 依赖全是 alpha（<code>@deepseek-ai/cordis 4.0.5-alpha.1</code>）、worker 权限直接给 <code>danger-full-access</code>（<code>src/app/sessions.ts:152</code>）。结论：一致，且这是设计取舍而非疏忽——worker 要在真实仓库里跑 <code>git</code>/<code>gh</code>，收紧权限会让它不可用。</li>
+<li>README 说「Some designs discussed in the article are directions for future development and are not implemented in this prototype」。本卡无法核对论文正文，只能确认仓库版本自身的边界：单仓库（<code>src/deployment.ts:46</code> 的 <code>repository</code> 是单个 owner/name）、单 GitHub 账号、无托管 CI、无 release 产物。结论：README 自述，论文侧未验证。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>src/index.ts:8</code> — 插件 inject 列表，说明它消费 DSH 的 session/workspace/permission/tools 等命名服务。</li>
+<li><code>src/app/runtime.ts:88</code> — <code>super(ctx, 'orchestrator')</code>：整个应用注册成 Cordis 服务，源插件由此接触核心。</li>
+<li><code>src/app/runtime.ts:93</code> — proper-lockfile 锁 stateDir（stale 30 s），单实例约束的落点。</li>
+<li><code>src/app/runtime.ts:104</code> — 主 Session id 持久化在 KV，重启不换 id。</li>
+<li><code>src/core/engine.ts:48</code> — <code>receive(trigger)</code> 是域内核唯一事件入口。</li>
+<li><code>src/core/intake.ts:19</code> — 去重（同 id → duplicate）、scope 过滤、订阅扇出、无人认领才进评估。</li>
+<li><code>src/core/tickets.ts:37</code> — accept 决定生成工单并启动第一个 assignment，工单状态机的起点。</li>
+<li><code>src/core/model.ts:349</code> — <code>waitsForPerson</code>：blocked/failed 后没有更新的人类输入就不再自动重试。</li>
+<li><code>src/core/model.ts:275</code> — <code>Attention { id, question, triggerId? }</code>：工单上「待人工回答」的唯一结构。</li>
+<li><code>src/admission.ts:13</code> — 三格准入默认表（名单内未 @ → inferred，名单外 → ignore）。</li>
+<li><code>src/sources/github.ts:38</code> — githubKind 源契约实例，含 schema/fields/scope/policy/environment。</li>
+<li><code>src/sources/github.ts:280</code> — <code>pollRound</code> 一轮四段（通知、仓库流、工单 PR、订阅 thread）。</li>
+<li><code>src/sources/github-trigger.ts:13</code> — <code>githubAddress</code> 用正则把网页/API URL 与本仓库绑定。</li>
+<li><code>src/sources/github-trigger.ts:65</code> — <code>commentTrigger</code> 的 id 由 <code>key(...)</code> 拼，出站幂等依赖它。</li>
+<li><code>src/sources/feishu-trigger.ts:31</code> — 飞书事件归一成 Trigger，机器人自己的消息返回 undefined。</li>
+<li><code>src/executor/dsh.ts:97</code> — <code>ticketExecution</code> 给出每工单目录：<code>join(executionRoot, name)</code>。</li>
+<li><code>src/executor/dsh.ts:247</code> — <code>prepareDirectory</code> 失败不自动重试（已存在目录会被误当已准备）。</li>
+<li><code>src/executor/dsh.ts:192</code> — 槽位分配对 <code>by === 'person'</code> 额外放一个，人类追问不排队。</li>
+<li><code>src/app/sessions.ts:152</code> — worker 与主 Session 一律 <code>danger-full-access</code>，隔离靠 session + 目录而非沙箱。</li>
+<li><code>src/app/sessions.ts:289</code> — <code>workOnly</code> 的守卫：工单结束后不接受新工作，但保留工具供人接管。</li>
+<li><code>src/app/execution-environment.ts:18</code> — 执行根默认 <code>stateDir/work</code>，可被 <code>settings.executor.directory</code> 覆盖。</li>
+<li><code>src/app/http.ts:151</code> — 面板全部 API 路由（读为主，写操作只有几个显式动作）。</li>
+<li><code>src/app/outbox.ts:44</code> — 同一工单同一会话内后发消息压在前一条 pending 之后，保证回复顺序。</li>
+<li><code>src/app/store.ts:54</code> — SQLite schema 10→11 单事务迁移，过新过旧都拒绝打开。</li>
+<li><code>src/deployment.ts:46</code> — 部署配置里的 <code>repository</code> 是单个 owner/name，多仓库不支持。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<ul>
+<li><strong>隔离是逻辑隔离，不是 OS 隔离。</strong> worker 在真实目录里以 <code>danger-full-access</code> 跑 <code>bash</code>/<code>pwsh</code>，工具白名单（20 个工作工具）与 <code>blockedCommands</code> 是唯一约束；所谓「独立 session 与目录」保证的是上下文与工作区不串，不是权限收敛。这是它敢自动开 PR 的前提，也是它不能直接多租户的原因。</li>
+<li><strong>单实例、单仓库、单账号。</strong> stateDir 锁 + <code>repository</code> 单值 + <code>gh</code> 单账号，同时决定并发上限与爆炸半径：一个实例只能服务一个仓库。</li>
+<li><strong>宿主强耦合。</strong> 二十余个 peer 依赖钉在 <code>0.2.1-alpha.2</code>、cordis 钉在 <code>4.0.5-alpha.1</code>；DSH 小版本一动就可能整体不可用，<code>src/app/sessions.ts:274</code> 甚至为「registry 有没有 <code>presetForSession</code>」写了两条读取路径做兼容——这类兼容代码是宿主仍在演进的直接证据。</li>
+<li><strong>无 CI、无 release。</strong> <code>private: true</code>、<code>version 0.1.0</code>、无 <code>.github/</code>、无 tag 说明；测试写得不少但没有任何强制执行的闸门。对一个会被 clone 来跑、且能自己推代码的 agent 来说，这是最该先补的一环。</li>
+<li><strong>模型档位是隐性依赖。</strong> 主 Session（路由/评估）与 worker 用两个不同模型配置，质量取决于编排模型是否守得住「只路由不实现」；<code>noWait</code> 守卫（<code>src/app/sessions.ts:77</code>）专门拦主 Session 的 <code>sleep</code> 与长等待，说明「主会话不该干重活」是靠运行时规则兜的，而不是靠提示词自觉。</li>
+<li><strong>人机判定有已知缺口。</strong> <code>src/sources/github-trigger.ts:46</code> 的 <code>isHumanLogin</code> 只看 <code>[bot]</code> 后缀与 <code>type === 'User'</code>，用普通账号跑的自动化会被当人；源码注释自己承认这点，并把责任推给提示词「说明哪些账号是自动化的」。飞书侧同理，靠 <code>sender_type === 'user'</code>。</li>
+<li><strong>可复现性未测。</strong> 3 天写出 3 万行且零 CI，spec 通过率未知；本卡未安装、未构建、未跑测试，所有「实现存在」的判断都是静态阅读结论，不构成行为验证。</li>
+</ul>
+<h2 id="_8">可复用点 / 行动</h2>
+<ol>
+<li><strong>接入层可整体搬。</strong> 「事件源 → 归一 Trigger（稳定 id + threads + channel + human 标记）→ 幂等入库 → 订阅扇出 → 无人认领才进评估」这套骨架与 GitHub 无关；其中三条工程细节值得直接抄：<code>If-None-Match</code>/304 免配额、游标按「最新条目往前 5 秒」步进、失败重试 24 小时后放弃并记 health。</li>
+<li><strong>三个可抄的状态机不变量。</strong> <code>waitsForPerson</code>（blocked 后没有新人类输入就不自动重试，避免自动流程盖住人的决定）、<code>by === 'person'</code> 额外槽（人的追问不排在自动任务后）、工单结束后保留工具但禁新工作（人可以在同一 session 里接手）。这三条合起来就是「自动化优先但不抢人的方向盘」的可执行版本。</li>
+<li><strong>想在本机试的最小路径。</strong> 把宿主 pin 到 <code>dsh 0.2.1-alpha.2</code>，<code>AcceptMode</code> 先用 <code>observe</code> 跑几天只看 <code>would_accept</code>，确认评估判得准再开 <code>auto</code>；同时把 <code>settings.executor.directory</code> 指到独立磁盘路径，别让工单目录默认落在 stateDir/work 里与 SQLite 状态库同盘——那会让「清工作区」变成「删状态」。</li>
+</ol>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

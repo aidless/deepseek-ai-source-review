@@ -1,0 +1,54 @@
+citing,cited,relation
+DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning,Instruction-Following Evaluation for Large Language Models,benchmark
+DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning,DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,paper
+DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",paper
+DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning,DeepSeek-V3 Technical Report,paper
+DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence,paper
+DeepSeek-V3 Technical Report,Instruction-Following Evaluation for Large Language Models,benchmark
+DeepSeek-V3 Technical Report,DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence,paper
+DeepSeek-V3 Technical Report,DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,paper
+DeepSeek-V3 Technical Report,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",paper
+DeepSeek-V3 Technical Report,DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence,paper
+DeepSeek-V3 Technical Report,DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models,paper
+DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",Instruction-Following Evaluation for Large Language Models,benchmark
+"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,paper
+"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",AlignBench: Benchmarking Chinese Alignment of Large Language Models,benchmark
+"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models,paper
+DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,Instruction-Following Evaluation for Large Language Models,benchmark
+DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,AlignBench: Benchmarking Chinese Alignment of Large Language Models,benchmark
+DeepSeek-VL: Towards Real-World Vision-Language Understanding,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling,DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,paper
+Janus-Pro: Unified Multimodal Understanding and Generation with Data and Model Scaling,Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation,paper
+DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,DeepSeek-VL: Towards Real-World Vision-Language Understanding,paper
+DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",paper
+DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models,paper
+DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation,paper
+DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation,paper
+DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence,DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence,paper
+DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence,DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,paper
+DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",paper
+DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence,AlignBench: Benchmarking Chinese Alignment of Large Language Models,benchmark
+Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation,DeepSeek-VL: Towards Real-World Vision-Language Understanding,paper
+EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test,DeepSeek-V3 Technical Report,paper
+EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test,DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning,paper
+DeepSeek-OCR: Contexts Optical Compression,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",paper
+DeepSeek-OCR: Contexts Optical Compression,DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding,paper
+DeepSeek-OCR: Contexts Optical Compression,DeepSeek-V3 Technical Report,paper
+JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation,DeepSeek LLM: Scaling Open-Source Language Models with Longtermism,paper
+JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation,DeepSeek-VL: Towards Real-World Vision-Language Understanding,paper
+JanusFlow: Harmonizing Autoregression and Rectified Flow for Unified Multimodal Understanding and Generation,Janus: Decoupling Visual Encoding for Unified Multimodal Understanding and Generation,paper
+DFlash: Block Diffusion for Flash Speculative Decoding,DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning,paper
+DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation,DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models,paper
+DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation,DeepSeek-V3 Technical Report,paper
+DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation,DFlash: Block Diffusion for Flash Speculative Decoding,paper
+DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation,EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test,benchmark
+DeepSeek-OCR 2: Visual Causal Flow,"DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",paper
+DeepSeek-OCR 2: Visual Causal Flow,DeepSeek-V3 Technical Report,paper
+DeepSeek-OCR 2: Visual Causal Flow,DeepSeek-OCR: Contexts Optical Compression,paper
+DreamCraft3D++: Efficient Hierarchical 3D Generation With Multi-Plane Reconstruction Model,DreamCraft3D: Hierarchical 3D Generation with Bootstrapped Diffusion Prior,paper

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-VL 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-VL · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-VL">GitHub ↗</a></div><h1 id="deepseek-vl">DeepSeek-VL 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 的第一代视觉语言模型（2024-03），在 DeepSeek 栈里是「LLM 主干 + 视觉编码器 + 投影层」三段式范式的起点：1.3B/7B 双尺寸、base/chat 四变体，用 SAM-B + SigLIP-L 混合视觉塔保留高分辨率细节，再用 576 个图像 token 压进 LLaMA 的 embedding 序列。它的价值不在于性能（今天已被 VL2 全面超越），而在于把「双编码器 + 单 token id 占位替换」这套最朴素的拼接方式写成了可读的参考实现。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：files 38 / code_files 20 / code_lines 4411；<code>deepseek_vl/models/</code> 是核心（<code>siglip_vit.py</code> 681 行、<code>sam.py</code> 593 行、<code>processing_vlm.py</code> 390 行），<code>deepseek_vl/serve/</code> 是 Gradio 前端（514 行）。</li>
+<li>构建/依赖：<code>pyproject.toml</code>（setuptools 后端，<code>requires-python &gt;=3.8</code>），依赖 <code>torch&gt;=2.0.1, transformers&gt;=4.38.2, timm&gt;=0.9.16, accelerate, sentencepiece, attrdict, einops</code>；可选 extra 分 <code>gradio</code>（钉 gradio==3.48.0）与 <code>lint</code>（black/pylint/pre-commit）。<code>requirements.txt</code> 是 pyproject 的重复+固定版本版（torch==2.0.1、transformers==4.38.2）。</li>
+<li>测试/CI：anatomy 记 <code>tests: []</code>、<code>ci: []</code>，但仓库实际有 <code>.github/workflows/lint.yml</code>（只在 push/PR 时跑 <code>make black-format</code> 与 <code>make addlicense</code>，不跑任何模型前向）。没有单测，没有推理 smoke test。</li>
+<li>许可：API 报 MIT，<code>LICENSE-CODE</code>（MIT）+ <code>LICENSE-MODEL</code>（DEEPSEEK LICENSE AGREEMENT v1.0）双文件；<code>pyproject.toml:10</code> 声明 <code>license = {file = "LICENSE-CODE"}</code>，与 README:<code>210</code> 的「代码 MIT / 模型 DeepSeek Model License / 支持商用」一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>inference.py:27</code> <code>model_path = "deepseek-ai/deepseek-vl-7b-chat"</code>：单图推理脚本，<code>:34</code> 硬编码 <code>.to(torch.bfloat16).cuda()</code>，<code>:66-68</code> 调 <code>vl_chat_processor(..., force_batchify=True)</code>，<code>:71</code> <code>prepare_inputs_embeds(**prepare_inputs)</code>，<code>:74-83</code> <code>language_model.generate(max_new_tokens=512, do_sample=False, use_cache=True)</code>。</li>
+<li><code>deepseek_vl/models/modeling_vlm.py:110-123</code> <code>class MultiModalityCausalLM</code>：三段式装配——<code>self.vision_model</code>（<code>model_name_to_cls</code> 动态取类）、<code>self.aligner</code>（投影层）、<code>self.language_model = LlamaForCausalLM(...)</code>。没有生成头、没有 VQ，纯理解模型。</li>
+<li><code>deepseek_vl/models/modeling_vlm.py:125-162</code> <code>prepare_inputs_embeds</code>：<code>:150</code> <code>images_embeds = self.aligner(self.vision_model(images))</code>，<code>:158</code> <code>input_ids[input_ids &lt; 0] = 0</code>（原地把负 id 抹成 pad），<code>:162</code> <code>inputs_embeds[images_seq_mask] = images_embeds[images_emb_mask]</code>——整条「占位符 → 视觉 embedding」的替换就在这里完成，是后续 VL2/Janus/OCR 全部继承的祖型。</li>
+<li><code>deepseek_vl/models/clip_encoder.py:126</code> <code>class HybridVisionTower</code>：高分辨率分支 SAM-B（1024，输出经 <code>downsamples</code> 降采样）+ 低分辨率分支 SigLIP-L（384），<code>concat_type="tuple"</code>（<code>:195-196</code>）直接返回二元组；<code>:146-156</code> <code>freeze_high=True</code> 时只放开 neck/downsamples，说明高层语义靠 SigLIP、细节靠 SAM 的分工。</li>
+<li><code>deepseek_vl/models/projector.py:27-49</code> <code>class MlpProjector</code> + <code>low_high_hybrid_split_mlp_gelu</code>：<code>high_up_proj</code>/<code>low_up_proj</code> 各自 <code>n_embed // 2</code>（<code>:49-50</code>），<code>forward</code>（<code>:63-83</code>）把两路拼回 <code>n_embed</code>。这是为「双塔拼接」专门设计的非对称投影，不是通用 MLP。</li>
+<li><code>deepseek_vl/models/processing_vlm.py:88-89</code> <code>image_tag="&lt;image_placeholder&gt;"</code>, <code>num_image_tokens=576</code> 两个类属性即全部图像契约；<code>:189-219</code> <code>add_image_token</code> 把占位符替换成 <code>self.image_id * torch.ones((576,))</code>；<code>:329-388</code> <code>batchify</code> 左 padding 并生成 <code>images_seq_mask</code>/<code>images_emb_mask</code>。</li>
+<li><code>deepseek_vl/models/image_processing_vlm.py:41-46</code> <code>expand2square</code>（用 <code>IMAGENET_INCEPTION_MEAN = (0.5,0.5,0.5)</code> 填充），<code>:141-142</code> 保比例缩放到短边 ≥ <code>min_size=14</code>，<code>:204-208</code> 默认 <code>image_size=1024</code> + inception 归一化。</li>
+<li><code>deepseek_vl/utils/io.py:32-41</code> <code>load_pretrained_model</code>：<code>from_pretrained</code> 后直接 <code>.to(torch.bfloat16).cuda().eval()</code>；<code>:44-83</code> <code>load_pil_images</code> 同时接受本地路径与 base64 data URI——这是 serve 前端传图的通道。</li>
+<li><code>cli_chat.py:186-224</code>：<code>--model_path</code> 参数 + 交互式多轮，是仓库里第二个可运行入口。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>文本侧：<code>conversation</code> 列表 → <code>VLChatProcessor.__call__</code> → <code>apply_sft_template</code>（<code>deepseek_vl/utils/conversation.py:62</code> roles <code>("USER","ASSISTANT")</code>）→ tokenizer 出 <code>input_ids</code>，其中每个 <code>&lt;image_placeholder&gt;</code> 被替换成 576 个 <code>image_id</code>。</p>
+<p>视觉侧：PIL → <code>VLMImageProcessor</code>：<code>expand2square</code> 补成正方形 → resize 到 1024 → ToTensor + inception 归一化 → <code>[b, n, 3, 1024, 1024]</code>。</p>
+<p>融合：<code>prepare_inputs_embeds(input_ids, pixel_values, images_seq_mask, images_emb_mask)</code> → <code>vision_model</code>（HybridVisionTower 一次前向出 tuple）→ <code>aligner</code>（MlpProjector 把 high/low 两路各投一半再拼）→ 按 mask 散射进 <code>inputs_embeds</code>（<code>modeling_vlm.py:162</code>）→ <code>LlamaForCausalLM.generate</code>。注意 <code>:158</code> 对 <code>input_ids</code> 的原地改写是<strong>有副作用的</strong>：调用者传入的 tensor 会被改，批处理复用时需留意。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无单测、无推理 smoke；CI 只跑 black 与 addlicense（<code>.github/workflows/lint.yml:50-56</code>）。<code>make</code> 里有 <code>black-format</code>、<code>addlicense</code> 目标但没有 <code>test</code> 目标。</li>
+<li>实际未跑：<strong>未安装依赖、未下载 1.3B/7B 权重、未跑 <code>inference.py</code></strong>。权重不在仓内（<code>git ls-files | grep -ci ckpt</code> 需在 HF 侧拉），所有结论均为静态阅读。</li>
+<li>最小可信运行路径（README:<code>114</code> 与 <code>:119-166</code>）：<code>pip install -e .</code> 后 <code>python inference.py</code>；或按 README 示例手写 <code>VLChatProcessor.from_pretrained("deepseek-ai/deepseek-vl-7b-chat")</code> + <code>AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)</code>。需要支持 bf16 的 NVIDIA GPU（7B 约 14GB 权重显存）。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README:<code>91-103</code> 列 4 个变体（1.3B-base/1.3B-chat/7B-base/7B-chat），seq 4096，HuggingFace 链接齐全；<code>inference.py:27</code> 默认 7B-chat。结论：<strong>一致</strong>，且 <code>README.md:128-133</code> 的加载代码与 <code>inference.py:27-34</code> 逐字同构。</li>
+<li>README 只字未提「1024 分辨率 + 576 图像 token + SAM/SigLIP 双塔」这一核心架构，<code>:140</code> 的示例图叫 <code>training_pipelines.jpg</code> 却没给 pipeline 说明。源码里 <code>image_processing_vlm.py:204</code> 与 <code>processing_vlm.py:89</code> 才是真参数。结论：<strong>README 省略关键实现细节</strong>（不算夸大，属信息缺失）。</li>
+<li>README:<code>210</code> 称「代码 MIT、模型 DeepSeek Model License、支持商用」；<code>LICENSE-MODEL</code> 实际是带 use-based restrictions 的协议（非纯商用白名单）。结论：<strong>部分夸大</strong>——「supports commercial use」属实但附条件，README 未提示条件。</li>
+<li>README:<code>136-140</code> 的示例显式把 <code>&lt;image_placeholder&gt;</code> 写进 content，而 <code>deepseek_vl/serve/app_deepseek.py:91-94</code> 在用户漏写占位符时会自动前置一个、<code>deepseek_vl/utils/conversation.py:62</code> 的 roles 是 <code>("USER","ASSISTANT")</code>（README 示例用的也是这两个字符串）。结论：<strong>一致但宽松</strong>——两条入口对占位符的要求不同，README 只展示了严格的那条。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>inference.py:34</code> — <code>.to(torch.bfloat16).cuda().eval()</code> 硬编码 bf16+CUDA，无 CPU/半精度回退。</li>
+<li><code>deepseek_vl/models/modeling_vlm.py:150</code> — <code>self.aligner(self.vision_model(images))</code> 一行完成编码+投影。</li>
+<li><code>deepseek_vl/models/modeling_vlm.py:162</code> — <code>inputs_embeds[images_seq_mask] = images_embeds[images_emb_mask]</code> 逐位置换。</li>
+<li><code>deepseek_vl/models/processing_vlm.py:89</code> — <code>num_image_tokens: int = 576</code> 硬编码。</li>
+<li><code>deepseek_vl/models/clip_encoder.py:195-196</code> — <code>concat_type == "tuple"</code> 返回 <code>(high_res, low_res)</code>。</li>
+<li><code>deepseek_vl/models/projector.py:49-50</code> — high/low 各 <code>n_embed // 2</code> 的非对称投影。</li>
+<li><code>deepseek_vl/models/image_processing_vlm.py:204</code> — 默认 <code>image_size=1024</code>。</li>
+<li><code>deepseek_vl/utils/io.py:39</code> — <code>load_pretrained_model</code> 同样硬编码 bf16+cuda。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>2024-04 之后无推送，是把「范式验证」做出来就停的项目：无单测、无评测脚本、无训练代码（README 只给推理）、<code>torch==2.0.1</code> 与 <code>transformers&gt;=4.38.2</code> 的组合在 2026 年已难复现（<code>attrdict</code> 早已停止维护，是已知的安装痛点）。硬件绑定 bf16 GPU；<code>inference.py</code> 与 <code>io.py</code> 两处 <code>.cuda()</code> 硬编码让 CPU 复现不可能。<code>input_ids[input_ids &lt; 0] = 0</code> 的原地改写是隐性副作用。权重在 HF，仓内零 checkpoint。最大风险是「读了 README 的人会以为它还能跑」——实际上依赖链已腐化。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li><strong>最小可抄的多模态拼接骨架</strong>：<code>processing_vlm.py:189-219</code>（占位符替换）+ <code>modeling_vlm.py:125-162</code>（embedding 散射）两段加起来不到 100 行，是理解后续 VL2/Janus/OCR 全部变体的公共底座，建议作为本工作区多模态卡的「祖型」引用。</li>
+<li><strong>双塔投影的取舍</strong>：<code>projector.py</code> 的 <code>low_high_hybrid_split_mlp_gelu</code> 说明「两路特征各投一半维度再拼」比 concat 后统一投影省参数，可作为视觉塔融合的对照基线。</li>
+<li>无直接可运行复用价值：依赖版本已腐化，且 7B 权重需 ≥14GB 显存，本机 6GB 不具备。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>open-infra-index 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">open-infra-index · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/open-infra-index">GitHub ↗</a></div><h1 id="open-infra-index">open-infra-index 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 官方的「开放基础设施」索引仓：不托管代码，只用 111 行 README 把 2025 开源周的 8 个仓库、Day6 推理系统长文、推理引擎开放策略长文，以及 ISCA'25 / SC24 两篇论文编成一条时间线，是理解 DeepSeek 工程开放路径的入口地图。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：9 个文件（<code>find . -type f -not -path './.git/*' | wc -l</code> → 9）= 4 个文本文件 + 5 张 figures 图；文本合计 23,152 字节，含图共 896,404 字节；0 代码文件、0 行代码。README.md 111 行、Day6 长文 88 行、<code>OpenSourcing_DeepSeek_Inference_Engine/README.md</code> 46 行、LICENSE 121 行。</li>
+<li>构建/依赖：无构建系统、无测试、无 CI；纯静态 Markdown 与图片。</li>
+<li>许可：CC0-1.0，<code>LICENSE:2</code> 为 "CC0 1.0 Universal"，与 API license 字段一致；可自由转载，但转载不了被链接仓库的代码许可（各自独立）。</li>
+<li>维护：8,143 stars、308 forks、仅 1 个 open issue；创建 2025-02-21，最后 push 2025-05-15，此后完全冻结。浅克隆只有 1 条提交，无法还原 2–5 月间的更新节奏。</li>
+<li>定位：index/hub，不是代码仓；所有实现、基准与 issue 都在被链接的独立 repo 里，本仓只负责「哪一天发了什么、去哪看细节」。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>README.md:12-14</code> — 202505 ISCA'25 论文 "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures"，只给 arXiv 2505.09343 链接，无摘要、无本地副本。</li>
+<li><code>README.md:16</code> — 202504 长文 "The Path to Open-Sourcing the DeepSeek Inference Engine"，指向本地 <code>OpenSourcing_DeepSeek_Inference_Engine/README.md</code>。</li>
+<li><code>README.md:18-30</code> — 202502 开源周导语：tiny team、5 repos、one daily drop、Feb 24 2025 开始。</li>
+<li><code>README.md:32-40</code> — Day1 FlashMLA：H800 上 3000 GB/s 带宽、BF16 580 TFLOPS、paged KV block 64。</li>
+<li><code>README.md:42-52</code> — Day2 DeepEP：首个开源 EP 通信库，NVLink + RDMA，原生 FP8 dispatch。</li>
+<li><code>README.md:54-63</code> — Day3 DeepGEMM：1350+ FP8 TFLOPS、JIT、核心逻辑约 300 行。</li>
+<li><code>README.md:65-74</code> — Day4 一天发三个仓：DualPipe（双向流水）、EPLB（专家负载均衡）、profile-data（overlap 分析数据）。</li>
+<li><code>README.md:76-87</code> — Day5 3FS（180 节点 6.6 TiB/s；25 节点 GraySort 3.66 TiB/min；单客户端 40+ GiB/s）+ smallpond。</li>
+<li><code>README.md:89-105</code> — Day6 推理系统概览：73.7k/14.8k tokens/s per H800 node、545% 利润率，并给本地长文与知乎中文版两个入口。</li>
+<li><code>README.md:107-111</code> — 2024 SC24 论文 Fire-Flyer AI-HPC，ACM DOI 10.1109/SC41406.2024.00089 + arXiv 2408.14158。</li>
+</ul>
+<h2 id="_4">数据/执行链路（索引关系）</h2>
+<p>这个仓的核心不是代码，而是四层索引的时间序：</p>
+<ol>
+<li><strong>论文层（202505，ISCA'25）</strong>：回答「V3 的规模化挑战与硬件反思」，是最高层抽象，解释为什么需要这些基础设施。</li>
+<li><strong>策略层（202504 长文）</strong>：回答「推理引擎怎么开放」。结论不是整体开源，而是承认代码分叉、基础设施耦合、人力不足三条约束，转为与现有开源项目协作、抽取独立组件并贡献优化（<code>OpenSourcing_DeepSeek_Inference_Engine/README.md:27-32</code>）。</li>
+<li><strong>发布层（202502 开源周）</strong>：8 个 repo 的日历索引，每个 Day 给一句定位 + 外链，是「拿组件」的入口。</li>
+<li><strong>复盘层（Day6 长文）</strong>：用生产数据解释这些组件如何拼成 V3/R1 在线推理系统——EP 批扩展、计算通信 overlap、负载均衡，并指向 Day4 的 profile-data 看细节（<code>202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md:36</code>）。</li>
+</ol>
+<p>交叉引用是这张地图的骨架：Day6 回链 Day4 的 profile-data；202504 长文开头回链开源周锚点；README 末尾把 Day6 指向本地长文与知乎中文版。合理读法是「Day1–5 拿组件 → Day6 看系统 → 202504 看开放策略 → 两篇论文看硬件与集群」，而不是从上到下顺读。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>无代码可跑。能做的只有链接、计数、交叉引用与数值一致性检查；本次未联网核验 arXiv、ACM、知乎与 8 个 repo 是否可达。</li>
+<li>本地结构校验：<code>grep -c '^### Day' README.md</code> → 6；<code>grep -o 'https://github.com/deepseek-ai/[A-Za-z0-9_.-]*' README.md | sed 's#.*/##' | sort -u | wc -l</code> → 9（8 个发布仓 + 顶部 logo 指向的 DeepSeek-V2）。</li>
+<li>Day6 数据无法本地复现：需要 278 个 H800 节点与真实生产流量。只能核对文中口径是否自洽（24 小时窗口、UTC+8 02/27–02/28、$2/GPU·h），不能验证其真实性。</li>
+</ul>
+<h2 id="readme-vs-readme-vs">README / 论文 vs 源码（本组口径：README/索引声明 vs 实际条目）</h2>
+<ul>
+<li>README 称 "open-source 5 repos – one daily drop"（<code>README.md:21</code>）vs 实际 Day1–5 列了 8 个 repo：FlashMLA、DeepEP、DeepGEMM、DualPipe、EPLB、profile-data、3FS、smallpond。判定：<strong>夸大</strong>——「5」是 5 个发布日（drop），不是 5 个仓库；Day4 一天发了 3 个仓，把「天数」写成了「repo 数」。</li>
+<li><code>README.md:21</code> 仍用将来时 "Starting this week, Feb 24, 2025"，而 commit 已是 2025-05-15、Day1–6 全部发完。判定：<strong>过时</strong>（导语未随发布进度改写）。</li>
+<li>202504 节标题 "The Path to Open-Sourcing the DeepSeek Inference Engine"（<code>README.md:16</code>）vs 正文明确「曾考虑整体开源，因代码分叉、基础设施耦合、维护人力不足，决定不整体开源，改为与现有开源项目合作」。判定：<strong>夸大</strong>——path 指向的是「部分开源 + 上游协作」，不是「开源引擎」。</li>
+<li>README 的 Day6 数字 73.7k/14.8k、545%（<code>README.md:97-98</code>）vs 长文原始口径 73.7k/14.8k（<code>:76</code>）、545%（<code>:78</code>）。判定：<strong>一致</strong>，且长文给了 278 节点、$87,072/日、608B 输入等可复算中间量。</li>
+<li>202505 与 2024 两节只有论文外链（<code>README.md:14</code>、<code>README.md:110-111</code>），没有摘要或本地 PDF。判定：<strong>未实现</strong>（只有链接，没有本地内容）——符合 hub 定位，不构成虚假声明，但离线读者拿不到论文正文。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:21</code> — "5 repos" 与 "this week" 两处声明</li>
+<li><code>README.md:32-87</code> — Day1–5 的 8 个 repo 清单</li>
+<li><code>README.md:89-105</code> — Day6 入口、73.7k/14.8k、545%</li>
+<li><code>OpenSourcing_DeepSeek_Inference_Engine/README.md:18-27</code> — 不整体开源的三条理由与转向协作</li>
+<li><code>202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md:67-78</code> — 278 节点、$87,072、545% 原始口径</li>
+<li><code>202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md:36</code> — 指向 Day4 的 profile-data</li>
+<li><code>202502OpenSourceWeek/figures/Cost And Theoretical Income.jpg:1</code> — README:100 引用的成本图资产存在（含空格文件名，行号仅作存在性标记）</li>
+<li>复算：<code>grep -c '^### Day' README.md</code> → 6；唯一 deepseek-ai 链接 → 9；README 111 行、Day6 88 行。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>成熟度「已完成归档」：内容质量高、口径自洽、许可宽松，但 2025-05 后不再更新，属于一次性发布的索引，不是活文档。风险：一是外链集中——8 个 repo、2 篇论文、1 个知乎链接、1 个 ACM DOI，任何一个迁移或撤稿都会让对应索引失效；二是 logo 托管在另一个仓库（DeepSeek-V2）的 figures 路径，属跨仓依赖，对方改路径本仓头图即裂；三是 Day6 的生产数据不可独立复算，读者只能选择相信官方口径；四是 README 的「5 repos」「this week」两处表述已过时，却被大量二手文章引用，容易以讹传讹。优点是所有关键数字在长文里有推导链（节点数 × 单价 → 日成本 → 理论收入 → 利润率），比只给结论的 PR 稿可检验得多。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>可复用的是「索引四层」写法：论文/策略/发布/复盘各一层，每层只回答一个问题，层间用锚点互链。这比按时间罗列链接更能让读者建立因果。</li>
+<li>可复用的是 Day6 的「成本—收入—利润率」推导模板：先给节点数与单价，再给日成本，再给理论收入，最后声明「实际收入更低」的折扣因素。任何基础设施经济性说明都可照此结构写，读者能自己乘一遍。</li>
+<li>若我们维护同类索引，应加三样本仓缺的：每条链接的 <code>checked_at</code>、论文的本地摘要/DOI、以及「声明数字 → 实际条目」的自动断言（例如 repo 数不得写成天数）。本仓的 5/8 错位正是缺这层断言的结果。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

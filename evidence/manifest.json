@@ -1,0 +1,477 @@
+{
+  "snapshot": "2026-12-04",
+  "org": "deepseek-ai",
+  "repo_count": 47,
+  "repos": {
+    "3FS": {
+      "commit": "e23f2af4a0c39a4270888737a35a7327a5e59a5d",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "default_branch": "main",
+      "files": 1281,
+      "code_files": 1079,
+      "code_lines": 168770,
+      "tests": 80,
+      "ci_files": 0
+    },
+    "DeepEP": {
+      "commit": "091d508330867de3e77c00c2c1afda14bb6e1219",
+      "url": "https://github.com/deepseek-ai/DeepEP",
+      "default_branch": "main",
+      "files": 135,
+      "code_files": 122,
+      "code_lines": 21527,
+      "tests": 19,
+      "ci_files": 0
+    },
+    "DeepEP-Ascend": {
+      "commit": "f5ea3045ba7f5c181b10f804f1eabd572db7b431",
+      "url": "https://github.com/deepseek-ai/DeepEP-Ascend",
+      "default_branch": "main",
+      "files": 126,
+      "code_files": 119,
+      "code_lines": 18435,
+      "tests": 18,
+      "ci_files": 0
+    },
+    "DeepGEMM": {
+      "commit": "09e7d8e7edfb12b84042526bff814844b2c1dbbf",
+      "url": "https://github.com/deepseek-ai/DeepGEMM",
+      "default_branch": "main",
+      "files": 181,
+      "code_files": 171,
+      "code_lines": 41766,
+      "tests": 21,
+      "ci_files": 0
+    },
+    "DeepGEMM-Ascend": {
+      "commit": "fd5d22d85e17d6b47bab5587a53cde4a7c3c7cf7",
+      "url": "https://github.com/deepseek-ai/DeepGEMM-Ascend",
+      "default_branch": "main",
+      "files": 119,
+      "code_files": 111,
+      "code_lines": 29007,
+      "tests": 17,
+      "ci_files": 0
+    },
+    "DeepInfer": {
+      "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "default_branch": "main",
+      "files": 380,
+      "code_files": 342,
+      "code_lines": 69074,
+      "tests": 27,
+      "ci_files": 0
+    },
+    "DeepJIT": {
+      "commit": "c1d103f455beace5b3d79f94581acbd88877f1e7",
+      "url": "https://github.com/deepseek-ai/DeepJIT",
+      "default_branch": "main",
+      "files": 113,
+      "code_files": 109,
+      "code_lines": 12696,
+      "tests": 72,
+      "ci_files": 0
+    },
+    "DeepSeek-Coder": {
+      "commit": "2f9fd85927c669dae3c0fbb2d607274023af243e",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Coder",
+      "default_branch": "main",
+      "files": 109,
+      "code_files": 32,
+      "code_lines": 5669,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-Coder-V2": {
+      "commit": "a2b4e0a25b5dab1ee87e8080f76e4512b0725b7b",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Coder-V2",
+      "default_branch": "main",
+      "files": 5,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-LLM": {
+      "commit": "6712a86bfb7dd25c73383c5ad2eb7a8db540258b",
+      "url": "https://github.com/deepseek-ai/DeepSeek-LLM",
+      "default_branch": "main",
+      "files": 23,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-Math": {
+      "commit": "b8b0f8ce093d80bf8e9a641e44142f06d092c305",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Math",
+      "default_branch": "main",
+      "files": 52,
+      "code_files": 30,
+      "code_lines": 4586,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-Math-V2": {
+      "commit": "665c840782baf7faae8a8b244ea313f3cfcc346f",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Math-V2",
+      "default_branch": "main",
+      "files": 19,
+      "code_files": 4,
+      "code_lines": 971,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-MoE": {
+      "commit": "66edeee5a4f75cbd76e0316229ad101805a90e01",
+      "url": "https://github.com/deepseek-ai/DeepSeek-MoE",
+      "default_branch": "main",
+      "files": 8,
+      "code_files": 1,
+      "code_lines": 323,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-OCR": {
+      "commit": "09eaf526153e7a01ed16c9dea8c96282aaea29c0",
+      "url": "https://github.com/deepseek-ai/DeepSeek-OCR",
+      "default_branch": "main",
+      "files": 17,
+      "code_files": 13,
+      "code_lines": 3211,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-OCR-2": {
+      "commit": "2f3699ebbb96fa8af32212e8c170f2cc28730fad",
+      "url": "https://github.com/deepseek-ai/DeepSeek-OCR-2",
+      "default_branch": "main",
+      "files": 17,
+      "code_files": 13,
+      "code_lines": 3044,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-Prover-V1.5": {
+      "commit": "2c4ba9119eef74d0d611f494261b2c5bae98c69a",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Prover-V1.5",
+      "default_branch": "main",
+      "files": 29,
+      "code_files": 19,
+      "code_lines": 2536,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-Prover-V2": {
+      "commit": "e598a57ea3284997d4a2a168a069fdd5064afbc8",
+      "url": "https://github.com/deepseek-ai/DeepSeek-Prover-V2",
+      "default_branch": "main",
+      "files": 4,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-R1": {
+      "commit": "0cf78561f1d51c84a21b2190626b21116d5c68bb",
+      "url": "https://github.com/deepseek-ai/DeepSeek-R1",
+      "default_branch": "main",
+      "files": 3,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-V2": {
+      "commit": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V2",
+      "default_branch": "main",
+      "files": 4,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-V3": {
+      "commit": "9b4e9788e4a3a731f7567338ed15d3ec549ce03b",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V3",
+      "default_branch": "main",
+      "files": 15,
+      "code_files": 5,
+      "code_lines": 1402,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-V3.2-Exp": {
+      "commit": "87e509a2e5a100d221c97df52c6e8be7835f0057",
+      "url": "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp",
+      "default_branch": "main",
+      "files": 11,
+      "code_files": 4,
+      "code_lines": 1486,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-VL": {
+      "commit": "681bffb4519856ad27cc17531aacde31ddf6f1a7",
+      "url": "https://github.com/deepseek-ai/DeepSeek-VL",
+      "default_branch": "main",
+      "files": 38,
+      "code_files": 20,
+      "code_lines": 4411,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSeek-VL2": {
+      "commit": "ef9f91e2b6426536b83294c11742c27be66361b1",
+      "url": "https://github.com/deepseek-ai/DeepSeek-VL2",
+      "default_branch": "main",
+      "files": 32,
+      "code_files": 19,
+      "code_lines": 6352,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DeepSelect": {
+      "commit": "e90f113014a2b8ad49082ecc4829c4511b1e9c13",
+      "url": "https://github.com/deepseek-ai/DeepSelect",
+      "default_branch": "main",
+      "files": 145,
+      "code_files": 135,
+      "code_lines": 10778,
+      "tests": 12,
+      "ci_files": 0
+    },
+    "DeepSpec": {
+      "commit": "005e03b81cec38b7da6399833d609ee89a2587f2",
+      "url": "https://github.com/deepseek-ai/DeepSpec",
+      "default_branch": "main",
+      "files": 91,
+      "code_files": 69,
+      "code_lines": 11313,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "DreamCraft3D": {
+      "commit": "5829ef116d36c871ce2b9e54a6153dd3856a1561",
+      "url": "https://github.com/deepseek-ai/DreamCraft3D",
+      "default_branch": "main",
+      "files": 178,
+      "code_files": 149,
+      "code_lines": 45064,
+      "tests": 2,
+      "ci_files": 0
+    },
+    "DualPipe": {
+      "commit": "030ce4325f4ebeb437da4ebc6d00a70469dd58ae",
+      "url": "https://github.com/deepseek-ai/DualPipe",
+      "default_branch": "main",
+      "files": 11,
+      "code_files": 8,
+      "code_lines": 1398,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "EPLB": {
+      "commit": "d52c72d5b2f2fb4c41afbf8eb21366820239913d",
+      "url": "https://github.com/deepseek-ai/EPLB",
+      "default_branch": "main",
+      "files": 5,
+      "code_files": 1,
+      "code_lines": 165,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "ESFT": {
+      "commit": "3746ca74410c92163cc521571dbd17579bfdc962",
+      "url": "https://github.com/deepseek-ai/ESFT",
+      "default_branch": "main",
+      "files": 49,
+      "code_files": 13,
+      "code_lines": 3352,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "Engram": {
+      "commit": "fb7f84a21f91223715394a33a1dc24bbfb7f788e",
+      "url": "https://github.com/deepseek-ai/Engram",
+      "default_branch": "main",
+      "files": 5,
+      "code_files": 1,
+      "code_lines": 423,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "FlashMLA": {
+      "commit": "98cea9223f942d0dac14e19a7151da860207d169",
+      "url": "https://github.com/deepseek-ai/FlashMLA",
+      "default_branch": "main",
+      "files": 175,
+      "code_files": 129,
+      "code_lines": 29674,
+      "tests": 17,
+      "ci_files": 0
+    },
+    "Janus": {
+      "commit": "1daa72fa409002d40931bd7b36a9280362469ead",
+      "url": "https://github.com/deepseek-ai/Janus",
+      "default_branch": "main",
+      "files": 38,
+      "code_files": 28,
+      "code_lines": 6663,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "LPLB": {
+      "commit": "0490f79452f7ef277e814449600b1b1dd4c663b3",
+      "url": "https://github.com/deepseek-ai/LPLB",
+      "default_branch": "main",
+      "files": 19,
+      "code_files": 11,
+      "code_lines": 2174,
+      "tests": 3,
+      "ci_files": 0
+    },
+    "TileKernels": {
+      "commit": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+      "url": "https://github.com/deepseek-ai/TileKernels",
+      "default_branch": "main",
+      "files": 185,
+      "code_files": 179,
+      "code_lines": 27691,
+      "tests": 35,
+      "ci_files": 0
+    },
+    "awesome-deepseek-agent": {
+      "commit": "9546b8f5c3ed668ec12fce083e32c5b16f1523cb",
+      "url": "https://github.com/deepseek-ai/awesome-deepseek-agent",
+      "default_branch": "main",
+      "files": 51,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "awesome-deepseek-coder": {
+      "commit": "f77c511dae540b950c4a9bb3b6aed4b7b3e2deb4",
+      "url": "https://github.com/deepseek-ai/awesome-deepseek-coder",
+      "default_branch": "main",
+      "files": 3,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "awesome-deepseek-integration": {
+      "commit": "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7",
+      "url": "https://github.com/deepseek-ai/awesome-deepseek-integration",
+      "default_branch": "main",
+      "files": 162,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "chat-demo": {
+      "commit": "cdf9617c5f265d58e0e1805635b2c10a3d41284d",
+      "url": "https://github.com/deepseek-ai/chat-demo",
+      "default_branch": "main",
+      "files": 168,
+      "code_files": 122,
+      "code_lines": 15192,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "clangd-ascend": {
+      "commit": "f407eca30e07e647ce2e556f9b08e145b65362c7",
+      "url": "https://github.com/deepseek-ai/clangd-ascend",
+      "default_branch": "main",
+      "files": 29,
+      "code_files": 10,
+      "code_lines": 7685,
+      "tests": 8,
+      "ci_files": 0
+    },
+    "deepseek-harness": {
+      "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "default_branch": "master",
+      "files": 19657,
+      "code_files": 8826,
+      "code_lines": 1886385,
+      "tests": 80,
+      "ci_files": 1
+    },
+    "deepseek-recipe": {
+      "commit": "935817c66f5d6e64838f419692545f06787e485f",
+      "url": "https://github.com/deepseek-ai/deepseek-recipe",
+      "default_branch": "main",
+      "files": 138,
+      "code_files": 91,
+      "code_lines": 24427,
+      "tests": 2,
+      "ci_files": 0
+    },
+    "dsh-libreoffice-kit": {
+      "commit": "103dba4b8ac104f1fed096b6adc534057419f56a",
+      "url": "https://github.com/deepseek-ai/dsh-libreoffice-kit",
+      "default_branch": "master",
+      "files": 545,
+      "code_files": 348,
+      "code_lines": 39172,
+      "tests": 80,
+      "ci_files": 0
+    },
+    "dsh-node-addon-require-builtin": {
+      "commit": "a58d3599a2e551d7d706d1ff796c9fd4bbaff63c",
+      "url": "https://github.com/deepseek-ai/dsh-node-addon-require-builtin",
+      "default_branch": "master",
+      "files": 212,
+      "code_files": 94,
+      "code_lines": 9212,
+      "tests": 9,
+      "ci_files": 0
+    },
+    "dsh-superagent-prototype": {
+      "commit": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4",
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "default_branch": "main",
+      "files": 215,
+      "code_files": 177,
+      "code_lines": 30359,
+      "tests": 65,
+      "ci_files": 0
+    },
+    "open-infra-index": {
+      "commit": "56d86855fcf6e08fdfd45ce6280bd24322c93351",
+      "url": "https://github.com/deepseek-ai/open-infra-index",
+      "default_branch": "main",
+      "files": 4,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "profile-data": {
+      "commit": "449602428a1b023acb8a505d4f34fef536535db6",
+      "url": "https://github.com/deepseek-ai/profile-data",
+      "default_branch": "main",
+      "files": 4,
+      "code_files": 0,
+      "code_lines": 0,
+      "tests": 0,
+      "ci_files": 0
+    },
+    "smallpond": {
+      "commit": "52ecc5e45535c7448f848bcb45b0da00d9484f81",
+      "url": "https://github.com/deepseek-ai/smallpond",
+      "default_branch": "main",
+      "files": 77,
+      "code_files": 60,
+      "code_lines": 16056,
+      "tests": 20,
+      "ci_files": 0
+    }
+  }
+}

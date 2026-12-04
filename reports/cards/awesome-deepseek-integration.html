@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>awesome-deepseek-integration 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">awesome-deepseek-integration · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/awesome-deepseek-integration">GitHub ↗</a></div><h1 id="awesome-deepseek-integration">awesome-deepseek-integration 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 官方体量最大的第三方集成清单：147 个 Markdown 文件、218 条 <code>&lt;tr&gt;</code> 条目，把聊天客户端、IDE 插件、浏览器扩展、RAG/Agent 框架、量化与部署工具收进 20 个分类（正文因重复的 RAG 节变成 21 个标题），并为其中 70 个项目另建了本地 <code>docs/&lt;tool&gt;/README.md</code> 详情页。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>规模：162 个文件、2,838,443 字节；147 个 md（<code>find . -name '*.md' -not -path './.git/*' | wc -l</code> → 147，其中根目录 5 个、docs 下 142 个）、9 个 png、6 个 svg、2 个无扩展名文件；0 个代码文件、0 行代码。</li>
+<li>入口：README.md 1319 行，是唯一总表；另有 README_cn.md（1014 行）、README_zh_tw.md、README_ja.md、README_es.md 四个镜像。</li>
+<li>构建/依赖：无构建系统、无 package.json/pyproject；表格是 HTML <code>&lt;tr&gt;</code> 而不是 Markdown 列表，机器解析要按 <code>&lt;tr&gt;</code> 切片。</li>
+<li>测试/CI：无 tests、无 CI（anatomy 的 tests/ci 均为空）。质量靠人工 review，没有断链或去重门。</li>
+<li>许可：CC0-1.0；<code>LICENSE:2</code> 为 "CC0 1.0 Universal"，与 GitHub API 的 license 字段一致，可自由复制与改写。</li>
+<li>维护：40,120 stars、4,380 forks、229 个 open issue；创建 2024-01-11，最后 push 2026-11-13，仍在持续收 PR，是四仓中唯一活跃更新的大清单。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>README.md:9</code> — 定位："Integrate the DeepSeek API into popular softwares."，范围极宽，没有限定「官方合作」或「已实测」。</li>
+<li><code>README.md:11</code> — 五个语言版本入口（英/简中/繁中/日/西）。</li>
+<li><code>README.md:16-41</code> — TOC：20 个内容节 + Star History（<code>README.md:21-41</code> 共 21 个子项 bullet），按 Applications → 框架 → 插件 → 编辑器 → 其他排序。</li>
+<li><code>README.md:45</code> — Applications 97 条，占全表 44.5%，是绝对主体。</li>
+<li><code>README.md:564</code> — AI Agent frameworks 11 条；<code>README.md:625</code> 与 <code>README.md:678</code> 两个同名 RAG frameworks（6 条 + 5 条）；<code>README.md:815</code> Browser Extensions 22 条；<code>README.md:937</code> VS Code Extensions 9 条；<code>README.md:1155</code> Others 31 条。</li>
+<li><code>docs/</code> — 93 个子目录、70 个含 README.md；全仓 147 个 md。部分条目另有 <code>docs/&lt;tool&gt;/README.md</code> 详情页（70 个），图标多为外链。</li>
+<li><code>docs/_logo svg/guidelines.md:1-8</code> — DeepSeek 品牌素材使用规范：仅允许描述性/指示性使用，禁止在应用名或域名中使用 DeepSeek 及模型名，不得暗示官方合作。</li>
+<li><code>LICENSE:2</code> — CC0 1.0 Universal 正文（第 1 行是 "Creative Commons Legal Code"）。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>纯索引，没有运行时：README 表格行 → <code>docs/&lt;tool&gt;/README.md</code>（或外链）→ 第三方项目自己的安装与配置。仓库不托管 API Key、不执行代码、不提供 SDK。品牌规范是唯一的「政策层」，与条目层分离：它约束被收录项目怎么使用 DeepSeek 名称与 logo，但 README 不标注每条是否合规，也不把「违规命名」作为拒绝收录的理由。这个分离意味着清单可以快速扩张，代价是合规判断被留给了读者和品牌方。</p>
+<p>「本地详情页」也不是全覆盖：218 条条目对应的 docs 下只有 70 个 README，多数条目直接链到项目自己的 GitHub 或官网。因此这套索引的实际形态是「少量本地页 + 大量外链」的混合体，离线可读性只覆盖约三分之一，剩余三分之二必须联网才能确认内容。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>无测试/CI。可做的静态检查：<code>&lt;tr&gt;</code> 计数、名称/URL 去重、docs 本地链接存在性、语言版本条目数比对。本次实测 README 指向 <code>docs/</code> 的 19 个 href（17 个唯一路径）全部存在，未发现本地死链。</li>
+<li>未联网核验 200+ 外链；未安装任何被收录项目；未验证每条描述是否仍准确；未验证品牌规范执行情况。</li>
+<li>最小验证路径只需 shell：<code>grep -c '&lt;tr&gt;' README.md</code>、Python 正则抽名称/URL 去重、<code>test -e docs/&lt;name&gt;/README.md</code>。不需要运行环境，也不需要 GPU。</li>
+</ul>
+<h2 id="readme-vs-readme-vs">README / 论文 vs 源码（本组口径：README/索引声明 vs 实际条目）</h2>
+<ul>
+<li>声明是 "popular softwares" 清单（<code>README.md:9</code>）vs 实际结构：Applications 97 条、Others 31 条，而 Providers 只有 1 条、Discord Bots 1 条、FHE 1 条、Solana 1 条。判定：<strong>夸大</strong>（分类粒度失衡，"popular" 无法离线验证）。</li>
+<li>TOC 只列一个 RAG frameworks（<code>README.md:24</code>）vs 正文两个同名二级节（<code>README.md:625</code> 6 条、<code>README.md:678</code> 5 条），<code>#rag-frameworks</code> 锚点只能指向后者。判定：<strong>过时</strong>（TOC 未反映正文新增的重复节）。</li>
+<li>英文 218 条 vs 中文 169 条、繁体 184 条、日文 149 条、西班牙文 153 条（各文件 <code>grep -c '&lt;tr&gt;'</code>）。判定：<strong>过时</strong>（翻译镜像落后），中文缺 49 条，读者切到中文会漏掉近四分之一项目。</li>
+<li>218 行里带项目名的 217 行，唯一名称 211、唯一 URL 213；完全同链接的重复 4 条：16x Prompt（<code>README.md:355</code> 与 <code>README.md:502</code>）、RuZhi AI Notes（<code>:381</code> 与 <code>:532</code>）、Chatgpt-on-Wechat（<code>:386</code> 与 <code>:537</code>）、Continue（<code>:942</code> 与 <code>:1053</code>）。另有 Migo、DeepChat 同名但分别收在应用区与浏览器扩展区（不同 URL，属跨分类重复而非错录）。判定：<strong>夸大</strong>（条目数虚增 4），应按「218 条目 / 约 211 个唯一项目」表述。</li>
+<li>README 没有收录标准，也没有 CONTRIBUTING（<code>grep -i contribut README.md</code> 无输出），准入完全靠维护者主观判断，条目字段（名称/URL/一句描述）也没有模板约束。判定：<strong>未实现</strong>（无明示准入机制）。</li>
+<li>许可声明 CC0（<code>LICENSE:2</code>）与 API 元数据一致。判定：<strong>一致</strong>。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>README.md:45</code> — Applications 起点，97 条主体</li>
+<li><code>README.md:625</code> — 第一个 RAG frameworks（6 条）</li>
+<li><code>README.md:678</code> — 第二个 RAG frameworks（5 条），与 TOC 冲突</li>
+<li><code>README.md:355</code> — 16x Prompt 首次出现</li>
+<li><code>README.md:502</code> — 16x Prompt 重复出现</li>
+<li><code>README_cn.md:1</code> — 中文镜像入口（1014 行、169 条）</li>
+<li><code>LICENSE:2</code> — CC0 1.0 Universal</li>
+<li><code>docs/_logo svg/guidelines.md:6</code> — 禁止在应用名/域名中使用 DeepSeek</li>
+<li><code>docs/Awesome DeepSeek Integrations.png:1</code> — README:4 引用的头图资产存在</li>
+<li>复算命令：<code>grep -c '&lt;tr&gt;' README.md</code> → 218；<code>grep -c '^### ' README.md</code> → 22（21 内容节 + Star History）；Python 抽取 → 217 有名 / 211 唯一名 / 213 唯一 URL；四个镜像 <code>&lt;tr&gt;</code> 计数 → 169/184/149/153。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>成熟度中高（活跃、体量大、许可清晰），但工程化程度低。具体风险：一是重复与分类漂移会随 PR 累积，218 条已有 4 条完全重复、2 条跨区重复，且没有 CI 拦截；二是五个语言版本靠人工同步，中文已落后 49 条，语言入口反而制造信息差；三是 HTML 表格对 diff 不友好，一次新增会改动多行 <code>&lt;tr&gt;</code>，review 成本高；四是 200+ 外链的可达性、项目是否仍支持 DeepSeek、描述是否仍准确，都只能靠社区反馈；五是品牌规范要求「应用名/域名不得含 DeepSeek」，但清单不校验，存在收录了不合规命名项目的可能，本卡未逐条审计。229 个 open issue 也说明瓶颈在人工审查，而不是缺少投稿。整体适合当「发现入口」，不适合当「选型依据」。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>可复用的是「分类总表 + 每项本地详情页 + 多语言镜像」的三层结构，以及 CC0 带来的低复用成本；<code>docs/_logo svg/guidelines.md</code> 的品牌规范也值得作为我们写集成文档时的合规章节模板。</li>
+<li>不应复用的是「HTML <code>&lt;tr&gt;</code> + 人工同步五语言」的实现：应改为一份 YAML/JSON 单一数据源（name、url、category、platforms、verified_at、license），用脚本生成各语言表格，并在 CI 里断言 URL 唯一、名称唯一、每条有 docs 页或明确外链。</li>
+<li>引用其条目时，把「收录」当线索而非背书：官方清单未声明逐项实测，也未声明合作资格；企业选型需自行核验项目许可与数据流向。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

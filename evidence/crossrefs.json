@@ -1,0 +1,811 @@
+{
+  "3FS": {
+    "files_scanned": 1287,
+    "mentions": {
+      "smallpond": {
+        "code": 6,
+        "doc": 2,
+        "examples": [
+          "deploy/data_placement/test/test_plan.py:1 from smallpond.test_fabric import TestFabric",
+          "deploy/data_placement/src/model/data_placement_job.py:13 from smallpond.common import pytest_running",
+          "deploy/data_placement/src/model/data_placement_job.py:14 from smallpond.logical.dataset import ArrowTableDataSet"
+        ]
+      }
+    }
+  },
+  "DeepEP": {
+    "files_scanned": 137,
+    "mentions": {
+      "DeepEP-Ascend": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepGEMM": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "DeepJIT": {
+        "code": 0,
+        "doc": 10,
+        "examples": []
+      },
+      "EPLB": {
+        "code": 12,
+        "doc": 0,
+        "examples": [
+          "csrc/kernels/ep/reduce_grads.hpp:33 constexpr int num_smem_layout_bytes = sizeof(layout::EPLBSharedMemoryLayout);",
+          "csrc/kernels/ep/prefetch_weights.hpp:33 constexpr int num_smem_layout_bytes = sizeof(layout::EPLBSharedMemoryLayout);",
+          "deep_ep/include/deep_ep/layout/ep/eplb.cuh:18 struct EPLBTask {"
+        ]
+      },
+      "Engram": {
+        "code": 42,
+        "doc": 10,
+        "examples": [
+          "csrc/python_api.cpp:43 // Register Engram buffer APIs",
+          "csrc/buffers/engram.hpp:26 class EngramBuffer: public BufferBase {",
+          "csrc/buffers/engram.hpp:42 EngramBuffer(const int& rank_idx, const int& num_ranks,"
+        ]
+      }
+    }
+  },
+  "DeepEP-Ascend": {
+    "files_scanned": 126,
+    "mentions": {
+      "DeepEP": {
+        "code": 20,
+        "doc": 6,
+        "examples": [
+          "csrc/python_api.cpp:22 m.doc() = \"DeepEP communication buffers (Ascend)\";",
+          "csrc/buffers/base.hpp:28 std::printf(\"`destroy()` is not called before DeepEP %s buffer destruction, which can leak resources.\\n\", name);",
+          "csrc/buffers/base.hpp:56 std::printf(\"[DeepEP memory usage] rank_idx=%d, num_ranks=%d, GPU total %.3f GiB \""
+        ]
+      },
+      "DeepJIT": {
+        "code": 0,
+        "doc": 9,
+        "examples": []
+      },
+      "EPLB": {
+        "code": 13,
+        "doc": 0,
+        "examples": [
+          "deep_ep/include/deep_ep/layout/ep/lb.hpp:16 struct EPLBTask {",
+          "deep_ep/include/deep_ep/layout/ep/lb.hpp:25 struct alignas(kNumUbAlignmentBytes) EPLBUBLayout {",
+          "deep_ep/include/deep_ep/layout/ep/lb.hpp:30 handle::HcommJetty::kNumMaxSQEBytes - (kNumMaxWarps + 1) * sizeof(int)) / sizeof(EPLBTask);"
+        ]
+      },
+      "Engram": {
+        "code": 26,
+        "doc": 10,
+        "examples": [
+          "csrc/python_api.cpp:52 py::class_<EngramBuffer, BufferBase>(m, \"EngramBuffer\")",
+          "csrc/python_api.cpp:52 py::class_<EngramBuffer, BufferBase>(m, \"EngramBuffer\")",
+          "csrc/python_api.cpp:54 .def_readonly(\"context\", &EngramBuffer::context)"
+        ]
+      },
+      "clangd-ascend": {
+        "code": 0,
+        "doc": 5,
+        "examples": []
+      }
+    }
+  },
+  "DeepGEMM": {
+    "files_scanned": 187,
+    "mentions": {
+      "DeepEP": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepGEMM-Ascend": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepJIT": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "Engram": {
+        "code": 2,
+        "doc": 0,
+        "examples": [
+          "deep_gemm/include/deep_gemm/experimental/sm100_fp8_gemm_nt_segmented_k256.cuh:23 // Engram: A [M, S, 256] with 128B-aligned segment pitch, B [N, S * 256].",
+          "deep_gemm/include/deep_gemm/experimental/sm100_fp8_gemm_nt_segmented_k256.cuh:51 DG_STATIC_ASSERT(SHAPE_N > 0 and SHAPE_K > 0 and SHAPE_K % kSegmentA == 0, \"Invalid Engram shape\");"
+        ]
+      }
+    }
+  },
+  "DeepGEMM-Ascend": {
+    "files_scanned": 121,
+    "mentions": {
+      "DeepEP": {
+        "code": 7,
+        "doc": 0,
+        "examples": [
+          "deep_gemm/include/deep_gemm/comm/urma.hpp:9 // CANN 9.2 UBC_CTP descriptors, matching the validated DeepEP WRITE/NOP path",
+          "tests/test_mega_moe.py:18 # DeepEP rounds rank partials to BF16; MegaMoE keeps the full sum in FP32",
+          "tests/test_mega_moe.py:139 # Give the DeepEP buffer its own communicator"
+        ]
+      },
+      "DeepGEMM": {
+        "code": 6,
+        "doc": 23,
+        "examples": [
+          "deep_gemm/__init__.py:44 # DeepGEMM Kernels",
+          "tests/utils.py:37 \"\"\"Cosine-similarity based diff, consistent with DeepGEMM.\"\"\"",
+          "tests/utils.py:157 \"\"\"Print a compact DeepGEMM-style perf line. `tags` (e.g. 'layout=NT, fp32, acc=0')"
+        ]
+      },
+      "DeepJIT": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "TileKernels": {
+        "code": 2,
+        "doc": 0,
+        "examples": [
+          "deep_gemm/include/deep_gemm/simd/mega_mhc_epilogue.hpp:427 // Match TileKernels: clamp amax, round scale upward, then cast inverse scale to BF16",
+          "third-party/tilelang_ops/swiglu_apply_weight_to_fp8.py:25 # Adapted from TileKernels (MIT), Ascend SwiGLU implementation"
+        ]
+      },
+      "clangd-ascend": {
+        "code": 0,
+        "doc": 4,
+        "examples": []
+      }
+    }
+  },
+  "DeepInfer": {
+    "files_scanned": 380,
+    "mentions": {
+      "3FS": {
+        "code": 0,
+        "doc": 10,
+        "examples": []
+      },
+      "DeepEP": {
+        "code": 11,
+        "doc": 5,
+        "examples": [
+          "deepinfer/model_executor/parallel_utils/cp.py:37 # Wait before reusing DeepEP scratch if the next session runs on a",
+          "deepinfer/model_executor/parallel_utils/cp.py:116 # Scratch is owned by DeepEP, outside the PyTorch caching allocator.",
+          "deepinfer/model_executor/parallel_utils/userbuffer.py:95 f\"Created DeepEP-V2 {_gib(self.ep.num_bytes)} EPBuffer, num_sms={envs.DEEPINFER_USERBUFFER_COMM_SMS}, \""
+        ]
+      },
+      "DeepEP-Ascend": {
+        "code": 1,
+        "doc": 3,
+        "examples": [
+          "scripts/build_vendor.sh:15 PACKAGES=(DeepSelect FlashMLA DeepEP-Ascend DeepGEMM-Ascend)"
+        ]
+      },
+      "DeepGEMM": {
+        "code": 7,
+        "doc": 6,
+        "examples": [
+          "deepinfer/model_executor/parallel_utils/userbuffer.py:230 logger.info(f\"Created DeepGEMM {_gib(buffer.buffer.nbytes)} SymmetricBuffer, (EP {ep_group.rank()}/{ep_group.size()}), {spec=}\")",
+          "deepinfer/model_executor/models/vision_encoder/fused_linear.py:1 \"\"\"DeepGEMM fused linear operators for ViT inference.\"\"\"",
+          "deepinfer/model_executor/models/v4_modules/cross_layer.py:277 # DeepGEMM sparse MQA schedule metadata 依赖 block_candidate_idxs 的值。"
+        ]
+      },
+      "DeepGEMM-Ascend": {
+        "code": 1,
+        "doc": 3,
+        "examples": [
+          "scripts/build_vendor.sh:15 PACKAGES=(DeepSelect FlashMLA DeepEP-Ascend DeepGEMM-Ascend)"
+        ]
+      },
+      "DeepJIT": {
+        "code": 1,
+        "doc": 0,
+        "examples": [
+          "deepinfer/worker/runtime_config.py:42 # Keep TileLang separate from the shared DeepJIT cache used by vendor kernels."
+        ]
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "DeepSelect": {
+        "code": 3,
+        "doc": 6,
+        "examples": [
+          "scripts/build_vendor.sh:10 PACKAGES=(DeepSelect FlashMLA DeepEP DeepGEMM)",
+          "scripts/build_vendor.sh:15 PACKAGES=(DeepSelect FlashMLA DeepEP-Ascend DeepGEMM-Ascend)",
+          "scripts/build_vendor.sh:32 DeepSelect) echo DEEP_SELECT_BUILD_TARGET_PLATFORM ;;"
+        ]
+      },
+      "EPLB": {
+        "code": 58,
+        "doc": 7,
+        "examples": [
+          "deepinfer/__init__.py:45 # EPLB shuffle symmem",
+          "deepinfer/environ.py:123 DEEPINFER_SHOW_EPLB_DETAIL = EnvVar.bool()",
+          "deepinfer/model_executor/models/deepseek.py:387 logger.info(f\"EPLB initialized with {len(groups)} homogeneous layout group(s)\")"
+        ]
+      },
+      "Engram": {
+        "code": 84,
+        "doc": 4,
+        "examples": [
+          "deepinfer/model_executor/parallel_utils/userbuffer.py:12 from deep_ep import EngramBuffer, EPBuffer",
+          "deepinfer/model_executor/parallel_utils/userbuffer.py:61 self.engram: EngramBuffer | None = None",
+          "deepinfer/model_executor/parallel_utils/userbuffer.py:141 ) -> EngramBuffer:"
+        ]
+      },
+      "FlashMLA": {
+        "code": 12,
+        "doc": 7,
+        "examples": [
+          "deepinfer/model_executor/input_metadata/dflash.py:18 from flash_mla.flash_mla_interface import FlashMLASchedMeta",
+          "deepinfer/model_executor/input_metadata/dflash.py:81 out.flash_mla_sched_meta_dict = defaultdict(FlashMLASchedMeta)",
+          "deepinfer/model_executor/input_metadata/input_metadata.py:9 from flash_mla.flash_mla_interface import FlashMLASchedMeta"
+        ]
+      },
+      "TileKernels": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "deepseek-recipe": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "DeepJIT": {
+    "files_scanned": 118,
+    "mentions": {}
+  },
+  "DeepSeek-Coder": {
+    "files_scanned": 90,
+    "mentions": {
+      "awesome-deepseek-coder": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-Coder-V2": {
+    "files_scanned": 4,
+    "mentions": {
+      "DeepSeek-Coder": {
+        "code": 0,
+        "doc": 5,
+        "examples": []
+      },
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 10,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-LLM": {
+    "files_scanned": 23,
+    "mentions": {}
+  },
+  "DeepSeek-Math": {
+    "files_scanned": 50,
+    "mentions": {
+      "DeepSeek-Coder": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-Math-V2": {
+    "files_scanned": 18,
+    "mentions": {
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "DeepSeek-V3.2-Exp": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-MoE": {
+    "files_scanned": 7,
+    "mentions": {}
+  },
+  "DeepSeek-OCR": {
+    "files_scanned": 16,
+    "mentions": {
+      "DeepSeek-OCR-2": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-OCR-2": {
+    "files_scanned": 16,
+    "mentions": {
+      "DeepSeek-OCR": {
+        "code": 0,
+        "doc": 12,
+        "examples": []
+      },
+      "DeepSeek-VL2": {
+        "code": 1,
+        "doc": 0,
+        "examples": [
+          "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py:3 # adapted from https://github.com/deepseek-ai/DeepSeek-VL2/blob/faf18023f24b962b32d9f0a2d89e402a8d383a78/deepseek_vl2/models/modeling_deepseek_vl_v2.py"
+        ]
+      }
+    }
+  },
+  "DeepSeek-Prover-V1.5": {
+    "files_scanned": 28,
+    "mentions": {
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 6,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-Prover-V2": {
+    "files_scanned": 2,
+    "mentions": {
+      "DeepSeek-Prover-V1.5": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 13,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-R1": {
+    "files_scanned": 3,
+    "mentions": {
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 5,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-V2": {
+    "files_scanned": 4,
+    "mentions": {}
+  },
+  "DeepSeek-V3": {
+    "files_scanned": 18,
+    "mentions": {
+      "DeepSeek-R1": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 8,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-V3.2-Exp": {
+    "files_scanned": 9,
+    "mentions": {
+      "DeepGEMM": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "FlashMLA": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-VL": {
+    "files_scanned": 36,
+    "mentions": {
+      "DeepSeek-LLM": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "DeepSeek-VL2": {
+    "files_scanned": 34,
+    "mentions": {
+      "DeepSeek-V2": {
+        "code": 1,
+        "doc": 0,
+        "examples": [
+          "deepseek_vl2/models/configuration_deepseek.py:11 defaults will yield a similar configuration to that of the DeepSeek-V2 with multi-latent attention."
+        ]
+      },
+      "DeepSeek-VL": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "DeepSelect": {
+    "files_scanned": 145,
+    "mentions": {}
+  },
+  "DeepSpec": {
+    "files_scanned": 90,
+    "mentions": {}
+  },
+  "DreamCraft3D": {
+    "files_scanned": 181,
+    "mentions": {
+      "Janus": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "DualPipe": {
+    "files_scanned": 11,
+    "mentions": {
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "profile-data": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "EPLB": {
+    "files_scanned": 4,
+    "mentions": {
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "ESFT": {
+    "files_scanned": 43,
+    "mentions": {
+      "DeepSeek-V2": {
+        "code": 1,
+        "doc": 0,
+        "examples": [
+          "deepseek/configuration_deepseek.py:11 defaults will yield a similar configuration to that of the DeepSeek-V2."
+        ]
+      }
+    }
+  },
+  "Engram": {
+    "files_scanned": 4,
+    "mentions": {
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 1,
+        "doc": 1,
+        "examples": [
+          "engram_demo_v1.py:40 tokenizer_name_or_path: str = \"deepseek-ai/DeepSeek-V3\""
+        ]
+      }
+    }
+  },
+  "FlashMLA": {
+    "files_scanned": 175,
+    "mentions": {
+      "DeepGEMM": {
+        "code": 6,
+        "doc": 4,
+        "examples": [
+          "csrc/api/fused_norm_rope_attn_rope_cast_fwd.cpp:28 // Meet DeepGEMM's SF requirement under use_tma_aligned_col_major_sf == True, round_sf == True, and use_packed_ue8m0 == True",
+          "csrc/api/fused_norm_rope_attn_rope_cast_fwd.cpp:33 // DeepGEMM's packed-ue8m0 SF layout wants a 16 B aligned stride along the (transposed) batch dim on CUDA",
+          "csrc/api/fused_norm_rope_attn_rope_cast_fwd.cpp:39 // DeepGEMM has no requirement on the SF layout stride on Ascend, but we align it to 32 B for a better MTE3 burst"
+        ]
+      },
+      "DeepGEMM-Ascend": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 4,
+        "examples": []
+      },
+      "DeepSeek-V3.2-Exp": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "TileKernels": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "open-infra-index": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "Janus": {
+    "files_scanned": 37,
+    "mentions": {
+      "DeepSeek-LLM": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      }
+    }
+  },
+  "LPLB": {
+    "files_scanned": 19,
+    "mentions": {
+      "DeepEP": {
+        "code": 0,
+        "doc": 4,
+        "examples": []
+      },
+      "EPLB": {
+        "code": 1,
+        "doc": 7,
+        "examples": [
+          "lplb/planner.py:119 # \"nored\": No redundancy. Run EPLB without redundancy."
+        ]
+      }
+    }
+  },
+  "TileKernels": {
+    "files_scanned": 185,
+    "mentions": {
+      "DeepGEMM": {
+        "code": 5,
+        "doc": 0,
+        "examples": [
+          "tile_kernels/torch/mhc.py:95 That GEMM now lives in DeepGEMM, so the reduce/rmsnorm operator is driven",
+          "tests/mhc/test_pre_big_fuse.py:68 The prenorm GEMM itself lives in DeepGEMM now, so its outputs are",
+          "tests/mhc/test_pre_big_fuse.py:240 # the fused pre_big_fuse kernel: the GEMM op itself now lives in DeepGEMM."
+        ]
+      },
+      "Engram": {
+        "code": 9,
+        "doc": 6,
+        "examples": [
+          "tile_kernels/torch/engram.py:12 \"\"\"Pure PyTorch reference implementation of EngramSinkhorn momentum update.",
+          "tile_kernels/torch/engram.py:46 \"\"\"Pure PyTorch reference for one Engram Sinkhorn row-normalization step.",
+          "tile_kernels/testing/generator.py:70 # Engram embedding width per hash head."
+        ]
+      }
+    }
+  },
+  "awesome-deepseek-agent": {
+    "files_scanned": 52,
+    "mentions": {}
+  },
+  "awesome-deepseek-coder": {
+    "files_scanned": 3,
+    "mentions": {}
+  },
+  "awesome-deepseek-integration": {
+    "files_scanned": 149,
+    "mentions": {
+      "DeepSeek-R1": {
+        "code": 0,
+        "doc": 36,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 14,
+        "examples": []
+      }
+    }
+  },
+  "chat-demo": {
+    "files_scanned": 170,
+    "mentions": {
+      "3FS": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "clangd-ascend": {
+    "files_scanned": 29,
+    "mentions": {}
+  },
+  "deepseek-harness": {
+    "files_scanned": 23998,
+    "mentions": {
+      "Engram": {
+        "code": 0,
+        "doc": 18,
+        "examples": []
+      },
+      "dsh-libreoffice-kit": {
+        "code": 2,
+        "doc": 8,
+        "examples": [
+          "scripts/gen-third-party-notices.spec.ts:109 { name: '@deepseek-ai/dsh-libreoffice-kit', license: 'MPL-2.0' },",
+          "scripts/gen-third-party-notices.ts:842 The [kit repository](https://github.com/deepseek-ai/dsh-libreoffice-kit) supplies the corresponding LibreOffice source pin, modifications, build instructions, Node API, and artifac"
+        ]
+      }
+    }
+  },
+  "deepseek-recipe": {
+    "files_scanned": 135,
+    "mentions": {}
+  },
+  "dsh-libreoffice-kit": {
+    "files_scanned": 543,
+    "mentions": {
+      "deepseek-harness": {
+        "code": 8,
+        "doc": 13,
+        "examples": [
+          "test/publish-npm-release.test.mjs:134 const internal = { type: 'git', url: 'https://github.com/deepseek-harness/libreoffice-kit' };",
+          "test/release-publish.test.mjs:477 writeFileSync(adapter, npmFixture(kitManifest(), { 'package/README.md': 'https://github.com/deepseek-harness/deepseek-harness/' }));",
+          "test/release-publish.test.mjs:477 writeFileSync(adapter, npmFixture(kitManifest(), { 'package/README.md': 'https://github.com/deepseek-harness/deepseek-harness/' }));"
+        ]
+      }
+    }
+  },
+  "dsh-node-addon-require-builtin": {
+    "files_scanned": 218,
+    "mentions": {}
+  },
+  "dsh-superagent-prototype": {
+    "files_scanned": 216,
+    "mentions": {}
+  },
+  "open-infra-index": {
+    "files_scanned": 4,
+    "mentions": {
+      "3FS": {
+        "code": 0,
+        "doc": 5,
+        "examples": []
+      },
+      "DeepEP": {
+        "code": 0,
+        "doc": 5,
+        "examples": []
+      },
+      "DeepGEMM": {
+        "code": 0,
+        "doc": 5,
+        "examples": []
+      },
+      "DeepSeek-R1": {
+        "code": 0,
+        "doc": 3,
+        "examples": []
+      },
+      "DeepSeek-V2": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 11,
+        "examples": []
+      },
+      "DualPipe": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "EPLB": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "FlashMLA": {
+        "code": 0,
+        "doc": 4,
+        "examples": []
+      },
+      "profile-data": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "smallpond": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "profile-data": {
+    "files_scanned": 1,
+    "mentions": {
+      "DeepEP": {
+        "code": 0,
+        "doc": 2,
+        "examples": []
+      },
+      "DeepSeek-V3": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      },
+      "DualPipe": {
+        "code": 0,
+        "doc": 1,
+        "examples": []
+      }
+    }
+  },
+  "smallpond": {
+    "files_scanned": 78,
+    "mentions": {
+      "3FS": {
+        "code": 3,
+        "doc": 9,
+        "examples": [
+          "smallpond/io/filesystem.py:14 HF3FS_MOUNT_POINT_PREFIX = \"/hf3fs\"",
+          "smallpond/io/filesystem.py:15 HF3FS_FSSPEC_PROTOCOL = \"hf3fs://\"",
+          "smallpond/io/filesystem.py:19 return path.startswith(HF3FS_MOUNT_POINT_PREFIX)"
+        ]
+      }
+    }
+  }
+}

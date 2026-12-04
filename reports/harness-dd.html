@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek Harness 生产化尽调 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">为什么不建议把 developer preview 当生产依赖。</div><h1 id="deepseek-harness">DeepSeek Harness 生产化尽调</h1>
+<blockquote>
+<p><strong>结论先行：不建议作为生产依赖引入；可以作为 agent runtime 架构研究、内部原型或受控单机工具使用。</strong><br />
+依据不是“感觉不成熟”，而是项目自己的安全声明、API 稳定性声明、沙箱能力边界，加上本机构建门槛未满足。<br />
+<strong>快照</strong>：commit <code>841f76d3c51966375ebed9b25512ebce4ac02079</code>（2026-11-28），版本 <code>0.2.3-alpha.3</code>。仓库：<a href="cards/deepseek-harness.html">deepseek-harness 卡</a>。</p>
+</blockquote>
+<h2 id="_1">一、六个维度的判定</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>判定</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构</td>
+<td><strong>强</strong></td>
+<td>event-sourced session + <code>Service</code>/<code>static inject</code> + capability seams；agent-loop、session、tools、llm 都是插件</td>
+</tr>
+<tr>
+<td>API 稳定性</td>
+<td><strong>弱</strong></td>
+<td>README 明确 developer preview，“THERE WILL BE COMPATIBILITY-BREAKING CHANGES.”；tag 为 <code>rc</code>/<code>alpha</code></td>
+</tr>
+<tr>
+<td>安全</td>
+<td><strong>未达标</strong></td>
+<td><code>SAFETY.md</code> 明确“has not undergone a security audit and must not be treated as secure or production-ready.”</td>
+</tr>
+<tr>
+<td>沙箱</td>
+<td><strong>只覆盖文件效果</strong></td>
+<td><code>SandboxMode</code> 只管 filesystem；网络与进程可见性不在词汇表内；<code>danger-full-access</code> 直接 bypass</td>
+</tr>
+<tr>
+<td>构建可复现</td>
+<td><strong>本机不满足</strong></td>
+<td><code>package.json:9</code> 要求 Node <code>^24.22.3 || &gt;=26.13.1</code>，本机 24.20.0；<code>package.json:7</code> pin pnpm 11.28.5，本机 12.25.1</td>
+</tr>
+<tr>
+<td>可观测/可测试</td>
+<td><strong>强</strong></td>
+<td>session log 是唯一事实源；2,286 个 <code>tests/*.spec.ts</code>；23 个 CI workflow；快照/回放体系</td>
+</tr>
+</tbody>
+</table>
+<p><strong>综合：架构 A-/B+，产品稳定性 D，安全 D，构建门槛 C。</strong> 这不是“能不能跑”的问题，而是“跑起来后能不能把风险关在笼子里”的问题。</p>
+<h2 id="_2">二、为什么架构值得读</h2>
+<h3 id="1">1. 事件溯源，不是消息数组</h3>
+<p><code>packages/core/session/src/index.ts:822</code> 的 <code>SessionStore</code> 是 event-sourced：append-only log + 内存 store + 派生 LLM 消息历史。<code>packages/core/agent-loop/src/agent.ts:314</code> 的 turn 主循环在每个 <code>turn/start</code>、<code>step/start</code>、工具调用前后追加事件；模型请求从 session log 投影，而不是从另一份可变消息数组拼出来。</p>
+<p><strong>价值</strong>：可回放、可审计、可迁移；出现“模型看到了什么”的争议时，有唯一事实源。<br />
+<strong>代价</strong>：事件 schema 就是兼容性合同；一旦改字段，旧 session 的读取行为必须被显式设计。项目用 <code>SESSION_FORMAT_VERSION</code> 与代际文件做迁移，但 README 也承认 pre-stable API 会破。</p>
+<h3 id="2">2. 插件化是“注册即效果”，不是“回调大全”</h3>
+<p><code>packages/core/agent-loop/src/index.ts:289</code> 的 <code>AgentLoop extends Service</code>，<code>:290</code> 用 <code>static inject = ['agents','sessions','llm','tools','systemPrompt','sessionProjections']</code> 声明依赖；服务通过 <code>ctx.effect()</code> / <code>ctx.on()</code> 注册，返回 disposer。<br />
+<strong>价值</strong>：能力可热插拔，测试可替换 provider；文件系统、子进程、SSH、沙箱共享同一 execution world，换远程后端不需要 fork 工具。<br />
+<strong>边界</strong>：<code>packages/boot/app-boot/src/index.ts:970-981</code> 仍硬编码 required id；Cordis 内核与 launcher 不是插件。所谓 everything-is-a-plugin 是“业务能力无特权”，不是“没有固定骨架”。</p>
+<h3 id="3">3. 分层清楚，读源码有明确入口</h3>
+<ul>
+<li>CLI 入口：<code>apps/cli/src/bin.ts</code></li>
+<li>组装入口：<code>packages/boot/app-boot/src/index.ts</code></li>
+<li>agent 循环：<code>packages/core/agent-loop/src/agent.ts</code></li>
+<li>会话事实源：<code>packages/core/session/src/index.ts</code></li>
+<li>持久化：<code>packages/session/session-persistence-jsonl/src/format.ts:59</code> 的代际 <code>session.vN.jsonl[.zstd]</code></li>
+</ul>
+<p>如果只读一个文件，读 <code>agent.ts</code> 的 <code>turn()</code>/<code>step()</code>；如果只读一个设计，读 session 投影。不要从 <code>apps/web</code> 的 UI 切入，会把产品层误当运行时。</p>
+<h2 id="_3">三、为什么不能直接上生产</h2>
+<h3 id="1_1">1. 项目自己说未审计</h3>
+<p><code>SAFETY.md:7</code> 原文：</p>
+<blockquote>
+<p>DeepSeek Harness is experimental developer-preview software. It has not undergone a security audit and must not be treated as secure or production-ready.</p>
+</blockquote>
+<p>这不是免责声明套话，而是对“可执行模型生成代码、加载第三方插件、访问网络/进程/凭据/文件”的能力描述。任何“我们包一层 UI 就安全”的方案都不成立。</p>
+<h3 id="2_1">2. 沙箱只管文件，不管网络与进程</h3>
+<p><code>docs/subsystems/sandbox.md:11</code> 原文：</p>
+<blockquote>
+<p><code>SandboxMode</code> governs filesystem effects only. ... Network and process visibility are outside this vocabulary.</p>
+</blockquote>
+<p>含义：
+- <code>read-only</code>/<code>workspace-write</code> 只承诺文件写入范围；<strong>不承诺断网、不承诺看不到宿主进程、不承诺凭据隔离</strong>。
+- <code>danger-full-access</code> 直接不调用 <code>ctx.sandbox</code>，spawn 原始 argv（同文件 <code>:23</code>）。
+- <code>partial</code> 是真实状态（旧 Landlock ABI、Windows ACL 边界）；调用方若要求绝对承诺，必须拒绝 <code>partial</code>，不能当 <code>full</code> 用。</p>
+<p>所以生产隔离不能依赖它的 sandbox，必须叠加 <strong>容器/VM + 网络出口白名单 + 独立 OS 用户 + 不挂宿主凭据</strong>。</p>
+<h3 id="3-api-pre-stable">3. API 是 pre-stable，且明确会破</h3>
+<p><code>README.md:13</code> 原文：</p>
+<blockquote>
+<p>DeepSeek Harness is in <em>developer preview</em> and iterating rapidly. <strong>THERE WILL BE COMPATIBILITY-BREAKING CHANGES.</strong></p>
+</blockquote>
+<p>tag 只有 <code>dsh-v0.2.2-rc.4</code> 到 <code>dsh-v0.2.3-alpha.3</code> 这类预发布；没有 LTS。把它作为库依赖，升级成本不是“改个版本号”，而是“跟 session 格式、插件协议、工具 schema 一起迁移”。</p>
+<h3 id="4">4. 本机连构建门槛都没满足</h3>
+<ul>
+<li><code>package.json:9</code>：<code>"node": "^24.22.3 || &gt;=26.13.1"</code>；本机 Node <strong>24.20.0</strong>。</li>
+<li><code>package.json:7</code>：<code>"packageManager": "pnpm@11.28.5"</code>；本机 pnpm <strong>12.25.1</strong>。</li>
+<li>仓库 428 个 <code>package.json</code>、2,286 个 spec、23 个 workflow；<code>pnpm install/build</code> 不是分钟级小操作。</li>
+</ul>
+<p>本次<strong>没有</strong>执行安装/构建，避免在资源 warn 状态下把宿主拖入长编译。这不是“构建失败”，是“未验证且门槛不满足”。</p>
+<h2 id="_4">四、如果一定要用：最小安全方案</h2>
+<table>
+<thead>
+<tr>
+<th>控制</th>
+<th>要求</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行环境</td>
+<td>一次性容器/VM，独立 OS 用户</td>
+<td>sandbox 不隔离网络/进程</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>默认拒绝，按域名白名单放行</td>
+<td>模型可发起任意请求</td>
+</tr>
+<tr>
+<td>凭据</td>
+<td>不挂 <code>~/.ssh</code>、云 key、浏览器 cookie；用短期 token</td>
+<td>SAFETY 明确警告凭据泄露</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>workspace-write</code>，workspace 放独立卷</td>
+<td>避免误删宿主；<code>read-only</code> 也可能需要 <code>/dev/null</code></td>
+</tr>
+<tr>
+<td>插件</td>
+<td>只装 allowlist，锁 commit，禁用自动安装</td>
+<td>第三方插件是代码执行</td>
+</tr>
+<tr>
+<td>升级</td>
+<td>pin commit + 独立 canary；先回放旧 session</td>
+<td>pre-stable，格式会破</td>
+</tr>
+<tr>
+<td>审计</td>
+<td>保留 session log，接 SIEM；记录工具调用与审批</td>
+<td>事后追责与回滚</td>
+</tr>
+<tr>
+<td>高危工具</td>
+<td>关闭 computer-use/浏览器自动操作，或单独隔离</td>
+<td>这些能力直接触达桌面/账号</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Go/No-Go</strong>：
+- <strong>Go</strong>：内部研究、单仓代码助手、离线批处理、受控 demo；有人值守，最小权限。
+- <strong>No-Go</strong>：多租户 SaaS、处理真实客户凭据、无人值守自动改生产、把插件市场直接开放给外部。</p>
+<h2 id="_5">五、和“自己写一个”相比</h2>
+<p><strong>值得借的</strong>：
+1. event-sourced session + 投影，不要自己维护消息数组。
+2. <code>Service</code> + <code>static inject</code> + <code>ctx.effect</code> 的注册/注销模型。
+3. capability seam：文件系统/子进程/SSH/沙箱共享 execution world。
+4. 工具 UI 与 host presenter 分离，Web 卡从原始事件派生。
+5. 快照回放测试：keyless recorded-session replay。</p>
+<p><strong>不值得自己复刻的</strong>：
+1. 428 个包的 monorepo 治理成本。
+2. 预发布期的 session 格式迁移。
+3. 跨平台桌面打包/签名。
+4. 自带模型 provider 的账号/额度体系。</p>
+<h2 id="_6">六、证据与边界</h2>
+<ul>
+<li><strong>静态证据</strong>：<code>package.json</code>、<code>README.md</code>、<code>SAFETY.md</code>、<code>docs/subsystems/sandbox.md</code>、<code>docs/architecture.md</code>、<code>packages/core/...</code>；行号见文中。</li>
+<li><strong>运行证据</strong>：无。未安装、未构建、未启动、未跑测试；Node 版本不满足，未尝试绕过。</li>
+<li><strong>未验证</strong>：实际沙箱在 Linux bwrap/Landlock 下的行为、Windows ACL 边界、远程 SSH 后端、插件市场的供应链。</li>
+<li><strong>建议复核</strong>：若进入采购流程，要求供应商提供渗透测试报告、SBOM、CVE 响应 SLA、session 格式兼容承诺；目前仓库内没有这些。</li>
+</ul>
+<h2 id="_7">一句话</h2>
+<p><strong>它是一个架构上值得精读、产品上必须设防的 developer preview：把它当“可编程的 agent 内核”，不要当“可托付的生产平台”。</strong></p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>

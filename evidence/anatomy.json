@@ -1,0 +1,6549 @@
+{
+ "3FS": {
+  "name": "3FS",
+  "api": {
+   "description": " A high-performance distributed file system designed to address the challenges of AI training and inference workloads. ",
+   "stargazers_count": 10539,
+   "forks_count": 1172,
+   "language": "C++",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-27T13:36:53Z",
+   "pushed_at": "2026-11-28T08:23:35Z",
+   "default_branch": "main",
+   "size": 5616,
+   "open_issues_count": 191,
+   "topics": [
+    "distributed-file-system"
+   ]
+  },
+  "commit": "e23f2af4a0c39a4270888737a35a7327a5e59a5d",
+  "bytes": 6506552,
+  "files": 1281,
+  "code_bytes": 5752598,
+  "code_files": 1079,
+  "code_lines": 168770,
+  "ext": {
+   ".h": 524,
+   ".cc": 467,
+   ".txt": 75,
+   ".rs": 44,
+   ".toml": 33,
+   ".py": 30,
+   "": 25,
+   ".p": 16,
+   ".md": 15,
+   ".cmake": 12,
+   ".cpp": 10,
+   ".sh": 5
+  },
+  "tests": [
+   "tests/CMakeLists.txt",
+   "tests/GtestHelpers.h",
+   "tests/FakeMgmtdClient.h",
+   "tests/common/CMakeLists.txt",
+   "tests/common/TestWithTransaction.cc",
+   "tests/common/folly/TestConcurrentHashMap.cc",
+   "tests/common/folly/TestEventBase.cc",
+   "tests/common/folly/TestWaitCallback.cc",
+   "tests/common/folly/TestTransport.cc",
+   "tests/common/logging/TestLogConfig.cc",
+   "tests/common/serde/TestTypeName.cc",
+   "tests/common/serde/TestSerdeTo.cc",
+   "tests/common/serde/TestMessagePacket.cc",
+   "tests/common/serde/TestSerde.cc",
+   "tests/common/serde/TestService.cc",
+   "tests/common/serde/TestBigEndian.cc",
+   "tests/common/serde/TestVisit.cc",
+   "tests/common/utils/TestTypeTraits.cc",
+   "tests/common/utils/TestLockManager.cc",
+   "tests/common/utils/TestVarint32.cc",
+   "tests/common/utils/TestTracing.cc",
+   "tests/common/utils/TestShuffle.cc",
+   "tests/common/utils/TestMemoryAllocator.cc",
+   "tests/common/utils/TestIdAllocator.cc",
+   "tests/common/utils/TestDynamicCoroutinesPool.cc",
+   "tests/common/utils/TestConfig.cc",
+   "tests/common/utils/TestToml11.cc",
+   "tests/common/utils/TestFdWrapper.cc",
+   "tests/common/utils/TestPriorityUnboundedQueue.cc",
+   "tests/common/utils/TestDuration.cc",
+   "tests/common/utils/TestBoundedQueue.cc",
+   "tests/common/utils/TestCoroutinesPool.cc",
+   "tests/common/utils/TestThief.cc",
+   "tests/common/utils/TestReentrantLockManager.cc",
+   "tests/common/utils/TestFaultInjection.cc",
+   "tests/common/utils/TestZstd.cc",
+   "tests/common/utils/TestFmt.cc",
+   "tests/common/utils/TestReleaseVersion.cc",
+   "tests/common/utils/TestRequestContext.cc",
+   "tests/common/utils/TestSemaphore.cc",
+   "tests/common/utils/TestDownwardBytes.cc",
+   "tests/common/utils/TestToml.cc",
+   "tests/common/utils/TestMPSCQueue.cc",
+   "tests/common/utils/TestHashCombine.cc",
+   "tests/common/utils/TestUtc.cc",
+   "tests/common/utils/TestWorkStealingBlockingQueue.cc",
+   "tests/common/utils/TestSize.cc",
+   "tests/common/utils/TestSerDeser.cc",
+   "tests/common/utils/TestShards.cc",
+   "tests/common/utils/TestInt128.cc",
+   "tests/common/utils/TestUuid.cc",
+   "tests/common/utils/TestLruCache.cc",
+   "tests/common/utils/TestCoroSynchronized.cc",
+   "tests/common/utils/TestSysResource.cc",
+   "tests/common/utils/TestCoLockManager.cc",
+   "tests/common/utils/TestUnorderedDense.cc",
+   "tests/common/utils/TestLibUring.cc",
+   "tests/common/utils/TestStrongTypedef.cc",
+   "tests/common/utils/TestDefaultRetryStrategy.cc",
+   "tests/common/utils/TestStatusCode.cc",
+   "tests/common/utils/TestScnLib.cc",
+   "tests/common/utils/TestConcurrencyLimiter.cc",
+   "tests/common/utils/TestAtomicValue.cc",
+   "tests/common/utils/TestFolly.cc",
+   "tests/common/utils/TestAddress.cc",
+   "tests/common/utils/TestObjectPool.cc",
+   "tests/common/utils/TestStatus.cc",
+   "tests/common/utils/TestRenderConfig.cc",
+   "tests/common/net/TestRDMAControl.cc",
+   "tests/common/net/TestEventLoop.cc",
+   "tests/common/net/Echo.h",
+   "tests/common/net/TestProcessor.cc",
+   "tests/common/net/TestWaiter.cc",
+   "tests/common/net/TestEcho.cc",
+   "tests/common/net/TestIOWorker.cc",
+   "tests/common/net/ib/TestRDMA.cc",
+   "tests/common/net/ib/TestIBDevice.cc",
+   "tests/common/net/ib/TestIBNotInitialized.cc",
+   "tests/common/net/ib/SetupIB.h",
+   "tests/common/net/ib/TestRDMABuf.cc"
+  ],
+  "test_count": 212,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "CMakeLists.txt",
+   "Cargo.toml",
+   "LICENSE",
+   "README.md",
+   "setup_hf3fs_utils.py"
+  ],
+  "keyfiles": [
+   "benchmarks/storage_bench/StorageBench.h",
+   "benchmarks/fio_usrbio/hf3fs_usrbio.cpp",
+   "tests/GtestHelpers.h",
+   "tests/FakeMgmtdClient.h",
+   "tests/common/net/Echo.h",
+   "tests/fuse/run.sh",
+   "tests/fuse/fuse_test_ci.py",
+   "tests/fuse/random_rw.py",
+   "tests/fuse/concurrent_rmrf.py",
+   "tests/fuse/test_ioctl.py",
+   "tests/fuse/test_iflags.py",
+   "tests/fuse/read_after_write.py",
+   "tests/fuse/lock_directory.py",
+   "tests/fuse/test_trash.sh",
+   "tests/fuse/test_trash_cleaner.py",
+   "tests/fuse/concurrent_rw.py",
+   "tests/fuse/usrbio.py",
+   "tests/mgmtd/MgmtdTestHelper.h",
+   "tests/mgmtd/MgmtdTestHelper.cpp",
+   "tests/scripts/fdb_loopback.sh",
+   "tests/scripts/binary_backup.sh",
+   "tests/meta/MetaTestBase.h",
+   "tests/stubs/DummyMgmtdServiceStub.h",
+   "tests/fdb/SetupFDB.h",
+   "tests/fdb/KvTraits.h",
+   "tests/client/ServerWithConfig.h",
+   "tests/client/ClientWithConfig.h",
+   "tests/lib/UnitTestFabric.h",
+   "tests/lib/Helper.h",
+   "src/fbs/simple_example/SerdeService.h",
+   "src/fbs/monitor_collector/MonitorCollectorService.h",
+   "src/fbs/storage/Common.h",
+   "src/fbs/storage/Service.h",
+   "src/fbs/migration/SerdeService.h",
+   "src/fbs/mgmtd/NodeConversion.h",
+   "src/fbs/mgmtd/TargetInfo.h",
+   "src/fbs/mgmtd/MgmtdTypes.h",
+   "src/fbs/mgmtd/ClientSessionData.h",
+   "src/fbs/mgmtd/ChainSetting.h",
+   "src/fbs/mgmtd/RoutingInfo.h",
+   "src/fbs/mgmtd/ChainInfo.h",
+   "src/fbs/mgmtd/MgmtdServiceDef.h",
+   "src/fbs/mgmtd/ChainTargetInfo.h",
+   "src/fbs/mgmtd/ChainTable.h",
+   "src/fbs/mgmtd/NodeInfo.h",
+   "src/fbs/mgmtd/ChainRef.h",
+   "src/fbs/mgmtd/LocalTargetInfo.h",
+   "src/fbs/mgmtd/MgmtdLeaseInfo.h",
+   "src/fbs/mgmtd/ConfigInfo.h",
+   "src/fbs/mgmtd/MgmtdServiceClient.h",
+   "src/fbs/mgmtd/ChainTargetSetting.h",
+   "src/fbs/mgmtd/Rpc.h",
+   "src/fbs/mgmtd/HeartbeatInfo.h",
+   "src/fbs/mgmtd/NodeStatusChange.h",
+   "src/fbs/mgmtd/MgmtdServiceBase.h",
+   "src/fbs/mgmtd/PersistentNodeInfo.h",
+   "src/fbs/mgmtd/ClientSession.h",
+   "src/fbs/meta/Common.h",
+   "src/fbs/meta/Service.h",
+   "src/fbs/meta/FileOperation.h",
+   "src/fbs/meta/MockService.h",
+   "src/fbs/meta/Utils.h",
+   "src/fbs/meta/Schema.h",
+   "src/fbs/lib/Service.h",
+   "src/fbs/lib/Schema.h",
+   "src/fbs/macros/Stub.h",
+   "src/fbs/macros/IStub.h",
+   "src/fbs/macros/SerdeDef.h",
+   "src/fbs/macros/ISyncStub.h",
+   "src/fbs/macros/Undef.h",
+   "src/fbs/macros/SyncStub.h",
+   "src/common/logging/AsyncFileWriter.h",
+   "src/common/logging/RotatingFile.h",
+   "src/common/logging/FileHandlerFactory.h",
+   "src/common/logging/LogInit.h",
+   "src/common/logging/IWritableFile.h",
+   "src/common/logging/SingleFile.h",
+   "src/common/logging/LogFormatter.h",
+   "src/common/logging/LogHelper.h",
+   "src/common/logging/ImmediateFileWriter.h",
+   "src/common/logging/FileWriterFactory.h",
+   "src/common/logging/FileHelper.h",
+   "src/common/logging/LogConfig.h",
+   "src/common/serde/TypeName.h",
+   "src/common/serde/Service.h",
+   "src/common/serde/ClientMockContext.h",
+   "src/common/serde/Visit.h",
+   "src/common/serde/MessagePacket.h",
+   "src/common/serde/Echo.h",
+   "src/common/serde/Services.h",
+   "src/common/serde/SerdeComparisons.h",
+   "src/common/serde/SerdeHelper.h",
+   "src/common/serde/BigEndian.h",
+   "src/common/serde/ClientContext.h",
+   "src/common/serde/CallContext.h",
+   "src/common/serde/Serde.h",
+   "src/common/utils/FdWrapper.h",
+   "src/common/utils/IdAllocator.h",
+   "src/common/utils/Selector.h",
+   "src/common/utils/PriorityCoroutinePool.h",
+   "src/common/utils/Duration.h",
+   "src/common/utils/CoroSynchronized.h",
+   "src/common/utils/Tracing.h",
+   "src/common/utils/CoLockManager.h",
+   "src/common/utils/StatusCodeDetails.h",
+   "src/common/utils/LogCommands.h",
+   "src/common/utils/Uuid.h",
+   "src/common/utils/Shards.h",
+   "src/common/utils/Semaphore.h",
+   "src/common/utils/HandleException.h",
+   "src/common/utils/UtcTimeSerde.h",
+   "src/common/utils/MurmurHash3.h",
+   "src/common/utils/ConstructLog.h",
+   "src/common/utils/BackgroundRunner.h",
+   "src/common/utils/StatusCodeConversion.h",
+   "src/common/utils/DefaultRetryStrategy.h",
+   "src/common/utils/ExponentialBackoffRetry.h",
+   "src/common/utils/Path.h",
+   "src/common/utils/StringUtils.h",
+   "src/common/utils/SysvShm.h"
+  ],
+  "top_dirs": [
+   "CMakeLists.txt",
+   "Cargo.lock",
+   "Cargo.toml",
+   "LICENSE",
+   "README.md",
+   "benchmarks",
+   "cmake",
+   "configs",
+   "deploy",
+   "dockerfile",
+   "docs",
+   "hf3fs",
+   "hf3fs_fuse",
+   "hf3fs_utils",
+   "licenses",
+   "patches",
+   "setup.py",
+   "setup_hf3fs_utils.py",
+   "specs",
+   "src",
+   "tests",
+   "tsan_ignore.txt",
+   "tsan_suppressions.txt"
+  ],
+  "top_files": [
+   [
+    "src/common/utils/Toml.hpp",
+    475581
+   ],
+   [
+    "src/client/storage/StorageClientImpl.cc",
+    116023
+   ],
+   [
+    "licenses/arrow/LICENSE.txt",
+    111773
+   ],
+   [
+    "specs/DataStorage/PSrc/StorageService.p",
+    90019
+   ],
+   [
+    "src/common/utils/RobinHood.h",
+    88420
+   ],
+   [
+    "src/fuse/FuseOps.cc",
+    87127
+   ],
+   [
+    "src/storage/chunk_engine/src/core/engine.rs",
+    86628
+   ],
+   [
+    "tests/client/TestMetaClient.cc",
+    83749
+   ],
+   [
+    "src/storage/chunk_engine/docs/architecture.drawio.svg",
+    79164
+   ],
+   [
+    "src/common/utils/MagicEnum.hpp",
+    70554
+   ],
+   [
+    "src/lib/api/hf3fs_expected.h",
+    66559
+   ],
+   [
+    "src/common/utils/UnorderedDense.h",
+    56446
+   ]
+  ]
+ },
+ "DeepEP": {
+  "name": "DeepEP",
+  "api": {
+   "description": "DeepEP: an efficient expert-parallel communication library",
+   "stargazers_count": 10499,
+   "forks_count": 1582,
+   "language": "Cuda",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-17T01:33:04Z",
+   "pushed_at": "2026-11-27T09:01:24Z",
+   "default_branch": "main",
+   "size": 4074,
+   "open_issues_count": 340,
+   "topics": []
+  },
+  "commit": "091d508330867de3e77c00c2c1afda14bb6e1219",
+  "bytes": 1081838,
+  "files": 135,
+  "code_bytes": 1041679,
+  "code_files": 122,
+  "code_lines": 21527,
+  "ext": {
+   ".cuh": 47,
+   ".py": 41,
+   ".hpp": 30,
+   ".txt": 5,
+   "": 4,
+   ".sh": 3,
+   ".cpp": 3,
+   ".md": 1,
+   ".cu": 1
+  },
+  "tests": [
+   "tests/buffer/test_resize.py",
+   "tests/buffer/test_allocation.py",
+   "tests/utils/test_gate.py",
+   "tests/ep/test_ep.py",
+   "tests/ep/test_lb_get_redundancy_mapping.py",
+   "tests/ep/test_reduce_grads.py",
+   "tests/ep/test_prefetch_weights.py",
+   "tests/bucket/test_all_reduce.py",
+   "tests/bucket/test_mixed.py",
+   "tests/bucket/test_session.py",
+   "tests/bucket/test_all_gather.py",
+   "tests/bucket/test_send_recv.py",
+   "tests/bucket/test_reduce_scatter.py",
+   "tests/bucket/test_perf.py",
+   "tests/bucket/test_ring_send_recv.py",
+   "tests/bucket/test_reduce_scatter_accumulate.py",
+   "tests/engram/test_engram.py",
+   "tests/comm/test_barrier.py",
+   "tests/pp/test_pp.py"
+  ],
+  "test_count": 19,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "CMakeLists.txt",
+   "build.sh",
+   "LICENSE",
+   "README.md",
+   "install.sh"
+  ],
+  "keyfiles": [
+   "csrc/python_api.cpp",
+   "csrc/indexing/main.cu",
+   "csrc/kernels/driver/driver.cpp",
+   "csrc/kernels/comm/context.cpp",
+   "tests/buffer/test_resize.py",
+   "tests/buffer/test_allocation.py",
+   "tests/utils/test_gate.py",
+   "tests/ep/test_ep.py",
+   "tests/ep/test_lb_get_redundancy_mapping.py",
+   "tests/ep/test_reduce_grads.py",
+   "tests/ep/test_prefetch_weights.py",
+   "tests/bucket/test_all_reduce.py",
+   "tests/bucket/test_mixed.py",
+   "tests/bucket/test_session.py",
+   "tests/bucket/test_all_gather.py",
+   "tests/bucket/test_send_recv.py",
+   "tests/bucket/test_reduce_scatter.py",
+   "tests/bucket/test_perf.py",
+   "tests/bucket/test_ring_send_recv.py",
+   "tests/bucket/test_reduce_scatter_accumulate.py",
+   "tests/engram/test_engram.py",
+   "tests/comm/test_barrier.py",
+   "tests/pp/test_pp.py"
+  ],
+  "top_dirs": [
+   "CMakeLists.txt",
+   "LICENSE",
+   "README.md",
+   "build.sh",
+   "csrc",
+   "deep_ep",
+   "develop.sh",
+   "install.sh",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "csrc/buffers/ep.hpp",
+    66016
+   ],
+   [
+    "deep_ep/buffers/ep.py",
+    54891
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/bucket/reduce_scatter/rdma.cuh",
+    42021
+   ],
+   [
+    "tests/ep/test_ep.py",
+    40053
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/hybrid_dispatch.cuh",
+    36817
+   ],
+   [
+    "README.md",
+    34430
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/hybrid_combine.cuh",
+    33173
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/lb_get_redundancy_mapping.cuh",
+    31895
+   ],
+   [
+    "csrc/buffers/bucket.hpp",
+    28072
+   ],
+   [
+    "deep_ep/buffers/bucket.py",
+    25633
+   ],
+   [
+    "deep_ep/include/deep_ep/common/ptx.cuh",
+    24105
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/dispatch.cuh",
+    20457
+   ]
+  ]
+ },
+ "DeepEP-Ascend": {
+  "name": "DeepEP-Ascend",
+  "api": {
+   "description": "A high-performance communication library for machine learning training and inference on Huawei Ascend NPUs.",
+   "stargazers_count": 369,
+   "forks_count": 80,
+   "language": "C++",
+   "license": null,
+   "created_at": "2026-09-30T00:44:59Z",
+   "pushed_at": "2026-11-27T09:01:56Z",
+   "default_branch": "main",
+   "size": 227,
+   "open_issues_count": 28,
+   "topics": []
+  },
+  "commit": "f5ea3045ba7f5c181b10f804f1eabd572db7b431",
+  "bytes": 919524,
+  "files": 126,
+  "code_bytes": 895726,
+  "code_files": 119,
+  "code_lines": 18435,
+  "ext": {
+   ".hpp": 75,
+   ".py": 41,
+   "": 3,
+   ".cpp": 3,
+   ".sh": 2,
+   ".txt": 1,
+   ".md": 1
+  },
+  "tests": [
+   "tests/buffer/test_resize.py",
+   "tests/buffer/test_allocation.py",
+   "tests/utils/test_gate.py",
+   "tests/ep/test_ep.py",
+   "tests/ep/test_lb_get_redundancy_mapping.py",
+   "tests/ep/test_reduce_grads.py",
+   "tests/ep/test_prefetch_weights.py",
+   "tests/bucket/test_all_reduce.py",
+   "tests/bucket/test_session.py",
+   "tests/bucket/test_all_gather.py",
+   "tests/bucket/test_send_recv.py",
+   "tests/bucket/test_reduce_scatter.py",
+   "tests/bucket/test_ring_send_recv.py",
+   "tests/engram/test_engram.py",
+   "tests/comm/test_bucket_standby.py",
+   "tests/comm/test_stream.py",
+   "tests/comm/test_barrier.py",
+   "tests/pp/test_pp.py"
+  ],
+  "test_count": 18,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "CMakeLists.txt",
+   "build.sh",
+   "README.md"
+  ],
+  "keyfiles": [
+   "csrc/python_api.cpp",
+   "csrc/indexing/main.cpp",
+   "csrc/comm/topology.cpp",
+   "scripts/generate_pyi.py",
+   "tests/buffer/test_resize.py",
+   "tests/buffer/test_allocation.py",
+   "tests/utils/test_gate.py",
+   "tests/ep/test_ep.py",
+   "tests/ep/test_lb_get_redundancy_mapping.py",
+   "tests/ep/test_reduce_grads.py",
+   "tests/ep/test_prefetch_weights.py",
+   "tests/bucket/test_all_reduce.py",
+   "tests/bucket/test_session.py",
+   "tests/bucket/test_all_gather.py",
+   "tests/bucket/test_send_recv.py",
+   "tests/bucket/test_reduce_scatter.py",
+   "tests/bucket/test_ring_send_recv.py",
+   "tests/engram/test_engram.py",
+   "tests/comm/test_bucket_standby.py",
+   "tests/comm/test_stream.py",
+   "tests/comm/test_barrier.py",
+   "tests/pp/test_pp.py"
+  ],
+  "top_dirs": [
+   "CMakeLists.txt",
+   "README.md",
+   "build.sh",
+   "csrc",
+   "deep_ep",
+   "develop.sh",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "deep_ep/include/deep_ep/impls/ep/dispatch.hpp",
+    47905
+   ],
+   [
+    "deep_ep/include/deep_ep/comm/handle.hpp",
+    45462
+   ],
+   [
+    "csrc/buffers/ep.hpp",
+    42247
+   ],
+   [
+    "deep_ep/buffers/ep.py",
+    39039
+   ],
+   [
+    "tests/ep/test_ep.py",
+    33148
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/dispatch_copy_epilogue.hpp",
+    32802
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/lb_get_redundancy_mapping.hpp",
+    28889
+   ],
+   [
+    "csrc/buffers/bucket.hpp",
+    28765
+   ],
+   [
+    "csrc/kernels/comm/hcomm.hpp",
+    27016
+   ],
+   [
+    "deep_ep/buffers/bucket.py",
+    25615
+   ],
+   [
+    "deep_ep/include/deep_ep/comm/barrier.hpp",
+    22109
+   ],
+   [
+    "deep_ep/include/deep_ep/impls/ep/combine.hpp",
+    21551
+   ]
+  ]
+ },
+ "DeepGEMM": {
+  "name": "DeepGEMM",
+  "api": {
+   "description": "DeepGEMM: clean and efficient BLAS kernel library on GPU",
+   "stargazers_count": 9259,
+   "forks_count": 1576,
+   "language": "Cuda",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-13T09:09:21Z",
+   "pushed_at": "2026-11-26T09:25:25Z",
+   "default_branch": "main",
+   "size": 3136,
+   "open_issues_count": 201,
+   "topics": []
+  },
+  "commit": "09e7d8e7edfb12b84042526bff814844b2c1dbbf",
+  "bytes": 2180397,
+  "files": 181,
+  "code_bytes": 2134837,
+  "code_files": 171,
+  "code_lines": 41766,
+  "ext": {
+   ".cuh": 65,
+   ".hpp": 57,
+   ".py": 47,
+   ".sh": 4,
+   "": 3,
+   ".md": 2,
+   ".txt": 1,
+   ".cpp": 1,
+   ".cu": 1
+  },
+  "tests": [
+   "tests/test_mega_gate.py",
+   "tests/test_mega_mhc.py",
+   "tests/utils.py",
+   "tests/test_locality_domain.py",
+   "tests/test_bf16.py",
+   "tests/test_mega_moe_inference.py",
+   "tests/test_sanitizer.py",
+   "tests/test_legacy.py",
+   "tests/generators.py",
+   "tests/test_lazy_init.py",
+   "tests/test_layout.py",
+   "tests/test_hyperconnection.py",
+   "tests/test_attention.py",
+   "tests/test_einsum.py",
+   "tests/test_fp8_fp4.py",
+   "tests/experimental/test_v41_flash.py",
+   "tests/experimental/test_sm100_bf16_gemm_nt_with_bias_add_norm_n1024_k1024.py",
+   "tests/experimental/test_sm100_bf16_gemm_nt_with_add_norm_n1024_k2816.py",
+   "tests/experimental/test_bf16_newton_schulz.py",
+   "tests/experimental/test_sm100_fp8_gemm_nt_segmented_k256.py",
+   "tests/experimental/test_sm100_bf16_gemm_nt_with_swiglu_n5632_k1024.py"
+  ],
+  "test_count": 21,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "CMakeLists.txt",
+   "build.sh",
+   "LICENSE",
+   "README.md",
+   "install.sh"
+  ],
+  "keyfiles": [
+   "csrc/python_api.cpp",
+   "csrc/indexing/main.cu",
+   "scripts/run_ncu_mega_moe_inference.sh",
+   "scripts/quick_plot_pm.py",
+   "scripts/generate_pyi.py",
+   "tests/test_mega_gate.py",
+   "tests/test_mega_mhc.py",
+   "tests/utils.py",
+   "tests/test_locality_domain.py",
+   "tests/test_bf16.py",
+   "tests/test_mega_moe_inference.py",
+   "tests/test_sanitizer.py",
+   "tests/test_legacy.py",
+   "tests/generators.py",
+   "tests/test_lazy_init.py",
+   "tests/test_layout.py",
+   "tests/test_hyperconnection.py",
+   "tests/test_attention.py",
+   "tests/test_einsum.py",
+   "tests/test_fp8_fp4.py",
+   "tests/experimental/test_v41_flash.py",
+   "tests/experimental/test_sm100_bf16_gemm_nt_with_bias_add_norm_n1024_k1024.py",
+   "tests/experimental/test_sm100_bf16_gemm_nt_with_add_norm_n1024_k2816.py",
+   "tests/experimental/test_bf16_newton_schulz.py",
+   "tests/experimental/test_sm100_fp8_gemm_nt_segmented_k256.py",
+   "tests/experimental/test_sm100_bf16_gemm_nt_with_swiglu_n5632_k1024.py"
+  ],
+  "top_dirs": [
+   "CMakeLists.txt",
+   "LICENSE",
+   "README.md",
+   "build.sh",
+   "csrc",
+   "deep_gemm",
+   "develop.sh",
+   "docs",
+   "install.sh",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "deep_gemm/include/deep_gemm/experimental/sm100_bf16_gemm_nt_with_add_norm_n1024_k2816.cuh",
+    118705
+   ],
+   [
+    "deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_mega_moe_inference.cuh",
+    94425
+   ],
+   [
+    "deep_gemm/include/deep_gemm/impls/sm100_bf16_mega_moe_inference.cuh",
+    77238
+   ],
+   [
+    "csrc/apis/gemm.hpp",
+    53753
+   ],
+   [
+    "deep_gemm/include/deep_gemm/experimental/sm100_bf16_gemm_nt_with_swiglu_n5632_k1024.cuh",
+    53663
+   ],
+   [
+    "deep_gemm/include/deep_gemm/impls/sm100_sparse_mqa_logits.cuh",
+    43104
+   ],
+   [
+    "tests/test_attention.py",
+    40493
+   ],
+   [
+    "deep_gemm/include/deep_gemm/experimental/sm100_bf16_newton_schulz.cuh",
+    40475
+   ],
+   [
+    "deep_gemm/include/deep_gemm/impls/sm100_mega_mhc_inference.cuh",
+    38800
+   ],
+   [
+    "deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh",
+    35263
+   ],
+   [
+    "deep_gemm/include/deep_gemm/impls/sm100_mqa_logits.cuh",
+    34885
+   ],
+   [
+    "deep_gemm/include/deep_gemm/experimental/sm100_v41f_qkv_lora.cuh",
+    33334
+   ]
+  ]
+ },
+ "DeepGEMM-Ascend": {
+  "name": "DeepGEMM-Ascend",
+  "api": {
+   "description": "DeepGEMM-Ascend: clean and efficient matrix multiplication kernel library for Huawei Ascend NPUs",
+   "stargazers_count": 675,
+   "forks_count": 106,
+   "language": "C++",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-09-29T15:49:55Z",
+   "pushed_at": "2026-11-26T08:38:54Z",
+   "default_branch": "main",
+   "size": 484,
+   "open_issues_count": 30,
+   "topics": []
+  },
+  "commit": "fd5d22d85e17d6b47bab5587a53cde4a7c3c7cf7",
+  "bytes": 1540089,
+  "files": 119,
+  "code_bytes": 1518796,
+  "code_files": 111,
+  "code_lines": 29007,
+  "ext": {
+   ".hpp": 78,
+   ".py": 30,
+   "": 4,
+   ".cpp": 3,
+   ".sh": 2,
+   ".txt": 1,
+   ".md": 1
+  },
+  "tests": [
+   "tests/test_fp4_gemm.py",
+   "tests/test_mega_gate.py",
+   "tests/test_bf16_gemm.py",
+   "tests/test_fp8_gemm.py",
+   "tests/test_mega_mhc.py",
+   "tests/utils.py",
+   "tests/huge1g.cpp",
+   "tests/test_fp8_dequant_gemm.py",
+   "tests/generators.py",
+   "tests/test_lazy_init.py",
+   "tests/test_layout.py",
+   "tests/test_hyperconnection.py",
+   "tests/test_attention.py",
+   "tests/common.py",
+   "tests/test_mega_moe.py",
+   "tests/test_einsum.py",
+   "tests/experimental/test_v41_flash.py"
+  ],
+  "test_count": 17,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "CMakeLists.txt",
+   "build.sh",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "csrc/python_api.cpp",
+   "csrc/indexing/main.cpp",
+   "scripts/generate_pyi.py",
+   "scripts/profiling/msprof_mega_moe.py",
+   "tests/test_fp4_gemm.py",
+   "tests/test_mega_gate.py",
+   "tests/test_bf16_gemm.py",
+   "tests/test_fp8_gemm.py",
+   "tests/test_mega_mhc.py",
+   "tests/utils.py",
+   "tests/huge1g.cpp",
+   "tests/test_fp8_dequant_gemm.py",
+   "tests/generators.py",
+   "tests/test_lazy_init.py",
+   "tests/test_layout.py",
+   "tests/test_hyperconnection.py",
+   "tests/test_attention.py",
+   "tests/common.py",
+   "tests/test_mega_moe.py",
+   "tests/test_einsum.py",
+   "tests/experimental/test_v41_flash.py"
+  ],
+  "top_dirs": [
+   "CMakeLists.txt",
+   "LICENSE",
+   "README.md",
+   "build.sh",
+   "csrc",
+   "deep_gemm",
+   "develop.sh",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "deep_gemm/include/deep_gemm/mega_moe.hpp",
+    79125
+   ],
+   [
+    "tests/test_attention.py",
+    71106
+   ],
+   [
+    "deep_gemm/include/deep_gemm/experimental/v41f_qkv_lora.hpp",
+    59272
+   ],
+   [
+    "deep_gemm/include/deep_gemm/mega_mhc.hpp",
+    53860
+   ],
+   [
+    "deep_gemm/include/deep_gemm/simd/mega_gate.hpp",
+    52229
+   ],
+   [
+    "csrc/jit_kernels/heuristics.hpp",
+    51324
+   ],
+   [
+    "deep_gemm/include/deep_gemm/mqa_logits.hpp",
+    48377
+   ],
+   [
+    "deep_gemm/include/deep_gemm/epilogue/operators.hpp",
+    39137
+   ],
+   [
+    "deep_gemm/include/deep_gemm/paged_sparse_mqa_logits_metadata.hpp",
+    37550
+   ],
+   [
+    "deep_gemm/include/deep_gemm/simd/mega_mhc_epilogue.hpp",
+    37394
+   ],
+   [
+    "deep_gemm/testing/bench.py",
+    36647
+   ],
+   [
+    "deep_gemm/include/deep_gemm/experimental/v41f_wv_o_proj.hpp",
+    36437
+   ]
+  ]
+ },
+ "DeepInfer": {
+  "name": "DeepInfer",
+  "api": {
+   "description": "DeepInfer: High-performance, large-scale inference framework for DeepSeek models",
+   "stargazers_count": 27729,
+   "forks_count": 3424,
+   "language": "Python",
+   "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+   },
+   "created_at": "2026-10-16T07:47:23Z",
+   "pushed_at": "2026-12-02T03:30:57Z",
+   "default_branch": "main",
+   "size": 3726,
+   "open_issues_count": 321,
+   "topics": []
+  },
+  "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "bytes": 3273866,
+  "files": 380,
+  "code_bytes": 3125347,
+  "code_files": 342,
+  "code_lines": 69074,
+  "ext": {
+   ".py": 300,
+   ".hpp": 22,
+   ".cpp": 19,
+   ".sh": 11,
+   ".pyi": 7,
+   "": 6,
+   ".md": 6,
+   ".txt": 4,
+   ".toml": 1,
+   ".typed": 1,
+   ".asc": 1,
+   ".h": 1
+  },
+  "tests": [
+   "deepinfer/model_executor/layers/tilelang_ops/conftest.py",
+   "tests/conftest.py",
+   "tests/test_cuda_sync_guards.py",
+   "tests/__init__.py",
+   "tests/engine/test_prefill_so.py",
+   "tests/engine/test_sequence.py",
+   "tests/engine/test_prefill_zos.py",
+   "tests/engine/test_mm_overwrite_prompt.py",
+   "tests/engine/test_flops_estimator.py",
+   "tests/ve/test_chunk_mm_metadata.py",
+   "tests/worker/test_state_cache_ops.py",
+   "tests/worker/test_userbuffer.py",
+   "tests/models/offline_decode_ppl.json",
+   "tests/models/test_offline_inference_long.py",
+   "tests/models/test_kl.py",
+   "tests/models/test_eplb_policy.py",
+   "tests/models/_runner.py",
+   "tests/models/test_sampler.py",
+   "tests/models/test_ve_batch_invariant.py",
+   "tests/models/test_offline_inference.py",
+   "tests/models/test_batch_invariant.py",
+   "tests/unit/test_moe_profile_scope.py",
+   "tests/unit/test_yoco_boundary.py",
+   "tests/unit/test_topology_bind.py",
+   "tests/unit/test_shared_memory.py",
+   "tests/distributed/test_expert_shuffle.py",
+   "tests/distributed/test_shm_broadcast.py"
+  ],
+  "test_count": 27,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "setup.py",
+   "requirements-ascend.txt",
+   "build.sh",
+   "LICENSE",
+   "README.md",
+   "pyproject.toml",
+   "requirements-dev.txt",
+   "Makefile",
+   "requirements-nvidia.txt"
+  ],
+  "keyfiles": [
+   "deepinfer/engine/engine_type.py",
+   "deepinfer/engine/stats_logger.py",
+   "deepinfer/engine/arg_utils.py",
+   "deepinfer/engine/__init__.py",
+   "deepinfer/engine/profile_server.py",
+   "deepinfer/engine/llm_engine.py",
+   "csrc/shm_broadcast.cpp",
+   "csrc/cuda_utils.cpp",
+   "csrc/copy_streams.cpp",
+   "csrc/asc_utils.cpp",
+   "csrc/pybind.cpp",
+   "csrc/engine/pybind_output.cpp",
+   "csrc/engine/prepare_sample.cpp",
+   "csrc/engine/zos.cpp",
+   "csrc/engine/pybind_sequence.cpp",
+   "csrc/engine/pybind_scheduler.cpp",
+   "csrc/engine/pybind.cpp",
+   "csrc/engine/block_allocator.cpp",
+   "csrc/engine/input_metadata/prepare_tensor_input_base.cpp",
+   "csrc/engine/input_metadata/prepare_tensor_input_v4.cpp",
+   "csrc/engine/input_metadata/block_load_plan.cpp",
+   "csrc/graph_timer/graph_timer_cuda.cpp",
+   "csrc/graph_timer/graph_timer_asc.cpp",
+   "csrc/graph_timer/pybind.cpp",
+   "csrc/eplb/asc/udma_copy.cpp",
+   "examples/benchmark.py",
+   "examples/_prompts.py",
+   "examples/_structured_output.py",
+   "examples/_ve_helper.py",
+   "examples/refresh_offline_decode_ppl.py",
+   "examples/offline_inference.py",
+   "examples/_trace.py",
+   "examples/_config.py",
+   "examples/_launch.py",
+   "examples/yoco/run_yoco_equiv_l2.sh",
+   "examples/yoco/yoco_equiv.py",
+   "examples/sweep/run_sweep.sh",
+   "examples/sweep/plot_pareto.py",
+   "examples/sweep/ve_sweep.py",
+   "scripts/gen_stub.sh",
+   "scripts/build_vendor.sh",
+   "scripts/format_csrc.sh",
+   "scripts/build_shmem.sh",
+   "scripts/build.sh",
+   "tests/conftest.py",
+   "tests/test_cuda_sync_guards.py",
+   "tests/__init__.py",
+   "tests/engine/test_prefill_so.py",
+   "tests/engine/test_sequence.py",
+   "tests/engine/test_prefill_zos.py",
+   "tests/engine/test_mm_overwrite_prompt.py",
+   "tests/engine/test_flops_estimator.py",
+   "tests/ve/test_chunk_mm_metadata.py",
+   "tests/worker/test_state_cache_ops.py",
+   "tests/worker/test_userbuffer.py",
+   "tests/models/test_offline_inference_long.py",
+   "tests/models/test_kl.py",
+   "tests/models/test_eplb_policy.py",
+   "tests/models/_runner.py",
+   "tests/models/test_sampler.py",
+   "tests/models/test_ve_batch_invariant.py",
+   "tests/models/test_offline_inference.py",
+   "tests/models/test_batch_invariant.py",
+   "tests/unit/test_moe_profile_scope.py",
+   "tests/unit/test_yoco_boundary.py",
+   "tests/unit/test_topology_bind.py",
+   "tests/unit/test_shared_memory.py",
+   "tests/distributed/test_expert_shuffle.py",
+   "tests/distributed/test_shm_broadcast.py"
+  ],
+  "top_dirs": [
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "Makefile",
+   "README.md",
+   "build.sh",
+   "csrc",
+   "deep_cluster",
+   "deepinfer",
+   "doc",
+   "eval",
+   "examples",
+   "pyproject.toml",
+   "requirements-ascend.txt",
+   "requirements-dev.txt",
+   "requirements-nvidia.txt",
+   "requirements.txt",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "csrc/engine/scheduler.hpp",
+    71750
+   ],
+   [
+    "deepinfer/model_executor/models/v4_modules/attn.py",
+    52470
+   ],
+   [
+    "examples/yoco/yoco_equiv.py",
+    51710
+   ],
+   [
+    "deepinfer/model_executor/layers/tilelang_ops/fused_transform.py",
+    47734
+   ],
+   [
+    "deepinfer/model_executor/layers/tilelang_ops/sampler.py",
+    47322
+   ],
+   [
+    "deepinfer/worker/cache_engine.py",
+    46971
+   ],
+   [
+    "deepinfer/engine/llm_engine.py",
+    46740
+   ],
+   [
+    "deepinfer/model_executor/layers/tilelang_ops/asc/fused_transform.py",
+    46381
+   ],
+   [
+    "deepinfer/model_executor/layers/tilelang_ops/asc/fused_sample.py",
+    45193
+   ],
+   [
+    "deepinfer/model_executor/layers/tilelang_ops/asc/sampler.py",
+    41669
+   ],
+   [
+    "csrc/engine/input_metadata/prepare_tensor_input_v4.cpp",
+    40289
+   ],
+   [
+    "deepinfer/model_executor/layers/tilelang_ops/asc/prepare_cp_mirror.py",
+    38308
+   ]
+  ]
+ },
+ "DeepJIT": {
+  "name": "DeepJIT",
+  "api": {
+   "description": "A lightweight library for xPU kernel JIT compilation",
+   "stargazers_count": 486,
+   "forks_count": 91,
+   "language": "C++",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-09-08T03:57:22Z",
+   "pushed_at": "2026-12-04T09:01:59Z",
+   "default_branch": "main",
+   "size": 132,
+   "open_issues_count": 27,
+   "topics": []
+  },
+  "commit": "c1d103f455beace5b3d79f94581acbd88877f1e7",
+  "bytes": 585412,
+  "files": 113,
+  "code_bytes": 555969,
+  "code_files": 109,
+  "code_lines": 12696,
+  "ext": {
+   ".hpp": 55,
+   ".cu": 21,
+   ".py": 16,
+   ".cuh": 9,
+   ".cpp": 7,
+   "": 2,
+   ".txt": 1,
+   ".md": 1,
+   ".h": 1
+  },
+  "tests": [
+   "tests/test_ascend.py",
+   "tests/test_exception.py",
+   "tests/test_executor.py",
+   "tests/test_cuda.py",
+   "tests/test_executor.cpp",
+   "tests/test_ascend_proj/main.cpp",
+   "tests/test_ascend_proj/include_same_content/test_ascend/tracked_vector_add.hpp",
+   "tests/test_ascend_proj/include_same_content/test_ascend/detail/tracked_offset.hpp",
+   "tests/test_ascend_proj/include_original/test_ascend/tracked_vector_add.hpp",
+   "tests/test_ascend_proj/include_original/test_ascend/detail/tracked_offset.hpp",
+   "tests/test_ascend_proj/include_cycle/test_ascend/circular_include_dependency.hpp",
+   "tests/test_ascend_proj/include_cycle/test_ascend/circular_include_entry.hpp",
+   "tests/test_ascend_proj/scripts/process_worker.py",
+   "tests/test_ascend_proj/scripts/delayed_bisheng.py",
+   "tests/test_ascend_proj/scripts/cache_publication_worker.py",
+   "tests/test_ascend_proj/include_changed_content/test_ascend/tracked_vector_add.hpp",
+   "tests/test_ascend_proj/include_changed_content/test_ascend/detail/tracked_offset.hpp",
+   "tests/test_ascend_proj/kernels/simt_sequence.hpp",
+   "tests/test_ascend_proj/kernels/launch_overhead_noop.hpp",
+   "tests/test_ascend_proj/kernels/dynamic_ubuf_checksum.hpp",
+   "tests/test_ascend_proj/kernels/untracked_dependency.hpp",
+   "tests/test_ascend_proj/kernels/compiler_option_value.hpp",
+   "tests/test_ascend_proj/kernels/multiple_entry_kernels.hpp",
+   "tests/test_ascend_proj/kernels/no_entry_kernel.hpp",
+   "tests/test_ascend_proj/kernels/static_ubuf_round_trip.hpp",
+   "tests/test_ascend_proj/kernels/macro_selected_argument.hpp",
+   "tests/test_ascend_proj/kernels/scalar_increment.hpp",
+   "tests/test_ascend_proj/kernels/simd_vector_add.hpp",
+   "tests/test_ascend_proj/kernels/mixed_argument_echo.hpp",
+   "tests/test_ascend_proj/kernels/mixed_kernel_metadata.hpp",
+   "tests/test_fault_injection/filesystem.cpp",
+   "tests/test_fault_injection/sites.hpp",
+   "tests/test_fault_injection/__main__.py",
+   "tests/test_fault_injection/command.cpp",
+   "tests/test_fault_injection/cache.cpp",
+   "tests/test_cuda_proj/main.cpp",
+   "tests/test_cuda_proj/include_same_content/test_cuda/tracked_kernel.cuh",
+   "tests/test_cuda_proj/include_same_content/test_cuda/detail/tracked_constant.cuh",
+   "tests/test_cuda_proj/include_original/test_cuda/tracked_kernel.cuh",
+   "tests/test_cuda_proj/include_original/test_cuda/tracked_to_untracked_dependency.cuh",
+   "tests/test_cuda_proj/include_original/test_cuda/detail/tracked_constant.cuh",
+   "tests/test_cuda_proj/include_cycle/test_cuda/circular_include_dependency.cuh",
+   "tests/test_cuda_proj/include_cycle/test_cuda/circular_include_entry.cuh",
+   "tests/test_cuda_proj/scripts/nvcc_barrier.py",
+   "tests/test_cuda_proj/scripts/failing_post_hook.py",
+   "tests/test_cuda_proj/scripts/disk_cache_process.py",
+   "tests/test_cuda_proj/scripts/loadable_post_hook.py",
+   "tests/test_cuda_proj/scripts/post_hook.py",
+   "tests/test_cuda_proj/scripts/compile_process.py",
+   "tests/test_cuda_proj/include_changed_content/test_cuda/tracked_kernel.cuh",
+   "tests/test_cuda_proj/include_changed_content/test_cuda/detail/tracked_constant.cuh",
+   "tests/test_cuda_proj/kernels/mixed_arguments.cu",
+   "tests/test_cuda_proj/kernels/large_kernel_arguments.cu",
+   "tests/test_cuda_proj/kernels/cooperative_grid_sync.cu",
+   "tests/test_cuda_proj/kernels/macro_selected_abi.cu",
+   "tests/test_cuda_proj/kernels/runtime_launch_features.cu",
+   "tests/test_cuda_proj/kernels/large_dynamic_shared_memory.cu",
+   "tests/test_cuda_proj/kernels/cluster_shared_memory.cu",
+   "tests/test_cuda_proj/kernels/printf_only.cu",
+   "tests/test_cuda_proj/kernels/tracked_to_untracked_dependency.cu",
+   "tests/test_cuda_proj/kernels/no_kernel.cu",
+   "tests/test_cuda_proj/kernels/launch_overhead.cu",
+   "tests/test_cuda_proj/kernels/compiler_options.cu",
+   "tests/test_cuda_proj/kernels/tensor_map_argument.cu",
+   "tests/test_cuda_proj/kernels/multidimensional_launch.cu",
+   "tests/test_cuda_proj/kernels/explicit_local_memory.cu",
+   "tests/test_cuda_proj/kernels/untracked_dependency.cu",
+   "tests/test_cuda_proj/kernels/template_argument_hash.cu",
+   "tests/test_cuda_proj/kernels/generated_float_literal.cu",
+   "tests/test_cuda_proj/kernels/forced_register_spill.cu",
+   "tests/test_cuda_proj/kernels/tracked_include.cu",
+   "tests/test_cuda_proj/kernels/multiple_kernels.cu"
+  ],
+  "test_count": 72,
+  "ci": [],
+  "entries": [
+   "CMakeLists.txt",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "csrc/python_api.cpp",
+   "tests/test_ascend.py",
+   "tests/test_exception.py",
+   "tests/test_executor.py",
+   "tests/test_cuda.py",
+   "tests/test_executor.cpp",
+   "tests/test_ascend_proj/main.cpp",
+   "tests/test_ascend_proj/scripts/process_worker.py",
+   "tests/test_ascend_proj/scripts/delayed_bisheng.py",
+   "tests/test_ascend_proj/scripts/cache_publication_worker.py",
+   "tests/test_fault_injection/filesystem.cpp",
+   "tests/test_fault_injection/__main__.py",
+   "tests/test_fault_injection/command.cpp",
+   "tests/test_fault_injection/cache.cpp",
+   "tests/test_cuda_proj/main.cpp",
+   "tests/test_cuda_proj/scripts/nvcc_barrier.py",
+   "tests/test_cuda_proj/scripts/failing_post_hook.py",
+   "tests/test_cuda_proj/scripts/disk_cache_process.py",
+   "tests/test_cuda_proj/scripts/loadable_post_hook.py",
+   "tests/test_cuda_proj/scripts/post_hook.py",
+   "tests/test_cuda_proj/scripts/compile_process.py",
+   "tests/test_cuda_proj/kernels/mixed_arguments.cu",
+   "tests/test_cuda_proj/kernels/large_kernel_arguments.cu",
+   "tests/test_cuda_proj/kernels/cooperative_grid_sync.cu",
+   "tests/test_cuda_proj/kernels/macro_selected_abi.cu",
+   "tests/test_cuda_proj/kernels/runtime_launch_features.cu",
+   "tests/test_cuda_proj/kernels/large_dynamic_shared_memory.cu",
+   "tests/test_cuda_proj/kernels/cluster_shared_memory.cu",
+   "tests/test_cuda_proj/kernels/printf_only.cu",
+   "tests/test_cuda_proj/kernels/tracked_to_untracked_dependency.cu",
+   "tests/test_cuda_proj/kernels/no_kernel.cu",
+   "tests/test_cuda_proj/kernels/launch_overhead.cu",
+   "tests/test_cuda_proj/kernels/compiler_options.cu",
+   "tests/test_cuda_proj/kernels/tensor_map_argument.cu",
+   "tests/test_cuda_proj/kernels/multidimensional_launch.cu",
+   "tests/test_cuda_proj/kernels/explicit_local_memory.cu",
+   "tests/test_cuda_proj/kernels/untracked_dependency.cu",
+   "tests/test_cuda_proj/kernels/template_argument_hash.cu",
+   "tests/test_cuda_proj/kernels/generated_float_literal.cu",
+   "tests/test_cuda_proj/kernels/forced_register_spill.cu",
+   "tests/test_cuda_proj/kernels/tracked_include.cu",
+   "tests/test_cuda_proj/kernels/multiple_kernels.cu"
+  ],
+  "top_dirs": [
+   "CMakeLists.txt",
+   "LICENSE",
+   "README.md",
+   "csrc",
+   "deep_jit",
+   "include",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "tests/test_cuda_proj/main.cpp",
+    180406
+   ],
+   [
+    "tests/test_ascend_proj/main.cpp",
+    52330
+   ],
+   [
+    "tests/test_cuda.py",
+    36480
+   ],
+   [
+    "README.md",
+    27427
+   ],
+   [
+    "tests/test_fault_injection/filesystem.cpp",
+    24423
+   ],
+   [
+    "deep_jit/stubgen.py",
+    21466
+   ],
+   [
+    "tests/test_ascend.py",
+    16952
+   ],
+   [
+    "include/deep_jit/backend/ascend/kernel.hpp",
+    15049
+   ],
+   [
+    "tests/test_fault_injection/cache.cpp",
+    14917
+   ],
+   [
+    "include/deep_jit/backend/ascend/aicpu/bootstrap.hpp",
+    14719
+   ],
+   [
+    "include/deep_jit/backend/cuda/backend.hpp",
+    9217
+   ],
+   [
+    "include/deep_jit/backend/ascend/backend.hpp",
+    9055
+   ]
+  ]
+ },
+ "DeepSeek-Coder": {
+  "name": "DeepSeek-Coder",
+  "api": {
+   "description": "DeepSeek Coder: Let the Code Write Itself",
+   "stargazers_count": 24414,
+   "forks_count": 2949,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2023-10-20T06:38:01Z",
+   "pushed_at": "2025-11-11T06:44:56Z",
+   "default_branch": "main",
+   "size": 12694,
+   "open_issues_count": 175,
+   "topics": []
+  },
+  "commit": "2f9fd85927c669dae3c0fbb2d607274023af243e",
+  "bytes": 47806703,
+  "files": 109,
+  "code_bytes": 210293,
+  "code_files": 32,
+  "code_lines": 5669,
+  "ext": {
+   ".py": 32,
+   ".jsonl": 28,
+   ".png": 11,
+   "": 9,
+   ".md": 9,
+   ".json": 8,
+   ".txt": 3,
+   ".yaml": 2,
+   ".sh": 2,
+   ".css": 1,
+   ".jar": 1,
+   ".tif": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "Evaluation",
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "demo",
+   "finetune",
+   "pictures",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "Evaluation/PAL-Math/datasets/tabmwp/test.json",
+    18219454
+   ],
+   [
+    "Evaluation/PAL-Math/datasets/math/test.json",
+    4101364
+   ],
+   [
+    "Evaluation/LeetCode/data/20240121-Jul.jsonl",
+    3019497
+   ],
+   [
+    "Evaluation/LeetCode/data/20240121-Jul-zh.jsonl",
+    2999939
+   ],
+   [
+    "pictures/home.tif",
+    1745300
+   ],
+   [
+    "Evaluation/PAL-Math/datasets/gsm-hard/test.json",
+    1151550
+   ],
+   [
+    "pictures/result.png",
+    856002
+   ],
+   [
+    "pictures/completion_demo.gif",
+    850900
+   ],
+   [
+    "Evaluation/PAL-Math/datasets/gsm8k/test.json",
+    761421
+   ],
+   [
+    "Evaluation/PAL-Math/datasets/asdiv/test.json",
+    613636
+   ],
+   [
+    "Evaluation/MBPP/data/mbpp.jsonl",
+    563743
+   ],
+   [
+    "pictures/HumanEval.png",
+    485559
+   ]
+  ]
+ },
+ "DeepSeek-Coder-V2": {
+  "name": "DeepSeek-Coder-V2",
+  "api": {
+   "description": "DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence",
+   "stargazers_count": 7046,
+   "forks_count": 1120,
+   "language": null,
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-06-14T03:39:37Z",
+   "pushed_at": "2025-11-11T06:44:45Z",
+   "default_branch": "main",
+   "size": 2082,
+   "open_issues_count": 79,
+   "topics": []
+  },
+  "commit": "a2b4e0a25b5dab1ee87e8080f76e4512b0725b7b",
+  "bytes": 345342,
+  "files": 5,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   "": 2,
+   ".md": 1,
+   ".txt": 1,
+   ".pdf": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "paper.pdf",
+   "supported_langs.txt"
+  ],
+  "top_files": [
+   [
+    "paper.pdf",
+    307683
+   ],
+   [
+    "README.md",
+    20235
+   ],
+   [
+    "LICENSE-MODEL",
+    13760
+   ],
+   [
+    "supported_langs.txt",
+    2599
+   ],
+   [
+    "LICENSE-CODE",
+    1065
+   ]
+  ]
+ },
+ "DeepSeek-LLM": {
+  "name": "DeepSeek-LLM",
+  "api": {
+   "description": "DeepSeek LLM: Let there be answers",
+   "stargazers_count": 7294,
+   "forks_count": 1207,
+   "language": "Makefile",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2023-11-29T11:07:49Z",
+   "pushed_at": "2024-02-04T12:22:16Z",
+   "default_branch": "main",
+   "size": 4946,
+   "open_issues_count": 64,
+   "topics": []
+  },
+  "commit": "6712a86bfb7dd25c73383c5ad2eb7a8db540258b",
+  "bytes": 5388764,
+  "files": 23,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   "": 8,
+   ".jsonl": 6,
+   ".csv": 5,
+   ".md": 2,
+   ".txt": 1,
+   ".yaml": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md",
+   "Makefile"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "Makefile",
+   "README.md",
+   "evaluation",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "evaluation/deepseek-67b-1206-no-sp.jsonl",
+    1442458
+   ],
+   [
+    "evaluation/IFEval/yi34B.jsonl",
+    825228
+   ],
+   [
+    "evaluation/IFEval/deepseek67B.jsonl",
+    785343
+   ],
+   [
+    "evaluation/IFEval/baichuan13B.jsonl",
+    718142
+   ],
+   [
+    "evaluation/IFEval/chatglm.jsonl",
+    678014
+   ],
+   [
+    "evaluation/IFEval/qwen14B.jsonl",
+    641160
+   ],
+   [
+    "evaluation/hungarian_national_hs_solutions/exam_Yi-34B-Chat.csv",
+    59488
+   ],
+   [
+    "evaluation/hungarian_national_hs_solutions/exam_DeepSeek-66B.csv",
+    45493
+   ],
+   [
+    "evaluation/hungarian_national_hs_solutions/exam_Baichuan2-13B-Chat.csv",
+    43235
+   ],
+   [
+    "evaluation/hungarian_national_hs_solutions/exam_ChatGLM3-6B.csv",
+    40356
+   ],
+   [
+    "evaluation/hungarian_national_hs_solutions/exam_Qwen-14B-Chat.csv",
+    31539
+   ],
+   [
+    "README.md",
+    23273
+   ]
+  ]
+ },
+ "DeepSeek-Math": {
+  "name": "DeepSeek-Math",
+  "api": {
+   "description": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+   "stargazers_count": 3523,
+   "forks_count": 605,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-02-05T07:25:51Z",
+   "pushed_at": "2024-04-15T07:55:37Z",
+   "default_branch": "main",
+   "size": 98735,
+   "open_issues_count": 45,
+   "topics": []
+  },
+  "commit": "b8b0f8ce093d80bf8e9a641e44142f06d092c305",
+  "bytes": 112240990,
+  "files": 52,
+  "code_bytes": 174201,
+  "code_files": 30,
+  "code_lines": 4586,
+  "ext": {
+   ".py": 30,
+   ".jsonl": 11,
+   "": 3,
+   ".json": 3,
+   ".md": 2,
+   ".yaml": 1,
+   ".yml": 1,
+   ".zip": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "cog.yaml",
+   "evaluation",
+   "replicate"
+  ],
+  "top_files": [
+   [
+    "evaluation/outputs.zip",
+    104503185
+   ],
+   [
+    "evaluation/datasets/math/test.jsonl",
+    4348702
+   ],
+   [
+    "evaluation/datasets/mmlu_stem/test.jsonl",
+    1098743
+   ],
+   [
+    "evaluation/datasets/gsm8k/test.jsonl",
+    786879
+   ],
+   [
+    "evaluation/datasets/minif2f/test.jsonl",
+    282615
+   ],
+   [
+    "evaluation/datasets/minif2f/validation.jsonl",
+    253492
+   ],
+   [
+    "evaluation/datasets/ocw/test.jsonl",
+    242381
+   ],
+   [
+    "evaluation/datasets/cmath/test.jsonl",
+    222216
+   ],
+   [
+    "evaluation/datasets/agieval/gaokao-mathqa.jsonl",
+    139660
+   ],
+   [
+    "evaluation/datasets/mgsm_zh/mgsm_zh.jsonl",
+    90978
+   ],
+   [
+    "evaluation/datasets/agieval/gaokao-mathcloze.jsonl",
+    38690
+   ],
+   [
+    "evaluation/infer/run_tool_integrated_eval.py",
+    15026
+   ]
+  ]
+ },
+ "DeepSeek-Math-V2": {
+  "name": "DeepSeek-Math-V2",
+  "api": {
+   "description": null,
+   "stargazers_count": 1629,
+   "forks_count": 158,
+   "language": "Python",
+   "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+   },
+   "created_at": "2025-11-27T06:12:26Z",
+   "pushed_at": "2025-12-01T07:01:42Z",
+   "default_branch": "main",
+   "size": 1028,
+   "open_issues_count": 11,
+   "topics": []
+  },
+  "commit": "665c840782baf7faae8a8b244ea313f3cfcc346f",
+  "bytes": 1424379,
+  "files": 19,
+  "code_bytes": 44633,
+  "code_files": 4,
+  "code_lines": 971,
+  "ext": {
+   ".jsonl": 5,
+   ".json": 4,
+   ".py": 4,
+   ".md": 3,
+   "": 1,
+   ".pdf": 1,
+   ".sh": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "inference/run.sh",
+   "inference/main.py",
+   "inference/utils.py",
+   "inference/math_templates.py",
+   "inference/generate.py"
+  ],
+  "top_dirs": [
+   "DeepSeekMath_V2.pdf",
+   "LICENSE",
+   "README.md",
+   "inference",
+   "inputs",
+   "outputs"
+  ],
+  "top_files": [
+   [
+    "outputs/IMO-ProofBench-Advanced.jsonl",
+    472747
+   ],
+   [
+    "DeepSeekMath_V2.pdf",
+    320228
+   ],
+   [
+    "outputs/IMO-ProofBench-Basic.jsonl",
+    273133
+   ],
+   [
+    "outputs/Putnam2024.jsonl",
+    109830
+   ],
+   [
+    "outputs/IMO2025.jsonl",
+    85284
+   ],
+   [
+    "outputs/CMO2024.jsonl",
+    81763
+   ],
+   [
+    "inference/main.py",
+    23480
+   ],
+   [
+    "inference/math_templates.py",
+    12879
+   ],
+   [
+    "LICENSE",
+    11342
+   ],
+   [
+    "inference/generate.py",
+    6572
+   ],
+   [
+    "inputs/Putnam2024.json",
+    6092
+   ],
+   [
+    "README.md",
+    5046
+   ]
+  ]
+ },
+ "DeepSeek-MoE": {
+  "name": "DeepSeek-MoE",
+  "api": {
+   "description": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+   "stargazers_count": 2006,
+   "forks_count": 319,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-01-02T03:32:22Z",
+   "pushed_at": "2024-01-16T12:18:10Z",
+   "default_branch": "main",
+   "size": 2133,
+   "open_issues_count": 24,
+   "topics": []
+  },
+  "commit": "66edeee5a4f75cbd76e0316229ad101805a90e01",
+  "bytes": 776027,
+  "files": 8,
+  "code_bytes": 13274,
+  "code_files": 1,
+  "code_lines": 323,
+  "ext": {
+   "": 2,
+   ".json": 2,
+   ".txt": 1,
+   ".pdf": 1,
+   ".md": 1,
+   ".py": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "DeepSeekMoE.pdf",
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "finetune",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "DeepSeekMoE.pdf",
+    733666
+   ],
+   [
+    "LICENSE-MODEL",
+    13760
+   ],
+   [
+    "finetune/finetune.py",
+    13274
+   ],
+   [
+    "README.md",
+    12267
+   ],
+   [
+    "finetune/configs/ds_config_zero3.json",
+    1348
+   ],
+   [
+    "LICENSE-CODE",
+    1065
+   ],
+   [
+    "finetune/configs/ds_config_zero2_no_offload.json",
+    531
+   ],
+   [
+    "requirements.txt",
+    116
+   ]
+  ]
+ },
+ "DeepSeek-OCR": {
+  "name": "DeepSeek-OCR",
+  "api": {
+   "description": "Contexts Optical Compression",
+   "stargazers_count": 24216,
+   "forks_count": 2218,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-10-17T06:14:27Z",
+   "pushed_at": "2026-01-27T03:45:14Z",
+   "default_branch": "main",
+   "size": 7978,
+   "open_issues_count": 288,
+   "topics": []
+  },
+  "commit": "09eaf526153e7a01ed16c9dea8c96282aaea29c0",
+  "bytes": 7713744,
+  "files": 17,
+  "code_bytes": 113538,
+  "code_files": 13,
+  "code_lines": 3211,
+  "ext": {
+   ".py": 13,
+   ".txt": 1,
+   "": 1,
+   ".pdf": 1,
+   ".md": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "DeepSeek-OCR-master",
+   "DeepSeek_OCR_paper.pdf",
+   "LICENSE",
+   "README.md",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "DeepSeek_OCR_paper.pdf",
+    7591202
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepseek_ocr.py",
+    21888
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/image_process.py",
+    20093
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/sam_vary_sdpa.py",
+    19353
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/clip_sdpa.py",
+    16340
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_pdf.py",
+    9864
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_image.py",
+    9765
+   ],
+   [
+    "README.md",
+    7846
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/deepencoder/build_linear.py",
+    7258
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/run_dpsk_ocr_eval_batch.py",
+    4500
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/process/ngram_norepeat.py",
+    1672
+   ],
+   [
+    "DeepSeek-OCR-master/DeepSeek-OCR-vllm/config.py",
+    1542
+   ]
+  ]
+ },
+ "DeepSeek-OCR-2": {
+  "name": "DeepSeek-OCR-2",
+  "api": {
+   "description": "Visual Causal Flow",
+   "stargazers_count": 3571,
+   "forks_count": 334,
+   "language": "Python",
+   "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+   },
+   "created_at": "2026-01-27T03:05:42Z",
+   "pushed_at": "2026-02-03T00:34:18Z",
+   "default_branch": "main",
+   "size": 1075,
+   "open_issues_count": 56,
+   "topics": []
+  },
+  "commit": "2f3699ebbb96fa8af32212e8c170f2cc28730fad",
+  "bytes": 1045520,
+  "files": 17,
+  "code_bytes": 107443,
+  "code_files": 13,
+  "code_lines": 3044,
+  "ext": {
+   ".py": 13,
+   ".txt": 2,
+   ".pdf": 1,
+   ".md": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "README.md",
+   "LICENSE.txt"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "DeepSeek-OCR2-master",
+   "DeepSeek_OCR2_paper.pdf",
+   "LICENSE.txt",
+   "README.md",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "DeepSeek_OCR2_paper.pdf",
+    921582
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepseek_ocr2.py",
+    22180
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/image_process.py",
+    20047
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/sam_vary_sdpa.py",
+    19352
+   ],
+   [
+    "LICENSE.txt",
+    11342
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/qwen2_d2e.py",
+    10229
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_pdf.py",
+    9872
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_image.py",
+    9836
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/deepencoderv2/build_linear.py",
+    7257
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/run_dpsk_ocr2_eval_batch.py",
+    5430
+   ],
+   [
+    "README.md",
+    5060
+   ],
+   [
+    "DeepSeek-OCR2-master/DeepSeek-OCR2-vllm/process/ngram_norepeat.py",
+    1672
+   ]
+  ]
+ },
+ "DeepSeek-Prover-V1.5": {
+  "name": "DeepSeek-Prover-V1.5",
+  "api": {
+   "description": null,
+   "stargazers_count": 599,
+   "forks_count": 250,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-08-15T15:10:07Z",
+   "pushed_at": "2024-08-16T03:33:41Z",
+   "default_branch": "main",
+   "size": 3294,
+   "open_issues_count": 15,
+   "topics": []
+  },
+  "commit": "2c4ba9119eef74d0d611f494261b2c5bae98c69a",
+  "bytes": 2455382,
+  "files": 29,
+  "code_bytes": 107069,
+  "code_files": 19,
+  "code_lines": 2536,
+  "ext": {
+   ".py": 19,
+   "": 4,
+   ".jsonl": 3,
+   ".txt": 1,
+   ".md": 1,
+   ".pdf": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "configs",
+   "datasets",
+   "mathlib4",
+   "paper.pdf",
+   "prover",
+   "quick_start.py",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "paper.pdf",
+    1711616
+   ],
+   [
+    "datasets/minif2f.jsonl",
+    320856
+   ],
+   [
+    "datasets/proofnet.jsonl",
+    245283
+   ],
+   [
+    "prover/lean/ast_parser.py",
+    48869
+   ],
+   [
+    "datasets/minif2f_valid_few_shot.jsonl",
+    47299
+   ],
+   [
+    "LICENSE-MODEL",
+    13760
+   ],
+   [
+    "prover/algorithms/rmax_tree_search.py",
+    13359
+   ],
+   [
+    "prover/lean/proof.py",
+    8244
+   ],
+   [
+    "README.md",
+    8126
+   ],
+   [
+    "prover/lean/verifier.py",
+    6461
+   ],
+   [
+    "prover/workers/search.py",
+    4417
+   ],
+   [
+    "prover/workers/scheduler.py",
+    4110
+   ]
+  ]
+ },
+ "DeepSeek-Prover-V2": {
+  "name": "DeepSeek-Prover-V2",
+  "api": {
+   "description": null,
+   "stargazers_count": 1333,
+   "forks_count": 118,
+   "language": null,
+   "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+   },
+   "created_at": "2025-04-30T13:42:57Z",
+   "pushed_at": "2025-07-18T08:11:37Z",
+   "default_branch": "main",
+   "size": 2694,
+   "open_issues_count": 12,
+   "topics": []
+  },
+  "commit": "e598a57ea3284997d4a2a168a069fdd5064afbc8",
+  "bytes": 2147245,
+  "files": 4,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   "": 1,
+   ".zip": 1,
+   ".md": 1,
+   ".pdf": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE-MODEL",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "DeepSeek_Prover_V2.pdf",
+   "LICENSE-MODEL",
+   "README.md",
+   "minif2f-solutions.zip"
+  ],
+  "top_files": [
+   [
+    "DeepSeek_Prover_V2.pdf",
+    1667802
+   ],
+   [
+    "minif2f-solutions.zip",
+    455902
+   ],
+   [
+    "LICENSE-MODEL",
+    13759
+   ],
+   [
+    "README.md",
+    9782
+   ]
+  ]
+ },
+ "DeepSeek-R1": {
+  "name": "DeepSeek-R1",
+  "api": {
+   "description": null,
+   "stargazers_count": 92064,
+   "forks_count": 11651,
+   "language": null,
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-01-20T11:57:28Z",
+   "pushed_at": "2025-06-27T08:35:54Z",
+   "default_branch": "main",
+   "size": 1571,
+   "open_issues_count": 45,
+   "topics": []
+  },
+  "commit": "0cf78561f1d51c84a21b2190626b21116d5c68bb",
+  "bytes": 1350791,
+  "files": 3,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   "": 1,
+   ".md": 1,
+   ".pdf": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "DeepSeek_R1.pdf",
+   "LICENSE",
+   "README.md"
+  ],
+  "top_files": [
+   [
+    "DeepSeek_R1.pdf",
+    1328991
+   ],
+   [
+    "README.md",
+    20736
+   ],
+   [
+    "LICENSE",
+    1064
+   ]
+  ]
+ },
+ "DeepSeek-V2": {
+  "name": "DeepSeek-V2",
+  "api": {
+   "description": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+   "stargazers_count": 5055,
+   "forks_count": 550,
+   "language": null,
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-04-22T06:55:47Z",
+   "pushed_at": "2024-09-25T10:23:55Z",
+   "default_branch": "main",
+   "size": 2375,
+   "open_issues_count": 92,
+   "topics": []
+  },
+  "commit": "ec98ee3cbffc32104cd55dba8af884b3d772602a",
+  "bytes": 1328625,
+  "files": 4,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   "": 2,
+   ".md": 1,
+   ".pdf": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "deepseek-v2-tech-report.pdf"
+  ],
+  "top_files": [
+   [
+    "deepseek-v2-tech-report.pdf",
+    1293409
+   ],
+   [
+    "README.md",
+    20391
+   ],
+   [
+    "LICENSE-MODEL",
+    13760
+   ],
+   [
+    "LICENSE-CODE",
+    1065
+   ]
+  ]
+ },
+ "DeepSeek-V3": {
+  "name": "DeepSeek-V3",
+  "api": {
+   "description": null,
+   "stargazers_count": 104966,
+   "forks_count": 16739,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-12-26T09:52:40Z",
+   "pushed_at": "2025-08-28T03:24:37Z",
+   "default_branch": "main",
+   "size": 1768,
+   "open_issues_count": 356,
+   "topics": []
+  },
+  "commit": "9b4e9788e4a3a731f7567338ed15d3ec549ce03b",
+  "bytes": 102081,
+  "files": 15,
+  "code_bytes": 57381,
+  "code_files": 5,
+  "code_lines": 1402,
+  "ext": {
+   ".py": 5,
+   ".json": 4,
+   "": 3,
+   ".md": 2,
+   ".txt": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md",
+   "README_WEIGHTS.md"
+  ],
+  "keyfiles": [
+   "inference/kernel.py",
+   "inference/convert.py",
+   "inference/fp8_cast_bf16.py",
+   "inference/generate.py",
+   "inference/model.py"
+  ],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "README_WEIGHTS.md",
+   "inference"
+  ],
+  "top_files": [
+   [
+    "inference/model.py",
+    32831
+   ],
+   [
+    "README.md",
+    20851
+   ],
+   [
+    "LICENSE-MODEL",
+    13759
+   ],
+   [
+    "inference/kernel.py",
+    8464
+   ],
+   [
+    "inference/generate.py",
+    7813
+   ],
+   [
+    "inference/fp8_cast_bf16.py",
+    4454
+   ],
+   [
+    "inference/convert.py",
+    3819
+   ],
+   [
+    "README_WEIGHTS.md",
+    3655
+   ],
+   [
+    ".gitignore",
+    3401
+   ],
+   [
+    "LICENSE-CODE",
+    1064
+   ],
+   [
+    "inference/configs/config_v3.1.json",
+    529
+   ],
+   [
+    "inference/configs/config_671B.json",
+    503
+   ]
+  ]
+ },
+ "DeepSeek-V3.2-Exp": {
+  "name": "DeepSeek-V3.2-Exp",
+  "api": {
+   "description": null,
+   "stargazers_count": 1685,
+   "forks_count": 202,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-09-29T03:25:13Z",
+   "pushed_at": "2025-11-18T02:57:11Z",
+   "default_branch": "main",
+   "size": 620,
+   "open_issues_count": 30,
+   "topics": []
+  },
+  "commit": "87e509a2e5a100d221c97df52c6e8be7835f0057",
+  "bytes": 697917,
+  "files": 11,
+  "code_bytes": 60335,
+  "code_files": 4,
+  "code_lines": 1486,
+  "ext": {
+   ".py": 4,
+   ".md": 2,
+   "": 1,
+   ".jpg": 1,
+   ".pdf": 1,
+   ".txt": 1,
+   ".json": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "inference/kernel.py",
+   "inference/convert.py",
+   "inference/generate.py",
+   "inference/model.py"
+  ],
+  "top_dirs": [
+   "DeepSeek_V3_2.pdf",
+   "LICENSE",
+   "README.md",
+   "cost.jpg",
+   "inference"
+  ],
+  "top_files": [
+   [
+    "DeepSeek_V3_2.pdf",
+    526189
+   ],
+   [
+    "cost.jpg",
+    102206
+   ],
+   [
+    "inference/model.py",
+    38639
+   ],
+   [
+    "inference/kernel.py",
+    9957
+   ],
+   [
+    "inference/generate.py",
+    7792
+   ],
+   [
+    "README.md",
+    6899
+   ],
+   [
+    "inference/convert.py",
+    3947
+   ],
+   [
+    "LICENSE",
+    1065
+   ],
+   [
+    "inference/config_671B_v3.2.json",
+    605
+   ],
+   [
+    "inference/README.md",
+    548
+   ],
+   [
+    "inference/requirements.txt",
+    70
+   ]
+  ]
+ },
+ "DeepSeek-VL": {
+  "name": "DeepSeek-VL",
+  "api": {
+   "description": "DeepSeek-VL: Towards Real-World Vision-Language Understanding",
+   "stargazers_count": 4195,
+   "forks_count": 603,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-03-07T08:32:57Z",
+   "pushed_at": "2024-04-24T05:01:06Z",
+   "default_branch": "main",
+   "size": 12746,
+   "open_issues_count": 49,
+   "topics": [
+    "foundation-models",
+    "vision-language-model",
+    "vision-language-pretraining"
+   ]
+  },
+  "commit": "681bffb4519856ad27cc17531aacde31ddf6f1a7",
+  "bytes": 1012280,
+  "files": 38,
+  "code_bytes": 151136,
+  "code_files": 20,
+  "code_lines": 4411,
+  "ext": {
+   ".py": 20,
+   "": 8,
+   ".png": 5,
+   ".txt": 1,
+   ".yaml": 1,
+   ".md": 1,
+   ".toml": 1,
+   ".jpeg": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "inference.py",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "cli_chat.py",
+   "README.md",
+   "pyproject.toml",
+   "Makefile"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "Makefile",
+   "README.md",
+   "cli_chat.py",
+   "deepseek_vl",
+   "inference.py",
+   "pyproject.toml",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "deepseek_vl/serve/examples/mirror.png",
+    271847
+   ],
+   [
+    "deepseek_vl/serve/examples/puzzle.png",
+    194014
+   ],
+   [
+    "deepseek_vl/serve/examples/chart.png",
+    157103
+   ],
+   [
+    "deepseek_vl/serve/examples/app.png",
+    82836
+   ],
+   [
+    "deepseek_vl/serve/examples/rap.jpeg",
+    57320
+   ],
+   [
+    "deepseek_vl/serve/examples/pipeline.png",
+    37834
+   ],
+   [
+    "deepseek_vl/models/siglip_vit.py",
+    24087
+   ],
+   [
+    ".pylintrc",
+    20972
+   ],
+   [
+    "deepseek_vl/models/sam.py",
+    20344
+   ],
+   [
+    "deepseek_vl/serve/app_deepseek.py",
+    17222
+   ],
+   [
+    "LICENSE-MODEL",
+    13718
+   ],
+   [
+    "deepseek_vl/models/processing_vlm.py",
+    13104
+   ]
+  ]
+ },
+ "DeepSeek-VL2": {
+  "name": "DeepSeek-VL2",
+  "api": {
+   "description": "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding",
+   "stargazers_count": 5420,
+   "forks_count": 1810,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-12-13T04:55:41Z",
+   "pushed_at": "2025-02-26T05:03:42Z",
+   "default_branch": "main",
+   "size": 23986,
+   "open_issues_count": 123,
+   "topics": []
+  },
+  "commit": "ef9f91e2b6426536b83294c11742c27be66361b1",
+  "bytes": 6202498,
+  "files": 32,
+  "code_bytes": 246011,
+  "code_files": 19,
+  "code_lines": 6352,
+  "ext": {
+   ".py": 19,
+   "": 8,
+   ".txt": 1,
+   ".pdf": 1,
+   ".yaml": 1,
+   ".md": 1,
+   ".toml": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "inference.py",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md",
+   "pyproject.toml",
+   "Makefile"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "DeepSeek_VL2_paper.pdf",
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "Makefile",
+   "README.md",
+   "deepseek_vl2",
+   "inference.py",
+   "pyproject.toml",
+   "requirements.txt",
+   "web_demo.py"
+  ],
+  "top_files": [
+   [
+    "DeepSeek_VL2_paper.pdf",
+    5888873
+   ],
+   [
+    "deepseek_vl2/models/modeling_deepseek.py",
+    81807
+   ],
+   [
+    "deepseek_vl2/models/processing_deepseek_vl_v2.py",
+    29068
+   ],
+   [
+    "deepseek_vl2/models/modeling_deepseek_vl_v2.py",
+    27473
+   ],
+   [
+    "deepseek_vl2/models/siglip_vit.py",
+    25487
+   ],
+   [
+    "web_demo.py",
+    21629
+   ],
+   [
+    ".pylintrc",
+    20972
+   ],
+   [
+    "README.md",
+    16265
+   ],
+   [
+    "LICENSE-MODEL",
+    13759
+   ],
+   [
+    "deepseek_vl2/serve/app_modules/utils.py",
+    10835
+   ],
+   [
+    "deepseek_vl2/models/configuration_deepseek.py",
+    10646
+   ],
+   [
+    "deepseek_vl2/models/conversation.py",
+    10189
+   ]
+  ]
+ },
+ "DeepSelect": {
+  "name": "DeepSelect",
+  "api": {
+   "description": "DeepSelect: TopK kernels for DeepSeek Sparse Attention (DSA) and Samplers",
+   "stargazers_count": 566,
+   "forks_count": 90,
+   "language": "C++",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-09-09T14:38:04Z",
+   "pushed_at": "2026-11-26T09:37:59Z",
+   "default_branch": "main",
+   "size": 394,
+   "open_issues_count": 25,
+   "topics": []
+  },
+  "commit": "e90f113014a2b8ad49082ecc4829c4511b1e9c13",
+  "bytes": 552863,
+  "files": 145,
+  "code_bytes": 523624,
+  "code_files": 135,
+  "code_lines": 10778,
+  "ext": {
+   ".cu": 88,
+   ".h": 18,
+   ".py": 16,
+   ".cuh": 12,
+   "": 4,
+   ".md": 4,
+   ".asc": 2,
+   ".cpp": 1
+  },
+  "tests": [
+   "tests/lib.py",
+   "tests/test.py",
+   "tests/__init__.py",
+   "tests/kernelkit/.gitignore",
+   "tests/kernelkit/platform.py",
+   "tests/kernelkit/precision.py",
+   "tests/kernelkit/utils.py",
+   "tests/kernelkit/compare.py",
+   "tests/kernelkit/build.py",
+   "tests/kernelkit/generate.py",
+   "tests/kernelkit/__init__.py",
+   "tests/kernelkit/bench.py"
+  ],
+  "test_count": 12,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "csrc/structs.h",
+   "csrc/dispatch_utils.h",
+   "csrc/api.cpp",
+   "csrc/cuda_kernels/utils.cuh",
+   "csrc/cuda_kernels/config.h",
+   "csrc/cuda_kernels/bit_utils.cuh",
+   "csrc/cuda_kernels/common_parts.cuh",
+   "csrc/cuda_kernels/v3_fp32/topk_select.cuh",
+   "csrc/cuda_kernels/v3_fp32/topk_select.h",
+   "csrc/cuda_kernels/v3/topk_select.cuh",
+   "csrc/cuda_kernels/v3/topk_select.h",
+   "csrc/cuda_kernels/v3_cluster/topk_select.cuh",
+   "csrc/cuda_kernels/v3_cluster/topk_select.h",
+   "csrc/ascend_kernels/bf16/config.h",
+   "csrc/ascend_kernels/bf16/kernel.h",
+   "csrc/ascend_kernels/bf16/kernel_body.h",
+   "csrc/ascend_kernels/fp32/config.h",
+   "csrc/ascend_kernels/fp32/kernel.h",
+   "csrc/ascend_kernels/fp32/kernel_body.h",
+   "scripts/generate_instantiations.py",
+   "tests/lib.py",
+   "tests/test.py",
+   "tests/__init__.py",
+   "tests/kernelkit/platform.py",
+   "tests/kernelkit/precision.py",
+   "tests/kernelkit/utils.py",
+   "tests/kernelkit/compare.py",
+   "tests/kernelkit/build.py",
+   "tests/kernelkit/generate.py",
+   "tests/kernelkit/__init__.py",
+   "tests/kernelkit/bench.py"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "csrc",
+   "deep_select",
+   "docs",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "csrc/cuda_kernels/common_parts.cuh",
+    84753
+   ],
+   [
+    "csrc/ascend_kernels/fp32/kernel_body.h",
+    65346
+   ],
+   [
+    "csrc/ascend_kernels/bf16/kernel_body.h",
+    53840
+   ],
+   [
+    "csrc/3rdparty/kerutils/include/kerutils/device/cuda/sm100/intrinsics.cuh",
+    33397
+   ],
+   [
+    "csrc/cuda_kernels/v3_fp32/topk_select.cuh",
+    31943
+   ],
+   [
+    "csrc/ascend_kernels/fp32/config.h",
+    28648
+   ],
+   [
+    "csrc/ascend_kernels/bf16/config.h",
+    24310
+   ],
+   [
+    "setup.py",
+    21040
+   ],
+   [
+    "csrc/cuda_kernels/v3_cluster/topk_select.cuh",
+    15508
+   ],
+   [
+    "tests/test.py",
+    15479
+   ],
+   [
+    "tests/kernelkit/bench.py",
+    13604
+   ],
+   [
+    "csrc/api.cpp",
+    13581
+   ]
+  ]
+ },
+ "DeepSpec": {
+  "name": "DeepSpec",
+  "api": {
+   "description": "DeepSpec: a full-stack codebase for training and evaluating speculative decoding algorithms",
+   "stargazers_count": 7351,
+   "forks_count": 709,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-06-26T12:36:05Z",
+   "pushed_at": "2026-07-09T04:37:14Z",
+   "default_branch": "main",
+   "size": 4046,
+   "open_issues_count": 69,
+   "topics": []
+  },
+  "commit": "005e03b81cec38b7da6399833d609ee89a2587f2",
+  "bytes": 10136830,
+  "files": 91,
+  "code_bytes": 382033,
+  "code_files": 69,
+  "code_lines": 11313,
+  "ext": {
+   ".py": 69,
+   ".jsonl": 12,
+   ".sh": 4,
+   "": 3,
+   ".md": 2,
+   ".txt": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "NOTICE",
+   "train.py",
+   "LICENSE",
+   "README.md",
+   "eval.py"
+  ],
+  "keyfiles": [
+   "scripts/data/prepare_target_cache.py",
+   "scripts/data/prepare_data.sh",
+   "scripts/data/download_and_split.py",
+   "scripts/data/generate_train_data.py",
+   "scripts/data/launch_sglang_server.sh",
+   "scripts/eval/eval.sh",
+   "scripts/train/train.sh"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "NOTICE",
+   "README.md",
+   "config",
+   "deepspec",
+   "eval.py",
+   "eval_datasets",
+   "requirements.txt",
+   "scripts",
+   "train.py"
+  ],
+  "top_files": [
+   [
+    "eval_datasets/alpaca.jsonl",
+    5401495
+   ],
+   [
+    "eval_datasets/livecodebench.jsonl",
+    2030097
+   ],
+   [
+    "eval_datasets/arena-hard-v2.jsonl",
+    889736
+   ],
+   [
+    "eval_datasets/swe-bench.jsonl",
+    547570
+   ],
+   [
+    "eval_datasets/gsm8k.jsonl",
+    433964
+   ],
+   [
+    "eval_datasets/math500.jsonl",
+    145398
+   ],
+   [
+    "eval_datasets/humaneval.jsonl",
+    96481
+   ],
+   [
+    "eval_datasets/lbpp.jsonl",
+    95118
+   ],
+   [
+    "eval_datasets/mt-bench.jsonl",
+    34145
+   ],
+   [
+    "deepspec/data/target_cache_dataset.py",
+    31315
+   ],
+   [
+    "eval_datasets/mbpp.jsonl",
+    26472
+   ],
+   [
+    "deepspec/eval/base_evaluator.py",
+    26190
+   ]
+  ]
+ },
+ "DreamCraft3D": {
+  "name": "DreamCraft3D",
+  "api": {
+   "description": "[ICLR 2024] Official implementation of DreamCraft3D: Hierarchical 3D Generation with Bootstrapped Diffusion Prior",
+   "stargazers_count": 3048,
+   "forks_count": 360,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2023-10-23T07:40:20Z",
+   "pushed_at": "2025-04-22T11:09:39Z",
+   "default_branch": "main",
+   "size": 69474,
+   "open_issues_count": 35,
+   "topics": [
+    "3d-creation",
+    "3d-generation",
+    "aigc",
+    "diffusion-models",
+    "generative-model",
+    "image-to-3d"
+   ]
+  },
+  "commit": "5829ef116d36c871ce2b9e54a6153dd3856a1561",
+  "bytes": 12444631,
+  "files": 178,
+  "code_bytes": 1634013,
+  "code_files": 149,
+  "code_lines": 45064,
+  "ext": {
+   ".py": 149,
+   ".yaml": 7,
+   ".sh": 6,
+   "": 5,
+   ".npz": 3,
+   ".txt": 2,
+   ".md": 2,
+   ".json": 1,
+   ".bin": 1,
+   ".hdr": 1,
+   ".png": 1
+  },
+  "tests": [
+   "threestudio/scripts/test_dreambooth_lora.py",
+   "threestudio/scripts/test_dreambooth.py"
+  ],
+  "test_count": 2,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "threestudio/scripts/metric_utils.py",
+   "threestudio/scripts/train_text_to_image_lora.py",
+   "threestudio/scripts/run_gaussian.sh",
+   "threestudio/scripts/convert_zero123_to_diffusers.py",
+   "threestudio/scripts/train_dreambooth_lora.py",
+   "threestudio/scripts/run_zero123.py",
+   "threestudio/scripts/run_zero123_phase2.sh",
+   "threestudio/scripts/generate_images_if_prompt_library.py",
+   "threestudio/scripts/run_zero123_comparison.sh",
+   "threestudio/scripts/run_zero123_demo.sh",
+   "threestudio/scripts/run_zero123_phase.sh",
+   "threestudio/scripts/dreamcraft3d_dreambooth.py",
+   "threestudio/scripts/generate_mv_datasets.py",
+   "threestudio/scripts/train_dreambooth.py",
+   "threestudio/scripts/generate_images_if.py",
+   "threestudio/scripts/make_training_vid.py",
+   "threestudio/scripts/test_dreambooth_lora.py",
+   "threestudio/scripts/test_dreambooth.py",
+   "threestudio/scripts/img_to_mv.py"
+  ],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "configs",
+   "docker",
+   "docs",
+   "extern",
+   "gradio_app.py",
+   "launch.py",
+   "load",
+   "metric_utils.py",
+   "preprocess_image.py",
+   "requirements.txt",
+   "threestudio"
+  ],
+  "top_files": [
+   [
+    "load/tets/128_tets.npz",
+    7565405
+   ],
+   [
+    "load/lights/mud_road_puresky_1k.hdr",
+    1109840
+   ],
+   [
+    "load/tets/64_tets.npz",
+    957742
+   ],
+   [
+    "load/lights/bsdf_256_256.bin",
+    524288
+   ],
+   [
+    "extern/ldm_zero123/modules/image_degradation/utils/test.png",
+    441072
+   ],
+   [
+    "load/tets/32_tets.npz",
+    124137
+   ],
+   [
+    "extern/ldm_zero123/models/diffusion/ddpm.py",
+    102593
+   ],
+   [
+    "threestudio/scripts/train_dreambooth_lora.py",
+    61309
+   ],
+   [
+    "threestudio/scripts/train_dreambooth.py",
+    60772
+   ],
+   [
+    "threestudio/models/guidance/stable_diffusion_bsd_guidance.py",
+    44842
+   ],
+   [
+    "threestudio/models/guidance/stable_diffusion_vsd_guidance.py",
+    40099
+   ],
+   [
+    "threestudio/scripts/train_text_to_image_lora.py",
+    39456
+   ]
+  ]
+ },
+ "DualPipe": {
+  "name": "DualPipe",
+  "api": {
+   "description": "A bidirectional pipeline parallelism algorithm for computation-communication overlap in DeepSeek V3/R1 training.",
+   "stargazers_count": 3042,
+   "forks_count": 343,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-26T13:29:57Z",
+   "pushed_at": "2026-01-14T06:34:59Z",
+   "default_branch": "main",
+   "size": 1376,
+   "open_issues_count": 8,
+   "topics": []
+  },
+  "commit": "030ce4325f4ebeb437da4ebc6d00a70469dd58ae",
+  "bytes": 54327,
+  "files": 11,
+  "code_bytes": 50198,
+  "code_files": 8,
+  "code_lines": 1398,
+  "ext": {
+   ".py": 8,
+   "": 2,
+   ".md": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "examples/example_dualpipev.py",
+   "examples/example_dualpipe.py"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "dualpipe",
+   "examples",
+   "setup.py"
+  ],
+  "top_files": [
+   [
+    "dualpipe/dualpipe.py",
+    17654
+   ],
+   [
+    "dualpipe/dualpipev.py",
+    15851
+   ],
+   [
+    "examples/example_dualpipe.py",
+    6699
+   ],
+   [
+    "examples/example_dualpipev.py",
+    5867
+   ],
+   [
+    "README.md",
+    3027
+   ],
+   [
+    "dualpipe/utils.py",
+    2219
+   ],
+   [
+    "dualpipe/comm.py",
+    1129
+   ],
+   [
+    "LICENSE",
+    1065
+   ],
+   [
+    "setup.py",
+    422
+   ],
+   [
+    "dualpipe/__init__.py",
+    357
+   ],
+   [
+    ".gitignore",
+    37
+   ]
+  ]
+ },
+ "EPLB": {
+  "name": "EPLB",
+  "api": {
+   "description": "Expert Parallelism Load Balancer",
+   "stargazers_count": 1488,
+   "forks_count": 221,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-26T10:41:00Z",
+   "pushed_at": "2025-03-24T09:17:10Z",
+   "default_branch": "main",
+   "size": 43,
+   "open_issues_count": 11,
+   "topics": []
+  },
+  "commit": "d52c72d5b2f2fb4c41afbf8eb21366820239913d",
+  "bytes": 51987,
+  "files": 5,
+  "code_bytes": 7912,
+  "code_files": 1,
+  "code_lines": 165,
+  "ext": {
+   "": 2,
+   ".md": 1,
+   ".png": 1,
+   ".py": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md",
+   "example.png"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "eplb.py",
+   "example.png"
+  ],
+  "top_files": [
+   [
+    "example.png",
+    36438
+   ],
+   [
+    "eplb.py",
+    7912
+   ],
+   [
+    ".gitignore",
+    3442
+   ],
+   [
+    "README.md",
+    3131
+   ],
+   [
+    "LICENSE",
+    1064
+   ]
+  ]
+ },
+ "ESFT": {
+  "name": "ESFT",
+  "api": {
+   "description": "Expert Specialized Fine-Tuning",
+   "stargazers_count": 758,
+   "forks_count": 270,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-07-04T09:48:48Z",
+   "pushed_at": "2025-05-22T07:47:15Z",
+   "default_branch": "main",
+   "size": 33664,
+   "open_issues_count": 8,
+   "topics": []
+  },
+  "commit": "3746ca74410c92163cc521571dbd17579bfdc962",
+  "bytes": 85586080,
+  "files": 49,
+  "code_bytes": 139262,
+  "code_files": 13,
+  "code_lines": 3352,
+  "ext": {
+   ".jsonl": 16,
+   ".py": 13,
+   ".json": 8,
+   "": 5,
+   ".sh": 5,
+   ".md": 1,
+   ".yaml": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "benchmarks.py",
+   "LICENSE-MODEL",
+   "train_ep.py",
+   "train.py",
+   "LICENSE-CODE",
+   "README.md",
+   "eval_multigpu.py"
+  ],
+  "keyfiles": [
+   "deepseek/configuration_deepseek.py",
+   "deepseek/modeling_deepseek.py",
+   "deepseek/__init__.py",
+   "scripts/eval_expert.sh",
+   "scripts/train.sh",
+   "scripts/train_ep.sh",
+   "scripts/download_adapters.sh",
+   "scripts/eval.sh",
+   "scripts/eval.py",
+   "scripts/expert/get_expert_scores.py",
+   "scripts/expert/generate_expert_config.py"
+  ],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "README.md",
+   "__init__.py",
+   "benchmarks.py",
+   "configs",
+   "datasets",
+   "deepseek",
+   "esft.py",
+   "eval_multigpu.py",
+   "results",
+   "scripts",
+   "train.py",
+   "train_ep.py",
+   "utils.py"
+  ],
+  "top_files": [
+   [
+    "datasets/train/summary.jsonl",
+    62785585
+   ],
+   [
+    "datasets/train/translation.jsonl",
+    5182165
+   ],
+   [
+    "datasets/train/intent.jsonl",
+    2735994
+   ],
+   [
+    "results/completions/gate/intent.jsonl",
+    2069578
+   ],
+   [
+    "results/completions/token/intent.jsonl",
+    2069220
+   ],
+   [
+    "datasets/eval/intent.jsonl",
+    2058649
+   ],
+   [
+    "datasets/train/law.jsonl",
+    1043765
+   ],
+   [
+    "results/completions/token/new/intent/.rank_0",
+    1036552
+   ],
+   [
+    "results/completions/token/new/intent/.rank_1",
+    1032622
+   ],
+   [
+    "results/completions/token/summary.jsonl",
+    666235
+   ],
+   [
+    "results/completions/gate/summary.jsonl",
+    665420
+   ],
+   [
+    "datasets/eval/summary.jsonl",
+    664823
+   ]
+  ]
+ },
+ "Engram": {
+  "name": "Engram",
+  "api": {
+   "description": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+   "stargazers_count": 4852,
+   "forks_count": 379,
+   "language": "Python",
+   "license": {
+    "key": "apache-2.0",
+    "name": "Apache License 2.0",
+    "spdx_id": "Apache-2.0",
+    "url": "https://api.github.com/licenses/apache-2.0",
+    "node_id": "MDc6TGljZW5zZTI="
+   },
+   "created_at": "2026-01-12T05:26:50Z",
+   "pushed_at": "2026-01-14T01:13:02Z",
+   "default_branch": "main",
+   "size": 2296,
+   "open_issues_count": 27,
+   "topics": []
+  },
+  "commit": "fb7f84a21f91223715394a33a1dc24bbfb7f788e",
+  "bytes": 876811,
+  "files": 5,
+  "code_bytes": 15017,
+  "code_files": 1,
+  "code_lines": 423,
+  "ext": {
+   ".py": 1,
+   "": 1,
+   ".md": 1,
+   ".pdf": 1,
+   ".drawio": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "Engram_paper.pdf",
+   "LICENSE",
+   "README.md",
+   "drawio",
+   "engram_demo_v1.py"
+  ],
+  "top_files": [
+   [
+    "Engram_paper.pdf",
+    770776
+   ],
+   [
+    "drawio/Engram.drawio",
+    75216
+   ],
+   [
+    "engram_demo_v1.py",
+    15017
+   ],
+   [
+    "LICENSE",
+    11342
+   ],
+   [
+    "README.md",
+    4460
+   ]
+  ]
+ },
+ "FlashMLA": {
+  "name": "FlashMLA",
+  "api": {
+   "description": "FlashMLA: Efficient Multi-head Latent Attention Kernels",
+   "stargazers_count": 13338,
+   "forks_count": 1296,
+   "language": "C++",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-21T06:31:27Z",
+   "pushed_at": "2026-12-02T08:27:58Z",
+   "default_branch": "main",
+   "size": 659,
+   "open_issues_count": 138,
+   "topics": []
+  },
+  "commit": "98cea9223f942d0dac14e19a7151da860207d169",
+  "bytes": 1414469,
+  "files": 175,
+  "code_bytes": 1326969,
+  "code_files": 129,
+  "code_lines": 29674,
+  "ext": {
+   ".asc": 36,
+   ".h": 33,
+   ".cu": 28,
+   ".py": 21,
+   ".hpp": 21,
+   ".cuh": 19,
+   ".cpp": 7,
+   ".md": 6,
+   "": 4
+  },
+  "tests": [
+   "tests/ref.py",
+   "tests/test_fmha_sm100.py",
+   "tests/lib.py",
+   "tests/test-sparse-decode.py",
+   "tests/test-sparse-prefill.py",
+   "tests/quant.py",
+   "tests/__init__.py",
+   "tests/test-fused-norm-rope-attn-rope-cast.py",
+   "tests/kernelkit/.gitignore",
+   "tests/kernelkit/platform.py",
+   "tests/kernelkit/precision.py",
+   "tests/kernelkit/utils.py",
+   "tests/kernelkit/compare.py",
+   "tests/kernelkit/build.py",
+   "tests/kernelkit/generate.py",
+   "tests/kernelkit/__init__.py",
+   "tests/kernelkit/bench.py"
+  ],
+  "test_count": 17,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "csrc/device_stream.h",
+   "csrc/params.h",
+   "csrc/api/sparse_decode.cpp",
+   "csrc/api/ascend_stream.h",
+   "csrc/api/sparse_prefill.cpp",
+   "csrc/api/dense_bwd.cpp",
+   "csrc/api/ascend_stream.cpp",
+   "csrc/api/fused_norm_rope_attn_rope_cast_fwd.cpp",
+   "csrc/api/dense_fwd.cpp",
+   "csrc/api/api.cpp",
+   "csrc/api/common.h",
+   "csrc/cuda_kernels/defines.h",
+   "csrc/cuda_kernels/utils.h",
+   "csrc/cuda_kernels/kv_cache_format.h",
+   "csrc/cuda_kernels/sm100/dequant_utils.cuh",
+   "csrc/cuda_kernels/sm100/kv_cache_utils.cuh",
+   "csrc/cuda_kernels/sm100/helpers.h",
+   "csrc/cuda_kernels/sm100/common_subroutine.h",
+   "scripts/generate_instantiations.py",
+   "tests/ref.py",
+   "tests/test_fmha_sm100.py",
+   "tests/lib.py",
+   "tests/test-sparse-decode.py",
+   "tests/test-sparse-prefill.py",
+   "tests/quant.py",
+   "tests/__init__.py",
+   "tests/test-fused-norm-rope-attn-rope-cast.py",
+   "tests/kernelkit/platform.py",
+   "tests/kernelkit/precision.py",
+   "tests/kernelkit/utils.py",
+   "tests/kernelkit/compare.py",
+   "tests/kernelkit/build.py",
+   "tests/kernelkit/generate.py",
+   "tests/kernelkit/__init__.py",
+   "tests/kernelkit/bench.py"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "csrc",
+   "docs",
+   "flash_mla",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "csrc/ascend_kernels/prefill/sparse/kernel_body.h",
+    135951
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/sparse/fused_norm_rope_attn_rope_cast_fwd/core_attn/kernel.cuh",
+    103915
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/dense/kernel/sm100_fmha_bwd_mla_kernel_tma_warpspecialized.hpp",
+    78104
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/dense/kernel/sm100_fmha_bwd_kernel_tma_warpspecialized.hpp",
+    77689
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/sparse/fwd_for_small_topk/head128/phase1.cuh",
+    54815
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/dense/collective/sm100_fmha_mla_fwd_mainloop_tma_warpspecialized.hpp",
+    46621
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/dense/collective/sm100_fmha_fwd_mainloop_tma_warpspecialized.hpp",
+    45626
+   ],
+   [
+    "csrc/cuda_kernels/sm100/decode/sparse/head64/kernel.cuh",
+    37846
+   ],
+   [
+    "csrc/api/fused_norm_rope_attn_rope_cast_fwd.cpp",
+    36703
+   ],
+   [
+    "csrc/3rdparty/kerutils/include/kerutils/device/cuda/sm100/intrinsics.cuh",
+    33397
+   ],
+   [
+    "csrc/cuda_kernels/sm100/prefill/sparse/fwd/head64/phase1.cuh",
+    30562
+   ],
+   [
+    "csrc/3rdparty/kerutils/include/kerutils/device/cuda/sm100/gemm.cuh",
+    29995
+   ]
+  ]
+ },
+ "Janus": {
+  "name": "Janus",
+  "api": {
+   "description": "Janus-Series: Unified Multimodal Understanding and Generation Models",
+   "stargazers_count": 17774,
+   "forks_count": 2230,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2024-10-18T03:48:16Z",
+   "pushed_at": "2025-02-01T07:58:29Z",
+   "default_branch": "main",
+   "size": 7321,
+   "open_issues_count": 182,
+   "topics": [
+    "any-to-any",
+    "foundation-models",
+    "llm",
+    "multimodal",
+    "unified-model",
+    "vision-language-pretraining"
+   ]
+  },
+  "commit": "1daa72fa409002d40931bd7b36a9280362469ead",
+  "bytes": 3246945,
+  "files": 38,
+  "code_bytes": 236724,
+  "code_files": 28,
+  "code_lines": 6663,
+  "ext": {
+   ".py": 28,
+   "": 5,
+   ".pdf": 1,
+   ".txt": 1,
+   ".md": 1,
+   ".toml": 1,
+   ".ipynb": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "requirements.txt",
+   "inference.py",
+   "LICENSE-MODEL",
+   "LICENSE-CODE",
+   "README.md",
+   "pyproject.toml",
+   "Makefile"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE-CODE",
+   "LICENSE-MODEL",
+   "Makefile",
+   "README.md",
+   "demo",
+   "generation_inference.py",
+   "inference.py",
+   "interactivechat.py",
+   "janus",
+   "janus_pro_tech_report.pdf",
+   "pyproject.toml",
+   "requirements.txt"
+  ],
+  "top_files": [
+   [
+    "janus_pro_tech_report.pdf",
+    2846268
+   ],
+   [
+    "demo/Janus_colab_demo.ipynb",
+    110515
+   ],
+   [
+    "README.md",
+    26781
+   ],
+   [
+    "janus/janusflow/models/siglip_vit.py",
+    24335
+   ],
+   [
+    "janus/models/siglip_vit.py",
+    24088
+   ],
+   [
+    "janus/janusflow/models/uvit.py",
+    22516
+   ],
+   [
+    "janus/models/vq_model.py",
+    17663
+   ],
+   [
+    "janus/janusflow/models/processing_vlm.py",
+    15731
+   ],
+   [
+    "janus/models/processing_vlm.py",
+    14053
+   ],
+   [
+    "LICENSE-MODEL",
+    13718
+   ],
+   [
+    "janus/utils/conversation.py",
+    12310
+   ],
+   [
+    "demo/app_janusflow.py",
+    10861
+   ]
+  ]
+ },
+ "LPLB": {
+  "name": "LPLB",
+  "api": {
+   "description": "An early research stage expert-parallel load balancer for MoE models based on linear programming.",
+   "stargazers_count": 554,
+   "forks_count": 47,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-11-19T07:02:55Z",
+   "pushed_at": "2025-11-19T07:20:35Z",
+   "default_branch": "main",
+   "size": 26,
+   "open_issues_count": 3,
+   "topics": []
+  },
+  "commit": "0490f79452f7ef277e814449600b1b1dd4c663b3",
+  "bytes": 92908,
+  "files": 19,
+  "code_bytes": 80330,
+  "code_files": 11,
+  "code_lines": 2174,
+  "ext": {
+   ".py": 8,
+   "": 4,
+   ".yaml": 1,
+   ".md": 1,
+   ".toml": 1,
+   ".sh": 1,
+   ".cpp": 1,
+   ".h": 1,
+   ".cu": 1
+  },
+  "tests": [
+   "tests/test_solve.py",
+   "tests/utils.py",
+   "tests/test_idx_processing.py"
+  ],
+  "test_count": 3,
+  "ci": [],
+  "entries": [
+   "setup.py",
+   "LICENSE",
+   "README.md",
+   "pyproject.toml"
+  ],
+  "keyfiles": [
+   "csrc/plugin.cpp",
+   "csrc/deepep_rt_slim.h",
+   "scripts/run_ep16_cube8p2e.py",
+   "tests/test_solve.py",
+   "tests/utils.py",
+   "tests/test_idx_processing.py"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "csrc",
+   "download-mathdx.sh",
+   "lplb",
+   "pyproject.toml",
+   "scripts",
+   "setup.py",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "csrc/plugin.cpp",
+    27944
+   ],
+   [
+    "lplb/resources/csrc-tmpl/minilp.cu",
+    17702
+   ],
+   [
+    "lplb/planner.py",
+    10491
+   ],
+   [
+    "lplb/eplb.py",
+    7977
+   ],
+   [
+    "tests/test_idx_processing.py",
+    4651
+   ],
+   [
+    "README.md",
+    4569
+   ],
+   [
+    "pyproject.toml",
+    3937
+   ],
+   [
+    "tests/utils.py",
+    3528
+   ],
+   [
+    "scripts/run_ep16_cube8p2e.py",
+    3337
+   ],
+   [
+    "tests/test_solve.py",
+    2950
+   ],
+   [
+    ".pre-commit-config.yaml",
+    1717
+   ],
+   [
+    "setup.py",
+    1520
+   ]
+  ]
+ },
+ "TileKernels": {
+  "name": "TileKernels",
+  "api": {
+   "description": "A kernel library written in tilelang",
+   "stargazers_count": 2110,
+   "forks_count": 249,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-04-22T05:38:31Z",
+   "pushed_at": "2026-11-27T09:19:50Z",
+   "default_branch": "main",
+   "size": 344,
+   "open_issues_count": 43,
+   "topics": []
+  },
+  "commit": "370fc7fcc09a6f7ea04679ee65c9a9f3b50f4a18",
+  "bytes": 1229032,
+  "files": 185,
+  "code_bytes": 1219088,
+  "code_files": 179,
+  "code_lines": 27691,
+  "ext": {
+   ".py": 179,
+   "": 3,
+   ".yaml": 1,
+   ".md": 1,
+   ".toml": 1
+  },
+  "tests": [
+   "tests/conftest.py",
+   "tests/__init__.py",
+   "tests/moe/test_moe_topk_gate_forward.py",
+   "tests/moe/test_topk_gate.py",
+   "tests/moe/test_normalize_weight.py",
+   "tests/moe/test_moe_topk_gate_backward.py",
+   "tests/mhc/test_expand.py",
+   "tests/mhc/test_pre_apply_mix.py",
+   "tests/mhc/test_sinkhorn.py",
+   "tests/mhc/test_pre_big_fuse.py",
+   "tests/mhc/test_post.py",
+   "tests/mhc/test_norm_fn.py",
+   "tests/mhc/test_head_compute_mix.py",
+   "tests/mhc/test_pre_split_mixes.py",
+   "tests/mhc/test_multilayer_recompute.py",
+   "tests/rand/test_randn.py",
+   "tests/quant/test_swiglu_forward.py",
+   "tests/quant/test_norm_forward.py",
+   "tests/quant/test_per_block_cast.py",
+   "tests/quant/test_per_block_cast_lossless.py",
+   "tests/quant/test_per_token_cast_and_cast_back.py",
+   "tests/quant/test_swiglu_backward.py",
+   "tests/quant/test_cast.py",
+   "tests/quant/test_per_token_cast.py",
+   "tests/quant/test_norm_backward.py",
+   "tests/quant/test_batched_transpose_weight_sf.py",
+   "tests/quant/test_cast_back.py",
+   "tests/quant/test_per_channel_cast.py",
+   "tests/transform/test_rope.py",
+   "tests/engram/test_engram_grad_w_reduce.py",
+   "tests/engram/test_engram_sinkhorn.py",
+   "tests/engram/test_engram_fused_weight.py",
+   "tests/engram/test_engram_gate_fwd.py",
+   "tests/engram/test_engram_hash.py",
+   "tests/engram/test_engram_gate_bwd.py"
+  ],
+  "test_count": 35,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md",
+   "pyproject.toml"
+  ],
+  "keyfiles": [
+   "tests/conftest.py",
+   "tests/__init__.py",
+   "tests/moe/test_moe_topk_gate_forward.py",
+   "tests/moe/test_topk_gate.py",
+   "tests/moe/test_normalize_weight.py",
+   "tests/moe/test_moe_topk_gate_backward.py",
+   "tests/mhc/test_expand.py",
+   "tests/mhc/test_pre_apply_mix.py",
+   "tests/mhc/test_sinkhorn.py",
+   "tests/mhc/test_pre_big_fuse.py",
+   "tests/mhc/test_post.py",
+   "tests/mhc/test_norm_fn.py",
+   "tests/mhc/test_head_compute_mix.py",
+   "tests/mhc/test_pre_split_mixes.py",
+   "tests/mhc/test_multilayer_recompute.py",
+   "tests/rand/test_randn.py",
+   "tests/quant/test_swiglu_forward.py",
+   "tests/quant/test_norm_forward.py",
+   "tests/quant/test_per_block_cast.py",
+   "tests/quant/test_per_block_cast_lossless.py",
+   "tests/quant/test_per_token_cast_and_cast_back.py",
+   "tests/quant/test_swiglu_backward.py",
+   "tests/quant/test_cast.py",
+   "tests/quant/test_per_token_cast.py",
+   "tests/quant/test_norm_backward.py",
+   "tests/quant/test_batched_transpose_weight_sf.py",
+   "tests/quant/test_cast_back.py",
+   "tests/quant/test_per_channel_cast.py",
+   "tests/transform/test_rope.py",
+   "tests/engram/test_engram_grad_w_reduce.py",
+   "tests/engram/test_engram_sinkhorn.py",
+   "tests/engram/test_engram_fused_weight.py",
+   "tests/engram/test_engram_gate_fwd.py",
+   "tests/engram/test_engram_hash.py",
+   "tests/engram/test_engram_gate_bwd.py"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "pyproject.toml",
+   "tests",
+   "tile_kernels"
+  ],
+  "top_files": [
+   [
+    "tile_kernels/testing/pytest/benchmark.py",
+    35246
+   ],
+   [
+    "tile_kernels/quant/swiglu_backward_asc.py",
+    29139
+   ],
+   [
+    "tile_kernels/mhc/pre_split_mixes_asc.py",
+    25656
+   ],
+   [
+    "tile_kernels/quant/per_token_cast_asc.py",
+    25038
+   ],
+   [
+    "tile_kernels/quant/norm_forward_asc.py",
+    22575
+   ],
+   [
+    "tile_kernels/mhc/pre_big_fuse_asc.py",
+    22572
+   ],
+   [
+    "tile_kernels/quant/swiglu_forward_asc.py",
+    21566
+   ],
+   [
+    "tile_kernels/mhc/norm_fn_asc.py",
+    20272
+   ],
+   [
+    "tile_kernels/quant/per_token_cast_and_cast_back_asc.py",
+    20137
+   ],
+   [
+    "tile_kernels/mhc/sinkhorn_asc.py",
+    19621
+   ],
+   [
+    "tile_kernels/moe/moe_topk_gate_forward_asc.py",
+    18684
+   ],
+   [
+    "tile_kernels/quant/swiglu_forward_cuda.py",
+    18208
+   ]
+  ]
+ },
+ "awesome-deepseek-agent": {
+  "name": "awesome-deepseek-agent",
+  "api": {
+   "description": null,
+   "stargazers_count": 6508,
+   "forks_count": 812,
+   "language": null,
+   "license": null,
+   "created_at": "2026-04-27T06:37:38Z",
+   "pushed_at": "2026-09-17T03:21:52Z",
+   "default_branch": "main",
+   "size": 2944,
+   "open_issues_count": 376,
+   "topics": []
+  },
+  "commit": "9546b8f5c3ed668ec12fce083e32c5b16f1523cb",
+  "bytes": 151466,
+  "files": 51,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   ".md": 51
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "README.zh-CN.md",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "CONTRIBUTING.md",
+   "README.md",
+   "README.zh-CN.md",
+   "docs"
+  ],
+  "top_files": [
+   [
+    "docs/codex.md",
+    7142
+   ],
+   [
+    "docs/codex.zh-CN.md",
+    6975
+   ],
+   [
+    "CONTRIBUTING.md",
+    5464
+   ],
+   [
+    "docs/deepseek-droid-guide.md",
+    5139
+   ],
+   [
+    "docs/oh-my-pi.md",
+    4922
+   ],
+   [
+    "docs/oh-my-pi.zh-CN.md",
+    4904
+   ],
+   [
+    "docs/deepseek-droid-guide-zh.md",
+    4902
+   ],
+   [
+    "docs/qoder.md",
+    4742
+   ],
+   [
+    "README.md",
+    4569
+   ],
+   [
+    "README.zh-CN.md",
+    4496
+   ],
+   [
+    "docs/qoder.zh-CN.md",
+    4352
+   ],
+   [
+    "docs/lobehub.md",
+    4207
+   ]
+  ]
+ },
+ "awesome-deepseek-coder": {
+  "name": "awesome-deepseek-coder",
+  "api": {
+   "description": "A curated list of open-source projects related to DeepSeek Coder",
+   "stargazers_count": 846,
+   "forks_count": 226,
+   "language": null,
+   "license": null,
+   "created_at": "2023-11-06T04:51:04Z",
+   "pushed_at": "2025-11-11T06:45:15Z",
+   "default_branch": "main",
+   "size": 655,
+   "open_issues_count": 1,
+   "topics": []
+  },
+  "commit": "f77c511dae540b950c4a9bb3b6aed4b7b3e2deb4",
+  "bytes": 53220,
+  "files": 3,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   ".md": 2,
+   ".png": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "README.md",
+   "README_CN.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "Awesome_DeepSeek_Coder.png",
+   "README.md",
+   "README_CN.md"
+  ],
+  "top_files": [
+   [
+    "Awesome_DeepSeek_Coder.png",
+    38773
+   ],
+   [
+    "README_CN.md",
+    7389
+   ],
+   [
+    "README.md",
+    7058
+   ]
+  ]
+ },
+ "awesome-deepseek-integration": {
+  "name": "awesome-deepseek-integration",
+  "api": {
+   "description": "Integrate the DeepSeek API into popular software",
+   "stargazers_count": 40120,
+   "forks_count": 4380,
+   "language": null,
+   "license": {
+    "key": "cc0-1.0",
+    "name": "Creative Commons Zero v1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://api.github.com/licenses/cc0-1.0",
+    "node_id": "MDc6TGljZW5zZTY="
+   },
+   "created_at": "2024-01-11T02:43:17Z",
+   "pushed_at": "2026-11-13T10:31:30Z",
+   "default_branch": "main",
+   "size": 80075,
+   "open_issues_count": 229,
+   "topics": [
+    "awesome",
+    "deepseek"
+   ]
+  },
+  "commit": "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7",
+  "bytes": 2838443,
+  "files": 162,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   ".md": 145,
+   ".png": 9,
+   ".svg": 6,
+   "": 2
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README_es.md",
+   "README_ja.md",
+   "README.md",
+   "README_zh_tw.md",
+   "README_cn.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "README_cn.md",
+   "README_es.md",
+   "README_ja.md",
+   "README_zh_tw.md",
+   "docs"
+  ],
+  "top_files": [
+   [
+    "docs/dingtalk/img.png",
+    1434782
+   ],
+   [
+    "docs/gptbots/gptbots.png",
+    397853
+   ],
+   [
+    "README.md",
+    104292
+   ],
+   [
+    "docs/openEuler Intelligence/intelligence_icon.png",
+    101773
+   ],
+   [
+    "docs/hh-wserver/wserver.png",
+    95317
+   ],
+   [
+    "README_zh_tw.md",
+    84623
+   ],
+   [
+    "README_ja.md",
+    82869
+   ],
+   [
+    "README_es.md",
+    80667
+   ],
+   [
+    "README_cn.md",
+    79368
+   ],
+   [
+    "docs/fhe.mind-network/mind-network-log.png",
+    45471
+   ],
+   [
+    "docs/Awesome DeepSeek Integrations.png",
+    39399
+   ],
+   [
+    "docs/NoteGen/NoteGen.png",
+    17233
+   ]
+  ]
+ },
+ "chat-demo": {
+  "name": "chat-demo",
+  "api": {
+   "description": "Chat Demo",
+   "stargazers_count": 5642,
+   "forks_count": 1371,
+   "language": "TypeScript",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-11-12T08:08:19Z",
+   "pushed_at": "2026-11-24T11:20:28Z",
+   "default_branch": "main",
+   "size": 279,
+   "open_issues_count": 1,
+   "topics": []
+  },
+  "commit": "cdf9617c5f265d58e0e1805635b2c10a3d41284d",
+  "bytes": 636239,
+  "files": 168,
+  "code_bytes": 522183,
+  "code_files": 122,
+  "code_lines": 15192,
+  "ext": {
+   ".ts": 76,
+   ".tsx": 46,
+   ".css": 36,
+   ".json": 4,
+   ".md": 3,
+   "": 2,
+   ".html": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "tsconfig.json",
+   "README.zh-CN.md",
+   "LICENSE",
+   "README.md",
+   "package.json"
+  ],
+  "keyfiles": [
+   "src/env.d.ts",
+   "src/main.tsx",
+   "src/utils/abort.ts",
+   "src/utils/format.ts",
+   "src/utils/id.ts",
+   "src/utils/url.ts",
+   "src/utils/resizeUploadImage.ts",
+   "src/utils/clipboard.ts",
+   "src/i18n/index.ts",
+   "src/i18n/en.ts",
+   "src/i18n/zh.ts",
+   "src/services/locationData.ts",
+   "src/services/uploadExts.ts",
+   "src/services/attachments.ts",
+   "src/services/settings.ts",
+   "src/services/location.ts",
+   "src/services/speech/readAloud.ts",
+   "src/services/speech/recorder.ts",
+   "src/services/api/client.ts",
+   "src/services/api/parseEvent.ts",
+   "src/services/api/sse.ts",
+   "src/services/api/errors.ts",
+   "src/services/api/types.ts",
+   "src/services/api/speech.ts",
+   "src/services/markdown/highlight.ts",
+   "src/services/markdown/mermaid.ts",
+   "src/services/markdown/parse.ts",
+   "src/services/markdown/katex.ts",
+   "src/services/chat/branches.ts",
+   "src/services/chat/reply.ts",
+   "src/services/chat/db.ts",
+   "src/services/chat/latestReminder.ts",
+   "src/services/chat/sessionGroups.ts",
+   "src/services/chat/types.ts",
+   "src/services/chat/backup.ts",
+   "src/services/chat/drafts.ts",
+   "src/services/chat/store.ts",
+   "src/services/chat/view.ts",
+   "src/services/chat/describe.ts",
+   "src/components/messages/MessageList.module.css.d.ts",
+   "src/components/messages/AssistantMessage.tsx",
+   "src/components/messages/MessageFile.module.css.d.ts",
+   "src/components/messages/BranchSwitcher.tsx",
+   "src/components/messages/UserMessage.module.css.d.ts",
+   "src/components/messages/ReadingBars.tsx",
+   "src/components/messages/CopyButton.tsx",
+   "src/components/messages/MessageList.tsx",
+   "src/components/messages/MessageFile.tsx",
+   "src/components/messages/ReadAloudButton.tsx",
+   "src/components/messages/ReplyArea.tsx",
+   "src/components/messages/BranchSwitcher.module.css.d.ts",
+   "src/components/messages/UserMessage.tsx",
+   "src/components/messages/AssistantMessage.module.css.d.ts",
+   "src/components/messages/ReplyArea.module.css.d.ts",
+   "src/components/messages/useReplyView.ts",
+   "src/components/messages/scrollContext.ts",
+   "src/components/base/Button.tsx",
+   "src/components/base/icons.tsx",
+   "src/components/base/toastState.ts",
+   "src/components/base/Modal.tsx",
+   "src/components/base/Tooltip.tsx",
+   "src/components/base/Menu.tsx",
+   "src/components/base/Button.module.css.d.ts",
+   "src/components/base/Select.module.css.d.ts",
+   "src/components/base/anchored.ts",
+   "src/components/base/Toast.tsx",
+   "src/components/base/IconButton.tsx",
+   "src/components/base/Select.tsx",
+   "src/components/session/Welcome.module.css.d.ts",
+   "src/components/session/Welcome.tsx",
+   "src/components/session/MobileHeader.tsx",
+   "src/components/session/SessionView.tsx",
+   "src/components/search/SourceCard.module.css.d.ts",
+   "src/components/search/CitationLink.tsx",
+   "src/components/search/SiteLogo.tsx",
+   "src/components/search/FallbackImage.tsx",
+   "src/components/search/SearchPanel.tsx",
+   "src/components/search/searchPanelState.ts",
+   "src/components/search/HoverCard.tsx",
+   "src/components/search/SourceCard.tsx",
+   "src/components/sider/Sider.tsx",
+   "src/components/sider/mobileSiderState.ts",
+   "src/components/sider/CollapsedSider.tsx",
+   "src/components/sider/SessionItem.tsx",
+   "src/components/sider/Sider.module.css.d.ts",
+   "src/components/markdown/Link.tsx",
+   "src/components/markdown/useThrottleMarkdownRender.ts",
+   "src/components/markdown/MathFormula.tsx",
+   "src/components/markdown/MermaidDiagram.tsx",
+   "src/components/markdown/CodeBlock.tsx",
+   "src/components/markdown/Markdown.tsx",
+   "src/components/markdown/MarkdownAstRenderer.tsx",
+   "src/components/files/useFileView.ts",
+   "src/components/files/FileCard.module.css.d.ts",
+   "src/components/files/FileCard.tsx",
+   "src/components/files/FileIcon.tsx",
+   "src/components/chatInput/DraftAttachments.tsx",
+   "src/components/chatInput/Spectrum.tsx",
+   "src/components/chatInput/VoiceButton.tsx",
+   "src/components/chatInput/ChatInput.tsx",
+   "src/components/chatInput/ChatInput.module.css.d.ts",
+   "src/components/chatInput/useVoiceInput.ts",
+   "src/components/chatInput/DragMask.tsx",
+   "src/components/settings/SettingsDialog.tsx",
+   "src/components/settings/settingsDialogState.ts",
+   "src/components/settings/useApiKeyForm.ts",
+   "src/components/settings/Settings.module.css.d.ts",
+   "src/components/settings/ApiKeyField.tsx",
+   "src/app/theme.ts",
+   "src/app/viewport.ts",
+   "src/app/App.tsx"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "README.zh-CN.md",
+   "package.json",
+   "pnpm-lock.yaml",
+   "rspack.config.ts",
+   "src",
+   "tsconfig.json"
+  ],
+  "top_files": [
+   [
+    "src/components/base/icons.tsx",
+    60237
+   ],
+   [
+    "src/services/chat/store.ts",
+    36963
+   ],
+   [
+    "src/components/settings/SettingsDialog.tsx",
+    18319
+   ],
+   [
+    "src/services/chat/history/zipReader.ts",
+    13257
+   ],
+   [
+    "src/services/chat/view.ts",
+    13099
+   ],
+   [
+    "src/services/locationData.ts",
+    12757
+   ],
+   [
+    "src/app/theme.css",
+    12260
+   ],
+   [
+    "src/services/chat/reply.ts",
+    12161
+   ],
+   [
+    "src/components/messages/ReplyArea.tsx",
+    11707
+   ],
+   [
+    "src/components/chatInput/ChatInput.tsx",
+    10495
+   ],
+   [
+    "src/services/attachments.ts",
+    10321
+   ],
+   [
+    "src/services/chat/history/toLocal.ts",
+    10173
+   ]
+  ]
+ },
+ "clangd-ascend": {
+  "name": "clangd-ascend",
+  "api": {
+   "description": "Clangd for Ascend for Code Lint & Code Completion",
+   "stargazers_count": 41,
+   "forks_count": 12,
+   "language": "C++",
+   "license": {
+    "key": "other",
+    "name": "Other",
+    "spdx_id": "NOASSERTION",
+    "url": null,
+    "node_id": "MDc6TGljZW5zZTA="
+   },
+   "created_at": "2026-05-28T08:25:37Z",
+   "pushed_at": "2026-09-29T10:27:05Z",
+   "default_branch": "main",
+   "size": 74,
+   "open_issues_count": 2,
+   "topics": []
+  },
+  "commit": "f407eca30e07e647ce2e556f9b08e145b65362c7",
+  "bytes": 590641,
+  "files": 29,
+  "code_bytes": 501551,
+  "code_files": 10,
+  "code_lines": 7685,
+  "ext": {
+   ".asc": 6,
+   ".sh": 5,
+   ".h": 5,
+   "": 4,
+   ".patch": 3,
+   ".py": 3,
+   ".md": 1,
+   ".hpp": 1,
+   ".cpp": 1
+  },
+  "tests": [
+   "tests/callee.asc",
+   "tests/ascend.hpp",
+   "tests/bf16_gemm.asc",
+   "tests/print.asc",
+   "tests/stdint.cpp",
+   "tests/test_wrap_u8.asc",
+   "tests/var-decl.asc",
+   "tests/cann_compat.asc"
+  ],
+  "test_count": 8,
+  "ci": [],
+  "entries": [
+   "NOTICE",
+   "LICENSE",
+   "README.md",
+   "install.sh"
+  ],
+  "keyfiles": [
+   "scripts/config.py",
+   "scripts/check.py",
+   "scripts/develop.sh",
+   "scripts/test.py",
+   "scripts/build-clangd.sh",
+   "scripts/release.sh",
+   "scripts/test.sh",
+   "tests/stdint.cpp"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "NOTICE",
+   "README.md",
+   "include",
+   "install.sh",
+   "patches",
+   "scripts",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "include/cce_stubs/cce_intrinsic_stubs.h",
+    253546
+   ],
+   [
+    "include/cce_stubs/cce_builtin_stubs.h",
+    194955
+   ],
+   [
+    "patches/0001-clang-add-Ascend-CCE-language-extensions-for-clangd.patch",
+    40468
+   ],
+   [
+    "tests/ascend.hpp",
+    20456
+   ],
+   [
+    "patches/LICENSE",
+    15459
+   ],
+   [
+    "scripts/check.py",
+    11755
+   ],
+   [
+    "tests/bf16_gemm.asc",
+    9811
+   ],
+   [
+    "include/cce_stubs/cce_simt_stubs.h",
+    5758
+   ],
+   [
+    "install.sh",
+    5099
+   ],
+   [
+    "include/cce_stubs/stdint_stubs.h",
+    4671
+   ],
+   [
+    "include/cce_stubs/cce_stubs.h",
+    4387
+   ],
+   [
+    "scripts/build-clangd.sh",
+    3311
+   ]
+  ]
+ },
+ "deepseek-harness": {
+  "name": "deepseek-harness",
+  "api": {
+   "description": "DeepSeek Harness: Everything is a Plugin.",
+   "stargazers_count": 290802,
+   "forks_count": 36469,
+   "language": "TypeScript",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-08-13T11:56:32Z",
+   "pushed_at": "2026-11-28T12:36:09Z",
+   "default_branch": "master",
+   "size": 450653,
+   "open_issues_count": 0,
+   "topics": [
+    "ai-agents",
+    "cordis",
+    "dsh",
+    "dsh-plugin"
+   ]
+  },
+  "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "bytes": 148226828,
+  "files": 19657,
+  "code_bytes": 90669469,
+  "code_files": 8826,
+  "code_lines": 1886385,
+  "ext": {
+   ".ts": 7308,
+   ".json": 4248,
+   ".md": 2820,
+   ".tsx": 1011,
+   ".yaml": 984,
+   ".yml": 912,
+   ".jsonl": 852,
+   ".css": 291,
+   ".txt": 222,
+   ".mjs": 215,
+   ".svg": 95,
+   ".swift": 90
+  },
+  "tests": [
+   "packages/subagent/subagent/tests/run-settlement.spec.ts",
+   "packages/subagent/subagent/tests/continuation-inheritance.spec.ts",
+   "packages/subagent/subagent/tests/list-children.spec.ts",
+   "packages/subagent/subagent/tests/working-directory-fixture.ts",
+   "packages/subagent/subagent/tests/working-directory.spec.ts",
+   "packages/subagent/subagent/tests/structured.spec.ts",
+   "packages/subagent/subagent/tests/manager-internals.ts",
+   "packages/subagent/subagent/tests/continuation.spec.ts",
+   "packages/subagent/subagent/tests/control.spec.ts",
+   "packages/subagent/subagent/tests/schedule-tools.spec.ts",
+   "packages/subagent/subagent/tests/local-result.spec.ts",
+   "packages/subagent/subagent/tests/model-selection.spec.ts",
+   "packages/subagent/subagent/tests/model-selection-lifecycle.spec.ts",
+   "packages/subagent/subagent/tests/activation-presets.spec.ts",
+   "packages/subagent/subagent/tests/archive-admission.spec.ts",
+   "packages/subagent/subagent/tests/assistant-output.spec.ts",
+   "packages/subagent/subagent/tests/out-of-process.spec.ts",
+   "packages/subagent/subagent/tests/external-activation-helpers.ts",
+   "packages/subagent/subagent/tests/local-activation.ts",
+   "packages/subagent/subagent/tests/continuation-messages.spec.ts",
+   "packages/subagent/subagent/tests/sibling-messages.spec.ts",
+   "packages/subagent/subagent/tests/catalog.spec.ts",
+   "packages/subagent/subagent/tests/timing-projection.spec.ts",
+   "packages/subagent/subagent/tests/parent-result.spec.ts",
+   "packages/subagent/subagent/tests/persistence-helpers.ts",
+   "packages/subagent/subagent/tests/child-agent.spec.ts",
+   "packages/subagent/subagent/tests/test-session-query.ts",
+   "packages/subagent/subagent/tests/service.spec.ts",
+   "packages/subagent/subagent/tests/continuation-messages-adapter.spec.ts",
+   "packages/subagent/subagent/tests/factory-settlement.spec.ts",
+   "packages/subagent/subagent/tests/activation-policy.spec.ts",
+   "packages/subagent/subagent/tests/continuation-presets.spec.ts",
+   "packages/subagent/subagent/tests/external-activation.spec.ts",
+   "packages/subagent/subagent/tests/external-lifecycle.spec.ts",
+   "packages/subagent/subagent/tests/parked-wait.spec.ts",
+   "packages/subagent/subagent/tests/fixtures/activation-presets/plugins/preset-tool.js",
+   "packages/subagent/subagent/tests/fixtures/activation-presets/presets/reviewing/agent.cordis.yml",
+   "packages/subagent/subagent/tests/fixtures/activation-presets/presets/coding/agent.cordis.yml",
+   "packages/subagent/subagent-dsh-sdk/tests/subagent-dsh-sdk.spec.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/nested-delegation.e2e.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/loader-composition.e2e.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/driver.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/dsh-sdk.patch.yml",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/scoped-tool-subagent.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/child.patch.yml",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/nested-mock-llm.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/mock-delegating-llm.ts",
+   "packages/subagent/subagent-dsh-sdk/tests/fixtures/loader/child-mock-llm.ts",
+   "packages/subagent/subagent-codex/tests/real-deepseek.e2e.ts",
+   "packages/subagent/subagent-codex/tests/deepseek-responses-bridge.ts",
+   "packages/subagent/subagent-codex/tests/real-product-cleanup.ts",
+   "packages/subagent/subagent-codex/tests/subagent-codex.spec.ts",
+   "packages/subagent/subagent-codex/tests/real-product.spec.ts",
+   "packages/subagent/subagent-codex/tests/responses-fixture.ts",
+   "packages/subagent/subagent-codex/tests/loader-composition.e2e.ts",
+   "packages/subagent/subagent-codex/tests/real-product-cleanup.spec.ts",
+   "packages/subagent/subagent-codex/tests/fixtures/loader/codex.patch.yml",
+   "packages/subagent/subagent-codex/tests/fixtures/loader/driver.ts",
+   "packages/subagent/subagent-codex/tests/fixtures/loader/fixture.ts",
+   "packages/subagent/tool-subagent-control/tests/list-agents.spec.ts",
+   "packages/subagent/tool-subagent-control/tests/wait-agent.spec.ts",
+   "packages/subagent/tool-subagent-control/tests/park-parent.ts",
+   "packages/subagent/tool-subagent-control/tests/test-session-query.ts",
+   "packages/subagent/tool-subagent-control/tests/tool-subagent-control.spec.ts",
+   "packages/subagent/subagent-fork-in-process/tests/fork-source.spec.ts",
+   "packages/subagent/subagent-fork-in-process/tests/subagent-fork-in-process.spec.ts",
+   "packages/subagent/subagent-fork-in-process/tests/multi-subagent.spec.ts",
+   "packages/subagent/tool-subagent/tests/preset-selection.spec.ts",
+   "packages/subagent/tool-subagent/tests/model-selection.spec.ts",
+   "packages/subagent/tool-subagent/tests/scripted-provider.ts",
+   "packages/subagent/tool-subagent/tests/harness.ts",
+   "packages/subagent/tool-subagent/tests/scripted-provider.spec.ts",
+   "packages/subagent/tool-subagent/tests/model-selection-settings.spec.ts",
+   "packages/subagent/tool-subagent/tests/tool-subagent.spec.ts",
+   "packages/subagent/tool-subagent/tests/depth-context.spec.ts",
+   "packages/subagent/tool-subagent/tests/list-models.spec.ts",
+   "packages/subagent/subagent-acp/tests/subagent-acp.spec.ts",
+   "packages/subagent/subagent-acp/tests/subagent-acp.e2e.ts",
+   "packages/subagent/subagent-acp/tests/loader-composition.e2e.ts",
+   "packages/subagent/subagent-acp/tests/mock-acp-server.ts"
+  ],
+  "test_count": 5267,
+  "ci": [
+   ".gitlab-ci.yml"
+  ],
+  "entries": [
+   "tsconfig.base.json",
+   "vitest.config.ts",
+   "tsconfig.json",
+   "tsconfig.host.json",
+   "vitest.bench.config.ts",
+   "README.i18n.yaml",
+   "vitest.e2e.config.ts",
+   "README.zh.md",
+   "vitest.web.config.ts",
+   "vitest.shared.ts",
+   "LICENSE",
+   "tsconfig.base.client.json",
+   "README.md",
+   "vitest.web-stress.config.ts",
+   "tsconfig.client.json",
+   "tsconfig.node.base.json",
+   "vitest.expected.config.ts",
+   "vitest.snapshot.config.ts",
+   "package.json",
+   "vitest.web.perf.config.ts",
+   "Makefile"
+  ],
+  "keyfiles": [
+   "packages/core/agent-loop/tsdown.config.ts",
+   "packages/core/session/tsdown.config.ts",
+   "packages/core/tool-registry-ptc/tsdown.config.ts",
+   "packages/core/scope/tsdown.config.ts",
+   "packages/core/agent-default-model/tsdown.config.ts",
+   "packages/core/tools/tsdown.config.ts",
+   "packages/core/agent/tsdown.config.ts",
+   "packages/client/tsdown.client.ts",
+   "packages/client/ui-permission-presets/tsdown.config.ts",
+   "packages/client/ui-entry-customization/tsdown.config.ts",
+   "packages/client/ui-shortcuts/tsdown.config.ts",
+   "packages/client/product-analytics/tsdown.config.ts",
+   "packages/client/ui-action-cards/tsdown.config.ts",
+   "packages/client/ui-approval/tsdown.config.ts",
+   "packages/client/ui-layout/tsdown.config.ts",
+   "packages/client/ui-deliverables/tsdown.config.ts",
+   "packages/client/ui-message-feedback/tsdown.config.ts",
+   "packages/client/ui-plan/tsdown.config.ts",
+   "packages/client/ui-settings-agent-loop/tsdown.config.ts",
+   "packages/client/ui-tool/tsdown.config.ts",
+   "packages/client/ui-session-status/tsdown.config.ts",
+   "packages/client/ui-trajectory/tsdown.config.ts",
+   "packages/client/ui-primitives/tsdown.config.ts",
+   "packages/client/ui-sidebar-documentpreview/tsdown.config.ts",
+   "packages/client/ui-conversation/tsdown.config.ts",
+   "packages/client/ui-sidebar-files/tsdown.config.ts",
+   "packages/client/ui-sidebar-browser/tsdown.config.ts",
+   "packages/client/ui-jobs/tsdown.config.ts",
+   "packages/client/ui-schedule/tsdown.config.ts",
+   "packages/client/store/tsdown.config.ts",
+   "packages/client/ui-account-notifications/tsdown.config.ts",
+   "packages/client/ui-chat/tsdown.config.ts",
+   "packages/client/hmr/tsdown.config.ts",
+   "packages/client/web/tsdown.config.ts",
+   "packages/client/ui-responsive/tsdown.config.ts",
+   "packages/client/ui-open-in-app/tsdown.config.ts",
+   "packages/client/ui-subagent/tsdown.config.ts",
+   "packages/client/remote-connection/tsdown.config.ts",
+   "packages/client/config/tsdown.config.ts",
+   "packages/client/ui-agent-preset/tsdown.config.ts",
+   "packages/client/ui-commands/tsdown.config.ts",
+   "packages/client/ui-directory-picker-browse/tsdown.config.ts",
+   "packages/client/ui-skill/tsdown.config.ts",
+   "packages/client/ui-connector-account/tsdown.config.ts",
+   "packages/client/ui-creation-recommendations/tsdown.config.ts",
+   "packages/client/ui-settings-models/tsdown.config.ts",
+   "packages/client/ui-agent-team/tsdown.config.ts",
+   "packages/client/ui-session-panel/tsdown.config.ts",
+   "packages/client/connection/tsdown.config.ts",
+   "packages/client/ui-renderer/tsdown.config.ts",
+   "packages/client/ui-settings/tsdown.config.ts",
+   "packages/client/ui-session/tsdown.config.ts",
+   "packages/client/script-realm-iframe/tsdown.config.ts",
+   "packages/client/modules/tsdown.config.ts",
+   "packages/client/resources/tsdown.config.ts",
+   "packages/client/ui-theme/tsdown.config.ts",
+   "packages/client/ui-attachment/tsdown.config.ts",
+   "packages/client/script-realm/tsdown.config.ts",
+   "packages/client/ui-slots/tsdown.config.ts",
+   "packages/client/ui-sidebar/tsdown.config.ts",
+   "packages/client/ui-settings-general/tsdown.config.ts",
+   "packages/client/ui-model-selection/tsdown.config.ts",
+   "packages/client/ui-user-questions/tsdown.config.ts",
+   "packages/client/ui-plugin-recommendations/tsdown.config.ts",
+   "packages/client/ui-brand-official/tsdown.config.ts",
+   "packages/client/shortcuts/tsdown.config.ts",
+   "packages/client/ui-goal/tsdown.config.ts",
+   "packages/client/ui-dockkit/tsdown.config.ts",
+   "packages/client/ui-settings-session-log/tsdown.config.ts",
+   "packages/client/ui-file-actions/tsdown.config.ts",
+   "packages/client/ui-secret-mask/tsdown.config.ts",
+   "packages/client/ui-plugin-manager/tsdown.config.ts",
+   "packages/client/ui-context-menu/tsdown.config.ts",
+   "packages/client/ui-workflow-run/tsdown.config.ts",
+   "packages/client/locale/tsdown.config.ts",
+   "packages/client/file-upload/tsdown.config.ts",
+   "packages/client/ui-input-trigger/tsdown.config.ts",
+   "packages/client/ui-plugin-market/tsdown.config.ts",
+   "packages/client/ui-settings-account/tsdown.config.ts",
+   "packages/client/ui-file-drag/tsdown.config.ts",
+   "packages/client/ui-directory-picker-native/tsdown.config.ts",
+   "packages/client/ui-settings-shell/tsdown.config.ts",
+   "packages/client/ui-workspace/tsdown.config.ts",
+   "packages/client/ui-settings-web-search/tsdown.config.ts",
+   "packages/client/ui-sidebar-terminal/tsdown.config.ts",
+   "packages/client/ui-settings-subagent/tsdown.config.ts",
+   "packages/client/ui-reference/tsdown.config.ts",
+   "packages/client/ui-sidebar-right/tsdown.config.ts",
+   "apps/desktop-publisher/tests/desktop-website-installer.spec.ts",
+   "apps/desktop-publisher/tests/preinstall.mjs",
+   "apps/desktop-publisher/tests/publish-website-ci.spec.ts",
+   "apps/desktop-publisher/tests/desktop-auto-update-environment.spec.ts",
+   "apps/desktop-publisher/tests/desktop-publish-config.spec.ts",
+   "apps/desktop-publisher/tests/desktop-purge-recovery.spec.ts",
+   "apps/desktop-publisher/tests/desktop-release-store.spec.ts",
+   "apps/desktop-publisher/tests/isolated-install.mjs",
+   "apps/desktop-publisher/tests/desktop-publication-failure.spec.ts",
+   "apps/desktop-publisher/tests/cos-operation.spec.ts",
+   "apps/desktop-publisher/tests/desktop-publish-record.spec.ts",
+   "apps/desktop-publisher/tests/cos-loopback.ts",
+   "apps/desktop-publisher/tests/desktop-publish-cos.spec.ts",
+   "apps/desktop-publisher/tests/workflow.spec.ts",
+   "apps/desktop-publisher/tests/desktop-publish.spec.ts",
+   "apps/desktop-publisher/tests/desktop-package-selection.spec.ts",
+   "apps/desktop-publisher/tests/desktop-publish-route.spec.ts",
+   "apps/desktop-publisher/src/desktop-purge-recovery.ts",
+   "apps/desktop-publisher/src/desktop-publish.ts",
+   "apps/desktop-publisher/src/resolve-retained-desktop-publish-ci.ts",
+   "apps/desktop-publisher/src/desktop-publish-config.ts",
+   "apps/desktop-publisher/src/desktop-upload-types.ts",
+   "apps/desktop-publisher/src/desktop-purge-types.ts",
+   "apps/desktop-publisher/src/desktop-release-store.ts",
+   "apps/desktop-publisher/src/publish-website-ci.ts",
+   "apps/desktop-publisher/src/desktop-releases-root.ts",
+   "apps/desktop-publisher/src/desktop-publish-record.ts",
+   "apps/desktop-publisher/src/desktop-rollout.ts",
+   "apps/desktop-publisher/src/desktop-cos.ts",
+   "apps/desktop-publisher/src/desktop-publication-failure.ts",
+   "apps/desktop-publisher/src/publish-desktop-rollout-ci.ts",
+   "apps/desktop-publisher/src/desktop-publish-targets.ts"
+  ],
+  "top_dirs": [
+   "AGENTS.md",
+   "BENCHMARK.md",
+   "BRAND_GUIDELINES.i18n.yaml",
+   "BRAND_GUIDELINES.md",
+   "BRAND_GUIDELINES.zh.md",
+   "CLAUDE.md",
+   "CONTRIBUTING.i18n.yaml",
+   "CONTRIBUTING.md",
+   "CONTRIBUTING.zh.md",
+   "LICENSE",
+   "Makefile",
+   "README.i18n.yaml",
+   "README.md",
+   "README.zh.md",
+   "SAFETY.i18n.yaml",
+   "SAFETY.md",
+   "SAFETY.zh.md",
+   "THIRD_PARTY_NOTICES.md",
+   "apps",
+   "benchmarks",
+   "docs",
+   "lefthook.yml",
+   "native",
+   "package.json",
+   "packages",
+   "patches",
+   "pnpm-lock.yaml",
+   "pnpm-workspace.yaml",
+   "pytest.ini",
+   "python",
+   "scripts",
+   "snapshots",
+   "tsconfig.base.client.json",
+   "tsconfig.base.json",
+   "tsconfig.client.json",
+   "tsconfig.host.json",
+   "tsconfig.json",
+   "tsconfig.node.base.json",
+   "tsdown.config.ts",
+   "vitest.bench.config.ts",
+   "vitest.config.ts",
+   "vitest.e2e.config.ts",
+   "vitest.expected.config.ts",
+   "vitest.shared.ts",
+   "vitest.snapshot.config.ts",
+   "vitest.web-stress.config.ts",
+   "vitest.web.config.ts",
+   "vitest.web.perf.config.ts",
+   "website"
+  ],
+  "top_files": [
+   [
+    "packages/extensions/cordis-host-runner/src/api-catalog.ts",
+    987244
+   ],
+   [
+    "patches/lexical@0.49.0.patch",
+    647960
+   ],
+   [
+    "apps/web/tests/fixtures/office/preview.ppt",
+    606720
+   ],
+   [
+    "packages/extensions/cordis-client-runner/src/client/slot-catalog.ts",
+    446724
+   ],
+   [
+    "patches/@yao-pkg__pkg@6.21.0.patch",
+    408140
+   ],
+   [
+    "docs/persistence-catalog.md",
+    388442
+   ],
+   [
+    "docs/persistence-catalog.zh.md",
+    386508
+   ],
+   [
+    "apps/desktop/resources/icon.png",
+    369009
+   ],
+   [
+    "packages/experimental/client-ui-forge/src/client/locales.ts",
+    337354
+   ],
+   [
+    "docs/config-catalog.zh.md",
+    306304
+   ],
+   [
+    "docs/config-catalog.md",
+    306277
+   ],
+   [
+    "packages/context/agent-instructions/tests/agent-instructions.spec.ts",
+    283924
+   ]
+  ]
+ },
+ "deepseek-recipe": {
+  "name": "deepseek-recipe",
+  "api": {
+   "description": null,
+   "stargazers_count": 2962,
+   "forks_count": 474,
+   "language": "Rust",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-09-10T05:36:48Z",
+   "pushed_at": "2026-10-19T17:51:18Z",
+   "default_branch": "main",
+   "size": 2301,
+   "open_issues_count": 47,
+   "topics": []
+  },
+  "commit": "935817c66f5d6e64838f419692545f06787e485f",
+  "bytes": 13828101,
+  "files": 138,
+  "code_bytes": 898988,
+  "code_files": 91,
+  "code_lines": 24427,
+  "ext": {
+   ".rs": 86,
+   ".md": 16,
+   ".toml": 12,
+   "": 10,
+   ".py": 4,
+   ".json": 2,
+   ".svg": 1,
+   ".pyi": 1,
+   ".typed": 1,
+   ".png": 1,
+   ".css": 1,
+   ".js": 1
+  },
+  "tests": [
+   "deepseek-recipe-python/tests/test_bindings.py",
+   "server-py/tests/test_smoke.py"
+  ],
+  "test_count": 2,
+  "ci": [],
+  "entries": [
+   "README.zh.md",
+   "Cargo.toml",
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [
+   "deepseek-recipe-encoding/src/lib.rs",
+   "deepseek-recipe-encoding/src/tokenizer.rs",
+   "deepseek-recipe-encoding/src/v4/dsv4.rs",
+   "deepseek-recipe-encoding/src/v4/dsv41.rs",
+   "deepseek-recipe-encoding/src/v4/mod.rs",
+   "deepseek-recipe-core/src/special_tokens.rs",
+   "deepseek-recipe-core/src/json.rs",
+   "deepseek-recipe-core/src/messages.rs",
+   "deepseek-recipe-core/src/tools.rs",
+   "deepseek-recipe-core/src/prompt.rs",
+   "deepseek-recipe-core/src/lib.rs",
+   "deepseek-recipe-core/src/conversation.rs",
+   "deepseek-recipe-core/src/multimodal/mod.rs",
+   "deepseek-recipe-core/src/multimodal/token_spec.rs",
+   "server-rs/src/main.rs",
+   "server-rs/src/lib.rs",
+   "deepseek-recipe-image/src/retry.rs",
+   "deepseek-recipe-image/src/limits.rs",
+   "deepseek-recipe-image/src/opencv.rs",
+   "deepseek-recipe-image/src/lib.rs",
+   "deepseek-recipe-image/src/error.rs",
+   "deepseek-recipe-image/src/resolver.rs",
+   "deepseek-recipe-image/src/fetcher.rs",
+   "deepseek-recipe-python/tests/test_bindings.py",
+   "deepseek-recipe-python/src/special_tokens.rs",
+   "deepseek-recipe-python/src/image.rs",
+   "deepseek-recipe-python/src/parsing.rs",
+   "deepseek-recipe-python/src/json.rs",
+   "deepseek-recipe-python/src/inference.rs",
+   "deepseek-recipe-python/src/encoding.rs",
+   "deepseek-recipe-python/src/response.rs",
+   "deepseek-recipe-python/src/request.rs",
+   "deepseek-recipe-python/src/lib.rs",
+   "deepseek-recipe-python/src/conversation.rs",
+   "deepseek-recipe-python/src/tokenizer.rs",
+   "deepseek-recipe-python/src/error.rs",
+   "deepseek-recipe-python/python/deepseek_recipe/__init__.py",
+   "encoding-decoding-demo/src/main.rs",
+   "server-py/tests/test_smoke.py",
+   "deepseek-recipe-macros/src/prompt.rs",
+   "deepseek-recipe-macros/src/untagged.rs",
+   "deepseek-recipe-macros/src/lib.rs",
+   "deepseek-recipe/src/response.rs",
+   "deepseek-recipe/src/error_response.rs",
+   "deepseek-recipe/src/lib.rs",
+   "deepseek-recipe/src/protocol/tool_call_id.rs",
+   "deepseek-recipe/src/protocol/output_constraint.rs",
+   "deepseek-recipe/src/protocol/image.rs",
+   "deepseek-recipe/src/protocol/client_tools.rs",
+   "deepseek-recipe/src/protocol/mod.rs",
+   "deepseek-recipe/src/protocol/validation.rs",
+   "deepseek-recipe/src/protocol/json_schema.rs",
+   "deepseek-recipe/src/protocol/reasoning.rs",
+   "deepseek-recipe/src/protocol/reasoning_content.rs",
+   "deepseek-recipe/src/stream/mod.rs",
+   "deepseek-recipe/src/stream/output_parser.rs",
+   "deepseek-recipe/src/stream/logprobs.rs",
+   "deepseek-recipe/src/stream/inference.rs",
+   "deepseek-recipe/src/stream/decoder.rs",
+   "deepseek-recipe/src/stream/processor.rs",
+   "deepseek-recipe/src/request/mod.rs",
+   "deepseek-recipe/src/request/options.rs"
+  ],
+  "top_dirs": [
+   "CHANGELOG.md",
+   "Cargo.lock",
+   "Cargo.toml",
+   "LICENSE",
+   "README.md",
+   "README.zh.md",
+   "deepseek-recipe",
+   "deepseek-recipe-core",
+   "deepseek-recipe-encoding",
+   "deepseek-recipe-image",
+   "deepseek-recipe-macros",
+   "deepseek-recipe-python",
+   "docs",
+   "encoding-decoding-demo",
+   "rust-toolchain.toml",
+   "rustfmt.toml",
+   "server-py",
+   "server-rs",
+   "static"
+  ],
+  "top_files": [
+   [
+    "static/tokenizers/v41/tokenizer.json",
+    6367247
+   ],
+   [
+    "static/tokenizers/v4/tokenizer.json",
+    6367146
+   ],
+   [
+    "deepseek-recipe/src/stream/processor.rs",
+    45272
+   ],
+   [
+    "deepseek-recipe-python/tests/test_bindings.py",
+    41826
+   ],
+   [
+    "deepseek-recipe-python/python/deepseek_recipe/_native.pyi",
+    40062
+   ],
+   [
+    "deepseek-recipe/src/protocol/openai/responses/request/convert.rs",
+    39468
+   ],
+   [
+    "deepseek-recipe/src/protocol/anthropic/messages/request/convert.rs",
+    36298
+   ],
+   [
+    "deepseek-recipe-python/src/conversation.rs",
+    34928
+   ],
+   [
+    "deepseek-recipe/src/stream/output_parser.rs",
+    30794
+   ],
+   [
+    "deepseek-recipe-python/THIRD_PARTY_LICENSES",
+    27394
+   ],
+   [
+    "deepseek-recipe/src/protocol/openai/chat_completion/request/convert.rs",
+    25895
+   ],
+   [
+    "deepseek-recipe-encoding/src/v4/mod.rs",
+    24117
+   ]
+  ]
+ },
+ "dsh-libreoffice-kit": {
+  "name": "dsh-libreoffice-kit",
+  "api": {
+   "description": "An internal component used by DeepSeek Harness",
+   "stargazers_count": 242,
+   "forks_count": 24,
+   "language": "JavaScript",
+   "license": {
+    "key": "mpl-2.0",
+    "name": "Mozilla Public License 2.0",
+    "spdx_id": "MPL-2.0",
+    "url": "https://api.github.com/licenses/mpl-2.0",
+    "node_id": "MDc6TGljZW5zZTE0"
+   },
+   "created_at": "2026-09-30T06:28:16Z",
+   "pushed_at": "2026-12-01T06:44:31Z",
+   "default_branch": "master",
+   "size": 2901,
+   "open_issues_count": 0,
+   "topics": [
+    "deepseek",
+    "deepseek-harness"
+   ]
+  },
+  "commit": "103dba4b8ac104f1fed096b6adc534057419f56a",
+  "bytes": 3553462,
+  "files": 545,
+  "code_bytes": 2256609,
+  "code_files": 348,
+  "code_lines": 39172,
+  "ext": {
+   ".mjs": 211,
+   ".patch": 118,
+   ".ts": 97,
+   ".json": 25,
+   ".cc": 19,
+   ".md": 17,
+   ".cxx": 15,
+   "": 9,
+   ".hxx": 8,
+   ".ps1": 3,
+   ".h": 3,
+   ".py": 3
+  },
+  "tests": [
+   "packages/frame-forwarding/test/presentation-preload.mjs",
+   "packages/frame-forwarding/test/event-backlog-stress.test.mjs",
+   "packages/frame-forwarding/test/keyed-producer.test.mjs",
+   "packages/frame-forwarding/test/packed-contract.test.mjs",
+   "packages/frame-forwarding/test/relay-credit.test.mjs",
+   "packages/frame-forwarding/test/readback-import.cc",
+   "packages/frame-forwarding/test/verify.test.mjs",
+   "packages/frame-forwarding/test/c-consumer.test.mjs",
+   "packages/frame-forwarding/test/installed-presentation.test.mjs",
+   "packages/frame-forwarding/test/compat-peer.cc",
+   "packages/frame-forwarding/test/listener-oversize.cc",
+   "packages/frame-forwarding/test/backlog-harness.mjs",
+   "packages/frame-forwarding/test/latest-producer.test.mjs",
+   "packages/frame-forwarding/test/event-backlog.test.mjs",
+   "packages/frame-forwarding/test/node-producer-worker.mjs",
+   "packages/frame-forwarding/test/relay-credit.cc",
+   "packages/frame-forwarding/test/backlog-pipe-retry.cc",
+   "packages/frame-forwarding/test/pipe-retry.test.mjs",
+   "packages/frame-forwarding/test/sdk-fixture.mjs",
+   "packages/frame-forwarding/test/readback-import.test.mjs",
+   "packages/frame-forwarding/test/texture-inspector.cc",
+   "packages/frame-forwarding/test/presentation-runner.cjs",
+   "packages/frame-forwarding/test/presentation-renderer.mjs",
+   "packages/frame-forwarding/test/receiver-fault-runner.mjs",
+   "packages/frame-forwarding/test/receiver-cleanup-child.mjs",
+   "packages/frame-forwarding/test/receiver-fault.cc",
+   "packages/frame-forwarding/test/listener-oversize.test.mjs",
+   "packages/frame-forwarding/test/backlog-producer.cc",
+   "packages/frame-forwarding/test/receiver-retirement.cc",
+   "packages/frame-forwarding/test/source-identity.test.mjs",
+   "packages/frame-forwarding/test/producer.cc",
+   "packages/frame-forwarding/test/transport.test.mjs",
+   "packages/frame-forwarding/test/relay-credit-runner.mjs",
+   "packages/frame-forwarding/test/keyed-producer.cc",
+   "packages/frame-forwarding/test/gpu-fixture.mjs",
+   "packages/frame-forwarding/test/receiver-fault.test.mjs",
+   "packages/frame-forwarding/test/node-producer.test.mjs",
+   "packages/frame-forwarding/test/latest-producer.cc",
+   "packages/frame-forwarding/tests/display-visibility.spec.ts",
+   "packages/frame-forwarding/tests/preload.spec.ts",
+   "packages/frame-forwarding/tests/transfer.spec.ts",
+   "packages/frame-forwarding/tests/adapter.spec.ts",
+   "packages/frame-forwarding/tests/display.spec.ts",
+   "packages/frame-forwarding/tests/painters.spec.ts",
+   "packages/entry/tests/editor-transport-real.spec.ts",
+   "packages/entry/tests/engine.spec.ts",
+   "packages/entry/tests/runtime.spec.ts",
+   "packages/entry/tests/font-snapshot.spec.ts",
+   "packages/entry/tests/image-validation.spec.ts",
+   "packages/entry/tests/ooxml-fuzz.spec.ts",
+   "packages/entry/tests/wasm.spec.ts",
+   "packages/entry/tests/native-process-failures.spec.ts",
+   "packages/entry/tests/image-renderer.spec.ts",
+   "packages/entry/tests/font-demand.spec.ts",
+   "packages/entry/tests/editor-protocol.spec.ts",
+   "packages/entry/tests/cli.spec.ts",
+   "packages/entry/tests/document.spec.ts",
+   "packages/entry/tests/native-late-response.mjs",
+   "packages/entry/tests/pdf.spec.ts",
+   "packages/entry/tests/font-generation.spec.ts",
+   "packages/entry/tests/native-process.spec.ts",
+   "packages/entry/tests/converter.spec.ts",
+   "packages/entry/tests/converter-io.spec.ts",
+   "packages/entry/tests/converter-native-images.spec.ts",
+   "packages/entry/tests/native-image-renderer.spec.ts",
+   "packages/entry/tests/font-metadata-cache.spec.ts",
+   "packages/entry/tests/editor-transport.spec.ts",
+   "packages/entry/tests/editor.spec.ts",
+   "packages/entry/tests/editor-transport-child.mjs",
+   "packages/entry/tests/image-ownership.spec.ts",
+   "packages/entry/tests/pdf-fixture.ts",
+   "packages/entry/tests/engine-rendering.spec.ts",
+   "packages/entry/tests/factory.spec.ts",
+   "packages/entry/tests/render-images.spec.ts",
+   "packages/entry/tests/font-snapshot-stub.mjs",
+   "packages/entry/tests/engine-package-resolver.spec.ts",
+   "packages/entry/tests/operations.spec.ts",
+   "packages/entry/tests/worker-bootstrap.mjs",
+   "packages/entry/tests/font-cache-process.mjs",
+   "packages/entry/tests/wasm-session.spec.ts"
+  ],
+  "test_count": 190,
+  "ci": [],
+  "entries": [
+   "tsconfig.base.json",
+   "vitest.config.ts",
+   "NOTICE",
+   "README.zh.md",
+   "LICENSE",
+   "README.md",
+   "package.json",
+   "vitest.presentation.config.ts"
+  ],
+  "keyfiles": [
+   "engine/ui-resource-policy.mjs",
+   "engine/build-identity.mjs",
+   "engine/core-source.mjs",
+   "engine/native/build-helper.mjs",
+   "engine/native/build-platform.mjs",
+   "engine/native/core-patches.mjs",
+   "engine/native/core-environment.mjs",
+   "engine/native/frame-forwarding-sdk.mjs",
+   "engine/native/configure.mjs",
+   "engine/native/glibc-minimum.mjs",
+   "engine/wasm-source/source.mjs",
+   "engine/wasm-source/slim.mjs",
+   "engine/wasm-source/stage.mjs",
+   "engine/wasm-source/build.mjs",
+   "packages/frame-forwarding/test/presentation-preload.mjs",
+   "packages/frame-forwarding/test/event-backlog-stress.test.mjs",
+   "packages/frame-forwarding/test/keyed-producer.test.mjs",
+   "packages/frame-forwarding/test/packed-contract.test.mjs",
+   "packages/frame-forwarding/test/relay-credit.test.mjs",
+   "packages/frame-forwarding/test/verify.test.mjs",
+   "packages/frame-forwarding/test/c-consumer.test.mjs",
+   "packages/frame-forwarding/test/installed-presentation.test.mjs",
+   "packages/frame-forwarding/test/backlog-harness.mjs",
+   "packages/frame-forwarding/test/latest-producer.test.mjs",
+   "packages/frame-forwarding/test/event-backlog.test.mjs",
+   "packages/frame-forwarding/test/node-producer-worker.mjs",
+   "packages/frame-forwarding/test/pipe-retry.test.mjs",
+   "packages/frame-forwarding/test/sdk-fixture.mjs",
+   "packages/frame-forwarding/test/readback-import.test.mjs",
+   "packages/frame-forwarding/test/presentation-renderer.mjs",
+   "packages/frame-forwarding/test/receiver-fault-runner.mjs",
+   "packages/frame-forwarding/test/receiver-cleanup-child.mjs",
+   "packages/frame-forwarding/test/listener-oversize.test.mjs",
+   "packages/frame-forwarding/test/source-identity.test.mjs",
+   "packages/frame-forwarding/test/transport.test.mjs",
+   "packages/frame-forwarding/test/relay-credit-runner.mjs",
+   "packages/frame-forwarding/test/gpu-fixture.mjs",
+   "packages/frame-forwarding/test/receiver-fault.test.mjs",
+   "packages/frame-forwarding/test/node-producer.test.mjs",
+   "packages/frame-forwarding/scripts/verify-packed.mjs",
+   "packages/frame-forwarding/scripts/stage.mjs",
+   "packages/frame-forwarding/scripts/verify-installed-types.mjs",
+   "packages/frame-forwarding/scripts/verify-installed.mjs",
+   "packages/frame-forwarding/scripts/build-js.mjs",
+   "packages/frame-forwarding/scripts/build-webgpu.mjs",
+   "packages/frame-forwarding/scripts/verify-prebuilds.mjs",
+   "packages/frame-forwarding/scripts/build.mjs",
+   "packages/frame-forwarding/scripts/metadata.mjs",
+   "packages/frame-forwarding/scripts/source-identity.mjs",
+   "packages/frame-forwarding/tests/display-visibility.spec.ts",
+   "packages/frame-forwarding/tests/preload.spec.ts",
+   "packages/frame-forwarding/tests/transfer.spec.ts",
+   "packages/frame-forwarding/tests/adapter.spec.ts",
+   "packages/frame-forwarding/tests/display.spec.ts",
+   "packages/frame-forwarding/tests/painters.spec.ts",
+   "packages/frame-forwarding/src/producer-internal.h",
+   "packages/frame-forwarding/src/transport.h",
+   "packages/entry/tests/editor-transport-real.spec.ts",
+   "packages/entry/tests/engine.spec.ts",
+   "packages/entry/tests/runtime.spec.ts",
+   "packages/entry/tests/font-snapshot.spec.ts",
+   "packages/entry/tests/image-validation.spec.ts",
+   "packages/entry/tests/ooxml-fuzz.spec.ts",
+   "packages/entry/tests/wasm.spec.ts",
+   "packages/entry/tests/native-process-failures.spec.ts",
+   "packages/entry/tests/image-renderer.spec.ts",
+   "packages/entry/tests/font-demand.spec.ts",
+   "packages/entry/tests/editor-protocol.spec.ts",
+   "packages/entry/tests/cli.spec.ts",
+   "packages/entry/tests/document.spec.ts",
+   "packages/entry/tests/native-late-response.mjs",
+   "packages/entry/tests/pdf.spec.ts",
+   "packages/entry/tests/font-generation.spec.ts",
+   "packages/entry/tests/native-process.spec.ts",
+   "packages/entry/tests/converter.spec.ts",
+   "packages/entry/tests/converter-io.spec.ts",
+   "packages/entry/tests/converter-native-images.spec.ts",
+   "packages/entry/tests/native-image-renderer.spec.ts",
+   "packages/entry/tests/font-metadata-cache.spec.ts",
+   "packages/entry/tests/editor-transport.spec.ts",
+   "packages/entry/tests/editor.spec.ts",
+   "packages/entry/tests/editor-transport-child.mjs",
+   "packages/entry/tests/image-ownership.spec.ts",
+   "packages/entry/tests/pdf-fixture.ts",
+   "packages/entry/tests/engine-rendering.spec.ts",
+   "packages/entry/tests/factory.spec.ts",
+   "packages/entry/tests/render-images.spec.ts",
+   "packages/entry/tests/font-snapshot-stub.mjs",
+   "packages/entry/tests/engine-package-resolver.spec.ts",
+   "packages/entry/tests/operations.spec.ts",
+   "packages/entry/tests/worker-bootstrap.mjs",
+   "packages/entry/tests/font-cache-process.mjs",
+   "packages/entry/tests/wasm-session.spec.ts",
+   "packages/entry/tests/image-renderer-boundaries.spec.ts",
+   "packages/entry/tests/font-cache-process.spec.ts",
+   "packages/entry/tests/document-fixture.ts",
+   "packages/entry/tests/native.spec.ts",
+   "packages/entry/tests/font-full.spec.ts",
+   "packages/entry/tests/engine-default-resolver.spec.ts",
+   "packages/entry/tests/image-geometry.spec.ts",
+   "packages/entry/tests/fonts.spec.ts",
+   "packages/entry/tests/font-io.spec.ts",
+   "packages/entry/tests/font-snapshot-state.spec.ts",
+   "packages/entry/src/worker.ts",
+   "packages/entry/src/runtime.ts",
+   "packages/entry/src/office-fonts.ts",
+   "packages/entry/src/image-renderer.ts",
+   "packages/entry/src/ooxml.ts",
+   "packages/entry/src/options.ts",
+   "packages/entry/src/font-loader.ts",
+   "packages/entry/src/sheet-geometry.ts",
+   "packages/entry/src/operations.ts",
+   "packages/entry/src/index.ts",
+   "packages/entry/src/font-snapshot-worker.ts",
+   "packages/entry/src/font-snapshot-validation.ts",
+   "packages/entry/src/fontkit.d.ts",
+   "packages/entry/src/editor.ts",
+   "packages/entry/src/font-snapshot-state.ts",
+   "packages/entry/src/engine-rendering.ts",
+   "packages/entry/src/errors.ts"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "NOTICE",
+   "README.md",
+   "README.zh.md",
+   "benchmarks",
+   "docs",
+   "engine",
+   "package.json",
+   "packages",
+   "pnpm-lock.yaml",
+   "pnpm-workspace.yaml",
+   "retained-engines.json",
+   "scripts",
+   "test",
+   "tsconfig.base.json",
+   "vitest.config.ts",
+   "vitest.presentation.config.ts"
+  ],
+  "top_files": [
+   [
+    "test/fixtures/one-slide.ppt",
+    606720
+   ],
+   [
+    "packages/frame-forwarding/src/receiver.cc",
+    66103
+   ],
+   [
+    "docs/packaging.md",
+    47607
+   ],
+   [
+    "engine/native/editor-session.cxx",
+    44210
+   ],
+   [
+    "packages/frame-forwarding/src/transport.cc",
+    43430
+   ],
+   [
+    "engine/native/worker.cxx",
+    42676
+   ],
+   [
+    "test/publish-npm-release.test.mjs",
+    39523
+   ],
+   [
+    "docs/building.md",
+    38804
+   ],
+   [
+    "packages/entry/tests/engine.spec.ts",
+    36464
+   ],
+   [
+    "test/release-publish.test.mjs",
+    33073
+   ],
+   [
+    "scripts/verify-graphite-shared.mjs",
+    30472
+   ],
+   [
+    "packages/entry/README.md",
+    28858
+   ]
+  ]
+ },
+ "dsh-node-addon-require-builtin": {
+  "name": "dsh-node-addon-require-builtin",
+  "api": {
+   "description": "An internal component used by DeepSeek Harness",
+   "stargazers_count": 27,
+   "forks_count": 20,
+   "language": "C++",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-09-30T06:27:22Z",
+   "pushed_at": "2026-10-12T09:19:26Z",
+   "default_branch": "master",
+   "size": 525,
+   "open_issues_count": 0,
+   "topics": [
+    "deepseek",
+    "deepseek-harness"
+   ]
+  },
+  "commit": "a58d3599a2e551d7d706d1ff796c9fd4bbaff63c",
+  "bytes": 504547,
+  "files": 212,
+  "code_bytes": 332341,
+  "code_files": 94,
+  "code_lines": 9212,
+  "ext": {
+   ".json": 47,
+   ".md": 35,
+   ".cc": 33,
+   ".js": 24,
+   ".mts": 24,
+   ".h": 14,
+   ".mjs": 13,
+   ".ts": 10,
+   "": 3,
+   ".cjs": 2,
+   ".yaml": 1,
+   ".gyp": 1
+  },
+  "tests": [
+   "test/musl.test.js",
+   "test/libc.test.js",
+   "test/backend.test.js",
+   "test/getter_fixtures.inc",
+   "test/product.js",
+   "test/getter_decoder_selftest.cc",
+   "test/runtime_profile_selftest.cc",
+   "test/electron-main.js",
+   "test/require-parity.test.js"
+  ],
+  "test_count": 9,
+  "ci": [],
+  "entries": [
+   "tsconfig.base.json",
+   "tsconfig.json",
+   "README.zh.md",
+   "LICENSE",
+   "README.md",
+   "package.json"
+  ],
+  "keyfiles": [
+   "packages/native/src/require_builtin_probe.h",
+   "packages/native/src/debug_trace.h",
+   "packages/native/src/runtime_compat.h",
+   "packages/native/src/backend_config.h",
+   "packages/native/src/runtime_symbol.h",
+   "packages/native/src/native_types.h",
+   "packages/native/src/product_config.h",
+   "test/musl.test.js",
+   "test/libc.test.js",
+   "test/backend.test.js",
+   "test/product.js",
+   "test/electron-main.js",
+   "test/require-parity.test.js",
+   "scripts/path-utils.ts",
+   "scripts/github-matrix.mjs",
+   "scripts/packages.mjs",
+   "scripts/test-runtime-profile.ts",
+   "scripts/bump-release.mjs",
+   "scripts/build.ts",
+   "scripts/pull-container.sh",
+   "scripts/prepare-nodeabi-headers.ts",
+   "scripts/pack-release.mjs",
+   "scripts/assemble-prebuilds.mjs",
+   "scripts/verify-release.mjs",
+   "scripts/commit-release.mjs",
+   "scripts/collect-getter-fixtures.mjs",
+   "scripts/verify-packed-install.mjs",
+   "scripts/test-electron.mjs",
+   "scripts/test-backends.ts",
+   "scripts/test-getter-decoder.ts",
+   "scripts/electron-releases.mjs",
+   "scripts/test-all.ts"
+  ],
+  "top_dirs": [
+   "AGENTS.md",
+   "CONTRIBUTING.md",
+   "LICENSE",
+   "README.md",
+   "README.zh.md",
+   "SECURITY.md",
+   "docs",
+   "hmr-comparison",
+   "package.json",
+   "packages",
+   "pnpm-lock.yaml",
+   "pnpm-workspace.yaml",
+   "scripts",
+   "test",
+   "tsconfig.base.json",
+   "tsconfig.json"
+  ],
+  "top_files": [
+   [
+    "test/getter_decoder_selftest.cc",
+    33676
+   ],
+   [
+    "packages/native/src/runtime_probe/getter_decoder.cc",
+    29153
+   ],
+   [
+    "packages/native/src/runtime_probe/win32_common.cc",
+    26284
+   ],
+   [
+    "packages/loader/index.ts",
+    25599
+   ],
+   [
+    "test/getter_fixtures.inc",
+    18867
+   ],
+   [
+    "scripts/github-matrix.mjs",
+    17335
+   ],
+   [
+    "scripts/collect-getter-fixtures.mjs",
+    16620
+   ],
+   [
+    "scripts/build.ts",
+    14946
+   ],
+   [
+    "hmr-comparison/README.md",
+    12968
+   ],
+   [
+    "docs/architecture.md",
+    9814
+   ],
+   [
+    "test/runtime_profile_selftest.cc",
+    9198
+   ],
+   [
+    "scripts/verify-packed-install.mjs",
+    9083
+   ]
+  ]
+ },
+ "dsh-superagent-prototype": {
+  "name": "dsh-superagent-prototype",
+  "api": {
+   "description": "Towards a More Autonomous Agent System",
+   "stargazers_count": 25124,
+   "forks_count": 3179,
+   "language": "TypeScript",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2026-10-31T09:32:46Z",
+   "pushed_at": "2026-11-03T09:29:14Z",
+   "default_branch": "main",
+   "size": 37,
+   "open_issues_count": 0,
+   "topics": []
+  },
+  "commit": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4",
+  "bytes": 2429216,
+  "files": 215,
+  "code_bytes": 2109325,
+  "code_files": 177,
+  "code_lines": 30359,
+  "ext": {
+   ".ts": 147,
+   ".tsx": 30,
+   ".md": 28,
+   ".json": 4,
+   "": 3,
+   ".yml": 2,
+   ".css": 1
+  },
+  "tests": [
+   "tests/timeline.spec.ts",
+   "tests/cache.spec.ts",
+   "tests/prompt-config.spec.ts",
+   "tests/runtime.spec.ts",
+   "tests/client.spec.tsx",
+   "tests/panel-panel.spec.tsx",
+   "tests/panel-overview.spec.tsx",
+   "tests/bundle-patch.spec.ts",
+   "tests/settings.spec.ts",
+   "tests/feishu-image.spec.ts",
+   "tests/runtime-concurrency.spec.ts",
+   "tests/outbox.spec.ts",
+   "tests/delivery.spec.ts",
+   "tests/core-engine.spec.ts",
+   "tests/store.spec.ts",
+   "tests/admission-context.spec.ts",
+   "tests/navigation.spec.ts",
+   "tests/markdown.spec.ts",
+   "tests/github-read.spec.ts",
+   "tests/locales.spec.ts",
+   "tests/docs.spec.ts",
+   "tests/model-surface.spec.ts",
+   "tests/index.spec.ts",
+   "tests/panel-deployment.spec.tsx",
+   "tests/deployment.spec.ts",
+   "tests/registry.spec.ts",
+   "tests/controls.spec.tsx",
+   "tests/cards.spec.ts",
+   "tests/policy.spec.ts",
+   "tests/panel-eval.spec.tsx",
+   "tests/panel-trigger.spec.tsx",
+   "tests/effects.spec.ts",
+   "tests/migration.spec.ts",
+   "tests/panel-source.spec.tsx",
+   "tests/queue.spec.ts",
+   "tests/panel-execution.spec.tsx",
+   "tests/environment.spec.ts",
+   "tests/health.spec.ts",
+   "tests/draft.spec.ts",
+   "tests/assessment.spec.ts",
+   "tests/sources.spec.ts",
+   "tests/commands.spec.ts",
+   "tests/service-script.spec.ts",
+   "tests/passes.spec.ts",
+   "tests/feishu-read.spec.ts",
+   "tests/retry-health.spec.ts",
+   "tests/panel-settings.spec.tsx",
+   "tests/views.spec.ts",
+   "tests/class-docs.spec.ts",
+   "tests/panel-prompts.spec.tsx",
+   "tests/stage.spec.ts",
+   "tests/role-models.spec.ts",
+   "tests/followups.spec.ts",
+   "tests/styles.spec.ts",
+   "tests/prompts.spec.ts",
+   "tests/marks.spec.ts",
+   "tests/tools.spec.ts",
+   "tests/http.spec.ts",
+   "tests/background.spec.ts",
+   "tests/fixtures/git.ts",
+   "tests/fixtures/host.ts",
+   "tests/fixtures/async.ts",
+   "tests/fixtures/panel-server.ts",
+   "tests/fixtures/panel.tsx",
+   "tests/fixtures/deployment.ts"
+  ],
+  "test_count": 65,
+  "ci": [],
+  "entries": [
+   "vitest.config.ts",
+   "tsconfig.json",
+   "LICENSE",
+   "README.md",
+   "package.json"
+  ],
+  "keyfiles": [
+   "tests/timeline.spec.ts",
+   "tests/cache.spec.ts",
+   "tests/prompt-config.spec.ts",
+   "tests/runtime.spec.ts",
+   "tests/client.spec.tsx",
+   "tests/panel-panel.spec.tsx",
+   "tests/panel-overview.spec.tsx",
+   "tests/bundle-patch.spec.ts",
+   "tests/settings.spec.ts",
+   "tests/feishu-image.spec.ts",
+   "tests/runtime-concurrency.spec.ts",
+   "tests/outbox.spec.ts",
+   "tests/delivery.spec.ts",
+   "tests/core-engine.spec.ts",
+   "tests/store.spec.ts",
+   "tests/admission-context.spec.ts",
+   "tests/navigation.spec.ts",
+   "tests/markdown.spec.ts",
+   "tests/github-read.spec.ts",
+   "tests/locales.spec.ts",
+   "tests/docs.spec.ts",
+   "tests/model-surface.spec.ts",
+   "tests/index.spec.ts",
+   "tests/panel-deployment.spec.tsx",
+   "tests/deployment.spec.ts",
+   "tests/registry.spec.ts",
+   "tests/controls.spec.tsx",
+   "tests/cards.spec.ts",
+   "tests/policy.spec.ts",
+   "tests/panel-eval.spec.tsx",
+   "tests/panel-trigger.spec.tsx",
+   "tests/effects.spec.ts",
+   "tests/migration.spec.ts",
+   "tests/panel-source.spec.tsx",
+   "tests/queue.spec.ts",
+   "tests/panel-execution.spec.tsx",
+   "tests/environment.spec.ts",
+   "tests/health.spec.ts",
+   "tests/draft.spec.ts",
+   "tests/assessment.spec.ts",
+   "tests/sources.spec.ts",
+   "tests/commands.spec.ts",
+   "tests/service-script.spec.ts",
+   "tests/passes.spec.ts",
+   "tests/feishu-read.spec.ts",
+   "tests/retry-health.spec.ts",
+   "tests/panel-settings.spec.tsx",
+   "tests/views.spec.ts",
+   "tests/class-docs.spec.ts",
+   "tests/panel-prompts.spec.tsx",
+   "tests/stage.spec.ts",
+   "tests/role-models.spec.ts",
+   "tests/followups.spec.ts",
+   "tests/styles.spec.ts",
+   "tests/prompts.spec.ts",
+   "tests/marks.spec.ts",
+   "tests/tools.spec.ts",
+   "tests/http.spec.ts",
+   "tests/background.spec.ts",
+   "tests/fixtures/git.ts",
+   "tests/fixtures/host.ts",
+   "tests/fixtures/async.ts",
+   "tests/fixtures/panel-server.ts",
+   "tests/fixtures/panel.tsx",
+   "tests/fixtures/deployment.ts",
+   "src/setup.ts",
+   "src/admission.ts",
+   "src/index.ts",
+   "src/policy.ts",
+   "src/navigation.ts",
+   "src/limits.ts",
+   "src/deployment.ts",
+   "src/kv.ts",
+   "src/core/intake.ts",
+   "src/core/ids.ts",
+   "src/core/memory.ts",
+   "src/core/index.ts",
+   "src/core/ports.ts",
+   "src/core/model.ts",
+   "src/core/errors.ts",
+   "src/core/reasons.ts",
+   "src/core/engine.ts",
+   "src/core/evals.ts",
+   "src/core/replies.ts",
+   "src/core/tickets.ts",
+   "src/core/part.ts",
+   "src/core/stage.ts",
+   "src/core/assignments.ts",
+   "src/infra/paths.ts",
+   "src/infra/health.ts",
+   "src/infra/environment.ts",
+   "src/infra/commands.ts",
+   "src/infra/text.ts",
+   "src/executor/background.ts",
+   "src/executor/dsh.ts",
+   "src/client/api.ts",
+   "src/client/overview.tsx",
+   "src/client/prompt-config.ts",
+   "src/client/index.tsx",
+   "src/client/locales.ts",
+   "src/client/source.tsx",
+   "src/client/route.ts",
+   "src/client/settings-kit.tsx",
+   "src/client/trigger.tsx",
+   "src/client/settings.tsx",
+   "src/client/deployment.tsx",
+   "src/client/draft.tsx",
+   "src/client/provider.tsx",
+   "src/client/widgets.tsx",
+   "src/client/ticket.tsx",
+   "src/client/thread.tsx",
+   "src/client/controls.tsx",
+   "src/client/execution.tsx",
+   "src/client/css.d.ts",
+   "src/client/prompts.tsx",
+   "src/client/app.tsx",
+   "src/client/eval.tsx",
+   "src/client/marks.ts",
+   "src/client/text.ts",
+   "src/client/rows.tsx"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "README.md",
+   "SETUP.md",
+   "cordis.patch.yml",
+   "docs",
+   "examples",
+   "locale",
+   "package.json",
+   "pnpm-lock.yaml",
+   "prompts",
+   "scripts",
+   "skills",
+   "src",
+   "tests",
+   "tsconfig.json",
+   "tsdown.config.ts",
+   "vitest.config.ts"
+  ],
+  "top_files": [
+   [
+    "tests/runtime.spec.ts",
+    141990
+   ],
+   [
+    "tests/core-engine.spec.ts",
+    106908
+   ],
+   [
+    "tests/sources.spec.ts",
+    102912
+   ],
+   [
+    "src/client/locales.ts",
+    73161
+   ],
+   [
+    "docs/007-architecture.md",
+    70507
+   ],
+   [
+    "tests/runtime-concurrency.spec.ts",
+    63997
+   ],
+   [
+    "src/executor/dsh.ts",
+    47615
+   ],
+   [
+    "src/app/migration.ts",
+    46222
+   ],
+   [
+    "tests/policy.spec.ts",
+    44984
+   ],
+   [
+    "tests/migration.spec.ts",
+    43151
+   ],
+   [
+    "src/client/client.css",
+    40558
+   ],
+   [
+    "tests/tools.spec.ts",
+    39342
+   ]
+  ]
+ },
+ "open-infra-index": {
+  "name": "open-infra-index",
+  "api": {
+   "description": "Production-tested AI infrastructure tools for efficient AGI development and community-driven innovation",
+   "stargazers_count": 8143,
+   "forks_count": 308,
+   "language": null,
+   "license": {
+    "key": "cc0-1.0",
+    "name": "Creative Commons Zero v1.0 Universal",
+    "spdx_id": "CC0-1.0",
+    "url": "https://api.github.com/licenses/cc0-1.0",
+    "node_id": "MDc6TGljZW5zZTY="
+   },
+   "created_at": "2025-02-21T02:29:19Z",
+   "pushed_at": "2025-05-15T02:00:43Z",
+   "default_branch": "main",
+   "size": 901,
+   "open_issues_count": 1,
+   "topics": []
+  },
+  "commit": "56d86855fcf6e08fdfd45ce6280bd24322c93351",
+  "bytes": 23152,
+  "files": 4,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   ".md": 3,
+   "": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "202502OpenSourceWeek",
+   "LICENSE",
+   "OpenSourcing_DeepSeek_Inference_Engine",
+   "README.md"
+  ],
+  "top_files": [
+   [
+    "202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md",
+    7453
+   ],
+   [
+    "LICENSE",
+    7048
+   ],
+   [
+    "README.md",
+    5350
+   ],
+   [
+    "OpenSourcing_DeepSeek_Inference_Engine/README.md",
+    3301
+   ]
+  ]
+ },
+ "profile-data": {
+  "name": "profile-data",
+  "api": {
+   "description": "Analyze computation-communication overlap in V3/R1.",
+   "stargazers_count": 1212,
+   "forks_count": 158,
+   "language": null,
+   "license": null,
+   "created_at": "2025-02-26T07:26:06Z",
+   "pushed_at": "2025-03-21T02:23:51Z",
+   "default_branch": "main",
+   "size": 2350,
+   "open_issues_count": 13,
+   "topics": []
+  },
+  "commit": "449602428a1b023acb8a505d4f34fef536535db6",
+  "bytes": 25260436,
+  "files": 4,
+  "code_bytes": 0,
+  "code_files": 0,
+  "code_lines": 0,
+  "ext": {
+   ".json": 3,
+   ".md": 1
+  },
+  "tests": [],
+  "test_count": 0,
+  "ci": [],
+  "entries": [
+   "README.md",
+   "train.json"
+  ],
+  "keyfiles": [],
+  "top_dirs": [
+   "README.md",
+   "decode.json",
+   "prefill.json",
+   "train.json"
+  ],
+  "top_files": [
+   [
+    "prefill.json",
+    17464381
+   ],
+   [
+    "decode.json",
+    4660769
+   ],
+   [
+    "train.json",
+    3132978
+   ],
+   [
+    "README.md",
+    2308
+   ]
+  ]
+ },
+ "smallpond": {
+  "name": "smallpond",
+  "api": {
+   "description": "A lightweight data processing framework built on DuckDB and 3FS.",
+   "stargazers_count": 5043,
+   "forks_count": 458,
+   "language": "Python",
+   "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+   },
+   "created_at": "2025-02-24T09:28:17Z",
+   "pushed_at": "2025-03-05T18:23:54Z",
+   "default_branch": "main",
+   "size": 1861,
+   "open_issues_count": 36,
+   "topics": [
+    "data-processing",
+    "duckdb"
+   ]
+  },
+  "commit": "52ecc5e45535c7448f848bcb45b0da00d9484f81",
+  "bytes": 636929,
+  "files": 77,
+  "code_bytes": 615366,
+  "code_files": 60,
+  "code_lines": 16056,
+  "ext": {
+   ".py": 60,
+   ".rst": 9,
+   "": 4,
+   ".md": 1,
+   ".toml": 1,
+   ".in": 1,
+   ".bat": 1
+  },
+  "tests": [
+   "tests/test_deltalake.py",
+   "tests/conftest.py",
+   "tests/test_common.py",
+   "tests/test_execution.py",
+   "tests/test_partition.py",
+   "tests/test_utility.py",
+   "tests/test_session.py",
+   "tests/test_dataframe.py",
+   "tests/test_arrow.py",
+   "tests/test_fabric.py",
+   "tests/test_workqueue.py",
+   "tests/datagen.py",
+   "tests/test_scheduler.py",
+   "tests/test_driver.py",
+   "tests/test_plan.py",
+   "tests/test_logical.py",
+   "tests/test_dataset.py",
+   "tests/__init__.py",
+   "tests/test_filesystem.py",
+   "tests/test_bench.py"
+  ],
+  "test_count": 20,
+  "ci": [],
+  "entries": [
+   "LICENSE",
+   "README.md",
+   "pyproject.toml",
+   "Makefile"
+  ],
+  "keyfiles": [
+   "examples/sort_mock_urls_v2.py",
+   "examples/shuffle_data.py",
+   "examples/fstest.py",
+   "examples/shuffle_mock_urls.py",
+   "examples/sort_mock_urls.py",
+   "examples/__init__.py",
+   "benchmarks/hash_partition_benchmark.py",
+   "benchmarks/gray_sort_benchmark.py",
+   "benchmarks/urls_sort_benchmark.py",
+   "benchmarks/file_io_benchmark.py",
+   "tests/test_deltalake.py",
+   "tests/conftest.py",
+   "tests/test_common.py",
+   "tests/test_execution.py",
+   "tests/test_partition.py",
+   "tests/test_utility.py",
+   "tests/test_session.py",
+   "tests/test_dataframe.py",
+   "tests/test_arrow.py",
+   "tests/test_fabric.py",
+   "tests/test_workqueue.py",
+   "tests/datagen.py",
+   "tests/test_scheduler.py",
+   "tests/test_driver.py",
+   "tests/test_plan.py",
+   "tests/test_logical.py",
+   "tests/test_dataset.py",
+   "tests/__init__.py",
+   "tests/test_filesystem.py",
+   "tests/test_bench.py"
+  ],
+  "top_dirs": [
+   "LICENSE",
+   "MANIFEST.in",
+   "Makefile",
+   "README.md",
+   "benchmarks",
+   "docs",
+   "examples",
+   "pyproject.toml",
+   "smallpond",
+   "tests"
+  ],
+  "top_files": [
+   [
+    "smallpond/execution/task.py",
+    124649
+   ],
+   [
+    "smallpond/logical/node.py",
+    76713
+   ],
+   [
+    "smallpond/execution/scheduler.py",
+    50060
+   ],
+   [
+    "smallpond/logical/dataset.py",
+    36438
+   ],
+   [
+    "tests/test_execution.py",
+    32310
+   ],
+   [
+    "tests/test_partition.py",
+    25017
+   ],
+   [
+    "smallpond/dataframe.py",
+    24167
+   ],
+   [
+    "smallpond/execution/driver.py",
+    15631
+   ],
+   [
+    "benchmarks/gray_sort_benchmark.py",
+    15263
+   ],
+   [
+    "smallpond/execution/workqueue.py",
+    14876
+   ],
+   [
+    "smallpond/io/arrow.py",
+    14856
+   ],
+   [
+    "smallpond/logical/planner.py",
+    14077
+   ]
+  ]
+ }
+}

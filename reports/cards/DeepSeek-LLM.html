@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-LLM 深读档案 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../../index.html">首页</a><a href="../../dashboard.html">选型台</a><a href="../overview.html">中文总览</a><a href="../executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepSeek-LLM · 固定 commit 源码级档案</div><div class="meta"><a href="index.html">← 全部卡</a> · <a href="../../dashboard.html">选型台</a> · <a href="../../index.html">首页</a> · <a href="https://github.com/deepseek-ai/DeepSeek-LLM">GitHub ↗</a></div><h1 id="deepseek-llm">DeepSeek-LLM 深读档案</h1>
+<h2 id="_1">一句话定位</h2>
+<p>DeepSeek 第一代开源稠密 LLM（7B/67B 的 Base/Chat 四款，2T token 预训练），架构沿用 LLaMA 的 RMSNorm+SwiGLU+RoPE 路线；它是 DeepSeek 后续 MoE/V2/V3 路线的起点，但本仓只发布模型卡与评测结果，不含模型定义、训练代码或权重文件。</p>
+<h2 id="_2">仓库事实</h2>
+<ul>
+<li>文件/代码规模：23 个文件、0 个代码文件、0 行代码、约 5.39MB；体积主要来自 <code>evaluation/</code> 下的 jsonl/csv 结果与 <code>images/</code>。stars 7294（快照口径），最后提交 2024-02-04。</li>
+<li>构建/依赖：唯一构建入口是 <code>Makefile</code>，目标全是 lint/format 类（<code>Makefile:83</code>），<code>requirements.txt</code> 只列推理与评测依赖：<code>torch&gt;=2.0</code>、<code>tokenizers</code>、<code>transformers&gt;=4.35.0</code>、<code>sympy==1.12</code>（<code>requirements.txt:1</code>、<code>requirements.txt:2</code>、<code>requirements.txt:3</code>、<code>requirements.txt:5</code>）。</li>
+<li>测试/CI：0 个测试文件，无 <code>.github/</code>，无 CI；<code>Makefile</code> 没有任何 test 目标。</li>
+<li>许可：代码 MIT（<code>LICENSE-CODE:1</code>），权重另受 DeepSeek Model License 约束（<code>LICENSE-MODEL:1</code>），与 README 的双许可声明一致。</li>
+</ul>
+<h2 id="_3">入口与核心模块</h2>
+<ul>
+<li><code>Makefile:7</code>：<code>PYTHON_FILES = $(shell find evaluation -name "*.py")</code>，说明作者预期仓内有 Python 评测代码，但当前树中 <code>evaluation/</code> 只有数据文件，无 <code>.py</code>。</li>
+<li><code>Makefile:14</code>：<code>default: install</code>，而全文件不存在 <code>install:</code> 目标（实测 <code>make -n</code> 报 <code>No rule to make target 'install'</code>），默认构建入口是坏的。</li>
+<li><code>Makefile:83</code>：<code>lint</code> 聚合 ruff/flake8/py-format/mypy/pylint/addlicense，属于发布前卫生检查，不是可运行流水线。</li>
+<li><code>evaluation/more_results.md:3</code>：补充结果表表头（Model/Size/HumanEval/GSM8K/MATH/...），是仓内唯一的“评测说明”文档。</li>
+<li><code>evaluation/more_results.md:13</code>：DeepSeek 67B Chat 的 HumanEval 73.8 / GSM8K 84.1 / MMLU 71.1，属结果记录而非可执行评测。</li>
+<li><code>evaluation/deepseek-67b-1206-no-sp.jsonl:683</code>：该文件共 683 行，是 67B 在某个 benchmark 上的逐样本生成结果（文件名标注 1206、no-system-prompt），仓内没有任何读取/打分脚本。</li>
+<li><code>README.md:196</code>：自述 7B 用 MHA、67B 用 GQA，架构与 LLaMA 一致；仓内无 <code>modeling_*.py</code> 或 <code>config.json</code> 可对照，这一条只能当模型卡自述读。</li>
+<li><code>README.md:79</code>：宣称发布 7B/67B 的中间 checkpoint，但仓内既无权重也无下载脚本，只有指向 Hugging Face 的链接，权重可得性不在本仓证据范围内。</li>
+<li><code>README.md:198</code>：给出 2T token、seq_len 4096、AdamW、7B batch 2304/lr 4.2e-4、67B batch 4608/lr 3.2e-4、2000 warmup、1.6T 与 1.8T 处各降 31.6%/10% 的学习率日程；无训练脚本承接这些超参。</li>
+</ul>
+<h2 id="_4">数据/执行链路</h2>
+<p>仓内真实链路只有一条：<code>pip install -r requirements.txt</code> → 用作者内部评测框架 hai-llm 跑 benchmark → 把逐样本输出写成 <code>evaluation/*.jsonl</code>/<code>*.csv</code>。逐样本文件的字段为 <code>question_id/category/subcategory/question/reference/model_id/answer</code>（实测首行），只有题目、参考答案与模型回答，没有打分、没有 logprob、没有采样参数，说明它是“生成结果 dump”而不是“评测记录”，二次打分需要自己补评分器。README 明确说评测代码基于内部非开源 hai-llm（<code>README.md:108</code>），因此仓内链路在“跑评测”这一步断开。对外的推理链路是 README 指向 Hugging Face 权重，再用 transformers 加载；本仓既没有 tokenizer 文件，也没有 chat template 或 generation config，权重→tokenizer→生成的具体行为无法在仓内验证。训练链路（2T token 配比、数据清洗、checkpoint 选择）完全缺失，只有 <code>README.md:79</code> 一句“发布了中间 checkpoint”与超参段落。</p>
+<p>深读判断：这个仓库的本质是“模型发布说明 + 结果快照”，而不是代码项目。所有与模型本身有关的事实——层数、隐藏维度、GQA 分组数、RoPE 参数、词表大小——都不在仓内，读者必须跳到 Hugging Face 的 config 与 modeling 文件才能继续。仓内能独立核实的只有三件事：依赖清单、评测结果文件的字段结构、以及双许可文本。对于想复现 DeepSeek 早期训练配方的研究者，<code>README.md:198</code> 的超参段落是唯一可带走的工程信息，但它缺少数据顺序、并行策略、梯度累积与 checkpoint 频率，离可执行训练脚本还差很远。</p>
+<h2 id="_5">测试与可运行性</h2>
+<ul>
+<li>静态判据：无 tests 目录、无 CI、无 test 目标；<code>Makefile:14</code> 的默认目标依赖不存在的 <code>install</code>，<code>make</code> 在解析阶段即失败（实测输出 <code>No rule to make target 'install'</code>）。</li>
+<li>实际未跑：未安装依赖、未构建、未跑测试、未加载权重；本卡所有运行性判断来自静态阅读与 <code>make -n</code>。</li>
+<li>最小可信运行路径：<code>pip install -r requirements.txt</code> 只能装依赖，仓内没有可执行入口；推理需按 README 跳转 HF 模型卡，训练无路径。README 要求 Python&gt;=3.8（<code>README.md:214</code>），但 <code>torch&gt;=2.0</code> 与 <code>transformers&gt;=4.35.0</code> 均为下界，未给锁文件，2026 年环境下的可复现性未知。</li>
+</ul>
+<h2 id="readme-vs">README / 论文 vs 源码</h2>
+<ul>
+<li>README 称 67B Base 在 HumanEval/GSM8K/MATH 等上“全面超越 Llama2 70B”（<code>README.md:71</code>、<code>README.md:73</code>）；依据是内部 hai-llm 评测（<code>README.md:108</code>），仓内只有结果 jsonl、没有评测器与 prompt。结论：无法源码验证，属不可复算的对比声明。</li>
+<li>README 称发布 7B/67B 的 Base 与 Chat 四个模型、上下文 4096（<code>README.md:85</code>）；仓内无 config、无 tokenizer、无权重，只有 HF 链接。结论：仅文档自述，仓内无法验证。</li>
+<li>README 给出完整预训练超参（<code>README.md:198</code>），但仓内 0 行训练代码、<code>requirements.txt</code> 也不含 deepspeed/flash-attn 等训练依赖。结论：未实现（训练不可复现）。</li>
+<li>README 自述对评测做了“去掉 16/17/18 最低分”的修正（<code>README.md:135</code>），而 <code>evaluation/more_results.md:25</code> 的匈牙利成绩为 58、<code>README.md:73</code> 为 65。结论：两套口径并存且未标版本，属过时/口径不一致，无法判断哪个是最终值。</li>
+<li><code>Makefile:7</code> 预期 <code>evaluation/</code> 下有 Python 文件，实际没有。结论：仓库裁剪不完整（评测代码未随仓发布）。</li>
+</ul>
+<h2 id="_6">证据锚点</h2>
+<ul>
+<li><code>Makefile:7</code> — lint 目标扫描 <code>evaluation/*.py</code>，但该目录无 py 文件。</li>
+<li><code>Makefile:14</code> — <code>default: install</code>，而 <code>install</code> 目标不存在，默认构建失败。</li>
+<li><code>Makefile:83</code> — 仅 lint/format 目标，无 test/run。</li>
+<li><code>requirements.txt:3</code> — <code>transformers&gt;=4.35.0</code>，只有推理侧依赖。</li>
+<li><code>README.md:65</code> — 67B 模型、2T token 的规模声明。</li>
+<li><code>README.md:108</code> — 评测基于内部非开源 hai-llm，直接解释评测不可复现。</li>
+<li><code>README.md:198</code> — 2T/4096/AdamW 与分档 lr、warmup 超参，无脚本承接。</li>
+<li><code>evaluation/more_results.md:13</code> — 67B Chat 的 HumanEval/GSM8K/MMLU 结果记录。</li>
+<li><code>evaluation/deepseek-67b-1206-no-sp.jsonl:683</code> — 683 行逐样本结果，无配套打分脚本。</li>
+<li><code>LICENSE-CODE:1</code>、<code>LICENSE-MODEL:1</code> — 代码 MIT 与权重专用许可分离。</li>
+</ul>
+<h2 id="_7">风险与成熟度</h2>
+<p>最后提交停在 2024-02，属“发布即冻结”的模型卡仓库；67B 稠密模型在今天已被 MoE 路线取代，工程价值主要是历史基线。最大风险是可复现性：评测依赖未开源的 hai-llm，训练代码与数据全缺，README 的对比结论无法复核；依赖全是下界、无锁文件；商用必须逐条读 LICENSE-MODEL，不能只看 MIT。仓库无 release、无 issue 模板、无安全策略，维护活跃度为零。</p>
+<h2 id="_8">可复用点 / 行动</h2>
+<ul>
+<li>把 <code>README.md:198</code> 的超参表当作 7B/67B 稠密模型的训练基线记录，但不要声称可复现。</li>
+<li><code>evaluation/*.jsonl</code> 可作为“逐样本生成结果”格式样例，用于自建评测落盘 schema。</li>
+<li><code>Makefile:83</code> 的 lint 聚合目标可抄成轻量 Python 仓的 pre-commit 替代；不要复用其 <code>default</code> 目标。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量。</div>
+</main></body></html>
