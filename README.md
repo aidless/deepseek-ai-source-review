@@ -13,6 +13,7 @@ This is an independent source-level review. It is not affiliated with DeepSeek.
 - **Repository picker** — filter/search by category, license, source availability, and runtime requirement.
 - **47 repository cards** — fixed commit, entry points, execution path, test/build reality, README-vs-source gaps, and `path:line` evidence.
 - **Inference stack end-to-end** — DeepInfer from `generate` to DeepEP / DeepGEMM / FlashMLA / DeepSelect, with prefill/decode branches.
+- **DSA reference audit** — why DeepSeek-V3.2-Exp's demo is semantically sparse but computationally dense, and where the real kernels live.
 - **Cross-project patterns** — 12 reusable engineering patterns and 5 anti-patterns.
 - **Harness due diligence** — why the developer preview is not recommended as a production dependency.
 - **Paper lineage** — 22 papers and 53 internal citation edges.

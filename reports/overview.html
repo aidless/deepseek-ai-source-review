@@ -123,6 +123,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><a href="inference-stack.html"><code>2026-12-04-deepseek-推理栈端到端.md</code></a></td>
 <td>DeepInfer 从 <code>generate</code> 到 DeepEP/DeepGEMM/FlashMLA/DeepSelect 的七段链路</td>
 </tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>V3.2 DSA 参考实现审计（增量）</td>
+<td><a href="dsa-reference.html"><code>2026-12-04-deepseek-v3.2-dsa-参考实现审计.md</code></a></td>
+<td>语义稀疏、计算稠密：参考 demo 仍分配 n² score/mask</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>
@@ -292,6 +298,15 @@ python3 notes/deepseek-ai-deep/build_dashboard.py      # rows=47
 <li><strong>七段链路</strong>：<code>examples/offline_inference.py:92</code> → <code>entrypoints/llm.py:90-181</code> → <code>engine/llm_engine.py:889</code> → <code>worker/worker.py:90</code> → <code>worker/model_runner.py:318</code> → <code>models/deepseek.py:404</code>。</li>
 <li><strong>三条硬分叉</strong>：prefill 走 <code>flash_mla_sparse_fwd</code>，decode 走 <code>flash_mla_with_kvcache</code>；单机 NVL 内走 Mega MoE，跨机回落普通 DeepEP；模型只接受 <code>deepseek_v41</code> 架构和一种 FP8/FP4 量化方案。</li>
 <li><strong>不是生产服务器</strong>：没有在线 API/admission、PD 分离是空实现、没有完整 KV store；性能数字本仓不能证明。</li>
+</ul>
+<h2 id="9-v32-dsa">9. 增量研究：V3.2 DSA 参考实现</h2>
+<p>新增 <a href="dsa-reference.html"><code>2026-12-04-deepseek-v3.2-dsa-参考实现审计.md</code></a>。</p>
+<ul>
+<li><strong>一句话</strong>：<code>DeepSeek-V3.2-Exp/inference</code> 把 DSA 的“选谁”讲清楚了，但没有把“只算谁”做出来；它是教学实现，不是长上下文引擎。</li>
+<li><strong>三个稠密</strong>：完整 <code>n×n</code> index score（<code>inference/kernel.py:209-214</code>）、完整 <code>n×n</code> causal mask（<code>inference/model.py:584</code>）、完整 <code>heads×n×n</code> attention score（<code>:580</code>）。</li>
+<li><strong>一个未使用字段</strong>：<code>Indexer.n_local_heads</code> 在 <code>inference/model.py:440</code> 计算后从未使用，indexer 实际在 TP 上复制。</li>
+<li><strong>一个待运行点</strong>：传给 <code>fp8_index</code> 的 <code>q_s</code> 静态看是 4D，kernel 声明 3D（<code>inference/kernel.py:211</code>）；未跑，不能定性为 bug。</li>
+<li><strong>真实 kernel 在哪</strong>：DeepGEMM PR #200 的 indexer logits、FlashMLA PR #98 的 sparse attention（<code>README.md:79-83</code>）。</li>
 </ul>
 <div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
 </main></body></html>

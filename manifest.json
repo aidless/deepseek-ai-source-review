@@ -2,6 +2,7 @@
   "pages": [
     "overview",
     "inference-stack",
+    "dsa-reference",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",
