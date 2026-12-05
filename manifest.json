@@ -6,6 +6,7 @@
     "sparse-kernel",
     "deepinfer-indexer",
     "v41-architecture",
+    "dflash-speculative",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",

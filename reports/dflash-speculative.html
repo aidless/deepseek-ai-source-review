@@ -1,0 +1,338 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4.1 的投机解码：DFlash confidence 调度与接受率逻辑 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">confidence 只调度验证宽度；接受/拒绝是 p/q 比值的精确投机采样。</div><h1 id="v41-dflash-confidence">V4.1 的投机解码：DFlash confidence 调度与接受率逻辑</h1>
+<ul>
+<li>对象：<code>DeepInfer</code> commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code></li>
+<li>方法：只读源码。未安装、未构建、未运行 kernel；本机没有 checkpoint，也没有 <code>DeepSeek-V4.1-Flash</code> 的 <code>config.json</code></li>
+<li>结论口径：所有行号相对 <code>notes/deepseek-ai-deep/repos/DeepInfer/</code></li>
+</ul>
+<h2 id="1">1. 结论</h2>
+<ol>
+<li><strong>这是真的投机解码，不是定长追加。</strong> 每请求每轮有 <code>seqlen_q</code> 个查询行 = 1 个 golden 行 + <code>seqlen_q-1</code> 个 draft 验证行；接受判定是 <code>accepted = s &lt; p_star</code>，其中 <code>p_star</code> 正比于目标分布、<code>q_star</code> 正比于 draft 分布，等价于 <code>p(x)/q(x)</code> 的接受概率（<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:240-252</code>）。</li>
+<li><strong>拒绝时从残差分布采样，不是简单回退到 draft。</strong> 在 <code>heights = zq·cdf_p − zp·cdf_q</code> 的差值函数上做二分搜索取替代 token（<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:254-258</code>），对应 <code>norm(max(0, p−q))</code>。</li>
+<li><strong>confidence 不参与接受/拒绝。</strong> 它由一个单标量线性头 <code>AcceptRatePredictor</code> 产生（<code>deepinfer/model_executor/models/v4_modules/heads.py:37-42</code>），只做两件事：分配本轮验证宽度、计算指标。</li>
+<li><strong>验证宽度在 forward 之前定死。</strong> CPU 路径按累乘 confidence 降序把额外验证行分给各请求（<code>csrc/engine/mtp_varlen.hpp:325-333</code>）；ZOS 路径用上一步的 confidence 在 GPU 上重算（<code>deepinfer/worker/worker.py:241-253</code> + <code>deepinfer/model_executor/layers/tilelang_ops/schedule_mtp_varlen.py:45-116</code>）。confidence 决定"验证多少行"，不决定"何时停"。</li>
+<li><strong>draft 是整块并行生成的，被拒 draft 的 KV 不回滚。</strong> <code>deepinfer/model_executor/models/mtp/dflash.py:238-247</code> 用 <code>[golden, noise, …]</code> 填满 <code>dflash_block_size</code> 列，一次 forward 出全部 draft；<code>deepinfer/model_executor/models/mtp/dflash.py:206-236</code> 在主模型 forward 内把所有 draft 位置的主 K 写入 SWA cache，被拒位置靠下一轮 draft key 覆盖，源码注释明确说明"无需按接受结果屏蔽"。</li>
+</ol>
+<h2 id="2">2. 端到端链路</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>入口</th>
+<th>关键行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配置装配</td>
+<td><code>deepinfer/hugging_face/config.py:181-196</code></td>
+<td>从 HF text 读 <code>sliding_window</code>/<code>dspark_block_size</code>/<code>dspark_target_layer_ids</code>/<code>dspark_target_attn_input</code>(默认 True)/<code>dspark_markov_rank</code>/<code>pad_token_id</code>/<code>dspark_noise_token_id</code>/<code>dspark_n_routed_experts</code>/<code>dspark_num_experts_per_tok</code></td>
+</tr>
+<tr>
+<td>宽度上界</td>
+<td><code>deepinfer/model_config_loader.py:8-15</code></td>
+<td><code>max_nextn = dspark_block_size</code>，必须为正整数；<code>deepinfer/config.py:91-94</code> 校验 <code>0 &lt;= DEEPINFER_USE_NEXTN_DECODE &lt;= get_max_nextn</code></td>
+</tr>
+<tr>
+<td>头装配</td>
+<td><code>deepinfer/model_executor/models/v4_modules/builder.py:93-130</code></td>
+<td>对每个 <code>shift in 1..nextn_predict</code> 建 <code>DFlashNextPredictHeadHC</code>，<code>is_last_shift=(shift==nextn_predict)</code></td>
+</tr>
+<tr>
+<td>主模型 forward</td>
+<td><code>deepinfer/model_executor/models/decoder_layer.py:64-67</code>、<code>:92-95</code>、<code>:144-145</code></td>
+<td><code>dspark_target_layer_ids</code> 命中的层把 post-attn-norm 残差按 <code>dflash_input_index</code> 切片写入 <code>dflash_input</code></td>
+</tr>
+<tr>
+<td>主 K 写入</td>
+<td><code>deepinfer/model_executor/models/mtp/dflash.py:206-236</code></td>
+<td><code>projection → projection_norm → main_kv_proj → unflatten</code>，逐层 <code>update_main_cache</code>，decode 时随主模型 CUDA graph 一起 replay</td>
+</tr>
+<tr>
+<td>draft 生成</td>
+<td><code>deepinfer/model_executor/models/mtp/dflash.py:238-247</code></td>
+<td>第 0 列 golden，其余填 <code>noise_token_id</code>，一次 forward 出全部 <code>nextn</code> 个 draft</td>
+</tr>
+<tr>
+<td>draft 采样</td>
+<td><code>deepinfer/model_executor/models/mtp/dflash.py:325-344</code></td>
+<td>逐 step 加 markov 项、<code>confidence_head</code> 出 confidence、<code>fused_sample(tag="mtp")</code> 采样</td>
+</tr>
+<tr>
+<td>验证输入</td>
+<td><code>csrc/engine/input_metadata/prepare_tensor_input_base.cpp:93-106</code></td>
+<td>decode 的 <code>input_ids</code> = golden 行 + <code>mtp.draft_tokens[0..seqlen_q-2]</code></td>
+</tr>
+<tr>
+<td>接受/拒绝</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:212-285</code></td>
+<td>定点质量、独立 RNG 流、残差采样</td>
+</tr>
+<tr>
+<td>汇总</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:138-171</code></td>
+<td><code>blocked</code>/<code>alive</code>/<code>effective_accept</code>/<code>is_final</code>，<code>last_valid_offset</code> = 接受的 draft 数</td>
+</tr>
+<tr>
+<td>提交</td>
+<td><code>csrc/engine/scheduler.hpp:1048-1064</code>、<code>:1088-1093</code></td>
+<td>取到第一个 <code>-1</code> 为止的已接受 draft；decode 时用实际接受数回填 <code>cache.num_tokens</code>，未接受 draft 不占 KV</td>
+</tr>
+<tr>
+<td>槽位交接</td>
+<td><code>csrc/engine/scheduler.hpp:1293-1359</code></td>
+<td>写回下一轮 <code>draft_tokens</code>、累乘 <code>accept_rates</code>、<code>confidence_raw</code>；<code>TORCH_CHECK(mtp.info_slot != 0)</code> 与 <code>has_draft_info</code> 未消费硬错</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-confidence">3. 验证宽度：confidence 怎么调度</h2>
+<ul>
+<li>累乘发生在引擎侧：<code>csrc/engine/scheduler.hpp:1339-1348</code> 注释明确"modeling 返回的 confidence rate 是每个 token 独立的，使用前要做一个累乘"，逐 step <code>accept_rate *= confidence_data[i][j]</code> 后 push 进 <code>mtp.accept_rates</code>。</li>
+<li>无性能曲线时全量验证：<code>csrc/engine/mtp_varlen.hpp:161-170</code> 直接 <code>seqlens_q = 1 + draft_tokens.size()</code>。</li>
+<li>有曲线时按累乘 confidence 排序分配：<code>csrc/engine/mtp_varlen.hpp:202-226</code> 用 N-1 / N-2 轮 rate 排序（<code>by_rate_desc</code>：rate 降序、seq_idx 升序），<code>:325-333</code> 把 <code>best_bsz − num_seqs</code> 个额外行依次 <code>+1</code>。因为 rate 是累乘值，按计数分配天然前缀一致。</li>
+<li>ZOS 下 CPU 侧 <code>seqlens_q</code> 滞后一步，<code>deepinfer/worker/worker.py:199-264</code> 用上一步 <code>confidence_rates_gpu</code> 在 GPU 上重算：<code>deepinfer/model_executor/layers/tilelang_ops/schedule_mtp_varlen.py:45-116</code>（<code>cumprod</code> → 全局 rank → 每 seq <code>1 + wins</code> → <code>cu_seqlens_q</code>），写入 pinned buffer + 事件。</li>
+<li>首轮/占位轮按 100% 置信处理：<code>deepinfer/model_executor/layers/mtp_info_pool.py:42-58</code> 的 <code>confidence</code> 缓冲初值 <code>torch.ones</code>，注释说明调度器在真实 slot 产出前用 slot 0，因此首轮会乐观地全量验证 pad draft（随后必被拒）。</li>
+</ul>
+<h2 id="4">4. 接受/拒绝：精确投机采样</h2>
+<ul>
+<li>质量归一：<code>zp = p.sum(-1)</code>、<code>zq = q.sum(-1) + outside</code>；<code>p_star = zq · p(x)</code>、<code>q_star = zp · q(x)</code>；<code>x &lt; 0</code>（draft 落在 target top-k 外）时目标侧质量为 0，draft 侧取 <code>outside</code>。</li>
+<li>判定：<code>accepted = s &lt; p_star</code>，<code>s</code> 来自 <code>3 * sample_position + 2</code> 的独立流，与 draft 采样流分离（<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:61-64</code>、<code>:187-189</code>、<code>:248-252</code>）。</li>
+<li>拒绝替代：在 <code>heights</code> 差值函数上做配对区间二分，从 <code>norm(max(0, p−q))</code> 取 token（<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:254-258</code>）。</li>
+<li>draft 侧 top-k 对齐：<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:70-80</code> 的 <code>remap_draft_topk</code> 把 draft 信息映射到 target top-k 空间，draft 不在 target top-k 时 <code>draft_local_ids = -1</code>、<code>outside_mass</code> 记其质量；<code>force_topk</code> 须在 <code>(0, 4096]</code>（<code>:97</code>）。</li>
+<li>RNG 命名空间：<code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py:16</code> 定义 <code>_MTP_SEED_OFFSET = 1000000007</code>，<code>:101</code> 非 <code>default</code> tag 时偏移种子，draft 与 target 用不同流；draft 位置用 <code>sample_position_offsets=last_valid_offset</code> + <code>sample_position_delta=step_i+1</code>（<code>deepinfer/model_executor/models/mtp/dflash.py:331-343</code>），注释说明分开编码起点与草稿序号以避免跨轮复用 RNG。</li>
+<li><code>golden_output</code> 是越过拒绝采样的强制通道：<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:153-155</code> 在 <code>golden != -1</code> 时直接 <code>accept = golden == draft_token_ids</code>、<code>tokens = golden</code>，属 teacher forcing / KL 测试路径。</li>
+</ul>
+<h2 id="5-confidence">5. confidence 头与指标</h2>
+<ul>
+<li>结构：<code>deepinfer/model_executor/models/v4_modules/heads.py:37-42</code> 的 <code>AcceptRatePredictor.proj = ReplicatedLinear(input_dim, 1, bias=False, use_fp8_gemm=False)</code>，输入维度 <code>hidden_size + markov_rank</code>（<code>deepinfer/model_executor/models/v4_modules/heads.py:105-108</code>）。</li>
+<li>计算：<code>deepinfer/model_executor/models/mtp/dflash.py:50-83</code> 的 <code>ConfidenceHead</code>，逐 step 温度来自 <code>DEEPINFER_DFLASH_CONFIDENCE_HEAD_TEMPERATURE</code>（默认 <code>"1.0"</code>，列表长度必须恰为 <code>nextn</code>，每项下限 <code>SAMPLING_EPS</code>），forward 调 <code>confidence_head_fused</code>。</li>
+<li>两条落盘路径：池内 raw（<code>deepinfer/model_executor/models/mtp/dflash.py:344-351</code> → <code>deepinfer/model_executor/layers/mtp_info_pool.py:60-90</code> → <code>store_mtp_info</code>）与引擎侧累乘（<code>deepinfer/engine/llm_engine.py:744-752</code> → <code>csrc/engine/scheduler.hpp:1339-1348</code>）。</li>
+<li>指标：<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:174-241</code> 的 <code>predicted_accept_rates = mean(cumprod(confidence))</code>，由 <code>deepinfer/engine/stats_logger.py:210-244</code> 记录；占位 draft 用 slot 0 的 100% 默认 confidence。</li>
+<li>关键边界：接受判定只用到 <code>p/q</code> 的定点质量（<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:240-252</code>），<code>get_accept_result</code> 收 <code>confidence_pool</code> 仅用于算 rates（<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:161-170</code>）。<strong>confidence 不是接受概率的估计输入，只是调度与观测。</strong></li>
+</ul>
+<h2 id="6">6. 参数与默认值</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>来源</th>
+<th>默认</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>num_nextn_predict_layers</code></td>
+<td>HF text（<code>deepinfer/hugging_face/config.py:271</code>、<code>:304</code>）</td>
+<td>无（<code>text.get(...,0)</code>）</td>
+<td>MTP/DFlash 头层数，<code>deepinfer/model_executor/models/mtp/dflash.py:118-119</code> 断言与 <code>nextn_predict</code> 一致</td>
+</tr>
+<tr>
+<td><code>dspark_block_size</code></td>
+<td><code>deepinfer/hugging_face/config.py:185</code></td>
+<td>无</td>
+<td><code>get_max_nextn</code> 来源；缓存预留 <code>3*max_nextn+1</code>（<code>deepinfer/environ.py:232-234</code>）</td>
+</tr>
+<tr>
+<td><code>dspark_target_layer_ids</code></td>
+<td><code>deepinfer/hugging_face/config.py:186</code></td>
+<td>无</td>
+<td>抽取 target 特征的层；决定 <code>dflash_input_size</code></td>
+</tr>
+<tr>
+<td><code>dspark_target_attn_input</code></td>
+<td><code>deepinfer/hugging_face/config.py:187</code></td>
+<td><code>True</code></td>
+<td>只支持 attention 输入特征（<code>deepinfer/model_executor/models/decoder_layer.py:64-67</code>）</td>
+</tr>
+<tr>
+<td><code>dspark_markov_rank</code></td>
+<td><code>deepinfer/model_executor/models/mtp/dflash.py:164-168</code></td>
+<td>0</td>
+<td><code>&gt;0</code> 才建 <code>MarkovGPTHead</code></td>
+</tr>
+<tr>
+<td><code>dspark_noise_token_id</code></td>
+<td><code>deepinfer/hugging_face/config.py:191</code></td>
+<td>无</td>
+<td>draft block 填充 token</td>
+</tr>
+<tr>
+<td><code>sliding_window</code></td>
+<td><code>deepinfer/hugging_face/config.py:183</code></td>
+<td>无</td>
+<td>必须与主模型一致，才能共用 SWA cache 布局（<code>deepinfer/model_executor/models/mtp/dflash.py:148-153</code>）</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_USE_NEXTN_DECODE</code></td>
+<td><code>deepinfer/environ.py:130-132</code></td>
+<td>5</td>
+<td>投机宽度</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_ENABLE_MTP_VARLEN</code></td>
+<td><code>deepinfer/environ.py:132</code></td>
+<td>未设 → false</td>
+<td>开 confidence 调度</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_MTP_DP_SYNC_ALGORITHM</code></td>
+<td><code>deepinfer/environ.py:133-137</code></td>
+<td><code>auto</code></td>
+<td>跨 rank 预算同步策略</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_DFLASH_CONFIDENCE_HEAD_TEMPERATURE</code></td>
+<td><code>deepinfer/environ.py:142-151</code></td>
+<td><code>"1.0"</code></td>
+<td>逐 step 温度</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_SAMPLER_FORCE_TOPK</code></td>
+<td><code>deepinfer/environ.py:158</code></td>
+<td>未设</td>
+<td>截断宽度，须在 <code>(0, 4096]</code></td>
+</tr>
+<tr>
+<td><code>DEEPINFER_MAX_TOP_LOGPROBS</code></td>
+<td><code>deepinfer/environ.py:160-164</code></td>
+<td>1024（向上取 8 倍数）</td>
+<td>top-logprobs 上限</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_DFLASH_CUDAGRAPH_BATCH_SIZE_INTERVAL</code></td>
+<td><code>deepinfer/environ.py:169-174</code></td>
+<td>8</td>
+<td>DFlash graph 分桶间隔</td>
+</tr>
+<tr>
+<td><code>DEEPINFER_BATCH_INVARIANT</code></td>
+<td><code>deepinfer/environ.py:216</code></td>
+<td>未设</td>
+<td>确定性 kernel/attention/通信</td>
+</tr>
+<tr>
+<td><code>runtime_max_model_len</code></td>
+<td>运行时</td>
+<td>—</td>
+<td>须 <code>&lt;= DRAFT_POS_HASH_MUL</code>（<code>deepinfer/model_executor/layers/tilelang_ops/common.py:33</code> = 10000019）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7">7. 边界、失败路径与生产不一致</h2>
+<ul>
+<li>构造期硬失败：MTP 层数不足 <code>IndexError</code>；非 <code>DFlashNextPredictHeadHC</code> <code>NotImplementedError("Only DFlash speculative heads are supported")</code>（<code>deepinfer/model_executor/models/mtp/dflash.py:96-101</code>）；窗口不一致 assert（<code>:148-153</code>）；<code>runtime_max_model_len</code> 越界 ValueError（<code>:112-113</code>）。</li>
+<li>运行期：draft token 落在 target top-k 外而 <code>outside_mass</code> 定点为 0 时触发 <code>device_assert(qx &gt; 0, "Draft candidate must have positive fixed-point weight, including outside_mass for x=-1")</code>（<code>deepinfer/model_executor/layers/tilelang_ops/cuda/random_sampling.py:405</code>）；pad draft 永远走这条 <code>-1</code> 路径，因此首轮/占位轮对该值敏感。</li>
+<li>被拒 draft 的 KV 不回滚、只靠覆盖：<code>deepinfer/model_executor/models/mtp/dflash.py:206-236</code> 注释断言被拒位置随后被 draft key 覆盖。若请求在本轮后终止或被 <code>reset_for_recompute</code> 而不再产生新 draft，源码中未见对被拒 slot 的清零逻辑。</li>
+<li>首轮乐观：confidence 默认 1.0，首轮会全量验证 pad draft。</li>
+<li><code>has_confidence</code> 与 <code>stop_token_ids is not None</code> 绑定（<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:360-454</code>）：只要 <code>stop_token_ids</code> 为 None，confidence 相关输出就被跳过。</li>
+<li>CPU 与 GPU tie-break 不一致：CPU <code>(rate desc, seq_idx asc)</code>（<code>csrc/engine/mtp_varlen.hpp:221-226</code>），GPU 按累乘后 flat index；预算正好切开时前缀可能不同。</li>
+<li>graph 桶超出直接报错：<code>deepinfer/worker/dflash_cuda_graph_runner.py:76-81</code> <code>ValueError("No DFlash CUDA graph for {req_cnt} sequences…")</code>，不回落 eager。</li>
+<li><code>MTP_VARLEN</code> 与 <code>BATCH_INVARIANT</code> 互不校验：<code>deepinfer/environ.py:132</code> 与 <code>:216</code> 是两个独立开关，源码无互斥断言；varlen 改变每请求 <code>seqlen_q</code>，而验证 RNG 位置由 <code>seqlen_k − seqlen_q + 1</code> 决定，因此采样位置依赖 batch 组成。</li>
+<li>测试覆盖缺口：无 DFlash/MTP 端到端用例；varlen 调度 + CUDA graph + 抢占重算的组合未见专门测试。</li>
+</ul>
+<h2 id="8-readme-vs">8. README / 文档 vs 源码</h2>
+<table>
+<thead>
+<tr>
+<th>声称</th>
+<th>出处</th>
+<th>源码核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSpark + confidence 调度验证；<code>DEEPINFER_ENABLE_MTP_VARLEN=1</code>；<code>DEEPINFER_USE_NEXTN_DECODE</code> 控制最大 draft 长度（默认 5）</td>
+<td><code>./README.md:13</code>、<code>:24</code>、<code>:28</code></td>
+<td>有实现（<code>deepinfer/environ.py:130-132</code>、<code>csrc/engine/mtp_varlen.hpp:161-333</code>、<code>deepinfer/worker/worker.py:241-253</code>）；默认 5 一致</td>
+</tr>
+<tr>
+<td>确定性采样：<code>BATCH_INVARIANT=1</code> + <code>MTP_VARLEN=0</code> + 固定 <code>seq_seed</code></td>
+<td><code>./README.md:28</code></td>
+<td>部分实现，互斥无强制（见第 7 节）</td>
+</tr>
+<tr>
+<td>draft 生成 5 个 token，按期望接受率排序选前缀子集</td>
+<td><code>doc/inference_deployment_qa.md:303-316</code></td>
+<td>排序与前缀分配有实现；"5"是环境变量默认值而非模型常量</td>
+</tr>
+<tr>
+<td>该文档实测表（验证 token 数、吞吐提升）</td>
+<td><code>doc/inference_deployment_qa.md:303-316</code></td>
+<td><strong>无法核实</strong>：无 checkpoint、未运行，本报告不引用为事实</td>
+</tr>
+<tr>
+<td>ZOS 下 GPU 重算每请求长度并写 pinned buffer</td>
+<td><code>doc/inference_deployment_qa.md:324</code></td>
+<td>有实现（<code>deepinfer/worker/worker.py:241-253</code> + <code>deepinfer/model_executor/layers/tilelang_ops/schedule_mtp_varlen.py:45-116</code>）</td>
+</tr>
+<tr>
+<td>接受/拒绝的数学</td>
+<td>README/doc 未描述</td>
+<td>仅源码可见（<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:212-285</code>、<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:138-171</code>）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9. 证据索引</h2>
+<ul>
+<li>接受/拒绝：<code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:61-64</code>、<code>:187-189</code>、<code>:212-285</code>；<code>deepinfer/model_executor/layers/tilelang_ops/cuda/random_sampling.py:367-418</code></li>
+<li>汇总与指标：<code>deepinfer/model_executor/layers/tilelang_ops/sampler.py:70-80</code>、<code>:97</code>、<code>:138-171</code>、<code>:174-241</code>、<code>:259-454</code></li>
+<li>confidence 头：<code>deepinfer/model_executor/models/v4_modules/heads.py:26-42</code>、<code>:65-108</code>；<code>deepinfer/model_executor/models/mtp/dflash.py:50-83</code>、<code>:164-194</code>、<code>:325-344</code></li>
+<li>draft 生成与主 K：<code>deepinfer/model_executor/models/mtp/dflash.py:206-247</code>、<code>:287-352</code>、<code>:354-404</code></li>
+<li>调度：<code>csrc/engine/mtp_varlen.hpp:161-170</code>、<code>:202-226</code>、<code>:325-333</code>；<code>csrc/engine/scheduler.hpp:1048-1064</code>、<code>:1088-1093</code>、<code>:1293-1359</code></li>
+<li>采样流：<code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py:16</code>、<code>:98-104</code>；<code>deepinfer/model_executor/layers/mtp_info_pool.py:42-58</code></li>
+<li>环境变量：<code>deepinfer/environ.py:130-132</code>、<code>:133-137</code>、<code>:142-151</code>、<code>:158</code>、<code>:160-164</code>、<code>:169-174</code>、<code>:216</code>、<code>:232-234</code></li>
+<li>文档：<code>./README.md:13</code>、<code>:24</code>、<code>:28</code>；<code>doc/inference_deployment_qa.md:303-316</code>、<code>:324</code></li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
