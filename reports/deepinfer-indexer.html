@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 生产路径是否真的走 SM100 sparse logits？ · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">source 层选块、consumer 层只算候选块：V4.1 生产路径的两级稀疏。</div><h1 id="deepinfer-sm100-sparse-logits">DeepInfer 生产路径是否真的走 SM100 sparse logits？</h1>
+<ul>
+<li>快照：2026-12-04</li>
+<li>对象：<code>DeepInfer</code> commit <code>68f0edb</code>（<code>deepseek-ai/DeepInfer</code>，2026-12-02）</li>
+<li>边界：静态阅读 + 固定版本接口快照；未在 SM100 上运行，未下载 V4.1 权重，因此<strong>不声称任何性能数字</strong>。</li>
+</ul>
+<h2 id="1">1. 结论</h2>
+<p><strong>是，但分两层。</strong> DeepInfer 的 indexer 不是“每层都对全 KV 算 logits”：</p>
+<ul>
+<li><strong>source 层</strong>走 dense 路径（<code>fp8_fp4_mqa_logits</code> / paged 版），对自身 KV 范围算完整 logits，再用 <code>candidate_block_max</code> 把 token 分数压成块分数，选出 <code>candidate_topk_blocks</code> 个候选块。</li>
+<li><strong>后续 consumer 层</strong>走 sparse 路径（<code>fp8_fp4_sparse_mqa_logits</code> / paged 版），只对候选块算 logits，再在候选 token 内做 <code>topk_tokens</code> 选择。</li>
+<li>因此生产路径确实调用了 SM100 sparse logits；但 <strong>top-k 选择本身仍由 DeepSelect 的 <code>topk</code> 完成，不在 logits kernel 里</strong>，与上一份报告的结论一致。</li>
+</ul>
+<h2 id="2">2. 调用链（全部为源码锚点）</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>dense（source 层）</th>
+<th>sparse（consumer 层）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prefill logits</td>
+<td><code>index_attn.py:296</code> <code>fp8_fp4_mqa_logits</code></td>
+<td><code>index_attn.py:314</code> <code>fp8_fp4_sparse_mqa_logits</code></td>
+</tr>
+<tr>
+<td>prefill metadata</td>
+<td>无（kernel 内按 <code>ks/ke</code> 切）</td>
+<td><code>index_attn.py:270</code> <code>get_sparse_mqa_logits_metadata</code></td>
+</tr>
+<tr>
+<td>decode logits</td>
+<td><code>index_attn.py:431</code> <code>fp8_fp4_paged_mqa_logits</code></td>
+<td><code>index_attn.py:444</code> <code>fp8_fp4_paged_sparse_mqa_logits</code></td>
+</tr>
+<tr>
+<td>decode metadata</td>
+<td><code>index_attn.py:389</code> <code>get_paged_mqa_logits_metadata</code></td>
+<td><code>index_attn.py:407</code> <code>get_paged_sparse_mqa_logits_metadata</code></td>
+</tr>
+<tr>
+<td>分支条件</td>
+<td><code>candidate_blocks is None</code>（<code>index_attn.py:296</code>、<code>:431</code>）</td>
+<td><code>use_candidate_topk</code> 为真（<code>index_attn.py:100</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>候选块来源：<code>index_attn.py:212</code> <code>candidate_block_max(p_sum, k_len, block_size)</code> → <code>:213-223</code> <code>topk(block_scores, topk_blocks, ...)</code> → 写入 <code>cross_layer_runtime.block_candidate_idxs</code>。consumer 侧在 <code>:358-373</code> 对 sparse logits 做 <code>topk</code>，再用 <code>:370</code> <code>restore_candidate_indices_inplace</code> 把候选内局部索引还原成全局 token 索引。</p>
+<h2 id="3">3. 两级稀疏的设计含义</h2>
+<ol>
+<li><strong>块分数 = 块内最大 token 分数</strong>（<code>candidate_blocks.py:17-26</code>），最后一个有效块置 <code>+inf</code>，保证尾块必被选中。</li>
+<li><strong>候选块跨层共享</strong>：<code>SharedLayerTopology</code> 把 <code>layer_candidate_source_map</code> 里的 source 层产出的块给后续层复用（<code>cross_layer.py:106-113</code>；legacy 配置是 <code>range(candidate_source, n_layer)</code>，<code>hugging_face/config.py:81</code>）。所以不是每层独立选块，而是“一层选块、多层复用”。</li>
+<li><strong>consumer 层 logits 宽度</strong>从 <code>klen</code> 降到 <code>candidate_topk_blocks * candidate_block_size</code>（<code>index_attn.py:105-112</code> 的 psum 行宽推导），topk 仍在 <code>topk_tokens</code> 上做。</li>
+<li><strong>代价/风险</strong>：块集合由 source 层决定，后续层若需要 source 层没选中的块，无法召回；这是用 recall 换 indexer 计算量的显式取舍。</li>
+</ol>
+<h2 id="4">4. 版本锁定证据（不是“看起来支持”）</h2>
+<ul>
+<li>DeepInfer 的 <code>vendor/DeepGEMM</code> gitlink = <code>09e7d8e7edfb12b84042526bff814844b2c1dbbf</code>（<code>git ls-tree HEAD vendor/DeepGEMM</code>），正是上一份报告审计的 HEAD <code>09e7d8e</code>。</li>
+<li>该 pin 的 <code>csrc/apis/attention.hpp:370</code> 有 <code>fp8_fp4_sparse_mqa_logits</code>，<code>:396</code>/<code>:435</code> 输出宽度为 <code>num_max_sparse_blocks * sparse_block_kv</code>。快照与 sha256 见 <code>deepseek-ai-deep/evidence/pins/</code>。</li>
+<li>DeepInfer 的 <code>vendor/DeepSelect</code> gitlink = <code>e90f113014a2b8ad49082ecc4829c4511b1e9c13</code>；该 pin 的 <code>deep_select/interface.py:34-49</code> 的 <code>topk</code> 签名包含 <code>output_idx</code>/<code>output_idx_offset</code>/<code>idx_oob_fill_value</code>/<code>return_value</code>，与 <code>index_attn.py:358-373</code> 的调用逐参数对得上。</li>
+<li>因此“生产路径调用 sparse logits”不是 README 声明，而是<strong>固定 commit 的接口 + 调用点同时成立</strong>。</li>
+</ul>
+<h2 id="5-kernel">5. 与 kernel 契约的对齐</h2>
+<p><code>index_attn.py:103-105</code> 在初始化时断言：<code>n_head &lt;= 32</code>、<code>head_dim == 128</code>、<code>candidate_block_size ∈ {8,16}</code>、<code>0 &lt; candidate_topk_blocks &lt;= 4096</code> 且 <code>% 4 == 0</code>。这四条正好是 <code>fp8_fp4_sparse_mqa_logits</code> 的 host 断言（<code>attention.hpp:381-382</code>、<code>:388</code>）。说明 DeepInfer 的 indexer 是<strong>围绕这个 kernel 的 ABI 写的</strong>，不是泛化封装。</p>
+<h2 id="6">6. 仍然是稠密的部分</h2>
+<ul>
+<li>source 层的 indexer 仍对自身 KV 范围算完整 logits（<code>index_attn.py:296</code>/<code>:431</code>），这一层没有省。</li>
+<li><code>topk_tokens</code> 的选择（<code>:358</code>、<code>:493</code>）仍在候选 logits 上做完整 top-k，kernel 只负责算分。</li>
+<li>metadata 构造、<code>restore_candidate_indices_inplace</code>、compact lens 都是额外开销；候选块越少，这部分占比越高。</li>
+<li>实际省多少取决于 checkpoint 的 <code>candidate_topk_blocks</code>/<code>candidate_block_size</code>/<code>kv_compress_ratio</code>；这些值在权重仓的 <code>config.json</code>，本仓不可见，<strong>未测量</strong>。</li>
+</ul>
+<h2 id="7">7. 风险与未验证</h2>
+<ul>
+<li><strong>配置依赖</strong>：只有 checkpoint 带 <code>candidate_source_layer_id</code>（或 <code>share_attn.candidate_source_cfg</code>）时 <code>use_candidate_topk</code> 才为真；否则整条链路回落 dense。默认 checkpoint 是否启用，本仓无法确认。</li>
+<li><strong>召回风险</strong>：跨层共享候选块，source 层漏掉的块后续层无法补选；这是设计取舍，不是 bug，但会影响长上下文召回。</li>
+<li><strong>打包瑕疵</strong>：<code>candidate_blocks.py</code> 在生产模块里直接 <code>import pytest</code> 并附带 <code>@pytest.mark</code> 测试（<code>:4</code>、<code>:184-300</code>），<code>requirements.txt:10</code> 又把 pytest 列为运行依赖；能用，但测试代码与运行代码混在一起。</li>
+<li><strong>未运行</strong>：无 SM100 机器，未编译 DeepGEMM，未跑 DeepInfer；所有结论为静态一致性验证。</li>
+</ul>
+<h2 id="8">8. 证据索引</h2>
+<ul>
+<li><code>notes/deepseek-ai-deep/repos/DeepInfer</code>（<code>68f0edb</code>）</li>
+<li><code>notes/deepseek-ai-deep/evidence/pins/DeepGEMM-attention.hpp</code>（pin <code>09e7d8e</code>，sha256 <code>00f9293d…</code>）</li>
+<li><code>notes/deepseek-ai-deep/evidence/pins/DeepSelect-interface.py</code>（pin <code>e90f113</code>，sha256 <code>af041524…</code>）</li>
+<li>前序：<a href="sparse-kernel.html">V3.2 稀疏注意力真实 kernel 审计</a>、<a href="inference-stack.html">推理栈端到端</a></li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

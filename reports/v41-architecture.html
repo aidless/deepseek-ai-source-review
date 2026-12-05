@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-V4.1-Flash 推理架构逆向 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">混合注意力、YOCO 截断、mHC、Engram 与 DFlash：V4.1 运行时到底支持什么。</div><h1 id="deepseek-v41-flash">DeepSeek-V4.1-Flash 推理架构逆向</h1>
+<ul>
+<li>快照：2026-12-04</li>
+<li>对象：<code>DeepInfer</code> commit <code>68f0edb</code>（2026-12-02），唯一支持的模型路径 <code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code></li>
+<li>方法：只读 <code>deepinfer/hugging_face/config.py</code>、<code>models/deepseek.py</code>、<code>models/v4_modules/</code> 与 <code>V41Builder</code></li>
+<li>边界：<strong>没有 V4.1-Flash 的 <code>config.json</code> 和权重</strong>，因此不声称具体层数、专家数、隐藏维、压缩比；只说明“运行时支持什么、由哪些配置字段驱动、代码里如何执行”。</li>
+</ul>
+<h2 id="1">1. 结论</h2>
+<p>DeepInfer 暴露的不是一个普通 dense/MoE 推理器，而是 <strong>V4.1 的定制运行时</strong>，至少包含五个可独立开关的架构机制：</p>
+<ol>
+<li><strong>混合注意力</strong>：每层由 <code>compress_ratios[i]</code> 决定走滑动窗口（0）还是压缩 KV（&gt;0），并用 <code>index_topk</code> 做稀疏选择。</li>
+<li><strong>YOCO 式 prefill 截断</strong>：第一个 <code>ratio==1</code> 的层是边界，之后的 consumer 层在 prefill 只处理保留的 suffix；默认保留 140 token。</li>
+<li><strong>mHC 多路残差主干</strong>：隐藏状态展开成 <code>hc_mult</code> 路，在 attention/FFN 前后做 pre/post mix，最后用 Sinkhorn 归一化的 head 折回单路。</li>
+<li><strong>Engram 条件记忆</strong>：按 n-gram 哈希从分片表中取稀疏 embedding，投到 KV 后与 hidden 做门控融合。</li>
+<li><strong>DFlash/DSpark 投机解码</strong>：<code>num_nextn_predict_layers</code> 个 MTP 层，从指定 target 层取特征，draft 长度默认 5；EPLB 同时管理主模型与 MTP 的 MoE 层。</li>
+</ol>
+<p>一句话：<strong>V4.1 把“长上下文成本”拆成 SWA、压缩 KV、稀疏 indexer、YOCO 截断四层；把“容量”拆成 MoE 专家与 Engram 外部记忆；把“解码”拆成 DFlash draft。</strong> 这些机制在代码里是并联的，是否全部启用由 checkpoint 的 config 决定。</p>
+<h2 id="2">2. 配置入口：先过五道硬门槛</h2>
+<p><code>load_hf_model_config</code> 不是通用 HF 加载器，它在构建前做 fail-closed 校验：</p>
+<table>
+<thead>
+<tr>
+<th>门槛</th>
+<th>要求</th>
+<th>锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型类型</td>
+<td><code>model_type == "deepseek_v41"</code></td>
+<td><code>hugging_face/config.py:252</code></td>
+</tr>
+<tr>
+<td>架构名</td>
+<td><code>architectures</code> 必须恰好 1 个且在 registry 中</td>
+<td><code>:245-251</code></td>
+</tr>
+<tr>
+<td>文本骨干</td>
+<td><code>hidden_act=silu</code>、<code>attention_bias=False</code>、<code>attention_dropout=0</code>、<code>num_key_value_heads=1</code></td>
+<td><code>:52-59</code></td>
+</tr>
+<tr>
+<td>数值格式</td>
+<td><code>dtype=bfloat16</code></td>
+<td><code>:60-61</code></td>
+</tr>
+<tr>
+<td>量化</td>
+<td><code>quant_method=fp8</code>、<code>expert_dtype=fp4</code>、<code>activation_scheme=dynamic</code>、<code>weight_block_size=[32,32]</code>、<code>scale_fmt=ue8m0</code></td>
+<td><code>:257-266</code></td>
+</tr>
+</tbody>
+</table>
+<p>这意味着 V4.1 的 attention 是 <strong>单 KV head + bias-free + 无 dropout</strong>，专家权重是 <strong>FP4</strong>，其余权重/激活是 <strong>FP8 block-wise</strong>，scale 用 <strong>UE8M0</strong>。<code>use_fp4_sparse_kv</code> 默认 <code>True</code>（<code>:306-307</code>），稀疏 KV 的精度与专家精度独立。</p>
+<p>配置里还固定要求 <code>vision_config</code>（<code>:53</code>），并构建 ViT + <code>downsample_mlp_gelu</code> projector（<code>_build_vision</code>，<code>:221-238</code>）；所以 V4.1-Flash 的运行时是<strong>多模态路径</strong>，不是纯文本模型。</p>
+<h2 id="3-0-swa0-kv">3. 混合注意力：0 走 SWA，&gt;0 走压缩 KV</h2>
+<p><code>compress_ratios</code> 是逐层列表，长度必须等于 <code>num_hidden_layers + num_nextn_predict_layers</code>（<code>config.py:150-155</code>）：</p>
+<ul>
+<li><code>ratio == 0</code> → <code>_win_spec</code>：<code>sink_mode="swa"</code>、<code>sparse_stage=0</code>、<code>window_size=(sliding_window, 0)</code>（<code>:103-112</code>、<code>:288</code>）。</li>
+<li><code>ratio &gt; 0</code> → <code>_compress_spec</code>：<code>kv_compress_ratio=ratio</code>、<code>n_packed_heads=num_attention_heads</code>、<code>index_topk</code>、<code>attn_index</code>（<code>index_n_heads</code>/<code>index_head_dim</code>/RoPE）（<code>:115-137</code>）。</li>
+</ul>
+<p>因此“第几层是 SWA、第几层是压缩 KV、压缩比多少”完全由 checkpoint 的 <code>compress_ratios</code> 决定，代码不写死。<code>kv_lora_rank</code> 在内部被设为 <code>head_dim - qk_rope_head_dim</code>，因为 HF 的共享 KV 向量包含 RoPE，而运行时把 RoPE 拆出去（<code>:291-293</code>）。</p>
+<p><strong>稀疏 indexer 的位置</strong>：压缩层带 <code>attn_index</code>，其 <code>index_topk</code> 就是每层 indexer 的候选 token 数；真正的 top-k 选择在 DeepSelect（前一份报告已审计），这里只负责产生 index logits 和候选块。</p>
+<h2 id="4-yocoprefill-suffix">4. YOCO：prefill 只算“需要算到底”的 suffix</h2>
+<p><code>_n_prefill_layer</code> 找<strong>第一个 <code>ratio==1</code> 的层</strong>，它和它之前是 prefill 侧，之后是 consumer 侧（<code>config.py:162-165</code>）：</p>
+<ul>
+<li><code>yoco_enabled</code> 条件：<code>n_prefill_layer &lt; num_hidden_layers</code>（<code>v4_modules/yoco.py:14-17</code>）。</li>
+<li>prefill 时在边界层把 metadata 从 full 切到 compact（<code>deepseek.py:219-226</code>）；consumer 层只处理保留的 query 行，full metadata 通过 <code>cross_layer_runtime.consumer_full_metadata</code> 留给仍需要全量的 source 路径（<code>:221-225</code>）。</li>
+<li>默认运行参数在 README：<code>DEEPINFER_YOCO_PREFILL_TRUNCATION_MODE=compact</code>、<code>DEEPINFER_YOCO_PREFILL_KEEP_TOKENS=140</code>；保留 suffix 必须覆盖 SWA 窗口 + 最大回溯长度（README “Decoder SWA bounded replay”）。</li>
+<li>边界处的 hidden/residual、topk indices、candidate block indices 都要同步切成 compact 布局（<code>yoco.py:112-144</code>）；candidate 的 MQA lens/schedule 缓存会被清空重建（<code>:141-143</code>）。</li>
+</ul>
+<p><strong>这不是“跳过整层”</strong>：source 层仍算全量，consumer 层才算 suffix；省的是 consumer 层的 prefill 计算，代价是边界数据重排与 CP all-gather（<code>yoco.py:74-95</code>）。</p>
+<h2 id="5-mhc">5. mHC：多路残差主干</h2>
+<p><code>hc.py</code> 的模块 docstring 说得很直接：把 <code>hc_mult</code> 路 residual trunk 在<strong>每个 sub-layer 前后</strong>做 pre/post mix，最后用 <code>HCHead</code> 折回单路（<code>hc.py:1-6</code>）。</p>
+<ul>
+<li>隐藏状态形状 <code>[n, hc_mult, hidden_size]</code>（<code>hc.py:50-57</code>）。</li>
+<li><code>HCLayerMixin</code> 在 attention/FFN 前做 pre mix，输出写回 trunk；<code>hc_shifted=True</code> 时 pre mix 偏移半层，最后一个 sub-layer 的 mix 在模型末尾应用（<code>:58-90</code>）。</li>
+<li><code>HCSubmodules</code> 持有 <code>fn/scale/base/layer_norm</code> 四件套（<code>:36-43</code>）。</li>
+<li>Sinkhorn 归一化、<code>hc_sinkhorn_iters</code>、<code>hc_eps</code> 从 config 来（<code>config.py:298-302</code>）；<code>use_mega_mhc</code> 只在 <code>hc_mult==4</code> 且 <code>fn</code> 维度可被 <code>4*16*64</code> 整除时启用（<code>hc.py:87-89</code>）。</li>
+<li>最终折回：<code>hc_shifted</code> 走 <code>mhc_pre_apply_mix</code>，否则走 <code>HCHead</code>（<code>deepseek.py:253-266</code>）。</li>
+</ul>
+<p>这套机制让残差流有 <code>hc_mult</code> 条并行通道，而不是一条；<code>hc_mult</code> 在 config 里，代码只保证 <code>&gt;=1</code>，并对 <code>hc_mult==4</code> 有专用融合 kernel。</p>
+<h2 id="6-engramn-gram">6. Engram：n-gram 哈希的外部记忆</h2>
+<p><code>_build_engram</code> 只在 <code>engram_layer_ids</code> 非空时启用（<code>config.py:199-218</code>）：</p>
+<ul>
+<li>表数 = <code>engram_max_ngram_size - 1</code>，覆盖 2..max 的 n-gram。</li>
+<li>每个表的 <code>vocab_size</code>、<code>n_head_per_ngram</code>、<code>n_embed_per_ngram</code> 来自 config；<code>enable_tokenizer_compression</code> 取决于 <code>engram_compressed_vocab_size</code>，tokenizer 用 HF 目录的 <code>tokenizer.json</code>。</li>
+<li>运行时 <code>EngramRuntime.fetch</code> 先算 n-gram hash，再通过 <code>userbuffer.engram</code> 跨 <code>engram_parallel_group</code> 取稀疏 embedding（<code>v4_modules/engram.py:233-253</code>）；embedding 在 <code>NgramEmbedding</code> 里按 FP8 存储，scale 用 UE8M0 packed（<code>:72-108</code>）。</li>
+<li>取回后过 <code>fused_kv_projection</code>，再用 <code>engram_gate_fwd</code> 与 hidden 门控融合（<code>engram.py:142-167</code>）。</li>
+<li>原生 builder 只支持 <code>placement="pp"</code>（<code>v4_modules/builder.py:40-41</code>）；YOCO compact 模式要求 Engram 全部在主模型 prefill 半区（<code>deepseek.py:137-139</code>）。</li>
+</ul>
+<p><strong>容量含义</strong>：Engram 把“记忆”放在可分片的 embedding 表里，按 n-gram 稀疏访问；它不是 attention KV，也不占 context window。代价是哈希表跨 rank 通信和额外的 userbuffer 显存。</p>
+<h2 id="7-dflashdspark-eplb">7. DFlash/DSpark：投机解码与 EPLB 的统一</h2>
+<ul>
+<li><code>num_nextn_predict_layers</code> 决定 MTP 层数；<code>dflash_cfg</code> 从 <code>dspark_target_layer_ids</code>、<code>dspark_block_size</code>、<code>markov_rank</code>、<code>noise_token_id</code> 等字段构建（<code>config.py:180-196</code>）。</li>
+<li><code>DeepseekForCausalLM</code> 在 <code>load_nextn</code> 为真时构造 <code>DFlash</code>（<code>deepseek.py:326-329</code>），draft 长度默认 5（<code>examples/_config.py:75</code> <code>DEEPINFER_USE_NEXTN_DECODE=5</code>）。</li>
+<li>MTP 层也是 MoE 层；EPLB 把主模型层与 <code>MTP_module.moe_layer_list()</code> 合并后按布局分组（<code>deepseek.py:331-339</code>）。</li>
+<li>EPLB 分组键包含 logical/physical/routed/extra experts、<code>ep_group</code>、权重形状与 dtype（<code>:353-364</code>）；同布局层共用一个 <code>ExpertLoadBalancer</code>，否则分组（<code>:366-387</code>）。</li>
+</ul>
+<p><strong>这意味着</strong>：V4.1 的专家并行负载均衡不是“每层独立”，而是同构层批量管理；MTP 层与主模型层共享同一套 EPLB 管理面。</p>
+<h2 id="8">8. 前向顺序（单层）</h2>
+<ol>
+<li><code>embed_input_ids</code>：CP prefill 下按 <code>mirror_cp_index</code> 只查本 rank 的行，越界 id 置零向量（<code>deepseek.py:155-176</code>）。</li>
+<li>每层 <code>DeepseekDecoderLayer</code>：
+   - mHC pre mix（attention 前）
+   - <code>self_attn</code>：SWA 或压缩 KV；压缩层内 <code>index_attn</code> 生成候选
+   - mHC post + FFN pre mix
+   - <code>mlp</code>：MoE（DeepEP dispatch/combine + DeepGEMM grouped GEMM；Mega MoE 在 NVL 内融合）
+   - mHC post</li>
+<li>模型末尾：mHC 折回单路 → <code>output_norm</code> → lm head（<code>deepseek.py:253-267</code>）。</li>
+<li>若启用 DFlash：每层把指定 target 层特征写入 <code>dflash_input</code>，模型末尾 <code>update_main_cache</code>（<code>:248-251</code>）。</li>
+</ol>
+<h2 id="9-readme-vs">9. README vs 源码：哪些是“支持”，哪些是“默认”</h2>
+<table>
+<thead>
+<tr>
+<th>README 说法</th>
+<th>源码事实</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Decoder SWA bounded replay”</td>
+<td><code>YOCO_PREFILL_TRUNCATION_MODE=compact</code> + <code>KEEP_TOKENS=140</code>；边界在 <code>n_prefill_layer</code></td>
+<td>一致，但是 opt-in 环境变量</td>
+</tr>
+<tr>
+<td>“DSpark and confidence-scheduled verification”</td>
+<td><code>DFlash</code> + <code>DEEPINFER_USE_NEXTN_DECODE</code>；draft 长度默认 5</td>
+<td>一致，confidence 调度细节未在本报告展开</td>
+</tr>
+<tr>
+<td>“MoE EP + EPLB”</td>
+<td><code>_init_eplb</code> 合并主模型 + MTP 层，按布局分组</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>“Batch-invariant / deterministic sampling”</td>
+<td>README 给环境变量；本报告未验证实现</td>
+<td>未验证</td>
+</tr>
+<tr>
+<td>“V4.1-Flash 支持”</td>
+<td>配置只接受 <code>deepseek_v41</code> + 一种 FP8/FP4 量化</td>
+<td>一致，但模型维度由 checkpoint 决定</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. 未验证与风险</h2>
+<ul>
+<li><strong>没有 checkpoint config</strong>：层数、<code>compress_ratios</code>、<code>hc_mult</code>、专家数、<code>engram_layer_ids</code> 都未知；本报告只描述机制，不描述具体 V4.1 参数。</li>
+<li><strong>没有 SM100/Ascend 950</strong>：未运行，未测 YOCO 截断、Engram 通信、mHC 融合、DFlash 的实际收益。</li>
+<li><strong>兼容性约束</strong>：YOCO compact 要求 DFlash target 层全在 consumer 同一侧，Engram 不得在 consumer 层（<code>deepseek.py:127-139</code>）；不满足会直接 assert。</li>
+<li><strong>多模态路径</strong>：配置强制 <code>vision_config</code>，但本报告未读 vision encoder 细节；不能据此推断图像 token 数或分辨率策略。</li>
+</ul>
+<h2 id="11">11. 证据索引</h2>
+<ul>
+<li><code>notes/deepseek-ai-deep/repos/DeepInfer</code>（<code>68f0edb</code>）</li>
+<li><code>deepinfer/hugging_face/config.py:52-61</code>、<code>:103-137</code>、<code>:150-165</code>、<code>:199-218</code>、<code>:245-315</code></li>
+<li><code>deepinfer/model_executor/models/deepseek.py:155-176</code>、<code>:219-267</code>、<code>:326-339</code>、<code>:345-387</code></li>
+<li><code>deepinfer/model_executor/models/v4_modules/yoco.py:14-21</code>、<code>:55-95</code>、<code>:112-144</code></li>
+<li><code>deepinfer/model_executor/models/v4_modules/hc.py:1-6</code>、<code>:36-90</code></li>
+<li><code>deepinfer/model_executor/models/v4_modules/engram.py:72-108</code>、<code>:111-167</code>、<code>:233-253</code></li>
+<li><code>deepinfer/model_executor/models/v4_modules/builder.py:34-41</code></li>
+<li><code>README.md</code> “Supported features” / “Decoder SWA bounded replay”</li>
+<li>前序：<a href="inference-stack.html">推理栈端到端</a>、<a href="deepinfer-indexer.html">DeepInfer indexer 稀疏路径</a></li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

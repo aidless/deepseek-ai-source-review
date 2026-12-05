@@ -4,6 +4,8 @@
     "inference-stack",
     "dsa-reference",
     "sparse-kernel",
+    "deepinfer-indexer",
+    "v41-architecture",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",
