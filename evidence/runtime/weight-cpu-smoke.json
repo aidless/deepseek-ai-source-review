@@ -1,0 +1,46 @@
+{
+  "repo": "deepseek-ai/DeepInfer",
+  "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "device": "cpu",
+  "cuda_visible_devices": "",
+  "scope": "real helper execution only; no model materialization, no CUDA, no GEMM",
+  "results": [
+    {
+      "name": "tensor_reader",
+      "ok": true,
+      "detail": "shard byte reads + dim0 concat match source tensors",
+      "seconds": 0.0071
+    },
+    {
+      "name": "e8m0_roundtrip",
+      "ok": true,
+      "detail": "E8M0 -> FP32 exact; FP32 -> packed bytes bit-exact",
+      "seconds": 0.0271
+    },
+    {
+      "name": "coverage",
+      "ok": true,
+      "detail": "4 experts -> linear1/linear2, plus plain + Engram coverage",
+      "seconds": 0.0015
+    },
+    {
+      "name": "expert_packed_copy",
+      "ok": true,
+      "detail": "per-expert w1/w3 concat + UE8M0 bytes copied without requant",
+      "seconds": 0.0056
+    },
+    {
+      "name": "engram_rows",
+      "ok": true,
+      "detail": "rows [2:8] copied; F8_E8M0 scales restored to exact FP32",
+      "seconds": 0.0054
+    },
+    {
+      "name": "missing_shard_gate",
+      "ok": true,
+      "detail": "deleted shard rejected before any tensor read",
+      "seconds": 0.0004
+    }
+  ],
+  "ok": true
+}

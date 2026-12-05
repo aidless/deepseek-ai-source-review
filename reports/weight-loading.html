@@ -293,8 +293,52 @@ deep_gemm.fp8_fp4_gemm_nt(x, weight, out, out_acc, recipe=(1, 1, 32))
 <li><strong>未验证 <code>ue8m0_sf</code> 是否被外部 runtime 消费</strong>：本仓没有消费者；如果别的工具依赖该属性，删除/改名会破坏兼容，因此本报告只标注“本仓死属性”，不建议直接删。</li>
 <li><strong>未验证 Engram 的 UVA 路径</strong>：<code>torch._C._construct_storage_from_data_pointer</code> 造 CUDA view 依赖 UVA/DeepEP host 路径；本机无对应环境，未运行。</li>
 <li><strong>未验证 FP4-QAT 断言</strong>：<code>process_moe_weight</code> 的 <code>(w.view(torch.int32)&amp;0x03030303)==0</code> 只对 dummy/skip_load 路径生效；真实 HF 加载不跑这条断言，因此不能据此判断 checkpoint 是否 FP4-QAT。</li>
-<li><strong>未验证 EP 冗余加载的显存/带宽成本</strong>：<code>_local_expert_ids</code> 复用权重，但每个 rank 仍各自读同一份 HF tensor；实际 I/O 放大倍数取决于 rank 数与冗余专家分布，未测。</li>
+<li><strong>EP 冗余加载的 I/O 放大已可复算</strong>：<code>resolve_num_extra_experts</code> 默认 <code>min_extra=0</code> 时只把物理专家数补齐到 <code>ep_size</code> 的整数倍，不主动制造冗余；logical=256、ep=8/32/64/128 且能整除时放大=1.0。显式设 <code>min_extra=8/16/32</code> 才上升，最坏例（logical=256,min=32,ep=64）为 <code>(256+64)/256=1.25</code>。逐行结果见 <code>notes/deepseek-ai-deep/evidence/runtime/ep-io-amplification.json</code>（48 组）。真正未测的是这些读取在存储带宽上的实际耗时，不是倍数本身。</li>
 </ol>
+<h3 id="101-cpu-2026-12-05">10.1 已补的 CPU 可执行证据（2026-12-05）</h3>
+<p><code>notes/deepseek-ai-deep/evidence/weight_cpu_smoke.py</code> 在 <code>CUDA_VISIBLE_DEVICES=""</code> 下直接调用 pinned checkout 的真实函数，合成 2-shard safetensors，6/6 通过；原始结果 <code>notes/deepseek-ai-deep/evidence/runtime/weight-cpu-smoke.json</code>。</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>实际断言</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_TensorReader.read/read_concat</code></td>
+<td>按 safetensors header 字节读取；<code>w1+w3</code> dim0 拼接为 <code>(16,64)</code>，值逐字节一致</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>_ue8m0_to_fp32</code> + <code>_pack_ue8m0_to_int</code></td>
+<td>E8M0 位 124–130 → <code>0.125…8.0</code> 精确；FP32 <code>0.125…1.0</code> 打包回字节 <code>124…127</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>prepare_hf_coverage</code></td>
+<td>4 专家 → <code>linear1(w1,w3)</code>/<code>linear2(w2)</code>；28 tensors/2 shards；普通参数 <code>self_attn.out_proj</code> + 1 张 Engram 表</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>_load_expert_params</code></td>
+<td>每个专家 <code>w1/w3</code> concat、E8M0 字节 <code>view(int32)</code> 直拷；stats <code>{expert_params:2, experts:8}</code>；<code>mxfp4=True</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>_load_engram_tables</code></td>
+<td>row_start=2 时读 <code>[2:8]</code> 六行；权重字节一致；scale 还原为精确 <code>0.25</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td><code>prepare_hf_coverage</code> 负例</td>
+<td>删除 <code>plain.safetensors</code> 后在任何 tensor 读取前抛 <code>FileNotFoundError("missing shards")</code></td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>边界：这是 <strong>CPU helper 级</strong>证据，不是模型加载证据。测试对 <code>_local_expert_ids</code> 做了 monkeypatch（EP 进程组未初始化），因此只验证“给定全局专家 id 后的拷贝/reshape/scale 路径”，不验证 rank 映射；未物化 <code>DeepseekV41ForCausalLM</code>、未跑 CUDA、未跑 DeepGEMM/DeepEP、未用真实 checkpoint。</p>
 <h2 id="11">11. 证据索引</h2>
 <table>
 <thead>
