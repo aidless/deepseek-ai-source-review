@@ -1,0 +1,296 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4.1 的条件记忆与多路残差：Engram n-gram 与 mHC hc_mult · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">n-gram 哈希查表与素数分片；mHC 是 m 路残差主干，Engram 钩子强制禁用 mega_mhc。</div><h1 id="v41-engram-n-gram-mhc-hc_mult">V4.1 的条件记忆与多路残差：Engram n-gram 与 mHC <code>hc_mult</code></h1>
+<ul>
+<li>对象：<code>DeepInfer</code> commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code></li>
+<li>方法：只读源码，未安装、未构建、未运行 kernel；本机没有 <code>DeepSeek-V4.1-Flash</code> 的 <code>config.json</code></li>
+<li>结论口径：行号相对 <code>notes/deepseek-ai-deep/repos/DeepInfer/</code></li>
+</ul>
+<h2 id="1">1. 结论</h2>
+<ol>
+<li><strong>Engram 不是稠密嵌入，而是按 n-gram 哈希查表的外部记忆。</strong> 每个 Engram 层有 <code>2..N</code> 共 <code>N-1</code> 张表（<code>deepinfer/hugging_face/config.py:204</code>），每张表按 head 再分成若干素数大小的子表；运行时把 token 窗口哈希成若干 ID，跨 rank 从分片表里 gather，再经 KV 投影和 gate 融回主干。</li>
+<li><strong>哈希是确定性的，且每层不同。</strong> 每层用 <code>default_rng(seed + 10007*layer_id)</code> 生成奇数乘子（<code>deepinfer/model_executor/models/v4_modules/engram_metadata.py:111-113</code>）；每个 head 的模数是全局唯一的连续素数（<code>:72-93</code>），因此不同层、不同 head 的哈希空间不会碰撞成同一张表。</li>
+<li><strong>mHC 是 <code>hc_mult</code> 路残差主干，不是普通 residual。</strong> 每个子层（attention/FFN）输出先通过 <code>post_layer_mix</code> 与 <code>comb_res_mix</code> 写回 m 路主干（<code>deepinfer/model_executor/models/v4_modules/hc.py:155-163</code>），下一子层的输入再由 <code>pre_layer_mix</code> 从 m 路加权合成（<code>deepinfer/model_executor/models/v4_modules/mhc_ops.py:35-40</code>）。</li>
+<li><strong>Engram 插在 mHC 的 post 之后、pre 之前</strong>，作为 <code>hc_post_intervention</code> 钩子（<code>deepinfer/model_executor/models/decoder_layer.py:111-116</code>）。这个钩子会强制关闭 <code>mega_mhc</code> 融合路径（<code>deepinfer/model_executor/models/v4_modules/hc.py:175-177</code>、<code>:188-195</code>），因为融合 kernel 内部没有插钩子的位置。</li>
+<li><strong><code>mega_mhc</code> 只在 <code>hc_mult == 4</code> 且 <code>fn</code> 列数能被 <code>hc_mult*1024</code> 整除时启用</strong>（<code>deepinfer/model_executor/models/v4_modules/hc.py:92</code>）；其余情况走 <code>mhc_pre_big_fuse</code> 或更细的 <code>mhc_pre_norm_fn + split + sinkhorn</code> 组合。<code>mhc_head</code> 的 docstring 也写明“currently only 4 is guaranteed to work”（<code>deepinfer/model_executor/models/v4_modules/mhc_modeling.py:48</code>）。</li>
+</ol>
+<h2 id="2-engram-schema">2. Engram 的词汇压缩与哈希 schema</h2>
+<h3 id="21">2.1 压缩词表</h3>
+<p><code>CompressedVocabulary</code> 把 HF tokenizer 的原始 token 映射到压缩词表（<code>deepinfer/model_executor/models/v4_modules/engram_metadata.py:16-57</code>）：</p>
+<ul>
+<li>先要求 pad token 在 id 2（<code>token_to_id("Ġ")</code>，<code>:26-27</code>）。</li>
+<li>normalizer 顺序：NFKC → NFD → StripAccents → Lowercase → 空白折叠 → 单个前导空格用私用区哨兵保留 → Strip → 哨兵还原为空格（<code>:29-39</code>）。</li>
+<li>逐 token 解码；含 U+FFFD 的非法 UTF-8 片段改用原始词表拼写，避免不同 byte piece 被压成同一个 key（<code>:42-47</code>）。</li>
+<li><code>key_to_id.setdefault(key, len(key_to_id))</code> 保证同一 key 只保留第一次出现的 id（<code>:48-52</code>）。</li>
+<li>输出 <code>old2new</code>（<code>list[int]</code>）与 <code>lookup_table</code>（<code>np.int32</code>），<code>num_tokens</code> 是唯一 key 数（<code>:53-57</code>）。</li>
+</ul>
+<p>运行时 <code>CompressedTokenizer</code> 是全局单例（<code>deepinfer/model_executor/models/v4_modules/engram.py:35-69</code>）：</p>
+<ul>
+<li><code>initialize(tokenizer_path)</code> 构建 <code>CompressedVocabulary</code>，把 <code>lookup_table</code> 同时保存为 Python list、NumPy 数组和 GPU int32 tensor（<code>:47-55</code>）。</li>
+<li><code>encode(token_ids)</code> 调 C++ <code>encode_compressed(token_ids, lookup_table_np, IMAGE_SENTINEL)</code>，单 pass 映射；词表外 id（图像哨兵等）映射为 <code>-1</code>（<code>:66-69</code>）。</li>
+<li><code>compressed_pad_token</code> 在 initialize 前保持原始 pad id，initialize 后变成压缩后的 pad id（<code>:42-43</code>、<code>:55</code>）。</li>
+</ul>
+<h3 id="22">2.2 表的阶数与素数模</h3>
+<p><code>EngramLayout.from_cfg</code>（<code>deepinfer/model_executor/models/v4_modules/engram_metadata.py:68-95</code>）规定：</p>
+<ul>
+<li><code>max_ngram_size &gt;= 2</code>，且 <code>engram_layer_ids</code> 非空。</li>
+<li><code>len(vocab_size) == len(n_embed_per_ngram) == len(n_head_per_ngram) == max_ngram_size - 1</code>。也就是说窗口有 N 个 token，但表只覆盖 2-gram 到 N-gram 共 N-1 阶（<code>deepinfer/hugging_face/config.py:204</code> 的注释“2..max_ngram_size gives max-1 tables in total”）。</li>
+<li>每阶的 <code>num_heads</code> 必须相同；<code>n_embed_per_ngram[i] % num_heads == 0</code>；所有阶的 <code>head_dim = n_embed_per_ngram[i] // num_heads</code> 必须一致。</li>
+<li>对每个 layer、每个 n-gram 阶、每个 head：从 <code>vocab_size - 1</code> 开始取 <code>nextprime</code>，跳过所有层/所有 head 已经用过的素数，得到该 head 的模数（<code>:80-93</code>）。素数在全局唯一，这是不同 head 的哈希不重叠的构造保证。</li>
+</ul>
+<p><code>NgramHashMapping</code>（<code>deepinfer/model_executor/models/v4_modules/engram_metadata.py:98-116</code>）：</p>
+<ul>
+<li><code>vocab_size = len(CompressedVocabulary(...))</code>（启用压缩时）或 <code>tokenizer_vocab_size</code>（<code>:102-104</code>）。</li>
+<li><code>bound = max(1, (int64max // vocab_size) // 2)</code>，避免 <code>multiplier * token + offset</code> 溢出 int64（<code>:106</code>）。</li>
+<li>每层 <code>rng = default_rng(seed + 10007*layer_id)</code>，乘子 <code>rng.integers(0, bound, size=(max_ngram_size,), dtype=int64) * 2 + 1</code>，即奇数乘子（<code>:108-113</code>）。</li>
+<li><code>ngram_offsets = tile_kernels.torch.engram.make_offsets(ngram_vocab_sizes)</code>，把每 head 的素数模转成偏移（<code>:116</code>）。</li>
+</ul>
+<h2 id="3-engram">3. Engram 表的分片与写入</h2>
+<p><code>NgramEmbeddingParameters</code>（<code>deepinfer/model_executor/models/v4_modules/engram_parameters.py:16-40</code>）：</p>
+<ul>
+<li><code>head_vocab_sizes</code> 是每阶每 head 的素数模展平后的一维元组。</li>
+<li><code>alignment = lcm(256, engram_parallel_size)</code>；<code>num_embeddings = sum(head_vocab_sizes)</code>；<code>padded_rows</code> 向上取整到 alignment；<code>num_per_part = padded_rows // engram_parallel_size</code>（<code>:26-30</code>）。</li>
+<li>每个 rank 的 <code>row_start = rank * num_per_part</code>，本地参数 <code>embedding</code> 形状 <code>[num_per_part, embedding_dim]</code>，bf16（<code>:31-35</code>）。</li>
+<li>参数上挂 <code>is_engram</code>、<code>layer_id</code>、<code>head_vocab_sizes</code>、<code>head_dim</code>、<code>row_start</code>、<code>num_per_part</code>，供运行时识别和分片（<code>:36-40</code>）。</li>
+</ul>
+<p><code>NgramEmbedding</code>（<code>deepinfer/model_executor/models/v4_modules/engram.py:72-109</code>）：</p>
+<ul>
+<li><code>engram_group = PG.engram_parallel_group()</code>，断言 source embedding 的并行 size/rank 与 group 一致（<code>:80-86</code>）。</li>
+<li><code>n_embed_per_head = source_embedding.embedding_dim</code>；<code>num_local_embeddings = source_embedding.num_per_part</code>；<code>num_entries_per_token = len(head_vocab_sizes)</code>（即 <code>(N-1)*num_heads</code>）；<code>num_ngram = engram_max_ngram_size</code>（<code>:88-95</code>）。</li>
+<li><code>gather_sf()</code> 把本地 UE8M0 scale 打包成 <code>int32</code>/<code>int16</code>，再沿 engram group <code>all_gather_into_tensor</code>（<code>:97-102</code>）。</li>
+<li><code>release_storage()</code> 在 runtime 接管后释放本地 weight/sf（<code>:104-105</code>）。</li>
+</ul>
+<p><code>EngramRuntime.allocate</code>（<code>deepinfer/model_executor/models/v4_modules/engram.py:193-208</code>）：</p>
+<ul>
+<li><code>n_embed_per_head % 32 == 0</code>；<code>groups = n_embed_per_head // 32</code>；<code>groups % fp8_sf_type.itemsize == 0</code>；<code>num_sf_packs = groups // itemsize</code>。</li>
+<li>调 <code>userbuffer.allocate_engram(engram_group, num_entries_per_layer, hidden_size, max_num_tokens, num_entries_per_token, dtype=float8_e4m3fn, num_sf_packs)</code>。</li>
+</ul>
+<p><code>initialize</code>（<code>:214-231</code>）有一个值得注意的实现细节：CPU 权重不是先拷贝到 GPU，而是用 <code>torch._C._construct_storage_from_data_pointer(p.data_ptr(), device, p.nbytes)</code> 在 CPU 指针上构造一个 CUDA storage 视图，再交给 DeepEP 的 <code>buffer.write(weights, sfs=sfs)</code>（<code>:216-229</code>）。这依赖统一虚拟寻址（UVA）或 DeepEP 的 host 拷贝路径；报告不声称它在所有平台成立，标为“未运行验证”。</p>
+<h2 id="4-engram-prefill-decode">4. Engram 的读取：prefill 与 decode 两套窗口</h2>
+<h3 id="41-prefill">4.1 Prefill</h3>
+<p><code>InputMetadataV4.prepare_ngram_token_ids</code>（<code>deepinfer/model_executor/input_metadata/input_metadata.py:360-380</code>）：</p>
+<ul>
+<li>输入 <code>prefill_ngram_tokens</code> 是打包的 <code>[Q + nseq*(N-1)]</code>：每个序列先存 N-1 个历史 token，再存 query chunk（<code>:356-358</code>）。</li>
+<li><code>query_index = mirror_cp_index</code>（CP 时）或 <code>arange(total_q)</code>（<code>:363-366</code>）。</li>
+<li>调 <code>prepare_prefill_ngram(tokens, cu_q, query_index, N, pad, sentinel)</code>，输出 <code>[local_q, N]</code>（<code>:367-377</code>）。</li>
+</ul>
+<p><code>prepare_prefill_ngram</code> 的 CPU 参考语义（<code>deepinfer/model_executor/layers/tilelang_ops/prepare_prefill_ngram.py:46-58</code>）：</p>
+<ul>
+<li>对每个 query 位置 <code>pos</code>、回看步 <code>r in [0,N)</code>：<code>token = seq[pos-r] if pos &gt;= r else pad</code>。</li>
+<li><code>hit_image |= token == image_sentinel</code>；一旦命中图像哨兵，该 <code>r</code> 及更高阶都写 <code>pad</code>（<code>:53-57</code>）。</li>
+<li>也就是说窗口包含当前 token（r=0）和 N-1 个历史 token；图像是硬边界，跨图像的 n-gram 直接丢弃。</li>
+</ul>
+<h3 id="42-decode-zos">4.2 Decode / ZOS</h3>
+<p><code>gather_engram_tokens_zos</code>（<code>deepinfer/model_executor/layers/tilelang_ops/gather_engram_tokens_zos.py:8-60</code>）把 decode 的窗口拼出来：</p>
+<ul>
+<li><code>nextn = max_seqlen_q - 1</code>；<code>window_size = nextn + N - 1</code>（<code>:32-35</code>）。</li>
+<li>对 fresh 序列（<code>remap[i] &lt; 0</code>）：<code>out[q_base+j, r] = curr_fresh[i, j-r]</code>（<code>:38-40</code>）。</li>
+<li>对上一轮已有序列（<code>remap[i] &gt;= 0</code>）：<code>c == 0</code> 用 <code>prev_sampled_token_ids[pidx]</code>，<code>c &gt; 0</code> 用 <code>prev_predict_token_ids[pidx, c-1]</code>，再经 <code>lookup_table</code> 映射（<code>:41-47</code>）。</li>
+<li><code>j &lt; r</code> 时从 <code>win_compressed[i, window_size - num_reject + j - r]</code> 取历史；<code>num_reject = nextn - prev_num_accepted_tokens[pidx]</code>（<code>:48-51</code>）。</li>
+<li>图像哨兵同样是硬边界：一旦回看到 <code>-1</code>，该 <code>r</code> 及更高阶写 <code>engram_compressed_pad_token</code>（<code>:55-59</code>）。</li>
+</ul>
+<p><code>prepare_tensor_input_zos.py:194</code> 的注释把 decode 语义写成一行：<code>ngram_token_ids[q, r] = compressed_token[pos_q - r]</code>（第 q 个 query，往回看 r 步）。<code>input_metadata.py:207-209</code> 的基类实现直接返回已有的 <code>ngram_token_ids</code>；CP 时 <code>:242-243</code> 用 <code>mirror_cp_index</code> gather。</p>
+<h3 id="43-gather">4.3 哈希与 gather</h3>
+<p><code>EngramRuntime.fetch</code>（<code>deepinfer/model_executor/models/v4_modules/engram.py:233-253</code>）：</p>
+<ul>
+<li>decode 且 <code>DEEPINFER_FORCE_LOAD_BALANCE</code> 开启时，用 rank-seeded 随机 ID 替换真实 n-gram（<code>:239-241</code>）。这是压测/负载均衡开关，会改变语义输出，生产环境不应误开。</li>
+<li><code>tile_kernels.engram.engram_hash(ngram_token_ids, multipliers, vocab_sizes, offsets, image_mask)</code> 产出每层哈希 ID（<code>:242-248</code>）。</li>
+<li><code>buffer.fetch(hashes, use_tma_aligned_col_major_sf=True)</code> 跨 rank 取回 embedding，返回 <code>{layer_id: hook}</code>（<code>:249-253</code>）。</li>
+</ul>
+<h2 id="5-engram-mhc">5. Engram 在 mHC 中的插入点</h2>
+<p><code>decoder_layer.py:80-83</code>：只有 <code>engram_enabled</code> 且当前层在 <code>engram_layer_ids</code> 中才创建 <code>Engram</code>，并断言 <code>hc_enabled</code>。</p>
+<p><code>decoder_layer.py:111-116</code>：把 Engram 包成 <code>hc_post_intervention</code>：</p>
+<pre><code class="language-python">hc_post_intervention = lambda trunk: self.engram(
+    trunk, embed_hook, getattr(input_metadata, &quot;images_seq_mask&quot;, None)
+)
+</code></pre>
+<p><code>deepseek.py:205-216</code>：在层循环前统一准备 <code>ngram_token_ids</code> 并调 <code>engram_runtime.fetch(...)</code>，得到 <code>ngram_embed_hooks</code>；每个 Engram 层的 <code>embed_hook</code> 就是对应 layer 的 hook。</p>
+<p><code>Engram.forward</code>（<code>deepinfer/model_executor/models/v4_modules/engram.py:142-166</code>）：</p>
+<ul>
+<li>输入 <code>hidden_states [total_q, hc_mult, n_embed]</code>，<code>embed_hook()</code> 取回 <code>embeddings</code>。</li>
+<li><code>kv = fused_kv_projection(embeddings)</code>，再 <code>unflatten(-1, (hc_mult+1, n_embed))</code>。</li>
+<li><code>tile_kernels.engram.engram_gate_fwd(hidden_states, kv, weight_fused, None, eps, clamp_value, image_token_mask=images_seq_mask, inplace=True)</code>。</li>
+<li><code>weight_fused</code> 由 <code>weight_hidden [hc_mult, n_embed]</code> 与 <code>weight_embed [hc_mult, n_embed]</code> 在构造期融合（<code>:131-137</code>）。</li>
+</ul>
+<p><code>hc.py:175-177</code> 明确写了这个插入点的代价：Engram 层不能走 <code>mega_mhc</code> 融合，因为“没有 hook 能插进 kernel 内部”。因此 Engram 层每层至少多一次独立的 post + pre + norm 组合，这是条件记忆的运行时成本。</p>
+<h2 id="6-mhc-schema">6. mHC 的张量 schema</h2>
+<p><code>HCLazyPostData</code>（<code>deepinfer/model_executor/models/v4_modules/hc_lazy.py:15-31</code>）是 post 的延迟包：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>形状</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>residual</code></td>
+<td><code>[1, n, hc_mult, hidden]</code></td>
+<td>post 之前的主干</td>
+</tr>
+<tr>
+<td><code>post_layer_mix</code></td>
+<td><code>[1, n, hc_mult, 1]</code></td>
+<td>子层输出写回 m 路的系数</td>
+</tr>
+<tr>
+<td><code>comb_res_mix</code></td>
+<td><code>[1, n, hc_mult, hc_mult]</code></td>
+<td>旧 m 路之间的组合矩阵</td>
+</tr>
+<tr>
+<td><code>pre_layer_mix</code></td>
+<td><code>[1, n, hc_mult, 1]</code></td>
+<td>下一子层从 m 路合成输入的系数；仅 shifted 模式</td>
+</tr>
+</tbody>
+</table>
+<p><code>HCLayerMixin.hc_post</code>（<code>deepinfer/model_executor/models/v4_modules/hc.py:155-163</code>）：</p>
+<pre><code class="language-python">return mhc_post(
+    x.unsqueeze(0),                 # [1, n, hidden]
+    lazy_data.residual,             # [1, n, m, hidden]
+    lazy_data.post_layer_mix,       # [1, n, m, 1]
+    lazy_data.comb_res_mix,         # [1, n, m, m]
+).squeeze(0)                        # -&gt; [n, m, hidden]
+</code></pre>
+<p><code>mhc_ops.mhc_post</code> 只是转调 <code>mhc_post_fwd</code>（<code>deepinfer/model_executor/models/v4_modules/mhc_ops.py:26-33</code>）。kernel 内部公式不在本仓；从接口可确认的是：它把 <code>[n, hidden]</code> 的子层输出写入 <code>[n, m, hidden]</code> 主干，并使用每 token 的 <code>m</code> 个 post 系数与 <code>m×m</code> 组合矩阵。</p>
+<p><code>mhc_pre_apply_mix</code>（<code>:35-40</code>）：</p>
+<pre><code class="language-python">h = x.shape[-1]; mhc = mix.shape[-2]
+out = empty(*x.shape[:-2], h)
+mhc_pre_apply_mix_fwd(x.view(-1, mhc, h), mix.view(-1, mhc), out.view(-1, h))
+</code></pre>
+<p>接口语义是：对 m 路 residual 做每 token 的加权和，权重是 <code>mix [n, m]</code>，输出 <code>[n, hidden]</code>。</p>
+<p><code>mhc_pre_split_mixes</code>（<code>:55-83</code>）：</p>
+<ul>
+<li>输入 <code>input_mixes</code> 展平成 <code>mhc_mult3 = m*2 + m²</code>。</li>
+<li>输出 <code>pre_layer_mix [n,m,1]</code>、<code>post_layer_mix [n,m,1]</code>、<code>comb_res_mix [n,m,m]</code>。</li>
+<li><code>mhc_pre_split_mixes_fwd</code> 负责从一个大向量里切出三段，<code>post_mult_value</code> 与 <code>pre_eps</code> 参与缩放/激活。</li>
+</ul>
+<p><code>mhc_prenorm_gemm</code>（<code>:97-110</code>）：对 <code>x [n, m*hidden]</code> 与 <code>fn [mhc_mult3, m*hidden]</code> 做 split-K TF32 GEMM，输出 <code>[n_splits, n, 1, mhc_mult3]</code> 的乘积累加与 <code>[n_splits, n, 1]</code> 的平方和。</p>
+<p><code>mhc_pre_norm_fn</code>（<code>:112-143</code>）：可选 <code>mhc_fn_normw_merge_fwd</code> 把 norm weight 折进 <code>fn</code>；然后 split-K GEMM；再用 <code>mhc_reduce_partials_and_rmsnorm_fwd</code> 做部分和归约 + RMSNorm，输出 <code>[n, mhc_mult3]</code>。</p>
+<h2 id="7-mhc">7. mHC 的前向链路</h2>
+<h3 id="71-shifted">7.1 非 shifted 路径</h3>
+<p><code>_hc_pre</code>（<code>deepinfer/model_executor/models/v4_modules/hc.py:310-333</code>）：</p>
+<ol>
+<li><code>residual.unsqueeze(0)</code> 成 <code>[1,n,m,hidden]</code>。</li>
+<li><code>mhc_pre_big_fuse(residual, fn, scale, base, norm_eps, pre_eps, sinkhorn_eps, post_mult, sinkhorn_repeat)</code> 一次返回 <code>post_layer_mix</code>、<code>comb_res_mix</code>、<code>layer_input</code>。</li>
+<li><code>layer_input.squeeze(0)</code> 后送 RMSNorm（+FP8 cast）。</li>
+<li>返回 <code>HCLazyPostData(residual, post_layer_mix, comb_res_mix, None)</code>。</li>
+</ol>
+<p><code>mhc_pre_big_fuse</code>（<code>deepinfer/model_executor/models/v4_modules/mhc_modeling.py:72-140</code>）：</p>
+<ul>
+<li>断言 <code>residual</code> bf16、<code>fn</code>/<code>scale</code>/<code>base</code> fp32；<code>scale</code> 形状 <code>(3,)</code>、<code>base</code> 形状 <code>(mhc_mult3,)</code>。</li>
+<li><code>residual.view(-1, m, hidden)</code>；分配 <code>post_mix [n,m]</code>、<code>comb_mix [n,m²]</code>、<code>layer_input [n,hidden]</code>。</li>
+<li><code>mhc_prenorm_gemm</code> 得到 split-K 的乘积累加与平方和。</li>
+<li><code>mhc_pre_big_fuse_fwd(...)</code> 在 kernel 内完成：reduce + RMSNorm + split mixes + sinkhorn + apply mix，输出 <code>post_mix</code>、<code>comb_mix</code>、<code>layer_input</code>。</li>
+<li>返回时把 <code>post_mix</code> 变形成 <code>[...,m,1]</code>，<code>comb_mix</code> 变形成 <code>[...,m,m]</code>。</li>
+</ul>
+<h3 id="72-shifted">7.2 shifted 路径</h3>
+<p><code>_hc_pre</code> 的 else 分支（<code>deepinfer/model_executor/models/v4_modules/hc.py:334-355</code>）：</p>
+<ol>
+<li><code>mhc_pre_norm_fn(residual, fn, None, norm_eps)</code>：<code>fn</code> 已含 norm weight，不再单独 merge。</li>
+<li><code>mhc_pre_split_mixes(mixes, scale, base, m, post_mult, pre_eps)</code> 得到 <code>pre_layer_mix</code>、<code>post_layer_mix</code>、<code>comb_res_mix</code>。</li>
+<li><code>comb_res_mix = sinkhorn_normalize(comb_res_mix, repeat=hc_sinkhorn_repeat, eps=hc_sinkhorn_eps)</code>。</li>
+<li>RMSNorm 当前 <code>layer_input</code>（由上一层的 pre mix 已合成），返回带 <code>pre_layer_mix</code> 的 <code>HCLazyPostData</code>。</li>
+</ol>
+<p><code>sinkhorn_normalize</code>（<code>deepinfer/model_executor/models/v4_modules/mhc_ops.py:90-95</code>）对最后两维 <code>[m,m]</code> 做 <code>mhc_sinkhorn_fwd</code>，默认 <code>repeat=10</code>、<code>eps=1e-6</code>。因此 <code>comb_res_mix</code> 不是任意矩阵，而是近似双随机（行和、列和都接近 1）的传输矩阵。</p>
+<h3 id="73-mega_mhc">7.3 融合路径 <code>mega_mhc</code></h3>
+<p><code>_mega_mhc</code>（<code>deepinfer/model_executor/models/v4_modules/hc.py:220-308</code>）：</p>
+<ul>
+<li>输入：<code>x [n,hidden]</code>、<code>residual [n,m,hidden]</code>、<code>post_mix [n,m,1]</code>、<code>comb [n,m,m]</code>、<code>prev_pre_mix [n,m,1]</code>（shifted 时）。</li>
+<li>输出：<code>new_residual [n,m,hidden]</code>、<code>new_post_mix</code>、<code>new_comb_res_mix</code>、<code>new_prev_mix</code>（shifted）、<code>y_bf16</code>，以及可选的 <code>y_fp8</code>/<code>y_gemm_sf</code>/<code>y_routed_sf</code>/<code>y_shared_sf</code>。</li>
+<li>调用 <code>deep_gemm.mega_mhc(...)</code>，把“上一层 post + 本层 pre + RMSNorm + FP8 cast”合成一次 kernel（<code>:261-289</code>）。</li>
+<li>FP8 分支：mxfp8 时直接输出 <code>y_fp8</code> 与列主序 <code>y_gemm_sf</code>（<code>hidden // (32*itemsize)</code> 个字）；128 粒度时先出 bf16 再 <code>per_token_cast</code>（<code>:241-258</code>、<code>:296-307</code>）。</li>
+</ul>
+<p>启用条件（<code>:188-195</code>）：<code>hc_post_intervention is None</code>、<code>use_mega_mhc</code>、<code>prev_layer_out.ndim == 2</code>、<code>prev_lazy_data</code> 存在且 <code>post_layer_mix</code> 非空。Engram 层因为 <code>hc_post_intervention</code> 非空，永远不满足第一条。</p>
+<h2 id="8-mhc">8. mHC 头与初始化</h2>
+<p><code>HCHead.forward</code>（<code>deepinfer/model_executor/models/v4_modules/hc.py:359-389</code>）：</p>
+<ul>
+<li>断言非 shifted（shifted checkpoint 不建 HCHead）。</li>
+<li><code>mhc_head(residual.unsqueeze(0), hc_head_fn, hc_head_scale, hc_head, norm_weight=None, norm_eps, mhc_mult, pre_eps)</code>。</li>
+<li><code>mhc_head</code>（<code>deepinfer/model_executor/models/v4_modules/mhc_modeling.py:22-69</code>）：<code>mhc_pre_norm_fn</code> → 取前 m 个 mix → <code>mhc_head_compute_mix</code>（scale/base + sigmoid）→ <code>mhc_pre_apply_mix</code> 把 m 路合成单路。</li>
+</ul>
+<p>初始化（<code>deepinfer/model_executor/models/v4_modules/hc_blocks.py:18-64</code>）：</p>
+<ul>
+<li><code>channels = (2 + m) * m</code>，即 <code>m</code> 个 pre + <code>m</code> 个 post + <code>m²</code> 个 comb。</li>
+<li><code>base</code> 向量：前 m 个 <code>-pre</code>、接下来 m 个 <code>post</code>、最后 m² 个 <code>eye*res*2 - res</code>；然后 <code>base[layer_id % m] = pre</code>，把第 <code>layer_id % m</code> 路翻成正的 <code>pre</code>（<code>:25-36</code>）。这是一个按层轮换的恒等/残差初始化。</li>
+<li><code>hc_attn_fn</code>/<code>hc_ffn_fn</code> 初始化为 0，形状 <code>[channels, m*hidden]</code> fp32（<code>:38-39</code>）。</li>
+<li><code>scale</code> 初始化为 <code>ones(3) * hc_dynamic_scale</code>（<code>:40-41</code>）。</li>
+<li><code>HCHead</code> 的 <code>hc_head_layer</code> 同样是 <code>ones(m)*-pre</code> 后把 <code>layer_id % m</code> 设为 <code>pre</code>；<code>hc_head_layer_fn</code> 形状 <code>[m, m*hidden]</code>，<code>scale</code> 形状 <code>[1]</code>（<code>:53-63</code>）。</li>
+</ul>
+<h2 id="9-readme">9. README / 实现差异与风险</h2>
+<ul>
+<li><strong>README 几乎不描述 Engram/mHC 的细节。</strong> <code>README.md:49</code> 只在 Ascend 950DT 特性里提了一次 “Mega-MHC”；没有 n-gram 阶数、哈希、素数模、分片、sinkhorn 的说明。本报告的 schema 全部来自源码，不能反过来把 README 当证据。</li>
+<li><strong>表阶数与窗口长度不是同一个 N。</strong> 窗口 <code>ngram_token_ids</code> 是 <code>[total_q, N]</code>，但表只有 <code>N-1</code> 阶（2..N）。<code>NgramHashMapping</code> 的乘子数组长度是 <code>N</code>，<code>ngram_vocab_sizes</code> 是 <code>N-1</code>；具体 kernel 用哪几个乘子（很可能 <code>multipliers[1:]</code>）在外部 <code>tile_kernels</code> 里，本仓没有实现，报告不把“用满 N 个乘子”当事实。</li>
+<li><strong>图像是硬边界。</strong> prefill 与 decode 都是“一旦回看到 <code>-1</code>，该阶及更高阶写 pad”。这会丢弃所有跨图像边界的 n-gram；对多图文档是语义选择，不是 bug，但会让图像附近的 Engram 命中率下降。</li>
+<li><strong><code>DEEPINFER_FORCE_LOAD_BALANCE</code> 会改语义。</strong> decode 时用随机 ID 替换真实 n-gram（<code>engram.py:239-241</code>），只应用于压测；生产误开会让 Engram 输出与输入无关。</li>
+<li><strong>CPU→CUDA 伪视图。</strong> <code>cuda_view_for_write</code> 在 CPU 指针上构造 CUDA storage（<code>engram.py:216-222</code>），依赖 UVA 或 DeepEP 的 host 路径；本机未运行，不能断言在所有平台成立。</li>
+<li><strong>Engram 层禁用 <code>mega_mhc</code>。</strong> 每个 Engram 层至少多一次 post/pre/norm 组合；这是条件记忆的固定开销，不能既开 Engram 又期望 <code>mega_mhc</code> 融合。</li>
+<li><strong><code>mega_mhc</code> 只保证 <code>hc_mult == 4</code>。</strong> <code>use_mega_mhc</code> 还要求 <code>fn</code> 列数能被 <code>4*1024</code> 整除；<code>mhc_head</code> docstring 也写“currently only 4 is guaranteed to work”。其他 <code>hc_mult</code> 走非融合路径，性能与数值路径不同。</li>
+<li><strong><code>hc_shifted</code> 没有 HCHead。</strong> shifted checkpoint 的最后一层 pre mix 在模型末尾单独应用；<code>_hc_pre</code> 用 <code>assert self.hc_shifted == (layer_input is not None)</code> 强制这个不变式（<code>hc.py:317</code>）。如果把 shifted 与非 shifted 的权重混用，会在构造期或第一层就断言失败。</li>
+<li><strong>没有 checkpoint。</strong> 本机没有 V4.1 的 <code>config.json</code>，所以 <code>hc_mult</code>、<code>engram_max_ngram_size</code>、<code>engram_layer_ids</code>、<code>engram_n_heads</code>、<code>engram_head_dim</code>、<code>engram_vocab_size</code> 的具体值都不可见；报告不给出这些数字。</li>
+<li><strong>未运行。</strong> 所有结论是静态阅读；没有构建、没有跑 kernel、没有验证 sinkhorn 的数值收敛、没有验证哈希碰撞率。</li>
+</ul>
+<h2 id="10">10. 证据索引</h2>
+<ul>
+<li>Engram 词汇/哈希：<code>deepinfer/model_executor/models/v4_modules/engram_metadata.py:16-57</code>、<code>:59-95</code>、<code>:98-116</code></li>
+<li>Engram 表/写入：<code>deepinfer/model_executor/models/v4_modules/engram_parameters.py:16-40</code>、<code>:43-64</code>；<code>deepinfer/model_executor/models/v4_modules/engram.py:72-109</code>、<code>:193-231</code></li>
+<li>Engram 读取：<code>deepinfer/model_executor/models/v4_modules/engram.py:233-253</code>；<code>deepinfer/model_executor/input_metadata/input_metadata.py:207-209</code>、<code>:360-380</code>；<code>deepinfer/model_executor/layers/tilelang_ops/prepare_prefill_ngram.py:8-58</code>；<code>deepinfer/model_executor/layers/tilelang_ops/gather_engram_tokens_zos.py:8-60</code></li>
+<li>Engram 插入：<code>deepinfer/model_executor/models/decoder_layer.py:80-83</code>、<code>:111-116</code>、<code>:136</code>；<code>deepinfer/model_executor/models/deepseek.py:205-216</code>、<code>:484-485</code>；<code>deepinfer/model_executor/models/v4_modules/hc.py:175-177</code>、<code>:188-195</code>、<code>:210-211</code></li>
+<li>mHC schema：<code>deepinfer/model_executor/models/v4_modules/hc_lazy.py:15-31</code>；<code>deepinfer/model_executor/models/v4_modules/mhc_ops.py:20-143</code>；<code>deepinfer/model_executor/models/v4_modules/mhc_modeling.py:22-140</code></li>
+<li>mHC 前向：<code>deepinfer/model_executor/models/v4_modules/hc.py:110-218</code>、<code>:220-308</code>、<code>:310-355</code>、<code>:359-389</code>；<code>deepinfer/model_executor/models/v4_modules/hc_blocks.py:18-64</code></li>
+<li>配置/权重名：<code>deepinfer/hugging_face/config.py:199-217</code>；<code>deepinfer/hugging_face/names.py:67-70</code>；<code>deepinfer/model_executor/models/v4_modules/builder.py:40-41</code>、<code>:58-61</code>、<code>:96-98</code></li>
+<li>文档：<code>README.md:49</code></li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
