@@ -61,7 +61,7 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><strong>FlashMLA PR #98</strong> 负责「<strong>只算 top-k</strong>」：它真的只 gather <code>indices</code> 指定的 token，prefill 循环次数就是 <code>topk/B_TOPK</code>。</li>
 <li><strong>DeepGEMM PR #200</strong> 负责「<strong>快速算出 top-k 的候选分数</strong>」：它不省 FLOPs，只把 indexer logits 从 torch 级实现压到 Hopper WGMMA 上，输出仍是完整 <code>q × kv</code> logits。</li>
 </ul>
-<p>所以「稀疏」落在 FlashMLA 侧，「省时间」落在 DeepGEMM 侧，两者是串联而不是同一个 kernel。</p>
+<p>所以「稀疏」落在 FlashMLA 侧，「省时间」落在 DeepGEMM 侧，两者是串联而不是同一个 kernel。到 2026-11 的 SM100 版本，DeepGEMM 又把「选哪些块」接进 logits kernel（第 9 节）：计算量随选中块数走，但 indexer 对全序列的二次打分本身没有被省掉。</p>
 <h2 id="2-pr-gh-pr-view">2. 三个 PR 的定位（已核 <code>gh pr view</code>）</h2>
 <table>
 <thead>
@@ -240,7 +240,17 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li>indexer 与 attention 是两个可独立优化的对象：indexer 是「q×kv 的打分」，attention 是「q×topk 的聚合」。混为一谈会得出错误的复杂度结论。</li>
 <li>教学 demo 与生产 kernel 的差距不该用 TFLOPS 衡量，而该用「tensor 形状是否随序列长度平方增长」衡量。</li>
 </ul>
-<h2 id="9">9. 证据索引</h2>
+<h2 id="9-sm100-logits-kernel2026-11">9. 一年后的演化：SM100 把“稀疏块”接进了 logits kernel（2026-11）</h2>
+<p>PR #200 是 2025-09 的 SM90 过渡方案：先算完整 <code>q×kv</code> logits，再在上层做 top-k。当前 DeepGEMM HEAD <code>09e7d8e</code>（2026-11-26）新增了一条 <strong>sparse logits</strong> 路径，把“选哪些 KV 块”变成了 kernel 的输入：</p>
+<ul>
+<li><code>fp8_fp4_sparse_mqa_logits</code>（<code>notes/deepseek-ai-deep/repos/DeepGEMM/csrc/apis/attention.hpp:370-406</code>）接收 <code>sparse_kv_block_indices</code>（<code>:314</code> 形状 <code>(num_q_tokens, num_max_sparse_blocks)</code>；<code>:304</code> 要求块索引“unique, strictly increasing”），输出宽度是 <code>num_max_sparse_blocks * sparse_block_kv</code>（<code>:396</code>），块大小 <code>sparse_block_kv ∈ {8,16}</code>（<code>:380-382</code>），输出 <strong>bf16</strong> 而非 PR #200 的 float32。</li>
+<li>paged 版本 <code>fp8_fp4_paged_sparse_mqa_logits</code>（<code>:406</code>）把 block table/indices 也作为输入，输出宽度同样只覆盖选中块（<code>:435</code>）。</li>
+<li>kernel 侧 <code>sm100_sparse_mqa_logits</code>（<code>notes/deepseek-ai-deep/repos/DeepGEMM/deep_gemm/include/deep_gemm/impls/sm100_sparse_mqa_logits.cuh:651</code>）的 core 在 <code>:150</code>，输出行指针 <code>:574</code>，KV split 循环只推进 metadata 里的 sparse blocks；<code>BLOCK_Q=2</code> 是硬约束（<code>:191</code>）。</li>
+<li>因此 2026-11 的契约是：<strong>上游 indexer 打分并选出块，logits kernel 只算被选中的块；top-k 选择本身仍不在这个 kernel 里</strong>。这与 PR #200 的“全量 logits + 上层 top-k”相比，省掉的是“对未选中 KV 也算 logits”的浪费。</li>
+<li>复杂度结论不变：省不掉 indexer 对全序列的 <code>O(n²·d_i)</code> 打分。第 6 节“128K 时 indexer 281T &gt; sparse attention 74.8T”正是这条演化的动机，也是它残余的成本。</li>
+<li>未验证：<code>fp8_fp4_sparse_mqa_logits</code> 要求 <code>arch_major == 10</code>（<code>:380</code>），本机 RTX 3060 不能跑；不声称其性能或数值正确性。</li>
+</ul>
+<h2 id="10">10. 证据索引</h2>
 <ul>
 <li>DeepGEMM PR #200 worktree：<code>.agent-memory/assets/notes/deepseek-ai-deep/pr-audit/DeepGEMM-pr200</code>（<code>7c95b14</code>）</li>
 <li>FlashMLA PR #98 worktree：<code>.agent-memory/assets/notes/deepseek-ai-deep/pr-audit/FlashMLA-pr98</code>（<code>3969f20</code>）</li>
