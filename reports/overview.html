@@ -177,6 +177,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><a href="kv-cache-layout.html"><code>2026-12-05-deepinfer-kv-cache布局.md</code></a></td>
 <td>state slot = SWA ring + 压缩 state；落盘只取 stored SWA 前缀；KV block 219,648 B（合成 4 层），10/10 算术自检</td>
 </tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td>DeepInfer 显存预算</td>
+<td><a href="kv-capacity.html"><code>2026-12-05-deepinfer-显存预算.md</code></a></td>
+<td>profile 峰值 + 2× state 预留 + 全局平均；block 219,648 B，10 GiB 约 4.88 万 block；8/8 算术自检</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>

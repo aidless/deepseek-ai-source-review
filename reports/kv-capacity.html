@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 的显存预算：一个 block 到底多贵，能放多少 token · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">profile 峰值、2× state 预留、block 预算、0.8 上限与容量公式。</div><h1 id="deepinfer-block-token">DeepInfer 的显存预算：一个 block 到底多贵，能放多少 token</h1>
+<blockquote>
+<p>对象：<code>deepseek-ai/DeepInfer</code>，commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>。
+方法：静态阅读 + 纯 CPU 算术；不加载 CUDA 扩展、不分配 GPU。
+可执行证据：<code>notes/deepseek-ai-deep/evidence/kv_capacity_check.py</code> → <code>evidence/runtime/kv-capacity.json</code>。</p>
+</blockquote>
+<h2 id="1">1. 结论先行</h2>
+<ol>
+<li><strong>容量规划分四步</strong>：profile 峰值显存 → 扣掉 <code>state_size * 2</code> → 全局 all-reduce 取平均预算 → 按 <code>cache_block_size</code> 取整、偶数化。<code>num_gpu_blocks = avg(available) // block_bytes</code>（<code>deepinfer/worker/base.py:234-290</code>）。</li>
+<li><strong><code>state_size</code> 要乘 2，但第二个 buffer 在当前开源代码里从未分配</strong>。<code>base.py:241-243</code> 的注释说 “state store &amp; copy buffer”，实际 <code>self.copy_state</code> 只在 <code>llm_engine.py:285</code> 初始化为 <code>None</code>，<code>do_copy_state</code> 永远 early-return，<code>copy_decode_states</code> 是返回 False 的虚函数。因此 profile 预留了 2× state，但实际只分配 1×；<strong>预算偏保守，不是 OOM 风险</strong>（多留了一份 state 的钱）。</li>
+<li><strong>block 字节数 = 所有“拥有压缩 KV 的层”之和，按 <code>lcm(128,528)=4224</code> 对齐</strong>。合成 4 层配置下 <code>block_bytes=219,648</code>；<code>available_kv_memory // block_bytes</code> 得到块数，<code>tokens = blocks * block_size</code>。</li>
+<li><strong>启动时还有两条硬校验</strong>：<code>num_gpu_blocks &lt;= 0</code> 直接 <code>ValueError</code>；<code>runtime_max_model_len &gt; block_size * num_gpu_blocks * 0.8</code> 也 <code>ValueError</code>（<code>llm_engine.py:464-474</code>）。0.8 是“可用 token 上限”的经验折减，不是物理上限。</li>
+<li><strong>state 容量单独一套</strong>：<code>num_state_slots = int(max_num_seqs*1.2)+1</code>，<code>bytes_of_state_per_seqs = state_shape[1]</code>；<code>BlockManager</code> 用 <code>num_state_seqs</code> 管 state slot（<code>llm_engine.py:264-267</code>）。它与 <code>num_gpu_blocks</code> 独立，不能把两者相加成一个“每 token 成本”。</li>
+<li><strong>NPU 多两道约束</strong>：预算按 1 GiB 向下取整；再取所有 rank 的 <code>free_1g // block_bytes</code> 最小值（<code>base.py:266-286</code>）。这是为了 1G 大页，不是通用逻辑。</li>
+<li><strong>没有 <code>block_size % ratio == 0</code> 的校验</strong>：<code>CacheConfig._verify_args</code> 只查 <code>gpu_memory_utilization &lt;= 1.0</code>（<code>config.py:155-157</code>）。<code>block_size // ratio</code> 在 <code>cache_engine.py:378/397</code> 静默截断；容量按截断后的字节算，但 token 语义按原 block_size 算，二者会不一致。</li>
+</ol>
+<h2 id="2">2. 口径</h2>
+<ul>
+<li>合成配置：4 层，<code>ratios=[1,2,2,1]</code>，<code>window=128</code>，<code>nextn=2</code>，<code>block_size=128</code>，<code>kv_lora_rank=448</code>，<code>qk_rope_head_dim=64</code>，<code>num_key_value_heads=1</code>，<code>index_topk</code> 仅 layer 0/1 有。</li>
+<li><code>block_bytes</code> 来自 <code>CacheEngine.get_cache_block_size(block_size, cfg)</code>，即 <code>block_shape[0]</code>（<code>cache_engine.py:917-926</code>）；<code>state_bytes</code> 来自 <code>get_state_shape(cfg, max_num_seqs)</code> 的第二个维度（<code>:885-907</code>）。</li>
+<li>不涉及真实 checkpoint；所有数字是公式复算，不是某次线上日志。</li>
+</ul>
+<h2 id="3">3. 容量规划四步</h2>
+<pre><code class="language-text">profile_run()
+  peak_torch_allocated = torch.cuda.max_memory_allocated()
+  non_torch = total_allocated - torch_allocated
+  peak_allocated = peak_torch_allocated + max(non_torch, 0)
+  available = total_gpu_memory * gpu_memory_utilization - peak_allocated
+  state_size = prod(get_state_shape(...)) * 2
+  available = max(available - state_size, 0)
+
+all_reduce(available, SUM) / world_size = planned_bytes
+planned_blocks = planned_bytes // cache_block_size
+effective_blocks = planned_blocks // 2 * 2
+</code></pre>
+<ul>
+<li><code>gpu_memory_utilization</code> 默认 <strong>0.90</strong>（<code>arg_utils.py:34</code>；<code>entrypoints/llm.py:63</code> 也是 0.9）。</li>
+<li><code>max_num_seqs</code> 默认 <strong>256</strong>（<code>arg_utils.py:36</code>）。</li>
+<li><code>profile_run</code> 用真实 KV cache 跑 dummy 输入，cache 分配走 <code>cuMemAlloc</code>、不计入 torch 统计，返回即释放（<code>model_runner.py:508-528</code>）。</li>
+<li><code>world_size</code> 是 <code>PG.world_group()</code>，包含 DP×CP×EP 的所有 rank；取平均而非最小，意味着<strong>显存最紧的 rank 可能不够</strong>，但 NPU 分支再用 <code>free_1g</code> 最小值兜底（GPU 没有这一步）。</li>
+</ul>
+<h2 id="4-block">4. 一个 block 的字节</h2>
+<p><code>KVCacheManager.process()</code> 只让“有压缩 KV”的层推进 <code>_kv_offset</code>（<code>cache_engine.py:325-423</code>）；SWA-only 层 <code>kv_length=0</code>。每层：</p>
+<pre><code class="language-text">index KV: token_per_block * 68 B,  align32
+main  KV: token_per_block * 528 B, align32
+token_per_block = block_size // ratio (ratio&gt;0)
+</code></pre>
+<p>合成配置：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th style="text-align: right;">ratio</th>
+<th style="text-align: right;">token/block</th>
+<th style="text-align: right;">index</th>
+<th style="text-align: right;">main</th>
+<th style="text-align: right;">层合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">8,704</td>
+<td style="text-align: right;">67,584</td>
+<td style="text-align: right;">76,288</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">4,352</td>
+<td style="text-align: right;">33,792</td>
+<td style="text-align: right;">38,144</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">33,792</td>
+<td style="text-align: right;">33,792</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">67,584</td>
+<td style="text-align: right;">67,584</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">13,056</td>
+<td style="text-align: right;">202,752</td>
+<td style="text-align: right;">215,808</td>
+</tr>
+<tr>
+<td>block（4224 对齐）</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>219,648</strong></td>
+</tr>
+<tr>
+<td>padding</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">3,840（1.75%）</td>
+</tr>
+</tbody>
+</table>
+<p><code>finalize()</code> 用 <code>lcm(align_to, bytes_per_token)</code> 校验 <code>_kv_offset</code>（<code>cache_engine.py:424-440</code>），<code>allocate_gpu_cache</code> 打印 <code>padding_bytes</code>（<code>:883-887</code>）。</p>
+<h2 id="5-token">5. 能放多少 token</h2>
+<p><code>num_gpu_blocks = planned_bytes // block_bytes</code>；<code>tokens = num_gpu_blocks * block_size</code>；实际可用上限再乘 0.8：</p>
+<pre><code class="language-text">max_seq_len = int(block_size * num_gpu_blocks * 0.8)
+</code></pre>
+<p>假设 <code>planned_bytes = 10 GiB</code>（仅示意，不是实测）：</p>
+<table>
+<thead>
+<tr>
+<th>量</th>
+<th style="text-align: right;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block_bytes</td>
+<td style="text-align: right;">219,648 B</td>
+</tr>
+<tr>
+<td>blocks</td>
+<td style="text-align: right;"><code>10*2^30 // 219,648</code> = 48,884</td>
+</tr>
+<tr>
+<td>tokens（物理）</td>
+<td style="text-align: right;">48,884 × 128 = 6,257,152</td>
+</tr>
+<tr>
+<td>tokens（0.8 上限）</td>
+<td style="text-align: right;">5,005,721</td>
+</tr>
+</tbody>
+</table>
+<p><code>0.8</code> 的出处是 <code>llm_engine.py:468</code>；它是启动校验的保守系数，不是调度器实际可用 token 数。调度器仍按 <code>block_manager.num_blocks</code> 分配，实际能到物理上限（受碎片/并行影响）。</p>
+<h2 id="6">6. 启动校验</h2>
+<p><code>LLMEngine._init_cache</code>（<code>llm_engine.py:460-476</code>）：</p>
+<ol>
+<li><code>_run_workers("profile_num_available_blocks")</code>；</li>
+<li><code>num_gpu_blocks &lt;= 0</code> → <code>ValueError("No available memory for the cache blocks...")</code>；</li>
+<li><code>runtime_max_model_len &gt; block_size*num_gpu_blocks*0.8</code> → <code>ValueError(... larger than the maximum number of tokens ...)</code>；</li>
+<li><code>_run_workers("init_cache_engine")</code>；</li>
+<li><code>warm_up_model</code>。</li>
+</ol>
+<p><code>runtime_max_model_len</code> 来自 <code>finalize_model_config</code>（<code>model_loader.py:125-142</code>），默认 <code>max_model_len - 1</code> 或用户值。它校验的是“模型声明的最大长度”，不是“本次请求长度”。</p>
+<h2 id="7-state">7. state 容量</h2>
+<ul>
+<li><code>num_state_slots = int(max_num_seqs*1.2)+1</code>（<code>cache_engine.py:139-140</code>）；默认 <code>max_num_seqs=256</code> → <code>307+1=308</code> 个 slot。</li>
+<li><code>state_bytes</code> 由 <code>StateBlock</code> 计算（见 KV 布局报告）：合成配置 <strong>288,288 B/slot</strong>。</li>
+<li>总 state = <code>308 * 288,288 = 88,792,704 B ≈ 84.7 MiB</code>（合成配置；真实层数会放大）。</li>
+<li><code>state_size *= 2</code> 在 profile 里扣了 <code>169.4 MiB</code>，但实际只分配 <code>84.7 MiB</code>；差额是预留的 copy buffer，当前未用。</li>
+<li><code>state_manager = BlockManager(num_state_seqs)</code>（<code>llm_engine.py:267</code>）管理 state slot 的分配/释放；<code>bytes_of_state_per_seqs &gt; 0</code> 才创建。</li>
+</ul>
+<h2 id="8">8. 风险与边界</h2>
+<ol>
+<li><strong><code>copy_state</code> 是死代码</strong>：<code>llm_engine.py:285</code> 初始化为 <code>None</code>，全仓无赋值；<code>do_copy_state</code>（<code>:816-827</code>）永远 early-return；<code>copy_decode_states</code>（<code>:840-842</code>）返回 False。因此 <code>state_size *= 2</code> 的注释“state store &amp; copy buffer”与实际不符。影响：预算偏保守（多扣一份 state），不是正确性 bug；但若未来有人实现 PD copy，必须补分配。</li>
+<li><strong><code>available</code> 取平均而非最小</strong>：GPU 分支没有 per-rank <code>free_memory</code> 下限检查；最紧 rank 可能 OOM。NPU 分支有 <code>free_1g</code> 最小值兜底（<code>base.py:272-286</code>），GPU 没有对应逻辑。这是平台不对称。</li>
+<li><strong><code>0.8</code> 是硬编码</strong>：<code>llm_engine.py:468</code> 没有配置项；改 <code>gpu_memory_utilization</code> 不能改这个折减。它只影响启动校验，不影响实际分配。</li>
+<li><strong><code>block_size % ratio</code> 未校验</strong>：容量计算用 <code>block_size // ratio</code>，token 语义用 <code>block_size</code>；不整除时块内少 token、block 字节也少算，但调度器仍以为一个块有 <code>block_size</code> 个原始 token。<strong>静默不一致</strong>，默认 128/1/2 不触发。</li>
+<li><strong><code>state_size</code> 与 <code>num_gpu_blocks</code> 独立</strong>：<code>state_size</code> 在 profile 里先扣，<code>num_gpu_blocks</code> 只用剩余；不可能“用 state 的空间换 block”。反过来，<code>max_num_seqs</code> 增大 → state 增大 → block 预算减少，二者是竞争关系。</li>
+<li><strong>NPU 1 GiB 对齐</strong>：<code>planned_bytes -= planned_bytes % GiB</code> 可能浪费近 1 GiB；这是大页要求，不是 bug，但容量表要按 1 GiB 向下取整。</li>
+</ol>
+<h2 id="9">9. 可执行证据</h2>
+<p><code>notes/deepseek-ai-deep/evidence/kv_capacity_check.py</code>（纯 CPU）做 8 项检查：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>state_size = slots * slot_bytes</code>，<code>slots=int(256*1.2)+1=308</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>state_size*2</code> 扣减，<code>available</code> 不为负</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>blocks = planned // 219,648</code>，<code>tokens = blocks * block_size</code></td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>0.8</code> 上限公式</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>5</td>
+<td>平均预算 vs 最小预算的差（示例 3 rank）</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>6</td>
+<td>block 字节逐层拆分 = 219,648</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>block_size % ratio</code> 反例：100//2=50，块内 50 token 但语义 100</td>
+<td>PASS（记录不一致）</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>num_state_slots</code> 与 <code>max_num_seqs</code> 的线性关系</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>运行：</p>
+<pre><code class="language-bash">cd notes/deepseek-ai-deep
+CUDA_VISIBLE_DEVICES=&quot;&quot; python3 evidence/kv_capacity_check.py
+</code></pre>
+<p>输出 <code>evidence/runtime/kv-capacity.json</code>。脚本用 AST 提取 <code>get_num_state_slots</code>、<code>get_cache_block_size</code> 的算术部分，不 import <code>cache_engine</code>。</p>
+<h2 id="10">10. 未验证</h2>
+<ul>
+<li>未在 GPU 上跑 <code>profile_run</code>，<code>peak_allocated</code> 的真实构成未测；<code>non_torch</code> 的负数保护（<code>max(...,0)</code>）只是静态。</li>
+<li>未测多 rank 下最紧 rank 的实际 OOM 行为；平均预算的偏差需要真实集群。</li>
+<li>未测 NPU 1 GiB 对齐的实际浪费；没有 Ascend 硬件。</li>
+<li>未验证 <code>copy_state</code> 是否在未开源子类里被赋值；本仓只有基类，结论限定“开源代码内无分配”。</li>
+<li>未测 <code>block_size</code> 非 128 的启动路径；风险 4 是静态推断。</li>
+</ul>
+<h2 id="11">11. 一句话</h2>
+<p>DeepInfer 的显存预算是“<strong>profile 峰值 + 2× state 预留 + 全局平均 + block 取整</strong>”；一个 block 219,648 B（合成 4 层），10 GiB 预算约 4.89 万 block / 625.7 万 token；最贵的隐藏项是 state slot（308×288,288 B ≈ 84.7 MiB），而 <code>copy_state</code> 的第二份预留当前是死代码，属于保守而非缺陷。</p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

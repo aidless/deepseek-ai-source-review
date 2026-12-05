@@ -1,0 +1,66 @@
+{
+  "repo": "deepseek-ai/DeepInfer",
+  "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "device": "cpu",
+  "scope": "capacity arithmetic only; no GPU profile, no allocation",
+  "synthetic_cfg": {
+    "layers": 4,
+    "ratios": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "window": 128,
+    "nextn": 2,
+    "block_size": 128
+  },
+  "block_bytes": 219648,
+  "state_slot_bytes": 288288,
+  "max_num_seqs": 256,
+  "state_slots": 308,
+  "state_total_bytes": 88792704,
+  "results": [
+    {
+      "name": "state_slots",
+      "ok": true,
+      "detail": "slots(256)=308, slots(1)=2"
+    },
+    {
+      "name": "state_total",
+      "ok": true,
+      "detail": "state=84.7MiB, doubled=169.4MiB (profile reserves 2x)"
+    },
+    {
+      "name": "blocks_and_tokens",
+      "ok": true,
+      "detail": "10GiB -> 48884 blocks -> 6257152 tokens"
+    },
+    {
+      "name": "max_seq_len",
+      "ok": true,
+      "detail": "0.8 cap = 5,006,745 tokens"
+    },
+    {
+      "name": "avg_vs_min",
+      "ok": true,
+      "detail": "avg blocks=39107, min-rank blocks=29330 (GPU uses avg only)"
+    },
+    {
+      "name": "block_breakdown",
+      "ok": true,
+      "detail": "unpadded=215808, aligned=219648, pad=3840"
+    },
+    {
+      "name": "modulo_mismatch",
+      "ok": true,
+      "detail": "101//2=50 tokens but block semantically holds 101 tokens -> silent mismatch"
+    },
+    {
+      "name": "state_scaling",
+      "ok": true,
+      "detail": "doubling max_num_seqs doubles slots (linear)"
+    }
+  ],
+  "ok": true
+}

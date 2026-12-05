@@ -9,6 +9,7 @@
     "dflash-speculative",
     "engram-mhc",
     "kv-cache-layout",
+    "kv-capacity",
     "scheduler-kv",
     "cp-dp-ep",
     "weight-loading",
