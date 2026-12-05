@@ -1,0 +1,362 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 调度器与 KV 生命周期：离线吞吐优先的步级调度 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">步级二选一、70/100 step 的 prefill 投票、默认停止式抢占、无前缀缓存、无 CPU swap。</div><h1 id="deepinfer-kv">DeepInfer 调度器与 KV 生命周期：离线吞吐优先的步级调度</h1>
+<p>对象：<code>deepseek-ai/DeepInfer</code>，commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>。
+方法：静态阅读 <code>csrc/engine/scheduler.hpp</code>、<code>sequence.hpp</code>、<code>block_manager.hpp</code>、<code>block_allocator.cpp</code>、<code>worker/cache_engine.py</code>、<code>worker/model_runner.py</code>、<code>engine/llm_engine.py</code>；不构建、不运行、无 GPU。</p>
+<h2 id="1">1. 结论</h2>
+<ol>
+<li><strong>它不是 vLLM 式的逐请求连续批处理，而是“步级二选一”调度。</strong> 一个 step 要么是 prompt step，要么是 decode step；running 中的 decode 请求在 prompt step 只保留 KV，不参与计算。调度器在 <code>_schedule</code> 的 NORMAL 分支二选一返回 <code>_schedule_prefill</code> 或 <code>_schedule_decode</code>（<code>csrc/engine/scheduler.hpp:340-386</code>）。</li>
+<li><strong>prompt 不是随时可进，而是按 decode step 计数成批放行。</strong> 默认每 70 个 decode step 做一次 ALL 投票（全员有 prompt 才做），每 100 个 step 做一次 ANY 保底投票（任一 rank 有 prompt 就全组做）；两者默认值来自 <code>DEEPINFER_PREFILL_ATTEMPT_INTERVAL=70</code>、<code>DEEPINFER_PREFILL_ANY_ATTEMPT_INTERVAL=100</code>（<code>deepinfer/environ.py:194-199</code>）。这是离线吞吐优先的核心取舍：减少 prompt/decode 混跑的步型切换，代价是新请求首 token 延迟被拉长到几十个 decode step。</li>
+<li><strong>默认抢占是“停掉”而不是“重算”。</strong> <code>stop_preempted_request</code> 默认 True（<code>deepinfer/config.py:201</code>、<code>deepinfer/engine/arg_utils.py:40</code>），<code>_preempt</code> 直接置 <code>FINISHED_PREEMPTED</code> 并释放 KV（<code>csrc/engine/scheduler.hpp:812-835</code>）；重算分支虽写在代码里，但 <code>SchedulerConfig._verify_args</code> 用 <code>assert self.stop_preempted_request</code> 把它锁死（<code>deepinfer/config.py:222-224</code>）。所以公开配置下没有“抢占后重算”这条路。</li>
+<li><strong>抢占选的是最长输出，不是最旧请求。</strong> running 按输出长度降序排列，调度从尾部（最短输出）开始；块不足时牺牲头部（最长输出）的请求（<code>csrc/engine/scheduler.hpp:666-690</code>）。默认停止语义下，这意味着 KV 压力会优先终止已经生成最长的请求。</li>
+<li><strong>KV 是固定块 + 页表，没有自动前缀缓存、没有 CPU swap。</strong> 新请求走 <code>block_table.empty()</code> 分支整段分配（<code>scheduler.hpp:420-443</code>）；跨请求复用只发生在 fork/branch 的 <code>block_table</code> + state 克隆（<code>:444-483</code>）。<code>SWAPPED</code> 只是枚举值，调度器没有置位路径；<code>CacheEngine</code> 只持有 <code>gpu_blocks</code>/<code>gpu_states</code>（<code>deepinfer/worker/cache_engine.py:805-806</code>）。</li>
+<li><strong>decode 采用“乐观推进 + 实际回填”。</strong> 调度时按 <code>seqlen_q</code>（1 + draft 数）推进 <code>num_tokens</code>（<code>scheduler.hpp:1020</code>），采样后用实际接受 token 数 <code>commit_processed_tokens(token_cnt)</code> 回填（<code>:1090-1093</code>）；未接受的 draft 不占 KV。这使 DFlash 的“被拒 draft 不回滚 KV”在账本层成立——不是回滚，而是根本没提交。</li>
+<li><strong>CUDA graph 按 token 数选图，不按 seq 数。</strong> <code>select(total_q)</code> 用 <code>bisect_left(batch_sizes,total_q)</code>，超出最大图直接报错（<code>deepinfer/worker/cuda_graph_runner.py:144-148</code>）；<code>total_q</code> 含 MTP draft，所以同一个 batch size 的 seq 数会随接受长度变化。PROMPT engine 不建图（<code>model_runner.py:75</code>）。</li>
+<li><strong>PD 分离在 OSS 里只有骨架。</strong> <code>init_pd_split</code>、<code>post_schedule</code>、<code>copy_decode_states</code>、<code>do_save_kvcache</code> 等全是空实现（<code>deepinfer/engine/llm_engine.py:829-851</code>）；<code>prompted</code> 队列只被 <code>fork_sequence</code> 使用（<code>scheduler.hpp:1209-1213</code>），不是通用 PD 传输队列。</li>
+</ol>
+<h2 id="2">2. 对象模型与默认配置</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>位置</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Scheduler</code></td>
+<td><code>csrc/engine/scheduler.hpp:84</code></td>
+<td>持有 waiting/running/prompted、块管理器、DP 组、MTP varlen</td>
+</tr>
+<tr>
+<td><code>SchedulerOutputs</code></td>
+<td><code>scheduler.hpp:44-79</code></td>
+<td>单 step 的 seq 列表、q/k 长度、clone/zero/free 列表</td>
+</tr>
+<tr>
+<td><code>Sequence</code> / <code>KvCacheState</code></td>
+<td><code>csrc/engine/sequence.hpp:201-229</code></td>
+<td>每请求的 token 账本、block_table、state_id</td>
+</tr>
+<tr>
+<td><code>BlockManager</code></td>
+<td><code>csrc/engine/block_manager.hpp:29</code></td>
+<td>固定块分配、引用计数、state 分配</td>
+</tr>
+<tr>
+<td><code>FreeBlockAllocator</code></td>
+<td><code>csrc/engine/block_allocator.hpp:8</code></td>
+<td><code>freelist</code>（FIFO）或 <code>buddy</code> 策略</td>
+</tr>
+<tr>
+<td><code>CudaGraphRunner</code></td>
+<td><code>deepinfer/worker/cuda_graph_runner.py:42</code></td>
+<td>预捕获 decode 图并按 <code>total_q</code> 选图</td>
+</tr>
+<tr>
+<td><code>LLMEngine</code></td>
+<td><code>deepinfer/engine/llm_engine.py:131</code></td>
+<td>Python 侧 step 循环、输出处理、PD 虚函数</td>
+</tr>
+</tbody>
+</table>
+<p>公开 <code>EngineArgs</code> 默认值（<code>deepinfer/engine/arg_utils.py:20-46</code>）：</p>
+<ul>
+<li><code>max_num_seqs=256</code></li>
+<li><code>max_num_batched_tokens=None</code> → <code>max(max_model_len, 4096, max_num_seqs*(1+nextn))</code>（<code>deepinfer/config.py:235-244</code>）</li>
+<li><code>gpu_memory_utilization=0.90</code></li>
+<li><code>stop_preempted_request=True</code></li>
+<li><code>chunked_prefill=False</code></li>
+<li><code>engine_type=NORMAL</code></li>
+<li><code>tokens_per_block=-1</code> → 由模型元数据推导，不是固定 16/64</li>
+</ul>
+<p><code>EngineArgs.__post_init__</code> 会把 <code>DEEPINFER_ZERO_OVERHEAD_SCHEDULING</code> 默认设为 <code>1</code>（NORMAL/COMPLETION）或 <code>0</code>（PROMPT）（<code>arg_utils.py:51-55</code>、<code>engine_type.py:14-16</code>）。因此“ZOS 默认关闭”只对裸 <code>EnvVar.bool()</code> 成立；走公开引擎入口时 NORMAL 默认开启。</p>
+<p>调度器构造时还会把 <code>auto</code> 解析成 <code>disable</code>（<code>scheduler.hpp:112-120</code>），所以 MTP DP 同步默认不做。</p>
+<h2 id="3-step">3. 一个 step 的完整生命周期</h2>
+<pre><code class="language-mermaid">flowchart TD
+  A[schedule] --&gt; B{上一步 prefill 在途?}
+  B -- 是 --&gt; C[_schedule_zos_prologue]
+  B -- 否 --&gt; D{engine_type}
+  C --&gt; D
+  D -- PROMPT --&gt; E[_schedule_prefill]
+  D -- COMPLETION --&gt; F[_schedule_decode]
+  D -- NORMAL --&gt; G{decode_step 是 ALL/ANY 点?}
+  G -- 否 --&gt; F
+  G -- 是 --&gt; H[DP 投票 want]
+  H -- 不做 --&gt; F
+  H -- 做 --&gt; I[_schedule_prefill]
+  I --&gt; J{本轮有 rank 排出?}
+  J -- 否 --&gt; F
+  J -- 是 --&gt; K[prompt step]
+  E --&gt; K
+  F --&gt; L[decode step]
+</code></pre>
+<h3 id="31-normal">3.1 NORMAL 的投票</h3>
+<p><code>is_any_point = decode_step != 0 &amp;&amp; decode_step % any_interval == 0</code>；<code>is_all_point = decode_step % all_interval == 0</code>（<code>scheduler.hpp:353-354</code>）。<code>want = cache_usage &lt;= 0.9 &amp;&amp; has_prefill_waiting</code>（<code>:358</code>）。</p>
+<ul>
+<li>ANY：<code>MIN(want?0:1)</code>，任一 rank 想做即做（<code>:360-362</code>）。</li>
+<li>ALL：<code>MIN(want?1:0)</code>，全员想做才做（<code>:363</code>）。</li>
+<li>第二轮 <code>MIN(outputs?0:1)</code> 确认真有 rank 排出；全组空手转 decode，避免“running 满 + waiting 非空”时空 prompt step 死循环（<code>:373-380</code>）。</li>
+<li>组内有 rank 做 prompt、本 rank 空手时，返回空 prompt 输出陪跑，保持步型一致（<code>:384-385</code>）。</li>
+</ul>
+<p>这解释了两个现象：①单个 rank 的 prompt 最坏要等约 100 个 decode step 才被保底处理；②prompt step 会清零 <code>decode_step</code>（<code>:728-732</code>），所以刚做完 prefill 的下一步又落在 ALL 点，若还有 waiting 且全员有活，可以连续做 prompt step。</p>
+<h3 id="32-prompt-step">3.2 prompt step</h3>
+<p><code>_schedule_prefill</code> 从 <code>waiting</code> 头部取，<code>num_curr_seqs = running.size()</code>（<code>scheduler.hpp:396-400</code>）。新请求（<code>block_table</code> 为空）先检查长度上限和块/state 是否够：</p>
+<ul>
+<li><code>seqlen &gt; prompt_limit</code> → <code>FINISHED_IGNORED</code>（<code>:423-430</code>）。</li>
+<li><code>LATER</code> → break，保留在 waiting（<code>:433-434</code>）。</li>
+<li><code>NEVER</code> → <code>FINISHED_IGNORED</code>（<code>:435-442</code>）。</li>
+<li>fork/branch（<code>branch_id</code> 以 <code>_</code> 开头）→ 克隆 state、分配新块、复制尾巴（<code>:444-483</code>）。</li>
+</ul>
+<p><code>prompt_limit = chunked_prefill ? max_model_len : min(max_model_len, max_num_batched_tokens)</code>（<code>:123</code>）。默认 <code>chunked_prefill=False</code> 且 <code>max_num_batched_tokens &gt;= max_model_len</code>，所以整段 prompt 一次进；若把 <code>max_num_batched_tokens</code> 设小又不开 chunked，启动直接报错（<code>config.py:225-228</code>）。</p>
+<p>分块逻辑（<code>:505-589</code>）：</p>
+<ul>
+<li>可用 token 预算按 CP 对齐：<code>(max_num_batched_tokens - num_batched_tokens)/cp_align*cp_align</code>。</li>
+<li><code>seqlen_q</code> 可被 <code>chunk_checkpoints</code> 提前截断；<code>_adjust_chunk_size</code> 不会切在图片 token 中间（<code>:532-538</code>）。</li>
+<li><code>is_chunked = seqlen_q &lt; seq_workload</code>；<code>!chunked_prefill</code> 时 break（<code>:549-551</code>）。</li>
+<li>首个块才 <code>allocate_seq</code>，非 chunked 才把状态置 RUNNING 并分配 MTP slot；chunked 只记 <code>chunked_rest_len</code>（<code>:560-584</code>）。</li>
+<li>NORMAL 下 chunked 一次只排一个 prompt，随后 <code>break</code>（<code>:587-589</code>）。</li>
+</ul>
+<p><strong>关键边界</strong>：即使是 chunked prefill，NORMAL 也不会在同一个 step 里混入 decode。一个长 prompt 的多个 chunk 会占连续多个 prompt step，running 的 decode 请求在这些 step 里不前进。它不是“prefill 与 decode 重叠”的调度器，而是“分块的 prompt 阶段 + 独立的 decode 阶段”。</p>
+<h3 id="33-decode-step">3.3 decode step</h3>
+<p><code>_schedule_decode</code> 先释放已结束请求，清理 waiting 中已结束的 seq，再把 <code>prompted</code> 队列转入 running（<code>scheduler.hpp:603-664</code>）。随后：</p>
+<ul>
+<li>按 <code>get_output_len()</code> 降序排序 running（<code>:666</code>）。</li>
+<li><code>l=0, r=end</code>；从尾部（最短输出）开始调度；块不足且 <code>r-l&gt;1</code> 时 <code>victim=running[l]</code>（最长输出）被 <code>_preempt</code>；最终 <code>TORCH_CHECK(l==r)</code>（<code>:666-690</code>）。</li>
+<li>调度后按 <code>get_len()</code> 降序（<code>:692-693</code>）；<code>_mtp_varlen.schedule</code> 决定每 seq 的 <code>seqlen_q</code>（<code>:695-700</code>）。</li>
+<li><code>seqlen_k = cache.num_tokens + total_inflight_tokens + seqlen_q</code>；decode 的 <code>position_end</code> 额外加 <code>max_seqlen_q+nextn</code>，并断言 ≤ <code>runtime_max_model_len</code>（<code>:748-757</code>）。</li>
+</ul>
+<p><code>get_output_len()</code> 的定义与排序语义见 <code>sequence.hpp</code>；这里不展开，只强调“牺牲最长输出”是代码写死的选择，不是按到达时间。</p>
+<h3 id="34-zos">3.4 ZOS</h3>
+<p>公开 NORMAL 默认开启 ZOS。<code>schedule()</code> 若发现上一步 prompt 在途，先 <code>_schedule_zos_prologue()</code>（<code>scheduler.hpp:715-718</code>），把在途 prefill 按完成情况放回 running/waiting，并为 nextn 预留 pad（<code>:925-955</code>）。<code>process_outputs</code> 在 ZOS 下处理的是上一步输出，<code>process_output</code> 虚函数在 <code>llm_engine.py:853-878</code> 分 ZOS/非 ZOS 两条路径。</p>
+<p>ZOS 的收益是把 prompt 的后处理与下一步调度/执行重叠；代价是账本上同时存在 <code>previous_num_tokens</code>、<code>num_tokens</code>、<code>total_inflight_tokens</code> 三个量，且 <code>prefill_inflight_step_id</code> 必须严格匹配。<code>Sequence::start_inflight_step/finish_inflight_step</code> 用 <code>last_inflight_tokens</code> 回退（<code>sequence.hpp:242-257</code>），这是防止多步在途时重复计数。</p>
+<h2 id="4">4. 抢占：默认停止，重算被锁死</h2>
+<pre><code class="language-cpp">// scheduler.hpp:812-835
+if (stop_preempted_request || so_blocks_recompute) {
+  ...
+  seq-&gt;schedule.status = SequenceStatus::FINISHED_PREEMPTED;
+  free_seq_nolock(*seq);
+} else {
+  seq-&gt;cache.reset_for_recompute();
+  seq-&gt;schedule.status = SequenceStatus::WAITING;
+  seq-&gt;schedule.schedulable = true;
+  seq-&gt;schedule.chunked_rest_len = 0;
+  waiting.push_front(seq);
+  free_seq_nolock(*seq);
+}
+</code></pre>
+<ul>
+<li>默认 <code>stop_preempted_request=True</code>，所以走第一支：请求以 <code>FINISHED_PREEMPTED</code> 结束，客户端拿到的是“被抢占”而不是继续生成。</li>
+<li>第二支“重置并放回 waiting 头部”只有在 <code>stop_preempted_request=False</code> 时才可能，但 <code>SchedulerConfig._verify_args</code> 断言它必须为 True（<code>config.py:222-224</code>）；COMPLETION engine 还在构造时额外拒绝（<code>scheduler.hpp:103-106</code>）。</li>
+<li><code>tests/engine/test_prefill_zos.py:23-24</code> 用 <code>SimpleNamespace(stop_preempted_request=False, chunked_prefill=True)</code> 绕过 <code>SchedulerConfig</code>，直接测调度器；这说明重算路径在 C++ 层仍可被测试触达，但不是公开配置路径。</li>
+</ul>
+<p><strong>为什么牺牲最长输出？</strong> running 按输出长度降序，调度从最短输出开始；块不足时从头部取 victim。这样最新/最短的请求优先完成，已经生成很长的请求被放弃。对离线批处理，这提高“完成请求数”；对交互式长生成，这是最差策略——用户已经等了最久，反而被终止。</p>
+<h2 id="5-kv-cache">5. KV cache：块、页表、水位、提交时点</h2>
+<h3 id="51">5.1 块与分配</h3>
+<ul>
+<li><code>BlockManager</code> 的 block 0 保留，<code>num_free_blocks_</code> 初始为 <code>num_blocks-1</code>（<code>block_manager.hpp:29-39</code>）。</li>
+<li><code>can_allocate_nolock(n)</code>：<code>n &gt;= num_blocks</code> → NEVER；够 → OK；否则 LATER（<code>:43-51</code>）。</li>
+<li><code>free_blocks_nolock</code> 从尾向前合并同引用计数块，引用计数归零才真正归还（<code>:66-83</code>）。</li>
+<li><code>allocate_seq</code> 分配 <code>block_table</code> 与 <code>state_id</code>（<code>:193-200</code>）。</li>
+<li>默认 allocator 是 <code>freelist</code> → <code>FifoBlockAllocator</code>；<code>buddy</code> 才做连续合并（<code>block_allocator.cpp:191-198</code>）。</li>
+</ul>
+<p>FIFO 的 <code>free_batch</code> 按传入顺序从尾归还（<code>:43-53</code>），不保证逻辑连续；因此默认配置下 block_table 很容易出现“逻辑连续、物理跳块”。attention 通过页表逐 token 查物理块（<code>tilelang_ops/get_kv_index.py:60-77</code>），不要求物理连续。Buddy 的 <code>allocate_batch</code> 尽量取连续前缀、<code>allocate_next(last)</code> 优先 <code>last+1</code>（<code>:72-95</code>），适合对连续性有要求的 kernel，但默认没用它。</p>
+<h3 id="52">5.2 水位与准入</h3>
+<p><code>get_gpu_cache_usage() = (num_blocks - num_free + to_use) / num_blocks</code>（<code>scheduler.hpp:877-882</code>）。prompt 准入要求 <code>&lt;= 0.9</code>（<code>:82</code>、<code>:358</code>）。这不是“KV 用到 90% 就抢占”，而是“超过 90% 就不再接新 prompt”；running 的 decode 仍可继续，直到某一步块分配失败才触发 <code>_preempt</code>。</p>
+<p>由此存在一个真实边界：<strong>如果 running 里有一批长输出请求，KV 长期停在 90% 以上，waiting 的新 prompt 不会被准入，也不会触发抢占</strong>。调度器没有“为了接新 prompt 而主动抢占”的路径；它只在 decode 自身需要新块且无空闲块时抢占。对离线混合负载，这会造成新请求饥饿，直到老请求自然结束。</p>
+<h3 id="53">5.3 账本与提交</h3>
+<p><code>KvCacheState</code> 三个量（<code>sequence.hpp:201-229</code>）：</p>
+<ul>
+<li><code>previous_num_tokens</code>：本步开始前的已提交长度。</li>
+<li><code>num_tokens</code>：乐观推进后的长度（含未验证 draft）。</li>
+<li><code>hit_tokens</code> / <code>swa_valid_start</code> / <code>block_table</code> / <code>state_id</code>。</li>
+</ul>
+<p><code>advance_optimistically(n)</code> 先保存 <code>previous</code> 再加 <code>n</code>；<code>commit_processed_tokens(n)</code> 用 <code>previous + n</code> 回填。<code>process_outputs</code> 的顺序是：</p>
+<ol>
+<li><code>advance_optimistically(seqlen_q)</code>（<code>scheduler.hpp:1020</code>）。</li>
+<li>从 <code>accepted_token_ids</code> 提取连续非 <code>-1</code> 的 draft，遇到 <code>-1</code> 停止（<code>:1048-1060</code>）。</li>
+<li>追加 accepted + 最后一个 output token，<code>_check_stop</code>（<code>:1062-1084</code>）。</li>
+<li>仅 decode 调 <code>commit_processed_tokens(token_cnt)</code>（<code>:1090-1093</code>）；prompt 不commit，因为 <code>num_tokens</code> 已经等于 prompt 长度（或 chunk 边界）。</li>
+</ol>
+<p><code>get_num_blocks()</code> 用 <code>base=max(get_len(), num_tokens+1+total_inflight_tokens)</code>，再按 <code>nextn</code> 与 <code>block_size</code> 向上取整（<code>sequence.hpp:292-297</code>）。<code>+1</code> 是即将采样的 token，<code>+nextn</code> 是 draft 预留；因此一个 decode 请求在块账本上会多预留最多 <code>nextn+1</code> 个 token 的空间。默认 <code>nextn=5</code>（<code>environ.py:130</code>），所以每个请求的尾部预留不是 1 个 token，而是 6 个。</p>
+<h3 id="54-swap">5.4 没有前缀缓存，没有 swap</h3>
+<ul>
+<li>新请求 <code>block_table.empty()</code> → 整段分配；没有跨请求的 block hash 查找（<code>scheduler.hpp:420-443</code>）。</li>
+<li>唯一复用是 fork/branch：<code>branch_id</code> 以 <code>_</code> 开头时，克隆 state、保留已有 block_table 前缀、只分配尾部（<code>:444-483</code>）。</li>
+<li><code>SWAPPED</code> 枚举存在（<code>sequence.hpp:33</code>、<code>pybind_sequence.cpp:79</code>），但 <code>scheduler.hpp</code> 没有把任何 seq 置为 SWAPPED 的路径；<code>CacheEngine</code> 只有 <code>gpu_blocks</code>/<code>gpu_states</code>，没有 <code>cpu_blocks</code>（<code>cache_engine.py:805-806</code>）。<code>CacheEngine</code> 的 docstring 仍说 “GPU and CPU KV caches / swapping”（<code>:800-802</code>），是过时描述。</li>
+</ul>
+<h2 id="6-cuda-graph">6. CUDA graph 与批形状</h2>
+<p><code>CudaGraphRunner.build_graph_batch_sizes(max_size, interval)</code> 生成：2 的幂直到 <code>interval</code>，之后按 <code>interval</code> 步进，最后补 <code>max_size</code>（<code>cuda_graph_runner.py:42-52</code>）。默认 <code>interval=8</code>（<code>environ.py:171</code>）。</p>
+<ul>
+<li><code>select(total_q)</code>：<code>bisect_left(batch_sizes,total_q)</code>；越界报 <code>ValueError("No captured graph for total_q=...")</code>（<code>:144-148</code>）。</li>
+<li>图按从大到小捕获，共用一个 memory pool；每个图的 batch 维裁到对应 size（<code>:105-130</code>）。</li>
+<li>只 decode 用图：<code>run_cuda_graph = not is_prompt and use_cuda_graph and graphs</code>（<code>model_runner.py:189</code>）；PROMPT engine 从不建图（<code>:75</code>）。</li>
+<li><code>total_q</code> 是 token 数（1 + draft 数），不是 seq 数；所以 <code>max_num_seqs=256</code>、<code>nextn=5</code> 时，最坏 <code>total_q=1536</code>，图尺寸按 1536 封顶，而不是 256。</li>
+</ul>
+<p><code>_graph_input_metadata</code> 会把 padding seq metadata 接到真实列表后面（<code>model_runner.py:171-198</code>），让图内的 batch 维填满；多出的 padding 不产生输出。<code>recursive_fn(lambda x: x.cuda(non_blocking=True))</code> 把图输入搬到 GPU（<code>cuda_graph_runner.py:27-39</code>）。</p>
+<p><strong>边界</strong>：如果某一步的 <code>total_q</code> 超过最大捕获图（例如 <code>max_num_batched_tokens</code> 调大但图没重建，或 MTP 接受长度超出预算），<code>select</code> 直接抛错，不会自动回退 eager。<code>DEEPINFER_ENFORCE_EAGER=1</code> 可关图，但这是全局开关，不是按步回退。</p>
+<h2 id="7-prefill">7. 分块 prefill 的真实边界</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>行为</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认</td>
+<td><code>chunked_prefill=False</code>，整段 prompt 一次进</td>
+<td><code>config.py:202</code>、<code>arg_utils.py:42</code></td>
+</tr>
+<tr>
+<td>开启后</td>
+<td>按 token 预算切块，但 NORMAL 一次只排一个 prompt</td>
+<td><code>scheduler.hpp:505-589</code></td>
+</tr>
+<tr>
+<td>与 decode 混跑</td>
+<td>不混；prompt step 和 decode step 二选一</td>
+<td><code>scheduler.hpp:340-386</code></td>
+</tr>
+<tr>
+<td>图片</td>
+<td><code>_adjust_chunk_size</code> 不切在图片 token 中间</td>
+<td><code>scheduler.hpp:532-538</code></td>
+</tr>
+<tr>
+<td>最小块</td>
+<td><code>seqlen_q &lt; max(lookahead,1)</code> 时停止</td>
+<td><code>scheduler.hpp:554-556</code></td>
+</tr>
+<tr>
+<td>在途</td>
+<td>chunked 记 <code>chunked_rest_len</code>，下个 prompt step 继续</td>
+<td><code>scheduler.hpp:560-584</code></td>
+</tr>
+<tr>
+<td>ZOS</td>
+<td>上一步 prefill 未完成时，下一步先 prologue 再调度</td>
+<td><code>scheduler.hpp:715-718</code>、<code>:925-955</code></td>
+</tr>
+</tbody>
+</table>
+<p>因此“chunked prefill”在这里的主要收益不是“decode 不被阻塞”（它仍然被阻塞），而是：①单步 token 预算可控，避免超长 prompt 一次性打爆激活/临时显存；②可以与 ZOS 配合，把上一个 chunk 的后处理与下一个 chunk 的调度重叠；③让 CP 对齐的 token 预算可预测。</p>
+<h2 id="8-pd">8. PD 分离现状</h2>
+<p><code>LLMEngine</code> 的 PD 相关方法全是空实现（<code>llm_engine.py:829-851</code>）：</p>
+<ul>
+<li><code>init_pd_split()</code>：空。</li>
+<li><code>post_schedule()</code>：空。</li>
+<li><code>copy_decode_states()</code>：返回 False。</li>
+<li><code>do_save_kvcache()</code> / <code>pe_prepare_save_kvcache()</code> / <code>pe_do_save_kvcache()</code>：空。</li>
+</ul>
+<p><code>scheduler.prompted</code> 只在 <code>fork_sequence</code> 的 <code>prompt_incomplete=False</code> 分支被写入（<code>scheduler.hpp:1209-1213</code>），作用是 fork 出来的分支排队，不是 PD 的 prompt→completion 传输。<code>EngineType.PROMPT/COMPLETION</code> 只是把同一调度器的 prompt/decode 通道拆开；没有跨进程 KV 传输、没有 prompt engine 到 completion engine 的握手。</p>
+<p>所以 README 里“PD 分离”的能力在本 commit 只能算<strong>接口骨架</strong>；生产部署不能把它当完整 PD 系统。</p>
+<h2 id="9">9. 测试覆盖与未验证</h2>
+<p>现有 CPU 测试：</p>
+<ul>
+<li><code>tests/engine/test_prefill_zos.py</code>：40 token prompt，q=(16,16,8)，k=(16,32,40)，验证连续 chunk、free blocks 28、ZOS 重叠、首个 decode q=3/k=43。</li>
+<li><code>tests/engine/test_prefill_so.py</code>：structured output 的 prefill 路径。</li>
+<li><code>tests/engine/test_sequence.py</code>：Sequence 基础。</li>
+<li><code>tests/engine/test_flops_estimator.py</code>：FLOPs 估算。</li>
+<li><code>tests/engine/test_mm_overwrite_prompt.py</code>：多模态 prompt 覆盖。</li>
+</ul>
+<p><strong>没有</strong>：抢占/LCFS 测试、block 耗尽测试、<code>stop_preempted_request=False</code> 的重算测试、CUDA graph 越界测试、PD 分离测试。<code>test_prefill_zos.py</code> 用 <code>SimpleNamespace</code> 绕过 <code>SchedulerConfig</code> 的断言，因此不能证明公开配置下重算可用。</p>
+<p>未验证（本机无 GPU/未构建扩展）：真实块大小、<code>num_gpu_blocks</code>、90% 水位下的实际饥饿概率、FIFO 碎片率、图捕获的内存开销、ZOS 与 DFlash 同时开启时的账本一致性。所有结论为静态阅读，不给吞吐/延迟数字。</p>
+<h2 id="10">10. 证据索引</h2>
+<ul>
+<li><code>csrc/engine/scheduler.hpp:44-79</code>（SchedulerOutputs）</li>
+<li><code>csrc/engine/scheduler.hpp:84-120</code>（构造/配置/COMPLETION 断言）</li>
+<li><code>csrc/engine/scheduler.hpp:123-125</code>（prompt_limit/max_num_prompts）</li>
+<li><code>csrc/engine/scheduler.hpp:340-386</code>（NORMAL 投票）</li>
+<li><code>csrc/engine/scheduler.hpp:396-403</code>（prefill 预算）</li>
+<li><code>csrc/engine/scheduler.hpp:420-443</code>（新请求分配/忽略）</li>
+<li><code>csrc/engine/scheduler.hpp:444-483</code>（fork/branch 前缀复用）</li>
+<li><code>csrc/engine/scheduler.hpp:505-589</code>（chunk 切分/提交）</li>
+<li><code>csrc/engine/scheduler.hpp:603-664</code>（decode 清理/prompted 转入）</li>
+<li><code>csrc/engine/scheduler.hpp:666-690</code>（LCFS/抢占）</li>
+<li><code>csrc/engine/scheduler.hpp:715-732</code>（ZOS prologue/decode_step）</li>
+<li><code>csrc/engine/scheduler.hpp:748-780</code>（seqlen_k/在途标记）</li>
+<li><code>csrc/engine/scheduler.hpp:812-835</code>（_preempt）</li>
+<li><code>csrc/engine/scheduler.hpp:877-882</code>（水位）</li>
+<li><code>csrc/engine/scheduler.hpp:925-955</code>（ZOS prologue 细节）</li>
+<li><code>csrc/engine/scheduler.hpp:1008-1096</code>（输出/接受/回填）</li>
+<li><code>csrc/engine/sequence.hpp:201-229</code>（KvCacheState）</li>
+<li><code>csrc/engine/sequence.hpp:242-257</code>（在途 token 记账）</li>
+<li><code>csrc/engine/sequence.hpp:292-297</code>（块预留）</li>
+<li><code>csrc/engine/block_manager.hpp:29-51</code>（块管理/分配状态）</li>
+<li><code>csrc/engine/block_manager.hpp:66-83</code>（释放/引用计数）</li>
+<li><code>csrc/engine/block_manager.hpp:175-200</code>（allocate_seq/state）</li>
+<li><code>csrc/engine/block_allocator.cpp:16-58</code>（FIFO）</li>
+<li><code>csrc/engine/block_allocator.cpp:60-110</code>（Buddy）</li>
+<li><code>csrc/engine/block_allocator.cpp:191-198</code>（策略选择）</li>
+<li><code>deepinfer/engine/arg_utils.py:20-46</code>（EngineArgs 默认）</li>
+<li><code>deepinfer/engine/arg_utils.py:51-55</code>（ZOS 默认）</li>
+<li><code>deepinfer/engine/engine_type.py:14-16</code>（ZOS 属性）</li>
+<li><code>deepinfer/config.py:195-232</code>（SchedulerConfig/断言）</li>
+<li><code>deepinfer/config.py:235-244</code>（max_num_batched_tokens）</li>
+<li><code>deepinfer/environ.py:130</code>（nextn=5）</li>
+<li><code>deepinfer/environ.py:171</code>（graph interval=8）</li>
+<li><code>deepinfer/environ.py:194-199</code>（prefill 间隔）</li>
+<li><code>deepinfer/worker/cuda_graph_runner.py:42-52</code>（图尺寸）</li>
+<li><code>deepinfer/worker/cuda_graph_runner.py:144-148</code>（select 越界）</li>
+<li><code>deepinfer/worker/model_runner.py:75</code>（PROMPT 不建图）</li>
+<li><code>deepinfer/worker/model_runner.py:171-198</code>（图输入/padding）</li>
+<li><code>deepinfer/worker/cache_engine.py:800-806</code>（GPU blocks/states，docstring 过时）</li>
+<li><code>deepinfer/model_executor/layers/tilelang_ops/get_kv_index.py:60-77</code>（页表索引）</li>
+<li><code>deepinfer/engine/llm_engine.py:829-851</code>（PD 虚函数）</li>
+<li><code>tests/engine/test_prefill_zos.py:23-24</code>（测试绕过配置断言）</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

@@ -8,6 +8,7 @@
     "v41-architecture",
     "dflash-speculative",
     "engram-mhc",
+    "scheduler-kv",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",
