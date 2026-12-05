@@ -1,0 +1,111 @@
+{
+  "repo": "deepseek-ai/DeepInfer",
+  "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "device": "cpu",
+  "scope": "layout arithmetic only; StateBlock instantiated via AST extraction, no CUDA/kernel",
+  "synthetic_cfg": {
+    "layers": 4,
+    "ratios": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "window": 128,
+    "nextn": 2,
+    "block_size": 128
+  },
+  "state_block": {
+    "swa_block_size_inference": 135,
+    "swa_block_size_kvstore": 135,
+    "swa_per_layer_pad": 71296,
+    "compress_total": 73728,
+    "state_size_to_disk": 213888,
+    "dropped_bytes": 73728,
+    "total_inference": 288288,
+    "total_kvstore": 288288
+  },
+  "kv_block_bytes": 219648,
+  "results": [
+    {
+      "name": "per_token_bytes",
+      "ok": true,
+      "detail": "E4M3 main/SWA 528B/token; FP4 main 288B/token; both interleaved [data|scale]"
+    },
+    {
+      "name": "index_bytes",
+      "ok": true,
+      "detail": "index KV = 64B packed E2M1 + 4B UE8M0 = 68B/token"
+    },
+    {
+      "name": "swa_rings",
+      "ok": true,
+      "detail": "ring 135 tokens = 128 window + 7 rollback; per layer 71280B -> 71296B padded"
+    },
+    {
+      "name": "compress_state_window",
+      "ok": true,
+      "detail": "only C2 needs compression state; window 8 tokens (2+7-1); C1 layers keep no state"
+    },
+    {
+      "name": "state_total_crosscheck",
+      "ok": true,
+      "detail": "SWA 213888B + compression 73728B -> slot 288288B (lcm(32,528)=1056)"
+    },
+    {
+      "name": "disk_truncation",
+      "ok": true,
+      "detail": "to-disk 213888B; dropped 73728B; inference 288288B"
+    },
+    {
+      "name": "block_layout",
+      "ok": true,
+      "detail": {
+        "layers": [
+          [
+            0,
+            1,
+            128,
+            76288
+          ],
+          [
+            1,
+            2,
+            64,
+            38144
+          ],
+          [
+            2,
+            2,
+            64,
+            33792
+          ],
+          [
+            3,
+            1,
+            128,
+            67584
+          ]
+        ],
+        "unpadded": 215808,
+        "block_bytes": 219648
+      }
+    },
+    {
+      "name": "swa_ring_identity",
+      "ok": true,
+      "detail": "store slot == read index for every pos; ring window maps 1:1 without gaps"
+    },
+    {
+      "name": "ca_slot_identity",
+      "ok": true,
+      "detail": "decode emit at (pos+1)%2==0 == prefill j-loop slot for all 4 tested compressed tokens"
+    },
+    {
+      "name": "state_slots",
+      "ok": true,
+      "detail": "100 seqs -> 121 slots (int(100*1.2)+1); 1 -> 2"
+    }
+  ],
+  "ok": true
+}

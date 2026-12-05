@@ -171,6 +171,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><code>notes/2026-12-04-deepinfer-权重加载与量化格式.md</code></td>
 <td>普通 FP8、FP4 专家、Engram 表三条通道；不做在线量化；CPU helper smoke 6/6；EP I/O 放大 48 组</td>
 </tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td>DeepInfer KV cache 物理布局</td>
+<td><a href="kv-cache-layout.html"><code>2026-12-05-deepinfer-kv-cache布局.md</code></a></td>
+<td>state slot = SWA ring + 压缩 state；落盘只取 stored SWA 前缀；KV block 219,648 B（合成 4 层），10/10 算术自检</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>

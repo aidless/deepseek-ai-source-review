@@ -8,6 +8,7 @@
     "v41-architecture",
     "dflash-speculative",
     "engram-mhc",
+    "kv-cache-layout",
     "scheduler-kv",
     "cp-dp-ep",
     "weight-loading",

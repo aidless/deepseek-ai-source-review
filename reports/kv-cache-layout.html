@@ -1,0 +1,379 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer KV cache 的物理布局：按字节拆开 state slot 与 KV block · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">state slot、SWA ring、压缩 KV block 的字节级布局与写入/读取/落盘路径。</div><h1 id="deepinfer-kv-cache-state-slot-kv-block">DeepInfer KV cache 的物理布局：按字节拆开 state slot 与 KV block</h1>
+<blockquote>
+<p>对象：<code>deepseek-ai/DeepInfer</code>，commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>（2026-12-02）。
+方法：静态阅读 + 纯 CPU 算术复算；不加载 CUDA 扩展、不分配 GPU、不跑 kernel。
+可执行证据：<code>notes/deepseek-ai-deep/evidence/kv_layout_check.py</code> → <code>evidence/runtime/kv-layout.json</code>（10/10 PASS）。</p>
+</blockquote>
+<h2 id="1">1. 结论先行</h2>
+<ol>
+<li><strong>KV cache 不是一种布局，而是三种物理对象</strong>：paged 的 <code>gpu_blocks</code>（按 block 分配、token 在 block 内连续）、按 sequence 的 <code>gpu_states</code>（SWA 环形窗口 + 压缩 state）、以及只用于落盘的 <code>state_size_to_disk</code> 前缀。前两者在显存里，后者是 state slot 的一个截断视图。</li>
+<li><strong>主 KV / SWA 是 token-interleaved</strong>：每个 token 的记录是 <code>[data | scale]</code> 连续字节，不是 data 与 scale 分开两个数组。E4M3 主 KV 为 <strong>528 B/token</strong>（512 data + 16 UE8M0），FP4 主 KV 为 <strong>288 B/token</strong>（256 packed E2M1 + 32 E4M3 scale），index KV 为 <strong>68 B/token</strong>（64 packed E2M1 + 4 UE8M0）。</li>
+<li><strong>SWA 是环形窗口，不是 paged</strong>：每个 sequence 的 SWA 占 <code>state_id</code> 对应的一整段 ring，长度 = <code>window_size + rollback_tokens</code>。默认 window 128、nextn 2 时 rollback = <code>3*2+1 = 7</code>，ring = <strong>135 token</strong>。写入用 <code>pos % 135</code>，读取用 <code>(pos-w+1) % 135</code>，二者指向同一物理 slot。</li>
+<li><strong>压缩 KV 是 paged，但每个 block 只存 <code>block_size/ratio</code> 个压缩 token</strong>：C1 的 block 表示 128 个原始 token，C2 只表示 <strong>64</strong> 个压缩 token；<code>ica_cache</code> 与 <code>ca_cache</code> 的 block 内 token 数都是 <code>block_size // ratio</code>。代码没有校验 <code>block_size % ratio == 0</code>，不整除时会静默截断。</li>
+<li><strong>state slot 的字节数由 SWA 主导，且被对齐放大</strong>：合成 4 层配置下，SWA 每层 71,280 B → 按 32 B 对齐到 71,296 B；3 个 SWA 层 = 213,888 B；压缩 state = 73,728 B；slot 总量 = <strong>288,288 B</strong>（按 <code>lcm(32,528)=1056</code> 对齐）。KV block 总量 = <strong>219,648 B</strong>（按 <code>lcm(128,528)=4224</code> 对齐，未对齐 215,808 B，padding 1.75%）。</li>
+<li><strong>落盘只取 state slot 的前缀</strong>：<code>state_size_to_disk = swa_store_total_bytes_inference_pad</code>，压缩 state 与 dropped SWA 都在 <code>total_bytes_inference</code> 里、但不在落盘范围。KVSTORE_GRAIN=128，落盘位置必须是 128 的倍数，因此 ring 必须多存 <code>window + rollback</code> 个 token 才能保证回退窗口完整。</li>
+<li><strong>两套 ring 可能不同长</strong>：inference ring = <code>window + rollback</code>；kvstore ring 在 <code>DEEPINFER_PREFILL_STORE_EXTRA_STATE=1</code> 时再 +128（+YoCo extra）。默认关闭，因此二者相等；开启后落盘前要做 ring 重排，<code>select_state_slice</code> / <code>load_state_to_cache</code> 负责把 kvstore ring 映射到 inference ring。</li>
+<li><strong>最大的隐藏成本不是字节公式，而是“从不读写的 SWA 占位层”</strong>：<code>_has_SWA</code> 有意不看 <code>use_swa</code>，YoCo consumer 层也会占一整段 SWA ring；只有 truncation 模式会把 <code>layer_id &gt;= n_prefill_layer</code> 的 SWA 放进 dropped region，否则全部计入 state slot。</li>
+</ol>
+<h2 id="2">2. 口径与对象</h2>
+<p>本文只讨论<strong>物理布局与索引公式</strong>，不讨论调度策略、prefix cache 命中、KV store 的落盘实现（那些在上一份调度器报告与 <code>smallpond/3FS</code> 侧）。</p>
+<ul>
+<li>默认合成配置：4 层，<code>ratios=[1,2,2,1]</code>，<code>window=128</code>，<code>nextn=2</code>，<code>block_size=128</code>，<code>kv_lora_rank=448</code>，<code>qk_rope_head_dim=64</code>（<code>compress_dim=512</code>），<code>num_key_value_heads=1</code>。</li>
+<li>真实模型的具体层数、ratio 序列、window 大小在 HF <code>config.json</code> 里；本仓没有 checkpoint，因此数值表是<strong>公式复算</strong>，不是某次线上配置的实测。</li>
+<li>所有字节数按 <code>torch.float32.itemsize=4</code>、UE8M0=1 B、E4M3=1 B、E2M1=0.5 B 计算；<code>V41_FORMAT</code> 的定义见 <code>deepinfer/model_executor/layers/tilelang_ops/cache_common.py</code>（<code>quantized_elements=512, elements_per_sf=32, token_interleaved=True</code>）。</li>
+</ul>
+<h2 id="3">3. 三种物理对象</h2>
+<pre><code class="language-text">gpu_blocks:  [num_gpu_blocks, block_bytes]         # 所有层的压缩 KV + index KV，paged
+gpu_states:  [num_state_slots, state_bytes]        # 每 sequence 的 SWA ring + 压缩 state
+disk_state:  state[state_id, :state_size_to_disk]  # 只含 stored SWA 的前缀
+</code></pre>
+<p><code>CacheEngine.allocate_gpu_cache()</code>（<code>deepinfer/worker/cache_engine.py:873-914</code>）先算 <code>block_shape</code> 与 <code>layout</code>，再 <code>_alloc_gpu_uint8((num_gpu_blocks, *block_shape))</code>；<code>gpu_blocks = blocks.view(num_gpu_blocks, -1)</code>。state 单独分配 <code>_alloc_gpu_uint8(state_shape)</code>，其中 <code>state_shape=(get_num_state_slots(max_num_seqs), state_total_in_bytes)</code>（<code>cache_engine.py:899-907</code>）。</p>
+<p><code>num_state_slots = int(max_num_seqs * 1.2) + 1</code>（<code>cache_engine.py:139-140</code>，<code>DEEPINFER_NUM_STATE_SLOTS_RATIO</code> 默认 1.2，<code>deepinfer/environ.py:182</code>）。多出的 20% 是给“同一请求换 state_id / 前缀复用”留的余量；+1 是哨兵。它不是 KV block 的容量，不影响 <code>num_gpu_blocks</code>。</p>
+<h2 id="4-state-slotswa-state">4. state slot：SWA 环在前，压缩 state 在后</h2>
+<p><code>StateBlock</code>（<code>deepinfer/worker/cache_engine.py:160-246</code>）给出的布局：</p>
+<pre><code class="language-text">state slot (state_bytes)
+├─ stored SWA region       : swa_store_num_layer * align32(ring * 528)
+├─ dropped SWA region      : swa_drop_num_layer  * align32(ring * 528)
+└─ compression state       : sum over owning layers of
+                             [num_state_token, 2, head_dim] fp32
+</code></pre>
+<ul>
+<li>SWA 每层字节：<code>swa_block_size_kvstore * 528</code>，再 <code>_align_to_multiple(..., 1, 32)</code>；<code>swa_size_per_token</code> 固定 528（<code>cache_engine.py:214-216</code>）。</li>
+<li>压缩 state 每层：<code>num_state_token = ratio + backtracking_tokens - 1</code>（<code>cache_engine.py:231</code>）；<code>_state_bytes(head_dim, n) = n * 2 * head_dim * 4</code>（<code>cache_engine.py:43-45</code>）。main 的 <code>head_dim=compress_dim=512</code>，index 的 <code>head_dim=128</code>。</li>
+<li>只有 <code>ratio&gt;1</code> 才建压缩 state（<code>_needs_compress_state</code>，<code>cache_engine.py:117-119</code>）；C1 没有 compress state。</li>
+<li>总 slot 对齐：若有 SWA，<code>align_to = lcm(32, 528) = 1056</code>；<code>total_bytes_kvstore = align(total, 1056)</code>（<code>cache_engine.py:240-245</code>）。无 SWA 时用传入的 <code>align_to</code>（默认 128）。</li>
+<li><code>state_size_to_disk = swa_store_total_bytes_inference_pad</code>（<code>:246</code>）。这意味着<strong>压缩 state 永远不落盘</strong>，只通过 PE→CE 的完整 inference state 传输。</li>
+</ul>
+<p>合成配置的逐项数字：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>公式</th>
+<th style="text-align: right;">字节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SWA 每层（inference）</td>
+<td><code>135 * 528</code></td>
+<td style="text-align: right;">71,280</td>
+</tr>
+<tr>
+<td>SWA 每层（32B pad）</td>
+<td><code>ceil(71,280/32)*32</code></td>
+<td style="text-align: right;">71,296</td>
+</tr>
+<tr>
+<td>3 个 SWA 层</td>
+<td><code>3 * 71,296</code></td>
+<td style="text-align: right;">213,888</td>
+</tr>
+<tr>
+<td>C2 main state</td>
+<td><code>8 * 2 * 512 * 4</code></td>
+<td style="text-align: right;">32,768</td>
+</tr>
+<tr>
+<td>C2 index state</td>
+<td><code>8 * 2 * 128 * 4</code></td>
+<td style="text-align: right;">8,192</td>
+</tr>
+<tr>
+<td>C2 层 1（有 index）</td>
+<td><code>32,768 + 8,192</code></td>
+<td style="text-align: right;">40,960</td>
+</tr>
+<tr>
+<td>C2 层 2（无 index）</td>
+<td><code>32,768</code></td>
+<td style="text-align: right;">32,768</td>
+</tr>
+<tr>
+<td>压缩 state 合计</td>
+<td><code>40,960 + 32,768</code></td>
+<td style="text-align: right;">73,728</td>
+</tr>
+<tr>
+<td>slot 未对齐</td>
+<td><code>213,888 + 73,728</code></td>
+<td style="text-align: right;">287,616</td>
+</tr>
+<tr>
+<td>slot 对齐后</td>
+<td><code>align(287,616, 1056)</code></td>
+<td style="text-align: right;"><strong>288,288</strong></td>
+</tr>
+<tr>
+<td>落盘前缀</td>
+<td><code>stored SWA</code></td>
+<td style="text-align: right;"><strong>213,888</strong></td>
+</tr>
+</tbody>
+</table>
+<p>注意：C2 的 state 窗口是 <code>ratio + backtracking - 1 = 2 + 7 - 1 = 8</code>，不是 <code>block_size/ratio=64</code>。state 窗口只覆盖“最后一个压缩 token 所需的原始 token + 回退余量”，而不是整个 block。</p>
+<h2 id="5-kv-block-ratio-32b">5. KV block：每层按 ratio 压缩，按 32B 对齐</h2>
+<p><code>KVCacheManager.process()</code>（<code>deepinfer/worker/cache_engine.py:325-423</code>）为每层切：</p>
+<ul>
+<li><strong>Index KV</strong>（<code>ica_cache</code>）：<code>token_per_block = block_size // ratio if ratio &gt; 0 else block_size</code>；<code>delta = token_per_block * index_bytes</code>；<code>view(-1, token_per_block, 1, index_bytes)</code>；<code>padded_delta = align32(delta)</code>。</li>
+<li><strong>Main KV</strong>（<code>ca_cache</code>）：<code>token_per_block = block_size // ratio</code>；<code>delta = token_per_block * bytes_per_token</code>；<code>as_strided((blocks, token_per_block, 1, bytes_per_token), (blocks.stride(0), bytes_per_token, bytes_per_token, 1))</code>。</li>
+<li><strong>SWA-only 层</strong>：不占 <code>gpu_blocks</code>，<code>kv_length=0</code>；它们只占 state slot。</li>
+<li><strong>Full attention 层</strong>：直接 <code>raise AssertionError</code>（<code>:412-414</code>），本仓不支持。</li>
+</ul>
+<p>合成配置（block_size=128）：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th style="text-align: right;">ratio</th>
+<th style="text-align: right;">token/block</th>
+<th style="text-align: right;">index KV</th>
+<th style="text-align: right;">main KV</th>
+<th style="text-align: right;">层合计（32B 对齐）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0（index+main）</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">8,704</td>
+<td style="text-align: right;">67,584</td>
+<td style="text-align: right;">76,288</td>
+</tr>
+<tr>
+<td>1（index+main）</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">4,352</td>
+<td style="text-align: right;">33,792</td>
+<td style="text-align: right;">38,144</td>
+</tr>
+<tr>
+<td>2（main only，<code>index_topk=0</code>）</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">33,792</td>
+<td style="text-align: right;">33,792</td>
+</tr>
+<tr>
+<td>3（main only，<code>index_topk=0</code>）</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">67,584</td>
+<td style="text-align: right;">67,584</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">13,056</td>
+<td style="text-align: right;">202,752</td>
+<td style="text-align: right;">215,808 → block 219,648</td>
+</tr>
+</tbody>
+</table>
+<p>block 总量按 <code>lcm(128, 528) = 4224</code> 对齐：<code>ceil(215,808/4224)*4224 = 219,648</code>。<code>finalize()</code> 用同一个 alignment 校验 <code>_kv_offset</code>（<code>cache_engine.py:424-440</code>）。<code>CacheEngine.allocate_gpu_cache</code> 还会打印 <code>padding_bytes=3,840 / 1.75%</code>（<code>:883-887</code>）。</p>
+<h2 id="6-swa-ca">6. 写入路径：SWA 环形、CA 分块</h2>
+<h3 id="61-swa">6.1 SWA 写入</h3>
+<p><code>csrc/engine/input_metadata/prepare_tensor_input_v4.cpp:109-118</code>：</p>
+<pre><code class="language-cpp">if (p_seq-&gt;seqlen_q - j &lt;= swa_block_size)
+  slot = state_id * swa_block_size + (seqlen_k - seqlen_q + j) % swa_block_size;
+else
+  slot = -1;
+</code></pre>
+<p>含义：只有当前 query 的 token 落在最近 <code>swa_block_size</code> 个位置时才写；更早的 query token 不进 SWA（它们不属于当前窗口）。<code>state_id</code> 是 sequence 的 state slot 基址，<code>% swa_block_size</code> 是 ring 内偏移。</p>
+<h3 id="62-ca-prefill">6.2 CA 写入（prefill）</h3>
+<p><code>prepare_tensor_input_v4.cpp:49-70</code>：</p>
+<pre><code class="language-cpp">compressed_block_size = block_size / n;
+for j in [ (seqlen_k-seqlen_q)/n, seqlen_k/n ):
+  pos = j * n;
+  slot = block_table[j / compressed_block_size] * compressed_block_size
+        + (j % compressed_block_size);
+</code></pre>
+<p>压缩 token 的下标 <code>j</code> 从“本次 prefill 起点除以 n”开始，到“终点除以 n”结束；每个压缩 token 对应原始位置 <code>j*n</code>。<code>block_table[j / compressed_block_size]</code> 是物理页，<code>j % compressed_block_size</code> 是页内偏移。</p>
+<h3 id="63-ca-decode">6.3 CA 写入（decode）</h3>
+<p><code>prepare_tensor_input_v4.cpp:73-103</code>：</p>
+<pre><code class="language-cpp">orig_pos = seqlen_k - seqlen_q + j;
+compressed_idx = orig_pos / n;
+if ((orig_pos + 1) % n == 0) {
+  pos = compressed_idx * n;
+  slot = block_table[compressed_idx / compressed_block_size] * compressed_block_size
+        + (compressed_idx % compressed_block_size);
+} else {
+  pos = 0; slot = -1;
+}
+</code></pre>
+<p>只有 <code>(orig_pos+1) % n == 0</code> 的 query token 才产生新压缩 token；其余 query token 只写 -1，表示“本条 query 不写 CA”。这与 prefill 的 <code>j</code> 循环是同一物理 slot 公式，只是 decode 逐个 query 判断。</p>
+<h2 id="7-swa-ca">7. 读取路径：SWA 环展开、CA 按页取</h2>
+<h3 id="71-swa">7.1 SWA 读取</h3>
+<p><code>prepare_tensor_input_v4.cpp:786-805</code> 只算 <code>offset</code> 与 <code>len</code>：</p>
+<pre><code class="language-cpp">current_offset = seqlen_k - seqlen_q + j;
+real_window_size = min(current_offset + 1, window_size);
+offset = state_id * swa_block_size + (current_offset - real_window_size + 1) % swa_block_size;
+len = real_window_size;
+</code></pre>
+<p>GPU 侧再展开成索引（<code>deepinfer/model_executor/layers/tilelang_ops/get_kv_index.py:80-102</code>）：</p>
+<pre><code class="language-text">index[i] = offset // swa_block_size * swa_block_size
+           + (offset + arange(len)) % swa_block_size
+</code></pre>
+<p>所以 ring 读是“先定位 ring 基址，再对窗口内每个位置取模”。窗口不会跨出 ring，因为 <code>real_window_size &lt;= swa_block_size</code>。</p>
+<h3 id="72-ca">7.2 CA 读取</h3>
+<p><code>get_kv_index.py:60-77</code>：</p>
+<pre><code class="language-text">pos = offset + j;
+slot = block_tables.flatten()[pos // token_per_block] * token_per_block
+       + pos % token_per_block;
+</code></pre>
+<p><code>token_per_block = block_size // ratio</code>；<code>pos</code> 是压缩 token 的逻辑位置；越界或无效返回 -1。decode 读取的是“已经压缩后的 token”，不是原始 token；原始 token 的读取由 SWA 负责。</p>
+<h2 id="8">8. 落盘、截断与覆盖</h2>
+<ul>
+<li><strong>落盘粒度</strong>：<code>KVSTORE_GRAIN=128</code>（<code>cache_engine.py:34</code>）；<code>select_state_slice_to_store</code> 断言 <code>last_hit_position % 128 == 0</code>（<code>:709-733</code>）。</li>
+<li><strong>落盘内容</strong>：<code>state_size_to_disk = stored SWA</code>；<code>select_state_slice_to_store</code> 在 <code>EXTRA_STATE=0</code> 时直接 <code>state_cache[state_id, :state_size_to_disk]</code> 整段返回（<code>:735-745</code>）。</li>
+<li><strong>EXTRA_STATE=1</strong>：<code>_carve_state_views</code> 把 kvstore ring 按层切成 <code>[层数, ring, token_bytes]</code>，<code>select_state_slice</code> 用 <code>index % block_size_inference/cache</code> 把 kvstore ring 映射到 inference ring（<code>state_cache.py:12-35</code>）；<code>load_state_to_cache</code> 反向 scatter（<code>:48-71</code>）。</li>
+<li><strong>截断</strong>：<code>_is_dropped_swa_layer</code> 在 <code>YOCO_PREFILL_TRUNCATION_MODE != off</code> 且 <code>n_prefill_layer &lt; num_hidden_layers</code> 时，把 <code>layer_id &gt;= n_prefill_layer</code> 的 SWA 放进 dropped region（<code>cache_engine.py:150-153</code>）；否则全部 stored。</li>
+<li><strong>覆盖</strong>：SWA ring 不擦除旧值；<code>pos % ring</code> 覆盖同一 slot，读取窗口只覆盖最近 <code>real_window_size</code> 个位置。被拒绝 draft 的 slot 也只靠下一轮写入覆盖（DFlash 报告的同一结论）。</li>
+<li><strong>压缩 state 不落盘</strong>：它只存在于 <code>total_bytes_inference</code> 的尾部；PE→CE 传完整 state，落盘只传前缀。恢复时压缩 state 由 prefill 重算，不从 disk 读。</li>
+</ul>
+<h2 id="9">9. 风险与边界</h2>
+<ol>
+<li><strong>无 <code>block_size % ratio == 0</code> 校验</strong>：<code>CacheConfig._verify_args</code> 只查 <code>gpu_memory_utilization &lt;= 1</code>（<code>deepinfer/config.py:156-159</code>）；<code>block_size // ratio</code> 一旦不整除会静默截断，C++ 侧 <code>compressed_block_size = block_size / n</code> 也可能出现 0。默认 128/1/2 不会触发，但这是配置面缺陷，不是“已证明线上 bug”。</li>
+<li><strong><code>swa_size_per_token</code> 用整除</strong>：<code>swa_size // swa_block_size</code>（<code>cache_engine.py:350</code>）。本例 71,296//135=528 余 16，恰好 token 记录仍是 528；若未来格式改变使每层 pad 不是 32 的整数倍，最后一条 token 的 view 会与 pad 重叠/越界。当前格式下安全。</li>
+<li><strong>consumer SWA 占位</strong>：<code>_has_SWA</code> 有意不看 <code>use_swa</code>，YoCo consumer 层也分配整段 SWA ring（<code>cache_engine.py:635-641</code>）。truncation 关闭时全部计入 state slot，是纯内存开销；开启时被放进 dropped region。</li>
+<li><strong><code>_state_bytes</code> 假定 <code>[tokens,2,head_dim]</code> FP32</strong>：这是 state 的固定 schema，不随量化格式变化；main 用 <code>compress_dim=512</code>、index 用 <code>head_dim=128</code>。若未来引入非 FP32 state 或 3 分量（如 K/V 分离），这里需要改。</li>
+<li><strong>state slot 不是 KV block 的一部分</strong>：<code>get_num_state_slots</code> 与 <code>num_gpu_blocks</code> 独立；<code>bytes_per_block</code> 只描述 paged KV，<code>bytes_of_state_per_seqs</code> 单独记录（<code>cache_engine.py:905-908</code>）。做容量估算时不能把两者相加成一个“每 token 成本”。</li>
+<li><strong>全 attention 不支持</strong>：<code>KVCacheManager.process</code> 明确 <code>raise AssertionError</code>（<code>:412-414</code>）。这不是 bug，是当前 V4.1 的边界；任何 <code>kv_compress_ratio=0</code> 且非 SWA 的层都会在启动时失败。</li>
+<li><strong>落盘不含压缩 KV</strong>：<code>state_size_to_disk</code> 只有 SWA。若把“KV cache 落盘”理解为“压缩 KV 也持久化”，这个仓不满足；压缩 KV 在 <code>gpu_blocks</code> 里，落盘/恢复不在本文件范围内。</li>
+</ol>
+<h2 id="10">10. 可执行证据</h2>
+<p><code>notes/deepseek-ai-deep/evidence/kv_layout_check.py</code> 用 <code>ast</code> 从 pinned <code>cache_engine.py</code> 提取 <code>StateBlock</code> 与纯函数，在 CPU 上构造合成配置并跑 10 项检查：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>528 / 288 B per token，<code>[data|scale]</code> 交错</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>index KV = 64 + 4 = 68 B</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SWA ring = 128+7=135，每层 71,280→71,296 B</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C1 无 state，C2 state 窗口 = 8</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>5</td>
+<td>state 总量二次推导 = 288,288 B</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>6</td>
+<td>to-disk = 213,888 B，dropped = 73,728 B</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>7</td>
+<td>block 219,648 B，逐层 index/main 拆分</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>8</td>
+<td>SWA store slot == read index（含跨 ring 回绕）</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CA prefill slot == decode slot（4 个压缩 token）</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>10</td>
+<td>state slots 100→121，1→2</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p>运行：</p>
+<pre><code class="language-bash">cd notes/deepseek-ai-deep
+CUDA_VISIBLE_DEVICES=&quot;&quot; python3 evidence/kv_layout_check.py
+</code></pre>
+<p>输出 JSON：<code>notes/deepseek-ai-deep/evidence/runtime/kv-layout.json</code>。脚本不 import <code>cache_engine</code>（它依赖 <code>deepinfer._C</code>/Triton），而是 AST 提取目标类与函数后在隔离命名空间执行；这是<strong>布局算术</strong>证据，不是 CUDA 运行证据。</p>
+<h2 id="11">11. 未验证</h2>
+<ul>
+<li>未加载真实 V4.1 checkpoint，层数/ratio/window 组合未实测；表内数字是合成配置的公式结果。</li>
+<li>未在 GPU 上分配 <code>gpu_blocks/gpu_states</code>，未验证 <code>cuda_utils.alloc_tensor</code> 的对齐/越界行为。</li>
+<li>未跑 <code>select_state_slice_tl</code> / <code>load_state_to_cache_tl</code> kernel，未验证 ring 重排在真实 GPU 上的边界（<code>last_hit_position</code> 为负、窗口小于 ring 等）。</li>
+<li>未复现 <code>block_size</code> 非 128 或 ratio 不整除的启动路径；风险 1 是静态推断，不是实测崩溃。</li>
+<li>未测落盘/恢复的端到端字节一致性；<code>state_size_to_disk</code> 与实际文件大小的关系需要 KV store 侧代码才能闭环。</li>
+</ul>
+<h2 id="12">12. 一句话</h2>
+<p>DeepInfer 的 KV cache 是“<strong>paged 压缩 KV + 每序列 SWA ring + 不落盘的压缩 state</strong>”三层结构；容量瓶颈主要来自 SWA ring 与 state slot 对齐，而不是压缩 KV 本身；落盘只保存 stored SWA 前缀，压缩 state 与消费层 SWA 都依赖重算或丢弃。</p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
