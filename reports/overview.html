@@ -129,6 +129,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><a href="dsa-reference.html"><code>2026-12-04-deepseek-v3.2-dsa-参考实现审计.md</code></a></td>
 <td>语义稀疏、计算稠密：参考 demo 仍分配 n² score/mask</td>
 </tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>V3.2 稀疏注意力真实 kernel 审计（增量）</td>
+<td><a href="sparse-kernel.html"><code>2026-12-04-deepseek-v3.2-稀疏注意力真实kernel审计.md</code></a></td>
+<td>FlashMLA PR #98 真只算 top-k；DeepGEMM PR #200 只加速 indexer logits</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>

@@ -1,0 +1,250 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek-V3.2 稀疏注意力真实 kernel 审计：DeepGEMM PR #200 与 FlashMLA PR #98 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">DeepGEMM PR #200 与 FlashMLA PR #98：谁真只算 top-k，谁只是加速 logits。</div><h1 id="deepseek-v32-kernel-deepgemm-pr-200-flashmla-pr-98">DeepSeek-V3.2 稀疏注意力真实 kernel 审计：DeepGEMM PR #200 与 FlashMLA PR #98</h1>
+<ul>
+<li>快照：2026-12-04</li>
+<li>结论先行，证据在后；所有断言附 <code>path:line</code>，锚点相对各 PR worktree。</li>
+<li>边界：静态阅读 + 数值上界推算。<strong>未编译、未跑 GPU、未复现 TFLOPS</strong>；本机无 <code>nvcc</code>，无 H800。</li>
+</ul>
+<h2 id="1">1. 一句话结论</h2>
+<p>V3.2 参考 demo 里的 DSA 是「<strong>语义稀疏、计算稠密</strong>」；而发布版把这套语义拆成两个生产 kernel：</p>
+<ul>
+<li><strong>FlashMLA PR #98</strong> 负责「<strong>只算 top-k</strong>」：它真的只 gather <code>indices</code> 指定的 token，prefill 循环次数就是 <code>topk/B_TOPK</code>。</li>
+<li><strong>DeepGEMM PR #200</strong> 负责「<strong>快速算出 top-k 的候选分数</strong>」：它不省 FLOPs，只把 indexer logits 从 torch 级实现压到 Hopper WGMMA 上，输出仍是完整 <code>q × kv</code> logits。</li>
+</ul>
+<p>所以「稀疏」落在 FlashMLA 侧，「省时间」落在 DeepGEMM 侧，两者是串联而不是同一个 kernel。</p>
+<h2 id="2-pr-gh-pr-view">2. 三个 PR 的定位（已核 <code>gh pr view</code>）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>仓库</th>
+<th>标题</th>
+<th>状态</th>
+<th>改动</th>
+<th>head commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#200</td>
+<td>deepseek-ai/DeepGEMM</td>
+<td>Add DeepSeek V3.2 indexer logit kernels for H800 (SM90)</td>
+<td>MERGED 2025-09-29</td>
+<td>+1602 / −0，10 文件</td>
+<td><code>7c95b14aa4a66edd7b682e5acdde62351ca81197</code></td>
+</tr>
+<tr>
+<td>#98</td>
+<td>deepseek-ai/FlashMLA</td>
+<td>Add Sparse Attention Kernels on Hopper</td>
+<td>MERGED 2025-09-29</td>
+<td>+3510 / −645，64 文件</td>
+<td><code>3969f20ba90d1946246ffbc7db48081063802459</code></td>
+</tr>
+</tbody>
+</table>
+<p>两个 PR 同日合并，对应 2025-09-29 的 V3.2 发布；FlashMLA README 的 2025.09.29 条目写明「token-level sparse attention kernels ... achieve up to 640 TFlops during prefilling and 410 TFlops during decoding」（<code>README.md:21</code>；prefill 640 另见 <code>README.md:50</code>，decode 410 另见 <code>README.md:34</code>）。</p>
+<h2 id="3-flashmla-pr-98-top-k">3. FlashMLA PR #98：真的只算 top-k</h2>
+<h3 id="31-decode-prefill-indices">3.1 接口把稀疏写进形状（decode 与 prefill 是两套 indices 约定）</h3>
+<ul>
+<li>文档原文：「only tokens in the <code>indices</code> array will be attended to」（<code>flash_mla/flash_mla_interface.py:22</code>、<code>:125</code>）。</li>
+<li><strong>decode</strong>（<code>flash_mla_with_kvcache_sm90</code>）：<code>indices</code> 是 3D <code>(batch_size, seq_len_q, topk)</code>，int32，非法条目设 <code>-1</code> 或 <code>&gt;= total_seq_len_kv</code>（<code>flash_mla/flash_mla_interface.py:56</code>）；值本身已编码 page block（<code>page_block_index * page_block_size + offset</code>），因此 kernel 不需要 <code>block_table</code>（<code>README.md:127-129</code>）。启用稀疏时强制 <code>causal == False</code>（<code>flash_mla/flash_mla_interface.py:64-65</code>）。</li>
+<li><strong>prefill</strong>（<code>flash_mla_sparse_fwd(q, kv, indices, sm_scale, d_v=512)</code>）：<code>q: [s_q, h_q, d_qk]</code>、<code>kv: [s_kv, h_kv, d_qk]</code>、<code>indices: [s_q, h_kv, topk]</code>，非法值 <code>-1</code> 或 <code>&gt;= s_kv</code>（<code>flash_mla/flash_mla_interface.py:82-105</code>，形状在 <code>:93-95</code>）；返回 <code>(output, max_logits, lse)</code>，output <code>[s_q, h_q, d_v]</code>（<code>:102-104</code>）。prefill 签名里没有 <code>causal</code> 参数。</li>
+<li>README 给出等价 PyTorch：<code>focused_kv = kv[indices]</code> 再 <code>Q @ focused_kv^T</code>，输出 <code>[s_q, h_q, topk]</code>（<code>README.md:160-166</code>）——softmax 的宽度就是 topk，不是 s_kv。</li>
+</ul>
+<h3 id="32-prefill-kernel-topk">3.2 prefill kernel 的循环次数就是 topk</h3>
+<ul>
+<li><code>num_topk_blocks = params.topk / B_TOPK</code>（<code>csrc/sm90/prefill/sparse/fwd.cu:172</code>）。</li>
+<li>producer warpgroup 从 <code>params.indices + s_q_idx*params.topk</code> 取索引（<code>:550</code>），每个索引乘 <code>stride_kv_s_kv</code> 得到真实地址（<code>:564</code>），并记录 <code>is_token_valid = t &gt;= 0 &amp;&amp; t &lt; params.s_kv</code>（<code>:565</code>）。</li>
+<li>加载 tile 用 <code>cp_async_cacheglobal_l2_prefetch_256B</code>，非法 token 走 <code>is_token_valid</code> 短路（<code>:581-586</code>）。</li>
+<li>主循环 <code>for (block_idx = 0; block_idx &lt; num_topk_blocks; block_idx += 2)</code>（<code>:598-599</code>），<strong>没有对 s_kv 的遍历</strong>。</li>
+<li>断言 <code>topk % (2*B_TOPK) == 0</code>、<code>topk &gt; 0</code>、<code>h_kv == 1</code>（<code>:644-646</code>）。</li>
+</ul>
+<h3 id="33-decode-kernel-paged-kv">3.3 decode kernel 用 paged KV + 索引块</h3>
+<ul>
+<li><code>kBlockN = TOPK_BLOCK_SIZE</code>（<code>csrc/sm90/decode/sparse_fp8/splitkv_mla.cu:192</code>），任务边界 <code>ceil_div(params.topk, kBlockN)</code>（<code>:195</code>）。</li>
+<li>宏 <code>GET_TOKEN_INDEX(block_idx)</code> 直接从 <code>gIndices</code> 取 token id（<code>:451</code>）。</li>
+<li>由 token id 换 page：<code>block_index = token_index/PAGE_BLOCK_SIZE</code>、<code>rel_idx_in_block = (token_index+PAGE_BLOCK_SIZE) % PAGE_BLOCK_SIZE</code>（<code>:466-467</code>）；注释明确 <code>-1</code> 时不会越界（<code>:467</code>）。</li>
+<li>预取下一个 block 的索引（<code>:452</code>、<code>:464-465</code>），并用 <code>int2 indices</code> 标出 <code>-1</code> 无效位（<code>:521-522</code>）。</li>
+<li>断言 <code>topk % TOPK_BLOCK_SIZE == 0</code>（<code>:547</code>）。</li>
+</ul>
+<h3 id="34">3.4 结论</h3>
+<p>FlashMLA 的 sparse 路径是<strong>真稀疏</strong>：访存、tile 循环、softmax 宽度全部是 topk 量级，代价是必须关 causal、topk 要对齐块、非法索引靠 <code>-1</code> 协议处理。</p>
+<h2 id="4-deepgemm-pr-200-flops-logits">4. DeepGEMM PR #200：不省 FLOPs，只加速 logits</h2>
+<h3 id="41-logits">4.1 输出是完整 logits 张量</h3>
+<ul>
+<li><code>fp8_mqa_logits</code> 分配 <code>torch::empty({aligned_seq_len, aligned_seq_len_kv}, float32)</code>（<code>csrc/apis/attention.hpp:106</code>），再裁到 <code>(seq_len, seq_len_kv)</code>（<code>:107</code>）。</li>
+<li><code>fp8_paged_mqa_logits</code> 分配 <code>{batch_size*next_n, aligned_max_context_len}</code>（<code>:203</code>），裁到 <code>max_context_len</code>（<code>:204</code>）。</li>
+<li>两者都可选 <code>clean_logits</code>（<code>:119-120</code>、<code>:217-218</code>），调用 <code>smxx_clean_logits</code> 把范围外位置写 <code>-inf</code>。</li>
+</ul>
+<h3 id="42-kernel-kv-top-k">4.2 kernel 侧遍历的是 kv 区间，不是 top-k</h3>
+<ul>
+<li>调度用 <code>cu_seq_len_k_start/end</code> 缩出 <code>[start, end)</code>（<code>sm90_fp8_mqa_logits.cuh:129-138</code>），并 <code>ceil_div(end - start, BLOCK_KV)</code> 得到 <code>num_kv_blocks</code>（<code>:141</code>）。</li>
+<li>TMA 侧按 <code>num_kv_blocks</code> 逐块发 <code>tma_copy</code>（<code>:184-190</code>），math 侧同样按块做 WGMMA（<code>:233</code>）。</li>
+<li>归约后写回 <code>logits[q_idx*stride_kv + kv_offset + v_0_offset]</code>（<code>:302-303</code>）。</li>
+<li>paged 版本用 <code>PagedMQALogitsScheduler</code> 按 <code>(q_idx, kv_idx)</code> 分片（<code>sm90_fp8_paged_mqa_logits.cuh:212</code>），写回 <code>kv_offset = q_idx*kNextN*logits_stride + ...</code>（<code>:328</code>）。</li>
+<li><code>smxx_clean_logits</code> 只把 <code>[ks,ke)</code> 外填 <code>-inf</code>：区间外整块用 <code>SM90_BULK_COPY_S2G</code> 批量覆盖（<code>smxx_clean_logits.cuh:44-51</code>），边界零头逐元素写 <code>neg_inf</code>（<code>:60-63</code>）。<strong>不改变输出是稠密 logits 的事实</strong>。</li>
+</ul>
+<h3 id="43-logits">4.3 测试也证实是 logits 语义</h3>
+<p><code>tests/test_attention.py:110-118</code> 的 <code>test_mqa_logits</code> 扫 <code>seq_len ∈ {2048, 4096}</code> × <code>seq_len_kv ∈ {4096 … 131072}</code>（<code>:113-114</code>），paged 版本 <code>test_paged_mqa_logits</code> 用 <code>max_model_len = 111000</code>、batch 64/128（<code>:179-186</code>），对照参考实现后 <code>assert diff &lt; 1e-3</code>（<code>:221-222</code>）。<strong>没有任何 topk 参数</strong>，测的是 logits 正确性与带宽。</p>
+<h3 id="44">4.4 结论</h3>
+<p>PR #200 是 indexer 的<strong>吞吐优化</strong>：WGMMA + TMA + FP8 输入 + 寄存器重配（<code>kNumTMARegisters=32</code>/<code>kNumMathRegisters=112</code>，<code>sm90_fp8_mqa_logits.cuh:120-121</code>）。选 top-k 仍由调用方完成——V3.2 栈里就是 DeepSelect（<code>DeepSelect</code> 卡已核实），DeepInfer 里是 <code>from deep_select.interface import topk</code>。</p>
+<h2 id="5-v32-demo">5. 与 V3.2 参考 demo 的三层对照</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>实现</th>
+<th>访存/循环量</th>
+<th>softmax 宽度</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参考 demo</td>
+<td><code>DeepSeek-V3.2-Exp/inference</code>（TileLang，<code>inference/kernel.py:209-214</code>）</td>
+<td>全 <code>n×n</code></td>
+<td>全 n</td>
+<td>教学/对齐数值</td>
+</tr>
+<tr>
+<td>indexer</td>
+<td>DeepGEMM PR #200（SM90）</td>
+<td><code>q × kv</code> 区间（受 <code>cu_seq_len_k</code> 缩窄）</td>
+<td>不做 softmax，输出 logits</td>
+<td>产候选分数</td>
+</tr>
+<tr>
+<td>attention</td>
+<td>FlashMLA PR #98（SM90 sparse）</td>
+<td><code>q × topk</code></td>
+<td>topk</td>
+<td>真稀疏注意力</td>
+</tr>
+</tbody>
+</table>
+<p>关键差别：demo 用 <code>index_score.topk(min(index_topk, end_pos), -1)[1]</code> 选出索引（<code>inference/model.py:483</code>），随后仍构造 <code>n×n</code> 的 <code>index_mask</code>（<code>:584</code>）并对全量 <code>scores</code> 做 softmax（<code>:588</code>）。FlashMLA 把「mask + softmax」的宽度直接换成 topk，这才是省的地方。</p>
+<h2 id="6">6. 数值上界（推算，非实测）</h2>
+<p>参数取 V3.2 配置：indexer <code>index_n_heads=64</code>、<code>index_head_dim=128</code>（<code>inference/config_671B_v3.2.json:23-24</code>），<code>index_topk=2048</code>（<code>:25</code>），主注意力 <code>n_heads=128</code>（<code>:8</code>）。</p>
+<p>主注意力的每头维度要按<strong>推理 kernel 实际跑的 MQA（absorbed）形态</strong>取 <code>head_dim_k=576</code>、<code>head_dim_v=512</code>——PR #98 README 的 MLA Mode 注释明确「MQA … <code>head_dim_k</code> = 576 with <code>head_dim_v</code> = 512」，而配置里的 <code>qk_nope=128</code>+<code>qk_rope=64</code>=192、<code>v_head_dim=128</code>（<code>:18-20</code>）是 MHA（未 absorb）形态（<code>README.md:69</code>）。两者每头 FLOPs 差 1088/320≈3.4 倍，本表按 MQA 计，因为 FlashMLA 的 sparse prefill 走的就是 MQA（<code>README.md:65</code> 支持矩阵「Sparse Prefill | Hopper | MQA」）。</p>
+<p>按「每个 matmul 计 2 FLOPs/元素、忽略 causal 减半」估：</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>dense 注意力</th>
+<th>sparse 注意力</th>
+<th>indexer logits</th>
+<th>sparse+indexer</th>
+<th>相对 dense</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8,192</td>
+<td>18.7 TFLOP</td>
+<td>4.7 TFLOP</td>
+<td>1.1 TFLOP</td>
+<td>5.8 TFLOP</td>
+<td>3.2×</td>
+</tr>
+<tr>
+<td>32,768</td>
+<td>299 TFLOP</td>
+<td>18.7 TFLOP</td>
+<td>17.6 TFLOP</td>
+<td>36.3 TFLOP</td>
+<td>8.2×</td>
+</tr>
+<tr>
+<td>131,072</td>
+<td>4,785 TFLOP</td>
+<td>74.8 TFLOP</td>
+<td>281 TFLOP</td>
+<td>356 TFLOP</td>
+<td>13.4×</td>
+</tr>
+</tbody>
+</table>
+<p>读法：</p>
+<ol>
+<li>长上下文下 <strong>indexer 反而是主要成本</strong>（131K 时 281 TFLOP &gt; sparse attention 74.8 TFLOP），这解释了 DeepGEMM 为什么要单独做 indexer kernel。</li>
+<li>若 indexer 也做成真稀疏（只对候选集打分），还能再省一截；当前实现没有。</li>
+<li>演示用 logits 显存（FP32）：8K 0.3GB、32K 4.3GB、128K 68.9GB；demo 的稠密 score 则需 17GB / 275GB / 4.4TB——参考实现不适合长上下文，与前一份 DSA 审计结论一致。</li>
+</ol>
+<h2 id="7">7. 需要标为未验证 / 风险的地方</h2>
+<ul>
+<li><strong>PR #98 的 640 / 410 TFlops 未复现</strong>（<code>README.md:21</code>、<code>:34</code>、<code>:50</code>）。本机无 H800、无 <code>nvcc</code>，且当前 FlashMLA README 顶部 2026-09-30 条目已移除 Hopper 与 V3/V3.2/V4.0 支持（<code>notes/deepseek-ai-deep/repos/FlashMLA/README.md:3</code>），当前 HEAD <code>98cea92</code> 的 sparse 已迁到 SM100 + Ascend，<strong>这份 PR worktree 才是跑 V3.2 Hopper 路径的代码</strong>。</li>
+<li><strong>demo 侧 indexer 有两处静态不一致（未运行验证，不定性为 bug）</strong>：
+  1. <strong>秩不一致</strong>：<code>act_quant</code> 按 <code>inference/kernel.py:108</code> 返回 <code>(*x.shape[:-1], N // block_size)</code>；在 <code>block_size=128</code>（<code>inference/model.py:15</code>）、<code>index_head_dim=128</code>（<code>inference/model.py:441</code>）下 <code>q_scale</code> 是 <code>(bsz, seqlen, n_heads, 1)</code>。<code>inference/model.py:478-479</code> 再 <code>unsqueeze(-1)</code> 相乘，结果仍是 4D，并于 <code>inference/model.py:480</code> 当作 <code>q_s</code> 传入；而 <code>inference/kernel.py:211</code> 声明的是 3D <code>T.Tensor[(b, m, h), FP32]</code>。
+  2. <strong>只读 head 0</strong>：<code>inference/kernel.py:220-221</code> 用 <code>q_s[i_b, i_m, 0]</code> 填充长度 <code>h</code> 的 <code>q_s_frag</code>，随后 <code>inference/kernel.py:241</code> 按 <code>q_s_frag[i_h]</code> 逐 head 使用。若 TileLang 按声明秩检查会直接报错；若接受扁平化，则 per-head 权重会退化为 head-0 权重。两种后果都需实机验证。</li>
+<li><strong>PR #200 没有这两处问题</strong>：它的 <code>weights</code> 是 2D <code>(seq_len, num_heads)</code>（<code>csrc/apis/attention.hpp:80</code> <code>get_shape&lt;2&gt;(weights)</code>；paged 版 <code>:153</code> 为 <code>(batch_size*next_n, num_heads)</code>），并在 <code>:83-84</code> 断言 <code>seq_len == seq_len_</code>、<code>num_heads == num_heads_</code>；<code>q</code> 也是 3D <code>(seq_len, num_heads, head_dim)</code>（<code>:78</code>），没有 <code>q_s</code>、没有显式 batch 维——即 batch 要么折叠进 <code>seq_len</code>，要么只支持 batch=1，与 demo 的显式 batch 维是两种设计。</li>
+<li><strong>PR #200 断言 <code>arch_major == 9</code> 否则 <code>DG_HOST_UNREACHABLE</code></strong>（<code>csrc/apis/attention.hpp:110-115</code>、<code>:207-213</code>）：它是 SM90 专用 kernel，不是通用实现。</li>
+<li><strong>paged 版本有 <code>// TODO: deal with -1?</code></strong>（<code>sm90_fp8_paged_mqa_logits.cuh:265</code>），<code>-1</code> 索引在 logits 侧的语义未在该处处理。</li>
+<li>本报告的 FLOPs 与显存是理论上界；实际 kernel 有效率、块对齐、occupancy 都会改变数字。</li>
+</ul>
+<h2 id="8">8. 可复用判断</h2>
+<ul>
+<li>要判断一个「稀疏注意力」实现是否真省，看三个量：tile 循环上限、softmax 宽度、score/mask 张量形状。三者都是 topk 量级才是真稀疏。</li>
+<li>indexer 与 attention 是两个可独立优化的对象：indexer 是「q×kv 的打分」，attention 是「q×topk 的聚合」。混为一谈会得出错误的复杂度结论。</li>
+<li>教学 demo 与生产 kernel 的差距不该用 TFLOPS 衡量，而该用「tensor 形状是否随序列长度平方增长」衡量。</li>
+</ul>
+<h2 id="9">9. 证据索引</h2>
+<ul>
+<li>DeepGEMM PR #200 worktree：<code>.agent-memory/assets/notes/deepseek-ai-deep/pr-audit/DeepGEMM-pr200</code>（<code>7c95b14</code>）</li>
+<li>FlashMLA PR #98 worktree：<code>.agent-memory/assets/notes/deepseek-ai-deep/pr-audit/FlashMLA-pr98</code>（<code>3969f20</code>）</li>
+<li>相关前序报告：<a href="dsa-reference.html">V3.2 DSA 参考实现审计</a>、<a href="inference-stack.html">推理栈端到端</a>、<a href="source-deep-read.html">47 仓源码级深读</a></li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
