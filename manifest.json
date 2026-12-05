@@ -10,6 +10,7 @@
     "engram-mhc",
     "scheduler-kv",
     "cp-dp-ep",
+    "weight-loading",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",

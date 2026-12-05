@@ -1,0 +1,396 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 权重加载与 FP8/FP4 量化格式：源码级审计 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">不做在线量化；普通 FP8、FP4 专家、Engram 表三条通道，三种 scale 格式。</div><h1 id="deepinfer-fp8fp4">DeepInfer 权重加载与 FP8/FP4 量化格式：源码级审计</h1>
+<ul>
+<li><strong>对象</strong>：<code>deepseek-ai/DeepInfer</code></li>
+<li><strong>commit</strong>：<code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>（2026-12-02）</li>
+<li><strong>方法</strong>：静态阅读，只读源码；未安装、未构建、未加载 checkpoint、未运行 kernel</li>
+<li><strong>边界</strong>：仓库不含 HF <code>config.json</code>，具体层数、专家数、Engram 表大小不可见；所有维度结论都以代码里的断言/形状为准，不外推</li>
+</ul>
+<h2 id="1">1. 结论</h2>
+<ol>
+<li><strong>DeepInfer 不做在线量化。</strong> 它消费的是已经量化好的 HF checkpoint：普通 FP8 参数加载 <code>F8_E4M3</code> 权重 + <code>F8_E8M0</code> scale，专家参数加载 <code>F8_E4M3</code> 权重 + packed UE8M0 scale，加载器只做字节搬运/布局转换，<strong>不 requant</strong>。</li>
+<li><strong>三条加载通道，三种 scale 格式。</strong> 普通 2D FP8 参数：scale 先还原成 FP32，再统一打包成 backend 的 <code>int32/int16</code> packed UE8M0；FP4 专家：HF 的 <code>F8_E8M0</code> 字节直接 <code>view</code> 成 <code>param.sf.dtype</code> 拷贝，跳过通用转换；Engram 表：scale 还原成 FP32，等 runtime <code>gather_sf()</code> 再打包。</li>
+<li><strong>专家权重是“按 expert 拼回 3D packed 布局”。</strong> HF 每专家存 <code>w1/w3/w2</code>，运行时 <code>linear1</code> 是 <code>cat([w1,w3], dim=0)</code>、<code>linear2</code> 是 <code>w2</code>，权重 <code>(n_local, h_out, h_in//2)</code> int8 e2m1 packed，scale 列主序 packed UE8M0。</li>
+<li><strong><code>set_ue8m0_sf</code> 生成的 <code>param.ue8m0_sf</code> 在本仓没有消费者。</strong> 它是为兼容别的 runtime 预留的预打包属性；前向实际消费的是 <code>param.sf</code>，由 <code>ReplicatedLinear</code> 在构造时转成 <code>PLATFORM.fp8_sf_type</code>。这不是错误，但会让读者误以为前向用 <code>ue8m0_sf</code>。</li>
+<li><strong>加载是“先 materialize 再覆盖”</strong>：先在 meta device 上建模型，按参数元数据分配目标张量（普通 FP8 用 meta 空 <code>sf</code>，Engram 表在 CUDA 分配 <code>sf</code>，FP4 专家直接分配 packed 3D 布局），再逐参数覆盖。这样可以在加载前完成形状/覆盖检查，但峰值显存由“目标布局 + 读取缓冲”共同决定。</li>
+<li><strong>覆盖检查是 fail-closed 的</strong>：index 里缺 shard、index 引用的 tensor 不在 shard、出现独立 <code>hc_*_norm.weight</code>、出现 <code>model.</code> 前缀别名、专家 w1/w2/w3 不成对或 id 不连续、Expert 数量不等于配置，都会在加载前报错。</li>
+<li><strong>EP 冗余专家复用同一份 HF 权重</strong>：<code>_local_expert_ids</code> 用 <code>physical_to_logical</code> 把冗余专家映射回 logical id，所以 <code>n_redundant_experts</code> 不会要求 checkpoint 多存权重；代价是同一份权重在多个 rank 上重复加载。</li>
+<li><strong>本报告能证明“格式与路径”，不能证明“数值正确/性能”</strong>：没有 checkpoint、没有 SM100/Ascend 950，也没有跑 <code>load_hf_checkpoint</code>；scale 的数值正确性、packed 格式合法性、GEMM 结果都未运行验证。</li>
+</ol>
+<h2 id="2">2. 加载链路总览</h2>
+<pre><code>HF safetensors (index.json)
+        │
+        ├─ prepare_hf_coverage()      校验 shard/别名/HC 折叠，建立覆盖表
+        ├─ build_model_on_meta()      只建 meta 参数，不占显存
+        ├─ materialize_hf_parameter() 按目标布局分配真实张量
+        ├─ load_hf_checkpoint()
+        │     ├─ 普通参数     F8_E4M3 + F32 sf  → set_ue8m0_sf()
+        │     ├─ 专家参数     per-expert 3D     → packed int8 + packed sf
+        │     └─ Engram 表    row shard         → FP8 + F32 sf（runtime 再打包）
+        └─ from_model_cfg()           构造 runtime 层，ReplicatedLinear 转 sf
+</code></pre>
+<p>入口在 <code>deepinfer/model_executor/model_loader.py:155-172</code>：<code>load_hf_checkpoint</code> 先 <code>model_params(gpt)</code> 做覆盖检查，再 <code>validate_hf_shapes</code>，最后在 30 分钟 watchdog 内 <code>load_covered_params</code>。模型构造在 <code>deepinfer/model_executor/models/deepseek.py:510-560</code>。</p>
+<h2 id="3">3. 覆盖检查：哪些情况在加载前就失败</h2>
+<p><code>prepare_hf_coverage</code> 在 <code>deepinfer/hugging_face/loading.py:28-66</code>：</p>
+<ul>
+<li>读 <code>model.safetensors.index.json</code> 的 <code>weight_map</code>；index 里列出的 shard 文件不存在 → <code>FileNotFoundError</code>（<code>:36-38</code>）。</li>
+<li>index 里出现 <code>hc_attn_norm.weight</code> / <code>hc_ffn_norm.weight</code> / <code>hc_head_norm.weight</code> → <code>ValueError</code>：只接受折叠进 HC 权重的版本，独立 norm 不支持（<code>:39-41</code>）。</li>
+<li><code>model.</code> 前缀造成重复别名 → <code>ValueError</code>（<code>:42-43</code>）。</li>
+<li>逐 shard <code>safe_open</code>，index 引用的每个 tensor 必须真的在 shard 里；否则 <code>ValueError</code>（<code>:44-59</code>）。</li>
+<li>之后才 <code>build_coverage</code> 建立普通/专家/Engram/别名四类映射（<code>:61</code>）。</li>
+</ul>
+<p><code>build_coverage</code> 在 <code>deepinfer/hugging_face/weights.py:88-110</code>；专家扫描 <code>_scan_expert_coverage</code> 在 <code>:116-149</code>：</p>
+<ul>
+<li>正则只匹配 <code>layers.N.ffn.experts.E.w{1,2,3}.weight</code> 或 <code>mtp.N....</code>（<code>:119</code>）。</li>
+<li>每个 expert 必须 <code>.weight</code> 与 <code>.scale</code> 成对，w1/w2/w3 齐全；expert id 必须连续 <code>range(len)</code>；数量必须等于 <code>gpt_cfg.moe.n_routed_experts</code>（MTP 用 <code>dflash_cfg</code> 覆盖）。不满足就跳过并 warning（<code>:121-149</code>）。</li>
+<li><code>linear1</code> 映射为 <code>(w1,w3)</code> 两个 HF tensor，<code>linear2</code> 映射为 <code>(w2,)</code> 一个（<code>:150-155</code>）。</li>
+</ul>
+<p><code>validate_hf_shapes</code> 在 <code>loading.py:86-121</code>：只读 safetensors header，不读数据。普通参数按 dim0 拼接后 shape 必须等于 runtime 参数；HC fn/sink 必须 FP32 且源 dtype <code>F32</code>；其余 dtype 必须匹配；tied alias 的 shape/dtype 必须一致。</p>
+<h2 id="4-fp8f8_e8m0-fp32-packed-ue8m0">4. 普通 FP8：<code>F8_E8M0 → FP32 → packed UE8M0</code></h2>
+<h3 id="41">4.1 读取</h3>
+<p><code>_TensorReader.read</code> 在 <code>deepinfer/hugging_face/weights.py:210-240</code>：</p>
+<ul>
+<li>每个 shard 只开一次文件句柄，读 8 字节 header 长度 + JSON header（<code>:212-220</code>）。</li>
+<li>按 <code>data_offsets</code> 校验字节范围：<code>end-start == prod(shape)*itemsize</code>，否则 <code>ValueError</code>（<code>:224-226</code>）。</li>
+<li>逐段 <code>readinto</code>，短读 <code>EOFError</code>（<code>:229-237</code>）。</li>
+<li><code>torch.frombuffer</code> 在 CPU 建视图，再 <code>.to(device)</code>（<code>:238-240</code>）。</li>
+</ul>
+<p>普通参数路径不走 <code>safe_open</code> 的 <code>get_tensor</code>，而是自己读字节；好处是只 stage 需要的区间，避免 mmap 大文件。</p>
+<h3 id="42-e8m0">4.2 E8M0 还原</h3>
+<p><code>_ue8m0_to_fp32</code> 在 <code>weights.py:163-167</code>：</p>
+<pre><code class="language-python">assert scale.dtype == torch.float8_e8m0fnu
+exponents = scale.view(torch.uint8).to(torch.int32) - 127
+return torch.ldexp(torch.ones_like(exponents, dtype=torch.float32), exponents)
+</code></pre>
+<p>E8M0 只有 8 位指数，值是 <code>2^(bits-127)</code>，所以 <code>ldexp</code> 还原是<strong>无损</strong>的；这一步不改变数值，只是把压缩字节变成 FP32 可读形式。</p>
+<h3 id="43">4.3 打包</h3>
+<p><code>set_ue8m0_sf</code> 在 <code>deepinfer/hugging_face/parameters.py:30-70</code>：</p>
+<ul>
+<li>只处理普通 2D E4M3 FP8；断言 <code>not mxfp4</code>、<code>not is_engram</code>、<code>dtype==float8_e4m3fn</code>、<code>dim==2</code>（<code>:39-40</code>）。</li>
+<li><code>einsum_info=(h,d,r)</code> 时按 <code>h</code> 分组并 <code>transpose_sf1=True</code>；否则按 <code>n_experts</code> 分组（<code>:41-46</code>）。</li>
+<li><code>sf</code> 是 meta 时 warning 跳过；是 CPU 时断言没有 stale <code>ue8m0_sf</code> 后跳过；只有 CUDA 才进打包列表（<code>:48-56</code>）。</li>
+<li>调 <code>tile_kernels.quant.batched_transpose_weight_sf(sfs, gran, transpose_sf1s, outs=...)</code>，写 <code>param.ue8m0_sf</code>（<code>:58-70</code>）。</li>
+</ul>
+<p><strong>关键发现</strong>：<code>ue8m0_sf</code> 在 DeepInfer 主仓没有消费者。全仓 grep 只出现在 <code>parameters.py:49/52/67/70</code> 和 <code>weights.py:14/427</code>；前向用 <code>param.sf</code>：</p>
+<ul>
+<li><code>deepinfer/model_executor/layers/linear.py:147</code> <code>weight = (self.weight, self.weight.sf)</code>；</li>
+<li><code>deepinfer/model_executor/layers/linear.py:158-159</code> 断言 <code>weight[1].dtype == PLATFORM.fp8_sf_type</code> 后调 <code>deep_gemm.fp8_fp4_gemm_nt</code>；</li>
+<li><code>v41f_projections.py:101/140</code>、<code>attn.py:120/133/233</code> 同样用 <code>.sf</code>。</li>
+</ul>
+<p>所以 <code>set_ue8m0_sf</code> 是“为别的 runtime 预打包”，在本仓是死属性；真正的转换发生在 <code>ReplicatedLinear.__init__</code>：</p>
+<ul>
+<li><code>deepinfer/model_executor/layers/linear.py:67-76</code>：<code>self.weight.sf = weight.sf</code>；若 <code>dtype != PLATFORM.fp8_sf_type</code>，调 <code>deep_gemm.transform_sf_into_required_layout(..., recipe=(1,32,32), is_sfa=False)</code>。</li>
+<li>GPU 的 <code>PLATFORM.fp8_sf_type = torch.int32</code>（<code>deepinfer/platform.py:69</code>），NPU 为 <code>torch.int16</code>（<code>platform.py:161</code>）。</li>
+</ul>
+<p>因此普通 FP8 的 scale 实际经历：HF <code>F8_E8M0</code> 字节 → <code>_ue8m0_to_fp32</code> → FP32 → <code>ReplicatedLinear</code> 构造时 <code>transform_sf_into_required_layout</code> → <code>int32/int16</code> packed。<code>set_ue8m0_sf</code> 的 <code>ue8m0_sf</code> 不参与这条链。</p>
+<h2 id="5-fp4-packed-checkpoint">5. FP4 专家：直接消费 packed checkpoint</h2>
+<h3 id="51">5.1 目标布局</h3>
+<p><code>materialize_hf_parameter</code> 在 <code>deepinfer/model_executor/models/v4_modules/containers.py:62-110</code>：</p>
+<ul>
+<li><code>packed_fp4=True</code> 时（<code>deepseek.py:523</code> 只对 <code>experts.linear1/linear2</code> 且 <code>mxfp4</code> 为真）：</li>
+<li>断言 2D <code>F8_E4M3</code>、<code>n_experts&gt;0</code>（<code>:73-75</code>）。</li>
+<li><code>k, remainder = divmod(shape[0], n_experts)</code>，<code>n=shape[1]</code>（<code>:76-77</code>）。</li>
+<li><code>sf_dtype=PLATFORM.fp8_sf_type</code>，必须是 int16/int32；<code>sf_pack_granularity = 32*itemsize</code>（<code>:78-80</code>）。</li>
+<li>断言 <code>k % sf_pack_granularity == 0</code>、<code>n % 32 == 0</code>、casting granularity 32、<code>param.sf</code> 是 FP32 且 <code>(n_experts*(k//32), n//32)</code>（<code>:81-84</code>）。</li>
+<li>分配 <code>result = (n_experts, n, k//2)</code> <strong>int8</strong>（e2m1 packed，<code>:85</code>）。</li>
+<li>分配 <code>sf = (n_experts, k//sf_pack_granularity, n).mT</code>（列主序，<code>:87</code>）。</li>
+<li><code>result.mxfp4 = True</code>（<code>:108-109</code>）。</li>
+</ul>
+<p>这解释了“为什么权重是 int8 但叫 FP4”：每个 int8 装两个 4-bit e2m1 值，<code>h_in//2</code> 就是 packed 后的 K 维。</p>
+<h3 id="52">5.2 读取与拷贝</h3>
+<p><code>_load_expert_params</code> 在 <code>weights.py:275-328</code>：</p>
+<ul>
+<li>只加载本 rank 的 local expert id（<code>:293</code>、<code>:312</code>）。</li>
+<li>断言 <code>param.dim()==3</code>、<code>dtype==int8</code>、<code>sf.dtype in (int16,int32)</code>、<code>shape[0]==len(ids)</code>（<code>:304-306</code>）。</li>
+<li>每 expert 读 <code>w1+w3</code> 或 <code>w2</code>，以及对应 <code>.scale</code>（<code>:313-315</code>）。</li>
+<li><code>scale.dtype</code> 必须是 <code>float8_e8m0fnu</code>（<code>:318</code>）。</li>
+<li><strong>直接 <code>scale.view(param.sf.dtype)</code></strong>，断言形状等于目标 <code>sf[local]</code>，然后 <code>copy_</code>（<code>:319-323</code>）。</li>
+<li>最后 <code>param.mxfp4 = True</code>，跳过通用 FP8 scale 转换（<code>:325</code>）。</li>
+</ul>
+<p>这一步没有 <code>ldexp</code>、没有 <code>transform_sf</code>、没有 requant；HF 的 packed UE8M0 字节按同样的列主序语义直接落位。docstring <code>weights.py:281-288</code> 明确说“view with backend dtype and copy back, without changing values or requantizing”。</p>
+<h3 id="53">5.3 冗余专家</h3>
+<p><code>_local_expert_ids</code> 在 <code>weights.py:248-272</code>：</p>
+<ul>
+<li>按 <code>layer_id</code> 排序 MoE 模块；<code>physical_to_logical = get_initial_global_physical_to_logical_map(num_routed, n_routed-num_routed)</code>。</li>
+<li><code>local_start=n_local_routed_experts*ep_rank</code>，取 <code>[local_start:local_start+n_local]</code>。</li>
+<li>冗余专家复用同一个 logical id，因此同一份 HF 权重会被多个 rank 读取；<code>eplb/__init__.py:34-42</code> 初始映射就是 <code>[0..num_routed-1, 0..num_extra-1]</code>。</li>
+</ul>
+<h2 id="6-engram-runtime">6. Engram 表：按行分片 + runtime 再打包</h2>
+<h3 id="61">6.1 分片</h3>
+<p><code>EngramEmbedding</code> 在 <code>deepinfer/model_executor/models/v4_modules/engram_parameters.py:16-64</code>：</p>
+<ul>
+<li><code>alignment = lcm(256, engram_parallel_size)</code>；</li>
+<li><code>num_embeddings = sum(head_vocab_sizes)</code>；</li>
+<li><code>padded_rows = ceil(num/alignment)*alignment</code>；</li>
+<li><code>num_per_part = padded_rows // engram_parallel_size</code>；</li>
+<li>本地 <code>embedding (num_per_part, embedding_dim)</code> bf16；挂 <code>is_engram/layer_id/head_vocab_sizes/head_dim/row_start/num_per_part</code>。</li>
+</ul>
+<h3 id="62">6.2 加载</h3>
+<p><code>_load_engram_tables</code> 在 <code>weights.py:331-386</code>：</p>
+<ul>
+<li>从 <code>row_start</code> 开始读本 rank 的行；按 <code>row_chunk_bytes=1&lt;&lt;28</code> 分块（<code>:357</code>、<code>:369</code>）。</li>
+<li>断言 HF 表宽 == runtime 表宽、scale 行数 == 表行数（<code>:364-365</code>）。</li>
+<li><code>valid_rows = min(local_rows, HF_rows - row_start)</code>；超过 HF 的 alignment 行置 <code>weight=0</code>、<code>sf=1</code>（<code>:367-382</code>）。</li>
+<li>权重是 FP8 字节直接 <code>copy_</code>；scale 先 <code>_ue8m0_to_fp32</code> 成 FP32 再 <code>copy_</code>（<code>:373-378</code>）。</li>
+</ul>
+<p>这里<strong>没有</strong>在加载时打包成 int32；打包推迟到 runtime：</p>
+<p><code>NgramEmbedding.gather_sf</code> 在 <code>deepinfer/model_executor/models/v4_modules/engram.py:100-105</code>：</p>
+<pre><code class="language-python">local_sf = _pack_ue8m0_to_int(self.sf)
+sf = local_sf.new_empty(group.size()*num_local_embeddings, local_sf.size(1))
+dist.all_gather_into_tensor(sf, local_sf, group=self.engram_group)
+</code></pre>
+<p><code>_pack_ue8m0_to_int</code> 在 <code>engram.py:27-32</code>：断言 FP32、最后一维 <code>%4==0</code>、所有值非负且低 23 位为 0，然后 <code>floor_divide(int32, 1&lt;&lt;23).to(uint8).view(PLATFORM.fp8_sf_type)</code>。这是把 4 个 UE8M0 字节装进一个 int32（GPU）或 2 字节装进 int16（NPU）。</p>
+<p><code>EngramRuntime.initialize</code> 在 <code>engram.py:214-231</code>：</p>
+<ul>
+<li>CPU 权重不先拷贝，而是用 <code>torch._C._construct_storage_from_data_pointer(p.data_ptr(), device, p.nbytes)</code> 造 CUDA storage 视图（<code>:216-222</code>）；<code>weights=[cuda_view_for_write(...)]</code>；</li>
+<li><code>sfs=[embedding.gather_sf()]</code>；</li>
+<li><code>buffer.write(weights, sfs=sfs)</code>；</li>
+<li><code>release_storage()</code> 释放本地 weight/sf。</li>
+</ul>
+<p>这条路径依赖 UVA 或 DeepEP 的 host 路径；本机没有 V4.1 checkpoint/DeepEP 环境，未运行验证。</p>
+<h2 id="7-sf">7. 运行时如何消费 <code>sf</code></h2>
+<h3 id="71">7.1 普通线性层</h3>
+<p><code>ReplicatedLinear.__init__</code> 在 <code>deepinfer/model_executor/layers/linear.py:66-76</code>：</p>
+<pre><code class="language-python">self.weight = reconstruct_param(weight)
+if self.weight.element_size() == 1:
+    self.weight.sf = weight.sf
+    if self.weight.sf.dtype != PLATFORM.fp8_sf_type:
+        self.weight.sf = deep_gemm.transform_sf_into_required_layout(
+            self.weight.sf, self.weight.size(0), self.weight.size(1),
+            recipe=(1, 32, 32), is_sfa=False,
+        )
+</code></pre>
+<p><code>apply_weight_fp8</code> 在 <code>:134-160</code>：</p>
+<pre><code class="language-python">weight = (self.weight, self.weight.sf)
+assert x[1].dtype == weight[1].dtype == PLATFORM.fp8_sf_type
+deep_gemm.fp8_fp4_gemm_nt(x, weight, out, out_acc, recipe=(1, 1, 32))
+</code></pre>
+<p>所以普通 FP8 的 <code>sf</code> 在层构造时完成最终布局转换；<code>ue8m0_sf</code> 不参与。</p>
+<h3 id="72-gemm">7.2 专家 GEMM</h3>
+<p><code>_grouped_gemm</code> 在 <code>deepinfer/model_executor/models/v4_modules/mlp.py:115-143</code>：</p>
+<ul>
+<li>FP8 输入：<code>deep_gemm.m_grouped_fp8_fp4_gemm_nt_contiguous(a, b, d, psum, recipe_a=(1,32), recipe_b=(1, 32 if fp4_b else 32), use_psum_layout=True, ...)</code>。</li>
+<li>BF16 输入：<code>m_grouped_bf16_gemm_nt_contiguous</code>。</li>
+</ul>
+<p><code>b</code> 就是 <code>(linear.weight, linear.weight.sf)</code>；FP4 时 <code>sf</code> 是 packed int32/int16，<code>recipe_b=(1,32)</code> 表示每 32 个 K 元素一个 scale。</p>
+<h3 id="73-dummy-skip_load">7.3 dummy / skip_load 路径</h3>
+<p><code>deepseek.py:533-539</code>：<code>skip_load</code> 时先分配 <code>zeros</code>，<code>sf=ones(float32)</code>，<code>init_dummy_weight</code>，若 <code>packed_fp4</code> 再 <code>process_moe_weight(..., use_fp4=True)</code>。</p>
+<p><code>process_moe_weight</code> 在 <code>mlp.py:47-96</code>：</p>
+<ul>
+<li>BF16 直接 <code>view(n_experts,-1,shape[1]).mT.contiguous()</code>；</li>
+<li>FP8：断言 <code>src_sf</code> 形状，<code>deepinfer_sf = src_sf.view(n_experts,k//32,n//32).mT.contiguous()</code>；</li>
+<li>FP4：断言 <code>(w.view(torch.int32)&amp;0x03030303)==0</code>（只支持 FP4-QAT checkpoint），再 <code>per_token_cast("e2m1", 32, x_block_size=(32,32), round_sf=True, use_tma_aligned_col_major_sf=True, use_packed_ue8m0=True)</code>；<code>unflatten</code> 回 <code>(n_experts,-1)</code>，<code>_copy_column_major_sf</code>；</li>
+<li>非 FP4：<code>transform_sf_into_required_layout(..., num_groups=n_experts, is_sfa=False, disable_ue8m0_cast=False)</code>；</li>
+<li>最后 <code>mxfp4=True</code>（仅 FP4）。</li>
+</ul>
+<p>这条路径用于无 checkpoint 的 smoke/测试，<strong>不是</strong>真实 HF 加载路径；真实 HF 加载直接在 <code>materialize_hf_parameter</code> 分配 packed 布局，再用 <code>_load_expert_params</code> 覆盖。</p>
+<h2 id="8">8. 形状与布局：两处容易读反的地方</h2>
+<ol>
+<li>
+<p><strong><code>ParallelRoutedLinear</code> 的 docstring 与 <code>nn.Linear</code> 的实际 shape 相反。</strong>
+   - <code>deepinfer/model_executor/models/v4_modules/linear.py:23-34</code> 的 docstring 写 “(n_local_experts * h_in, h_out)”。
+   - 但 <code>super().__init__(h_out, h_in*n_local_experts)</code>（<code>:31</code>）让 <code>weight.shape=(h_out, h_in*n)</code>。
+   - <code>FusedExperts</code> 构造 <code>linear1=ParallelRoutedLinear(hidden, moe_intermediate*2, n_local)</code>（<code>moe.py:97-102</code>），所以 <code>linear1.weight=(2*moe_intermediate, hidden*n_local)</code>；<code>linear2=(hidden, moe_intermediate*n_local)</code>（<code>:103-108</code>）。
+   - <code>process_moe_weight</code> 的 <code>src_w.view(n_experts,-1,src_w.shape[1]).mT</code> 把 <code>(h_out, h_in*n)</code> 变成 <code>(n, h_in, h_out)</code>，与 <code>_load_expert_params</code> 的 3D 断言一致。docstring 是过时/写反的，代码和测试以 <code>nn.Linear</code> 为准。</p>
+</li>
+<li>
+<p><strong><code>materialize_hf_parameter</code> 的 <code>param</code> 是 meta 参数，<code>param.sf</code> 的 shape 是 HF 全局布局，不是本地布局。</strong>
+   - 普通 FP8：<code>prepare_meta_fp8</code> 在 <code>containers.py:113-135</code> 设 <code>sf_shape=(rows, cols//32)</code> 或 <code>ceil(dim/32)</code>；本地 rank 覆盖时由 <code>_load_expert_params</code> / <code>load_covered_params</code> 填。
+   - FP4 专家：<code>param.sf</code> 的 shape 是 <code>(n_experts*(k//32), n//32)</code>（<code>containers.py:84</code>），而目标 <code>sf</code> 是 <code>(n_experts, k//sf_pack_granularity, n).mT</code>（<code>:87</code>）。两者元素数相同但布局语义不同；前者是 HF 行主序，后者是列主序 packed。</p>
+</li>
+</ol>
+<h2 id="9-readme">9. README / 注释与源码的差异</h2>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>源码事实</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“FP8/FP4 量化”暗示运行时量化</td>
+<td>只消费已量化 checkpoint；<code>_load_expert_params</code> 直接 <code>view</code> packed scale，无 requant</td>
+<td>表述过宽</td>
+</tr>
+<tr>
+<td><code>ParallelRoutedLinear</code> docstring “(n_local*h_in, h_out)”</td>
+<td>实际 <code>(h_out, h_in*n_local)</code>（<code>deepinfer/model_executor/models/v4_modules/linear.py:31</code>）</td>
+<td>docstring 写反</td>
+</tr>
+<tr>
+<td><code>set_ue8m0_sf</code> 生成 <code>ue8m0_sf</code></td>
+<td>主仓无消费者；前向用 <code>param.sf</code></td>
+<td>预留属性，非生效路径</td>
+</tr>
+<tr>
+<td><code>weights.py:13-16</code> 说普通 FP8 最终生成 <code>ue8m0_sf</code></td>
+<td>实际 <code>ReplicatedLinear</code> 再转 <code>param.sf</code>；<code>ue8m0_sf</code> 未用</td>
+<td>注释描述的是“预打包”，不是前向</td>
+</tr>
+<tr>
+<td>Engram 表“FP8 embedding”</td>
+<td>加载时权重 FP8 字节、scale FP32；runtime <code>gather_sf</code> 才 packed</td>
+<td>分层描述才对</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. 风险与未验证</h2>
+<ol>
+<li><strong>未加载真实 checkpoint</strong>：<code>config.json</code> 不在仓库，层数/专家数/Engram 表大小/<code>n_redundant_experts</code> 都不可见；本报告所有形状结论都以断言和构造参数为准，不外推具体模型规格。</li>
+<li><strong>未运行 kernel</strong>：<code>deep_gemm.fp8_fp4_gemm_nt</code>、<code>m_grouped_fp8_fp4_gemm_nt_contiguous</code>、<code>tile_kernels.quant.batched_transpose_weight_sf</code>、<code>per_token_cast</code> 均未执行；packed 格式是否被后端接受、数值是否正确，未验证。</li>
+<li><strong>未验证 <code>ue8m0_sf</code> 是否被外部 runtime 消费</strong>：本仓没有消费者；如果别的工具依赖该属性，删除/改名会破坏兼容，因此本报告只标注“本仓死属性”，不建议直接删。</li>
+<li><strong>未验证 Engram 的 UVA 路径</strong>：<code>torch._C._construct_storage_from_data_pointer</code> 造 CUDA view 依赖 UVA/DeepEP host 路径；本机无对应环境，未运行。</li>
+<li><strong>未验证 FP4-QAT 断言</strong>：<code>process_moe_weight</code> 的 <code>(w.view(torch.int32)&amp;0x03030303)==0</code> 只对 dummy/skip_load 路径生效；真实 HF 加载不跑这条断言，因此不能据此判断 checkpoint 是否 FP4-QAT。</li>
+<li><strong>未验证 EP 冗余加载的显存/带宽成本</strong>：<code>_local_expert_ids</code> 复用权重，但每个 rank 仍各自读同一份 HF tensor；实际 I/O 放大倍数取决于 rank 数与冗余专家分布，未测。</li>
+</ol>
+<h2 id="11">11. 证据索引</h2>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加载入口</td>
+<td><code>deepinfer/model_executor/model_loader.py:155-172</code></td>
+</tr>
+<tr>
+<td>覆盖检查</td>
+<td><code>deepinfer/hugging_face/loading.py:28-66</code></td>
+</tr>
+<tr>
+<td>形状校验</td>
+<td><code>deepinfer/hugging_face/loading.py:86-121</code></td>
+</tr>
+<tr>
+<td>普通参数覆盖</td>
+<td><code>deepinfer/hugging_face/weights.py:88-110</code></td>
+</tr>
+<tr>
+<td>专家覆盖扫描</td>
+<td><code>deepinfer/hugging_face/weights.py:116-149</code></td>
+</tr>
+<tr>
+<td>字节读取</td>
+<td><code>deepinfer/hugging_face/weights.py:210-245</code></td>
+</tr>
+<tr>
+<td>E8M0 还原</td>
+<td><code>deepinfer/hugging_face/weights.py:163-167</code></td>
+</tr>
+<tr>
+<td>普通 scale 打包</td>
+<td><code>deepinfer/hugging_face/parameters.py:30-70</code></td>
+</tr>
+<tr>
+<td>三条通道</td>
+<td><code>deepinfer/hugging_face/weights.py:389-436</code></td>
+</tr>
+<tr>
+<td>专家加载</td>
+<td><code>deepinfer/hugging_face/weights.py:275-328</code></td>
+</tr>
+<tr>
+<td>本地专家 id</td>
+<td><code>deepinfer/hugging_face/weights.py:248-272</code></td>
+</tr>
+<tr>
+<td>Engram 表加载</td>
+<td><code>deepinfer/hugging_face/weights.py:331-386</code></td>
+</tr>
+<tr>
+<td>目标布局分配</td>
+<td><code>deepinfer/model_executor/models/v4_modules/containers.py:62-110</code></td>
+</tr>
+<tr>
+<td>FP8 meta 形状</td>
+<td><code>deepinfer/model_executor/models/v4_modules/containers.py:113-135</code></td>
+</tr>
+<tr>
+<td>物化循环</td>
+<td><code>deepinfer/model_executor/models/deepseek.py:517-545</code></td>
+</tr>
+<tr>
+<td>专家容器</td>
+<td><code>deepinfer/model_executor/models/v4_modules/moe.py:70-112</code></td>
+</tr>
+<tr>
+<td>GEMM 调用</td>
+<td><code>deepinfer/model_executor/models/v4_modules/mlp.py:115-143</code></td>
+</tr>
+<tr>
+<td>普通层 sf</td>
+<td><code>deepinfer/model_executor/layers/linear.py:66-76</code>、<code>:134-160</code></td>
+</tr>
+<tr>
+<td>Engram gather_sf</td>
+<td><code>deepinfer/model_executor/models/v4_modules/engram.py:27-32</code>、<code>:100-105</code></td>
+</tr>
+<tr>
+<td>Engram initialize</td>
+<td><code>deepinfer/model_executor/models/v4_modules/engram.py:214-231</code></td>
+</tr>
+<tr>
+<td>后端 sf dtype</td>
+<td><code>deepinfer/platform.py:69</code>、<code>:161</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="12">12. 一句话总结</h2>
+<p>DeepInfer 的权重加载是“<strong>按已量化 checkpoint 重建运行时布局</strong>”：普通 FP8 走 <code>F8_E8M0 → FP32 → packed</code>，FP4 专家走 <code>F8_E8M0 字节 → packed 3D</code>，Engram 表走 <code>per-row FP8 + FP32 → runtime gather</code>；三条通道都不 requant，真正的格式转换发生在 <code>ReplicatedLinear</code> 与 DeepGEMM/DeepEP 的接口边界，而不是在加载器里。</p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
