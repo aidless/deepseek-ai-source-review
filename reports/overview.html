@@ -159,6 +159,12 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><a href="scheduler-kv.html"><code>2026-12-04-deepinfer-调度器与KV生命周期.md</code></a></td>
 <td>步级二选一、70/100 step prefill 投票、默认停止式抢占、无前缀缓存/CPU swap</td>
 </tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>DeepInfer CP/DP/EP 并行拓扑（增量）</td>
+<td><a href="cp-dp-ep.html"><code>2026-12-04-deepinfer-CP-DP-EP并行拓扑.md</code></a></td>
+<td>CP 只切 prefill、decode 不走 CP；2×cp_size mirror 段 + KV all-gather</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>

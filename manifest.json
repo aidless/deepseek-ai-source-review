@@ -9,6 +9,7 @@
     "dflash-speculative",
     "engram-mhc",
     "scheduler-kv",
+    "cp-dp-ep",
     "source-deep-read",
     "engineering-patterns",
     "harness-dd",

@@ -1,0 +1,327 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 的 CP / DP / EP 并行拓扑：谁切序列，谁切专家，谁在等谁 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">CP 只切 prefill 序列、decode 不走 CP；2×cp_size mirror 段 + KV all-gather；EP 是独立 all-to-all。</div><h1 id="deepinfer-cp-dp-ep">DeepInfer 的 CP / DP / EP 并行拓扑：谁切序列，谁切专家，谁在等谁</h1>
+<blockquote>
+<p>对象：<code>DeepInfer</code> @ <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>
+性质：源码静态审计。未构建、未运行、无 GPU；所有结论以文中 <code>path:line</code> 为准。
+上一篇：调度器与 KV 生命周期（<code>2026-12-04-deepinfer-调度器与KV生命周期.md</code>）。</p>
+</blockquote>
+<h2 id="_1">结论</h2>
+<ol>
+<li><strong>CP 只用于 prefill，decode 完全不走 CP。</strong> <code>use_cp = input_metadata.is_prompt and CP.size()&gt;1</code>（<code>deepinfer/model_executor/models/v4_modules/attn.py:828</code>）；<code>llm_engine.py:249-250</code> 直接禁止 <code>COMPLETION</code> engine 配 CP&gt;1。</li>
+<li><strong>CP 不是按 token 轮转切，而是切成 <code>2*cp_size</code> 个 mirror 段，每 rank 拿两段。</strong> 调度器 <code>cp_align = cp_size&gt;1 ? 2*cp_size : 1</code>（<code>csrc/engine/scheduler.hpp:92</code>）；<code>cp_mirror_len</code> 按 <code>2*compress_ratio*ceil(groups/(2*cp_size))</code> 计算（<code>csrc/engine/input_metadata/prepare_tensor_input_v4.cpp:517</code>）。</li>
+<li><strong>每 rank 只算自己 mirror 段里的 query/KV，再用 DeepEP BucketBuffer 做 KV all-gather。</strong> <code>CPManager.all_gather</code> 把各 rank 的 shard 按 rank 顺序拼成 <code>(cp_size, *shape)</code> 再 flatten（<code>deepinfer/model_executor/parallel_utils/cp.py:63-72</code>）；调用方随后用 <code>mirror_cp_reverse_index</code> 还原原始 varlen 顺序（<code>attn.py:1040-1041</code>）。</li>
+<li><strong>“全组同型”由调度器和 worker 广播共同保证，不是模型层自觉。</strong> 调度器把 <code>seqlen_q</code> 和 <code>num_batched_tokens</code> 都按 <code>cp_align</code> 向上取整（<code>scheduler.hpp:515-516</code>、<code>:534-535</code>、<code>:560</code>）；driver 通过 <code>broadcast_tensor_dict</code> 把整份 <code>InputMetadata</code> 发给 follower（<code>worker/model_runner.py:208-220</code>、<code>:224-238</code>），slave worker 由 <code>cp_broadcast_object</code> 驱动（<code>worker/base.py:317-329</code>、<code>:121-125</code>）。</li>
+<li><strong>DP 的“同型”是另一套机制：step 级 all-reduce 投票。</strong> NORMAL engine 在每个 prefill 尝试点用 <code>_dp_allreduce(MIN)</code> 决定整组做 prompt 还是 decode（<code>scheduler.hpp:353-380</code>）；CP 的同型靠广播，DP 的同型靠投票，两者不能混为一谈。</li>
+<li><strong>EP 是连续 rank 分组，MoE dispatch/combine 走 DeepEP，CP 不参与专家切分。</strong> <code>ep_ranks = rearrange(ranks, "(edp ep) -&gt; edp ep")</code>（<code>parallel_state.py:164-169</code>）；MoE 只拿 <code>PG.expert_parallel_group()</code> 和 <code>cp_size</code> 做形状断言（<code>v4_modules/moe.py:91-95</code>），dispatch/combine 调 <code>ep_buffer</code>（<code>v4_modules/mlp.py:463-491</code>、<code>:494-526</code>）。</li>
+<li><strong>CP 的 KV 通信量按“每 token 的 KV 字节 × (cp_size-1)/cp_size”增长，且 mirror 布局会重复计算填充段。</strong> all-gather 是每层每 token 的完整 shard 交换，不是只传增量；<code>cp_mirror_len</code> 可以大于 <code>total_q</code>，padding 行也参与 collective。</li>
+<li><strong>CP 的压缩 KV 只支持 ratio 1 或 2。</strong> 全 CP 布局在 C++ 侧 <code>TORCH_CHECK(compress_ratio == 1 || compress_ratio == 2, "V4 full CP layout currently supports ratios 1 and 2")</code>（<code>prepare_tensor_input_v4.cpp:495</code>）；C2 路径还有 <code>assert compress_ratio == 2</code>（<code>v4_modules/cp_compress.py:32</code>）。</li>
+</ol>
+<h2 id="1">1. 组是怎么构造的</h2>
+<p><code>ParallelProcessGroup.create_process_groups</code>（<code>deepinfer/model_executor/parallel_utils/parallel_state.py:133-188</code>）先取 <code>ranks = arange(max(enp_size, dp_size*cp_size))</code>，再分别构造：</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>构造式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>world</td>
+<td>全部 ranks</td>
+<td>进程组</td>
+</tr>
+<tr>
+<td>local</td>
+<td>每 rank 一个 singleton</td>
+<td>本地组</td>
+</tr>
+<tr>
+<td>dp</td>
+<td><code>(replica dp cp) -&gt; (replica cp) dp</code></td>
+<td>同一 CP 位置的跨 replica</td>
+</tr>
+<tr>
+<td>cp</td>
+<td><code>(dp cp) -&gt; dp cp</code></td>
+<td>同一 DP 内相邻的 CP rank</td>
+</tr>
+<tr>
+<td>ep</td>
+<td><code>(edp ep) -&gt; edp ep</code></td>
+<td>连续 <code>ep_size</code> 个 rank</td>
+</tr>
+<tr>
+<td>enp</td>
+<td><code>(replica enp) -&gt; replica enp</code></td>
+<td>Engram 分片</td>
+</tr>
+<tr>
+<td>ep_in_dp</td>
+<td><code>(edp ep_in_dp) -&gt; edp ep_in_dp</code></td>
+<td>DP 内的 EP 子组</td>
+</tr>
+</tbody>
+</table>
+<p>关键点：<strong>CP rank 在全局 rank 上相邻</strong>（<code>cp_ranks</code> 按 <code>dp cp</code> 展开），所以一个 CP 组的 rank 是连续的；DP 组跨 CP 组，步长是 <code>cp_size</code>。这与“TP 相邻、DP 跨 TP”的常见布局一致，但这里把 TP 换成了 CP。</p>
+<p><code>ParallelConfig</code> 的约束（<code>deepinfer/config.py:160-190</code>）：</p>
+<ul>
+<li><code>model_parallel_size = context_parallel_size</code>（<code>:181</code>）——这个引擎把 CP 当作唯一的模型并行轴，没有独立 TP。</li>
+<li><code>engram_parallel_size = engram_parallel_size or (model_parallel_size * data_parallel_size)</code>（<code>:182</code>）。</li>
+<li><code>world_size = max(model_parallel_size * data_parallel_size, engram_parallel_size)</code>（<code>:183</code>）。</li>
+<li><code>(model_parallel_size * data_parallel_size) % expert_parallel_size == 0</code>（<code>:188</code>）。</li>
+<li><code>world_size % (model_parallel_size * data_parallel_size) == 0</code>（<code>:190</code>）。</li>
+</ul>
+<p>这三条约束说明：EP 必须整除 <code>CP × DP</code>，ENP 可以独立于 <code>CP × DP</code> 放大 world size。<strong>CP 与 EP 不是互斥的，但 EP 组是连续 rank，CP 组也是连续 rank，二者会重叠。</strong></p>
+<h2 id="2-cp-mirror">2. CP 的 mirror 切法</h2>
+<h3 id="21">2.1 调度器先对齐</h3>
+<p><code>cp_align</code> 的定义在 <code>scheduler.hpp:92</code>：<code>cp_align(cp_size &gt; 1 ? cp_size * 2 : 1)</code>。注释写得很直白：</p>
+<blockquote>
+<p><code>scheduler的时候seqlen_q会对齐到cp_size*2( *2是mirror cp）</code>（<code>scheduler.hpp:1271</code>）</p>
+</blockquote>
+<p>因此：</p>
+<ul>
+<li>截断剩余 token 时按 <code>(max_num_batched_tokens - num_batched_tokens) / cp_align * cp_align</code> 取整（<code>scheduler.hpp:515-516</code>）。</li>
+<li>多模态切分后再按 <code>(new_seqlen_q + cp_align - 1) / cp_align * cp_align</code> 检查上限（<code>scheduler.hpp:534-535</code>）。</li>
+<li>提交时 <code>num_batched_tokens += (seqlen_q + cp_align - 1) / cp_align * cp_align</code>（<code>scheduler.hpp:560</code>）。</li>
+</ul>
+<p>这保证每个 CP rank 看到的 query 段长度是 <code>2*cp_size</code> 的倍数，从而能均分给 <code>2*cp_size</code> 个 mirror 段。</p>
+<h3 id="22-cp_mirror_len">2.2 <code>cp_mirror_len</code> 的计算</h3>
+<p><code>prepare_prompt_v4</code> 在 C++ 侧算 <code>cp_mirror_len</code>（<code>csrc/engine/input_metadata/prepare_tensor_input_v4.cpp:504-523</code>）：</p>
+<pre><code class="language-cpp">const int64_t groups = q ? (q + (k - q) % compress_ratio + compress_ratio - 1) / compress_ratio : 0;
+cp_mirror_len += 2 * compress_ratio * ((groups + 2 * cp_size - 1) / (2 * cp_size));
+</code></pre>
+<p>含义：先把 query 的压缩组数 <code>groups</code> 按 <code>2*cp_size</code> 向上取整，再乘 <code>2*compress_ratio</code>。<strong>每个 rank 分到两组 mirror 段，每组 <code>compress_ratio</code> 个 token 的粒度</strong>；不足一组的用 padding 补。</p>
+<p><code>cp_prefill_compress_qlens</code> 同时记录每条序列的 <code>q</code>（<code>:518</code>），供后续 <code>cp_compress_plan</code> 算 tail。</p>
+<h3 id="23-prepare_cp_mirror-index">2.3 <code>prepare_cp_mirror</code> 的 index 公式</h3>
+<p><code>prepare_cp_mirror_tl</code> 的 <code>_fill_reverse</code>（<code>deepinfer/model_executor/layers/tilelang_ops/cuda/prepare_cp_mirror.py:56-93</code>）：</p>
+<pre><code class="language-text">sq = cu_q[seg+1] - cu_q[seg]
+ps = ceil(sq / (2*cp_size))            # 每个 mirror 段的大小
+blk = local_idx // ps
+half = blk // cp_size
+rank = blk + half*(2*cp_size-1-2*blk)
+mirror_cp_reverse_index[t] = rank*cu_lens[num_ratios,batch_size]
+                             + cu_lens[num_ratios,seg]
+                             + half*ps + offset
+</code></pre>
+<p>这个 <code>rank</code> 公式是“前半段正序、后半段逆序”的 mirror 排列：<code>blk</code> 从 0 到 <code>2*cp_size-1</code>，<code>half=0</code> 时 rank 从 0 到 <code>cp_size-1</code>，<code>half=1</code> 时 rank 从 <code>2*cp_size-1</code> 降到 <code>cp_size</code>。<strong>它的目的不是负载均衡，而是让每个 rank 的两段在全局序列上对称，便于 all-gather 后按 rank 顺序拼回。</strong></p>
+<p><code>_fill_out</code>（<code>:96</code> 起）按 <code>out_pos</code> 反查 seq，写 <code>mirror_cp_index</code> 与 <code>ks_out/ke_out</code>：</p>
+<ul>
+<li><code>ks_out[ri,out_pos] = cu_lens[ri,seg]</code></li>
+<li><code>ke_out[ri,out_pos] = ks_out + delta//ratio</code></li>
+</ul>
+<p><code>ks/ke</code> 是压缩 index attention 的 key 起止；CP 下它们在 mirror 后按 <code>[cp_mirror_len]</code> 布局物化（<code>input_metadata.py:320-331</code> 的 docstring）。</p>
+<h2 id="3-cp-kv">3. CP 的 KV 通信</h2>
+<h3 id="31-buffer">3.1 会话与 buffer</h3>
+<p><code>CPManager</code>（<code>parallel_utils/cp.py:9-96</code>）持有 <code>deep_ep.BucketBuffer</code>，每次 forward 开一个 <code>BucketSession</code>：</p>
+<ul>
+<li><code>get_inplace_tensor</code> 在 session 内分配 <code>(cp_size, *shape)</code>，返回本 rank 的连续 shard（<code>:57-61</code>）。</li>
+<li><code>all_gather(x)</code> 返回一个 <strong>lazy getter</strong>；getter 被调用时 <code>handle.wait().view(cp_size, *shape).flatten(0,1)</code>（<code>:63-72</code>）。<strong>注意：getter 必须在同一 session 内消费，gathered tensor 是 buffer storage 的别名，下一 session 会复用</strong>（<code>:10-13</code> docstring）。</li>
+<li><code>copy_all_gather_result</code> 把 gather 结果拷到 <code>out</code>，用 side stream + event 与主 stream 同步（<code>:74-95</code>）；<code>session</code> 退出时把所有 side-stream copy join 回 owner stream（<code>:42-55</code>）。</li>
+</ul>
+<p><code>_UserBufferManager.allocate_cp</code>（<code>parallel_utils/userbuffer.py:100-122</code>）按“最大 session 的 per-rank payload × cp_size + 8 个 RDMA 对齐尾”分配，并用 <code>PG.device_fence()</code> 暂停后台 warmup。<strong>这是静态预留，不是按 step 动态增长。</strong></p>
+<h3 id="32-kvc1">3.2 主 KV（C1）</h3>
+<p><code>PackedWkv.prepare_pre_norm</code>（<code>v4_modules/compress.py:135-157</code>）：</p>
+<pre><code class="language-python">if cp is None:
+    return lambda: self.forward_pre_norm(...)
+if self.kv_compress_ratio &gt; 1:
+    return prepare_cp_kv_pre_norm(...)
+wait_projected_kv = cp.all_gather(projected_kv)
+return lambda: self.forward_pre_norm(wait_projected_kv(), ...)
+</code></pre>
+<p>C1（<code>kv_compress_ratio==1</code>）直接 all-gather <code>projected_kv</code>，getter 返回后做 norm/rope/store。<code>forward_store_kv_cache</code> 的 docstring 明确“input is compressed and restored to global order before this shared C1/C2 path”（<code>:169-170</code>）。</p>
+<h3 id="33-kvc2">3.3 压缩 KV（C2）</h3>
+<p><code>prepare_cp_kv_pre_norm</code>（<code>v4_modules/cp_compress.py:15-92</code>）做两段通信：</p>
+<ol>
+<li><code>local = compress_and_update_state_prefill(...)</code> 在本地完整组上压缩（<code>:59-71</code>）。</li>
+<li><code>wait_kv = cp.all_gather(local)</code> 交换压缩后的 BF16 KV（<code>:72</code>）。</li>
+<li><code>wait_tail = cp.all_gather(gather(projected, plan["tail_index"]))</code> 交换 FP32 state tail（<code>:73</code>）。</li>
+<li><code>finish()</code> 里 <code>gather(wait_kv(), plan["reverse"])</code> 还原全局顺序，<code>gather(wait_tail(), plan["tail_gather"])</code> 还原 tail，再 <code>compress_and_update_state_prefill(stage="store", out=local)</code>（<code>:75-92</code>）。</li>
+</ol>
+<p><strong>C2 的关键设计：先本地压完整组，再通信；tail 从实际 owner 收集，避免把半组跨 rank 拼。</strong> 代价是 <code>compress_ratio==2</code> 硬编码（<code>:32</code>），以及 <code>cp_compress_plan</code> 需要 <code>mirror_cp_index</code>/<code>reverse_index</code> 做双向映射（<code>:45-56</code>）。</p>
+<h3 id="34-swa-kv">3.4 SWA KV</h3>
+<p><code>_prepare_swa_kv</code>（<code>v4_modules/attn.py:455-485</code>）：prefill 时 <code>fused_norm_rope_cast_store_kvcache</code> 先写本地 SWA，然后 <code>wait_kv_swa = userbuffer.cp.all_gather(kv_swa) if use_cp else None</code>（<code>:484</code>）。</p>
+<p>调用方在 <code>attn.py:899-902</code>：</p>
+<pre><code class="language-python">if input_metadata.is_prompt and self.use_swa and use_cp:
+    swa_copy_done = userbuffer.cp.copy_all_gather_result(wait_kv_swa, kv_swa_cur)
+    kv_swa = kv_swa_cur
+</code></pre>
+<p><code>copy_all_gather_result</code> 把 rank-order gather 结果拷进 <code>kv_swa_cur</code>，<strong>保留 rank 顺序</strong>；因为 <code>kv_swa_full_index</code> 在 CP 下就是按 padded all-gather rank order 建的（<code>input_metadata.py:333-339</code> 的 docstring）。这与主 KV 的“还原 varlen 顺序”不同：SWA 的索引直接按 rank 顺序编，省一次 gather。</p>
+<h3 id="35-decode-cp">3.5 decode 的 CP</h3>
+<p><strong>decode 完全不进 <code>use_cp</code> 分支。</strong> <code>attn.py:828</code> 的条件先看 <code>input_metadata.is_prompt</code>；<code>forward</code> 里所有 <code>cp_session(enabled=use_cp)</code> 在 decode 都是 no-op。<code>worker/model_runner.py:249</code> 也写“decode 恒走 full 布局，传 off”。</p>
+<p>因此 decode 的 KV 通信是 <strong>0</strong>；decode 只走 DP 副本，靠调度器 DP 投票保持 step 同型。<strong>这也是为什么 CP 不能配 COMPLETION engine：COMPLETION 没有 prefill 通道，而 CP 的 mirror 只在 prefill 建立。</strong></p>
+<h2 id="4">4. 谁在等谁</h2>
+<h3 id="41-cp-lockstep">4.1 CP 的 lockstep</h3>
+<p><code>InputMetadata.broadcast</code>（<code>input_metadata.py:144-197</code>）把非 tensor 字段用 <code>cp_broadcast_object</code> 从 rank0 发，tensor 用 <code>cp_broadcast_multi_tensor</code>；follower 按 path 写回。<code>worker/model_runner.py:208-220</code> 在 driver 上把 <code>is_prompt</code>、<code>total_q</code>、<code>run_cuda_graph</code> 和整份 <code>InputMetadata</code> 打成一个 dict，<code>broadcast_tensor_dict(src=0)</code>；follower 在 <code>:224-238</code> 接收并 <code>from_flatten_dict</code>。</p>
+<p><code>worker/base.py:317-329</code> 的 <code>run_workers</code>：</p>
+<pre><code class="language-python">cp_group = PG.cpu_cp_group
+if cp_group and cp_group.size() &gt; 1:
+    cp_broadcast_object((method, kwargs))
+return getattr(self, method)(...)
+</code></pre>
+<p>slave worker 在 <code>:121-125</code> 循环 <code>method, kwargs = cp_broadcast_object(None)</code> 然后执行。<strong>这意味着 CP 组内所有 worker 的执行顺序由 driver 的方法广播决定；driver 不做的事，follower 不会自己先做。</strong> 任何“某 rank 想单独提前跑”的优化都会破坏这个 lockstep。</p>
+<h3 id="42-dp-lockstep">4.2 DP 的 lockstep</h3>
+<p>DP 不靠广播，靠 <code>_dp_allreduce</code> 投票（<code>scheduler.hpp:353-380</code>）：</p>
+<ul>
+<li><code>is_any_point</code> 时 <code>MIN(want?0:1)</code>：任一 rank 想做 prompt，整组做 prompt。</li>
+<li><code>is_all_point</code> 时 <code>MIN(want?1:0)</code>：全员想做才做 prompt。</li>
+<li>第二轮 <code>any_scheduled = MIN(outputs?0:1)</code>：全组空手就转 decode，防止空 prompt 步死循环。</li>
+</ul>
+<p><strong>DP 的“同型”是 step 类型同型（都 prompt 或都 decode），不要求 token 数相同</strong>；CP 的“同型”是 token 布局同型（每 rank 的 mirror 段数、<code>total_q</code> 对齐），所以 CP 必须广播整份 metadata。</p>
+<h3 id="43-ep">4.3 EP 的通信</h3>
+<p><code>EPBuffer.dispatch/combine</code>（<code>v4_modules/mlp.py:463-491</code>、<code>:494-526</code>）通过 <code>ep_buffer</code> 做 all-to-all；<code>num_sms=envs.DEEPINFER_USERBUFFER_COMM_SMS</code>，<code>do_cpu_sync=input_metadata.is_prompt and (...)</code>（<code>:486</code>）。<strong>EP 的通信与 CP 的 all-gather 是两条独立的通信路径</strong>：MoE 层先做 EP dispatch/combine，attention 层才做 CP all-gather；两者在同一 step 内可能交替，但 buffer 不同（<code>EPBuffer</code> vs <code>CPManager</code> 的 <code>BucketBuffer</code>）。</p>
+<h2 id="5-cp">5. 压缩组与 CP 的相互约束</h2>
+<p><code>prepare_tensor_input_v4.cpp:495</code>：</p>
+<pre><code class="language-cpp">TORCH_CHECK(compress_ratio == 1 || compress_ratio == 2,
+            &quot;V4 full CP layout currently supports ratios 1 and 2&quot;);
+</code></pre>
+<p><code>cp_compress.py:32</code>：</p>
+<pre><code class="language-python">assert compress_ratio == 2, &quot;CP KV preparation currently requires C2 mirror layout and compression kernels&quot;
+</code></pre>
+<p>因此：</p>
+<ul>
+<li><strong>CP + C1</strong>：只 all-gather <code>projected_kv</code>，不压缩。</li>
+<li><strong>CP + C2</strong>：本地压完整组，再 all-gather BF16 KV + FP32 tail。</li>
+<li><strong>CP + C&gt;2</strong>：直接拒绝，不能启动。</li>
+</ul>
+<p>这条约束是“mirror 段按 <code>compress_ratio</code> 对齐”的直接后果：<code>cp_mirror_len</code> 的公式里 <code>2*compress_ratio</code> 是段粒度，C&gt;2 会让段太大、padding 太多，且压缩 kernel 只实现了 C2 的本地完整组路径。</p>
+<h2 id="6">6. 通信量上界</h2>
+<p>设 prefill 本 rank 的 query token 数为 <code>q_local</code>，每 token 需要交换的 KV 元素数为 <code>k_elems</code>（主 KV + SWA + index KV，按 dtype 折算字节），则一次 all-gather 的<strong>本 rank 发送量</strong>约为：</p>
+<pre><code class="language-text">send ≈ q_local * k_elems * dtype_bytes
+recv ≈ (cp_size - 1) * q_local * k_elems * dtype_bytes
+</code></pre>
+<p>全组总发送量约为 <code>cp_size * q_local * k_elems * dtype_bytes</code>，但每个 rank 只发自己的 shard，所以<strong>单 rank 发送量不随 cp_size 增长，接收量随 cp_size 线性增长</strong>。这是 ring/tree all-gather 的典型代价。</p>
+<p>C2 的 tail 通信额外增加 <code>tail_count * 2 * 4 bytes</code>（FP32 score+latent），<code>tail_count = sum(min(q, tail_size))</code>（<code>cp_compress.py:53</code>），<code>tail_size = DEEPINFER_MAX_BACKTRACKING_TOKENS + 1</code>（<code>:37-38</code>）。</p>
+<p><strong>注意：<code>cp_mirror_len</code> 可能大于 <code>total_q</code></strong>（<code>prepare_tensor_input_v4.cpp:517</code> 的向上取整），padding 行也会被 all-gather。padding 比例约为 <code>(cp_mirror_len - total_q)/cp_mirror_len</code>，在短 query、大 cp_size 时最明显。</p>
+<h2 id="7">7. 这套拓扑的代价</h2>
+<ol>
+<li><strong>CP 只省 prefill 的 KV 显存与计算，不省 decode。</strong> decode 是自回归主战场，CP 在这里完全缺位；decode 的扩展靠 DP 副本。</li>
+<li><strong>CP 的 all-gather 是每层一次，层数越多通信越多。</strong> 主 KV、SWA KV、index KV 各自 all-gather；C2 还多一次 tail。没有看到跨层合并的 CP 通信。</li>
+<li><strong>mirror 布局会放大 padding。</strong> 短 query + 大 cp_size 时，<code>2*cp_size</code> 段里大量是 padding；这些 padding 仍参与 collective，且 <code>valid_token_mask</code> 要额外处理。</li>
+<li><strong>CP 的 lockstep 限制流水。</strong> driver 广播 method + metadata，follower 不能独立提前；<code>run_workers</code> 是串行方法调用，没有 per-rank 异步。</li>
+<li><strong>C2 的 <code>compress_ratio==2</code> 硬编码</strong> 让 CP 无法服务 C4/C8 模型；V4.1 的 <code>compress_ratios</code> 若含 4/8，CP 路径只能对这些层回退或拒绝。</li>
+</ol>
+<h2 id="8-tpepdp">8. 与“TP/EP/DP”常规做法的差异</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>常规 TP</th>
+<th>DeepInfer CP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>切分对象</td>
+<td>权重矩阵</td>
+<td>序列 token</td>
+</tr>
+<tr>
+<td>通信</td>
+<td>每层 all-reduce</td>
+<td>每层 KV all-gather</td>
+</tr>
+<tr>
+<td>decode</td>
+<td>参与</td>
+<td>不参与</td>
+</tr>
+<tr>
+<td>权重副本</td>
+<td>每 rank 一份</td>
+<td>每 rank 一份（CP 不切权重）</td>
+</tr>
+<tr>
+<td>显存</td>
+<td>权重/激活分摊</td>
+<td>KV 分摊，权重不分摊</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>单层算不动</td>
+<td>长序列 KV 爆显存</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DeepInfer 的 CP 本质是“序列并行 + KV 分片”，不是 tensor parallel。</strong> 它把注意力的 KV 按 token 切到各 rank，query 也只算本地段，最后 all-gather KV 做完整 attention。权重仍然每 rank 全量，所以它省的是 KV cache 和 attention 计算，不是模型权重。</p>
+<h2 id="9">9. 未验证与风险</h2>
+<ul>
+<li><strong>未运行</strong>：无 GPU、无 checkpoint，不能验证 all-gather 的实际带宽、padding 比例、C2 tail 的通信开销。</li>
+<li><strong>未验证 C&gt;2 的运行时行为</strong>：源码是硬 <code>TORCH_CHECK</code>，但没跑过拒绝路径。</li>
+<li><strong>未验证 <code>cp_mirror_reverse_index</code> 的边界</strong>：<code>_fill_reverse</code> 对 <code>seg</code> 的二分查找依赖 <code>cu_lens</code> 单调；空序列（q=0）在 <code>_fill_out</code> 里如何处理没有单独测试。</li>
+<li><strong>未验证 CP + YOCO compact 的交互</strong>：<code>_store_yoco_full_kv</code> 在 CP 下用 <code>full_metadata.cp_mirror_len</code> 做行数断言（<code>attn.py:758-759</code>），但 <code>consumer_full_hidden</code> 的布局切换没有端到端用例。</li>
+<li><strong>未验证 CP + DFlash</strong>：<code>update_main_cache</code> 的 <code>mirror_cp_reverse_index</code> 在 decode 为 None（<code>attn.py:1033</code>），prefill 才有；DFlash 的 draft 路径是否可能带 CP 未看到断言。</li>
+</ul>
+<h2 id="10">10. 证据索引</h2>
+<ul>
+<li>组构造：<code>parallel_state.py:133-188</code>、<code>:191-196</code>、<code>:292-313</code></li>
+<li>配置约束：<code>config.py:160-190</code></li>
+<li>CP 对齐：<code>scheduler.hpp:92</code>、<code>:515-516</code>、<code>:534-535</code>、<code>:560</code>、<code>:1271</code></li>
+<li>mirror 长度：<code>prepare_tensor_input_v4.cpp:504-523</code></li>
+<li>mirror index：<code>prepare_cp_mirror.py:56-93</code>、<code>:95-145</code></li>
+<li>CP 元数据：<code>input_metadata.py:200-246</code>、<code>:320-339</code>、<code>:408-440</code></li>
+<li>CP 描述符：<code>prepare_tensor_input_v4.cpp:418-451</code></li>
+<li>CP buffer：<code>cp.py:9-96</code>、<code>userbuffer.py:100-122</code>、<code>:124-130</code></li>
+<li>主 KV：<code>compress.py:135-157</code>、<code>attn.py:1040-1041</code></li>
+<li>压缩 KV：<code>cp_compress.py:15-92</code></li>
+<li>SWA：<code>attn.py:455-485</code>、<code>:899-902</code></li>
+<li>压缩约束：<code>prepare_tensor_input_v4.cpp:495</code>、<code>cp_compress.py:32</code></li>
+<li>lockstep：<code>model_runner.py:208-238</code>、<code>worker/base.py:121-125</code>、<code>:317-329</code></li>
+<li>DP 投票：<code>scheduler.hpp:353-380</code></li>
+<li>EP：<code>mlp.py:463-491</code>、<code>:494-526</code>、<code>moe.py:91-95</code></li>
+<li>decode 不走 CP：<code>attn.py:828</code>、<code>model_runner.py:249</code>、<code>llm_engine.py:249-250</code></li>
+<li>纯 CP 禁止 COMPLETION：<code>llm_engine.py:249-250</code></li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
