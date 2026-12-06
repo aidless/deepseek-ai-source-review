@@ -1,0 +1,305 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepGEMM 的 SM100 GEMM/JIT：候选、比较器与内核的真实决策链 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">少数候选 + 字典序 + 运行期 JIT：它不是 autotuner，cycles 恒 0。</div><h1 id="deepgemm-sm100-gemmjit">DeepGEMM 的 SM100 GEMM/JIT：候选、比较器与内核的真实决策链</h1>
+<blockquote>
+<p>对象：<code>deepseek-ai/DeepGEMM</code>，commit <code>09e7d8e7edfb12b84042526bff814844b2c1dbbf</code>（2026-11-26）。
+方法：静态阅读 <code>csrc/jit_kernels</code> 与 <code>deep_gemm/include/deep_gemm</code>，加纯 CPU 手算；不编译 CUDA、不加载扩展、不跑 kernel。
+本文只讨论 SM100 的 1D1D GEMM 与 MegaMoE 调度，不覆盖 SM90、MQA logits、mHC 或 v41f 实验路径。</p>
+</blockquote>
+<h2 id="1">1. 结论先行</h2>
+<ol>
+<li><strong>SM100 的“选 layout”不是 autotuner，而是三层确定性规则</strong>：先按 GEMM 类型给出候选集，再用 <code>get_layout_info</code> 算 <code>num_waves/last_wave_util</code>，最后用 <code>compare</code> 做字典序比较。它从不 benchmark 候选，也不缓存实测时间。</li>
+<li><strong>比较器里的 <code>cycles</code> 恒为 0</strong>（<code>csrc/jit_kernels/heuristics/sm100.hpp:278-282</code>，旁边就是 <code>// TODO: calculate expected cycles</code>）。因此排序实际只由 wave 数、cluster 大小、末波利用率、<code>block_m+block_n</code>、<code>block_m*block_n</code> 决定；所谓“最优”是启发式最优，不是实测最优。</li>
+<li><strong>m-grouped（contiguous / psum / masked）没有枚举</strong>：<code>swap_ab=true</code>、<code>block_n=128</code>、<code>cluster_m=1</code>、<code>cluster_n</code> 视 <code>n/128</code> 与 SM 数取 2 或 1，候选集只有一个（<code>sm100.hpp:34-45</code>）。这条路径的正确性优先于形状适配。</li>
+<li><strong><code>block_k</code> 只由 dtype 决定</strong>：<code>128*8/get_num_element_bits(mma_kind)</code>，FP8 类为 128，FP4 类为 256（<code>sm100.hpp:32</code>）。block K 不参与搜索。</li>
+<li><strong>普通 GEMM 的候选空间也不大</strong>：<code>swap_ab∈{0,1}</code>、<code>cluster_m*cluster_n≤2</code>、<code>swap_ab</code> 时 <code>block_n</code> 只能是 128、<code>block_m</code> 最多到 256（<code>sm100.hpp:50-148</code>）。很多形状最后只剩 1–2 个合法候选。</li>
+<li><strong>FP8 动态输出会再删一批候选</strong>：物理 store atom 必须覆盖完整的 per-32 SF 组，<code>store_block_n%32!=0</code> 的候选被删除（<code>sm100.hpp:150-159</code>）。</li>
+<li><strong>JIT 是“运行期按 config 特化编译 + 内容寻址缓存”</strong>：<code>compile_and_launch</code> 把 layout、pipeline、launch、TMA 描述符全部作为编译参数；同一 config 命中缓存，不重复编译（<code>csrc/jit_kernels/impls/sm100_fp8_fp4_gemm_1d1d.hpp:146-166</code>）。</li>
+<li><strong>kernel 内是三角色 warp</strong>：warp0 发 TMA，warp1 发 tcgen05 MMA，其余 warp 做 epilogue；grid 固定为 <code>num_sms</code>，是持久 kernel（<code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh:211-350</code>）。</li>
+<li><strong>MegaMoE 的死锁防护是调度器里的显式 warmup 计数</strong>，不是文档承诺：<code>get_num_l1_warmup_waves</code> 先算首波 L2 需要的 L1 cluster 数，再算 interleave 差额，取 max（<code>scheduler/mega_moe/inference.cuh:17-47</code>）；L2 任务返回前自旋等 L1 计数到位（<code>:400-437</code>）。</li>
+</ol>
+<h2 id="2">2. 口径与对象</h2>
+<ul>
+<li>只读源码：<code>csrc/jit_kernels/heuristics/sm100.hpp</code>（314 行）、<code>csrc/jit_kernels/impls/sm100_fp8_fp4_gemm_1d1d.hpp</code>（563 行）、<code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh</code>（584 行）、<code>scheduler/mega_moe/inference.cuh</code>（509 行）。</li>
+<li>“候选”指 <code>Layout{swap_ab, block_m, block_n, block_k, cluster_m, cluster_n}</code>；不含 epilogue 类型、stage 数、TMA swizzle 的枚举（这些在选定 layout 后才推导）。</li>
+<li>数值示例用 <code>num_sms=148</code>（B200 级）与 <code>num_sms=132</code>（GB200 级）做手算，不声称是某台机器的实测。</li>
+<li>不覆盖：真实 kernel 的 TFLOPS、JIT 编译耗时、缓存命中率、MegaMoE 实际吞吐。</li>
+</ul>
+<h2 id="3">3. 候选枚举：类型先分叉</h2>
+<p><code>get_layout_candidates</code> 的第一层分叉是 GEMM 类型，不是形状：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>候选</th>
+<th>源码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MGroupedContiguous / PsumLayout / Masked</td>
+<td>单一候选：<code>swap_ab=true</code>、<code>block_n=128</code>、<code>cluster_m=1</code>、<code>cluster_n∈{1,2}</code></td>
+<td><code>sm100.hpp:34-45</code></td>
+</tr>
+<tr>
+<td>其他（Normal / Batched / K-grouped）</td>
+<td>枚举 <code>swap_ab</code>、<code>block_m</code>、<code>block_n</code>、<code>cluster</code></td>
+<td><code>sm100.hpp:48-148</code></td>
+</tr>
+</tbody>
+</table>
+<p>m-grouped 的 <code>block_m</code> 取 <code>get_mk_alignment_for_contiguous_layout()</code>（<code>sm100.hpp:40</code>），<code>cluster_n=2</code> 的条件是 <code>ceil_div(n,128)%2==0</code> 且 <code>num_sms%2==0</code>（<code>:42</code>）。也就是说，n 为 128 的奇数倍时自动降为单 cluster，不尝试别的 block_n。</p>
+<p>普通路径的 <code>block_m</code> 候选：</p>
+<ul>
+<li><code>swap_ab=1</code>：从 <code>lcm(16, block_m_multiple_of)</code> 到 256 步进（<code>sm100.hpp:54-61</code>），<code>block_n</code> 固定 128。</li>
+<li><code>swap_ab=0</code>：按 <code>m</code> 取 32/64/128（<code>sm100.hpp:63-67</code>），<code>block_n</code> 从 16、32 的倍数到 128 或 256（<code>:69-77</code>）。</li>
+</ul>
+<p><code>block_n</code> 的上界与 <code>k</code> 有关：<code>k&lt;=256</code> 时只到 128，否则到 256（<code>sm100.hpp:74</code>）。注释给的理由是“小 K 时更少的 store block 改善 store/compute overlap”，这是经验规则，没有代价模型支撑。</p>
+<h2 id="4">4. 过滤条件：哪些候选根本活不下来</h2>
+<p>每个候选要过 8 类硬过滤，全部是 <code>continue</code>，没有回退：</p>
+<ol>
+<li><code>cluster_m*cluster_n&lt;=2</code>，只支持 1 或 2 CTA（<code>sm100.hpp:86</code>）。</li>
+<li><code>swap_ab=0</code> 时 <code>cluster_n</code> 必须为 1，<code>swap_ab=1</code> 时 <code>cluster_m</code> 必须为 1（<code>:81-82</code>、<code>:90-91</code>）。</li>
+<li><code>num_sms % (cluster_m*cluster_n)==0</code>（<code>:94</code>）。</li>
+<li><code>(block_m/cluster_n) % load_block_m_requirement==0</code>；MN-major 时要求 128（FP4）或 64（其他），K-major 时只要 8（<code>:99-103</code>）。</li>
+<li><code>ceil_div(m,block_m)%cluster_m==0</code>、<code>ceil_div(n,block_n)%cluster_n==0</code>，multicast 形状必须整除（<code>:106</code>、<code>:118</code>）。</li>
+<li><code>swap_ab</code> 时 <code>block_n</code> 必须等于 <code>LAYOUT_AD_M=128</code>（<code>:122-124</code>）。</li>
+<li>TMEM 容量：<code>umma_n + tmem_sf_cols &lt;= 512</code>；<code>umma_n = swap_ab ? block_m : block_n</code>，<code>tmem_sf_cols</code> 由 SF block 的 M/N 与 <code>block_k/128</code> 算出（<code>:126-132</code>）。</li>
+<li>K-major 或 MN-major 至少要有一侧是 K-major 时，<code>swizzle_a_mode</code> 与 <code>swizzle_b_mode</code> 都必须是 128（<code>:136-141</code>）。</li>
+</ol>
+<p>第 8 条最容易被忽略：注释说“32B swizzle 性能差”，代码直接要求 128B swizzle，不满足就删。这意味着某些 MN-major 的小 block 形状没有合法候选。</p>
+<h2 id="5">5. 比较器：字典序，不是打分</h2>
+<p><code>compare</code>（<code>sm100.hpp:286-311</code>）的顺序：</p>
+<ol>
+<li>若一方 <code>num_waves==1</code> 且另一方不是，wave 少者胜（<code>:288-289</code>）。</li>
+<li>cluster 大者胜（<code>:292-293</code>）。</li>
+<li><code>num_waves</code> 小者胜（<code>:296-297</code>）。</li>
+<li><code>last_wave_util</code> 大者胜（<code>:300-301</code>）。</li>
+<li><code>block_m+block_n</code> 小者胜（<code>:306-307</code>）。</li>
+<li><code>block_m*block_n</code> 小者胜（<code>:310</code>）。</li>
+</ol>
+<p><code>get_best_config</code> 从第一个候选开始，逐项 <code>compare</code> 替换（<code>csrc/jit_kernels/heuristics/common.hpp:18-30</code>）。这是线性扫描，不是排序；候选顺序由枚举顺序决定，所以“同分时谁先出现”会影响结果。</p>
+<p><code>get_layout_info</code>（<code>sm100.hpp:273-283</code>）：</p>
+<pre><code class="language-text">num_blocks = ceil(m/block_m) * ceil(n/block_n) * num_groups
+num_waves  = ceil(num_blocks / num_sms)
+last_wave_util = num_blocks % num_sms == 0 ? num_sms : num_blocks % num_sms
+cycles = 0
+</code></pre>
+<p><code>cycles</code> 从未被赋值。比较器里也没有读 <code>cycles</code>，所以这个字段目前完全不影响选择，只是为将来留的占位。</p>
+<h2 id="6-storage-pipeline-launch">6. 选定后的推导：storage / pipeline / launch</h2>
+<p><code>get_storage_config</code>（<code>sm100.hpp:165-191</code>）：</p>
+<ul>
+<li><code>load_block_m = block_m/cluster_n</code>、<code>load_block_n = block_n/cluster_m</code>。</li>
+<li><code>store_block_m = swap_ab ? 16 : min(128, block_m)</code>；<code>store_block_n = block_n</code>。</li>
+<li>swizzle 由内维决定：<code>major==K</code> 用 <code>block_k</code>，否则用 load block；再除以 pack factor、按元素大小取 swizzle 模式（<code>:176-184</code>）。</li>
+</ul>
+<p><code>get_pipeline_config</code>（<code>:215-262</code>）：</p>
+<ul>
+<li>SMEM 容量硬编码 <code>232448</code> B（<code>sm100.hpp:16</code>）。</li>
+<li>barrier 预留 <code>kNumMaxStages*8*3 + 2*8*3 + 8</code> B，加 tmem pointer 4 B（<code>:226-229</code>）。</li>
+<li>A/B 每 stage 字节 = <code>load_block * block_k * elem_size / pack_factor</code>（<code>:233-234</code>）。</li>
+<li>SF 每 stage 只在 <code>Kernel1D1D</code> 时计入：<code>sf_block_m*block_k/32</code>、<code>sf_block_n*block_k/32</code>（<code>:239-244</code>）。</li>
+<li><code>num_stages_double_store</code> 与 <code>num_stages_single_store</code> 分别按“C/D 占 2 份 / 1 份”算，上限 32（<code>:249-250</code>）。</li>
+<li><code>get_num_tma_store_stages</code>：<code>swap_ab</code> 固定 2（<code>:196-197</code>）；K-grouped 按每组 K block 数与 16/24/32 阈值取 1 或 2（<code>:199-203</code>）；普通路径按 store block 数、wave 数、K block 数取 1 或 2（<code>:206-212</code>）。</li>
+</ul>
+<p><code>get_launch_config</code>（<code>:264-271</code>）固定：</p>
+<pre><code class="language-text">grid  = num_sms
+block = 256 threads
+参数  = 32, 128, 128, 128
+cluster = layout.cluster_size
+</code></pre>
+<p>grid 等于 SM 数、block 256，说明它是“每 SM 一个持久 CTA”的设计，不按输出 tile 数直接铺 grid。</p>
+<h2 id="7-kernel-warp">7. kernel 内部：三角色 warp 与持久循环</h2>
+<p><code>sm100_fp8_fp4_gemm_1d1d.cuh</code>：</p>
+<ul>
+<li>仅 <code>__CUDA_ARCH__&gt;=1000</code> 编译（<code>:47</code>）。</li>
+<li>FP4×FP4 用 MXF4 MMA（packed 4-bit、K-major only、<code>UMMA_K=64</code>）；其余用 MXF8F6F4（<code>UMMA_K=32</code>）（<code>:51-54</code>、<code>:69</code>）。</li>
+<li>FP8 输出只允许 Batched 或 K-grouped、A K-major、无 accumulation（<code>:56-63</code>）。</li>
+<li>warp0：<code>scheduler.get_next_block</code> 持久循环；先发 SFA/SFB TMA，再发 A/B TMA；leader 用 <code>arrive_and_expect_tx(kNumTMABytesPerStage*kNumMulticast)</code>（<code>:211-298</code>）。</li>
+<li>warp1：仅 leader CTA 发 MMA；构造 <code>make_instr_desc_block_scaled</code>，校验 UMMA_M/N 组合（<code>:300-321</code>）；按 <code>scheduler.get_next_block</code> 持久循环；每个 K block 发 <code>BLOCK_K/UMMA_K</code> 次 tcgen05 MMA（<code>:323-360</code>）。</li>
+<li><code>kSwapAB</code> 时 <code>umma_n = scheduler.get_aligned_effective_m_in_block(m_block_idx)</code>，动态改指令描述（<code>:351-355</code>）。这是 m-grouped 尾部不满 block 时的正确性关键。</li>
+<li>epilogue 与 MMA 用 <code>tmem_empty/tmem_full/tmem_overlap</code> barrier 做流水；accumulator stage 按 <code>current_iter % kNumEpilogueStages</code> 轮转（<code>:325-349</code>）。</li>
+</ul>
+<h2 id="8-megamoewarmup">8. MegaMoE：warmup 计数防死锁</h2>
+<p><code>get_num_l1_warmup_waves</code>（<code>scheduler/mega_moe/inference.cuh:17-47</code>）：</p>
+<ul>
+<li>首波 L2 会触及多个 M block，先算这些 M block 需要的 L1 N cluster 数（<code>:26-28</code>）。</li>
+<li>interleave 调度下，每个 M block 的 L1 任务比 L2 多，差额会累积；最后一个 M block 是瓶颈，需要它自己的 L1 任务加上前面所有 M block 的差额（<code>:30-43</code>）。</li>
+<li>取两者 max 作为 warmup 波数（<code>:46</code>）。</li>
+</ul>
+<p><code>fetch_expert_recv_count</code>（<code>:303-330</code>）：</p>
+<ul>
+<li>每 lane 缓存若干 expert，自旋等 <code>value&gt;&gt;32 == kNumRanks</code>，即所有 rank 的 dispatch 计数到齐（<code>:310-313</code>）。</li>
+<li>每个 expert 的 m block 数 = <code>ceil(tokens/BLOCK_M)</code>；<code>stored_block_m</code> 按 16 行对齐并尽量均分（<code>:317-320</code>）。</li>
+</ul>
+<p><code>get_next_task</code>（<code>:400-437</code>）：</p>
+<ul>
+<li>先按 <code>num_sched_l1_waves</code> 发 L1；发完转 L2。</li>
+<li>L2 任务返回前，对每个 locality domain 自旋等 <code>l1_task_count &gt;= (pool_block_idx+1)*(kNumL1Clusters/kNumLocalityDomains)</code>（<code>:426-430</code>）。</li>
+<li>这个等待是<strong>每 task 的强序</strong>，不是全局 barrier；它保证 L2 读到的 L1 输出已经写入 ring。</li>
+</ul>
+<h2 id="9">9. 这意味着什么</h2>
+<ul>
+<li><strong>可预测，但不最优</strong>：同一 <code>(m,n,k,dtype,num_sms)</code> 永远选同一 layout；跨机器只随 <code>num_sms</code> 变。好处是可复现，坏处是换 GPU 不会重新学。</li>
+<li><strong>小形状容易只剩一个候选</strong>：<code>swap_ab</code> 时 <code>block_n=128</code>、<code>cluster&lt;=2</code>、swizzle 必须 128，三条叠加后很多形状只有 1 个合法 layout，此时“比较器”不产生任何作用。</li>
+<li><strong><code>cycles=0</code> 是真实缺口</strong>：如果将来要按真实周期排序，必须先把 <code>get_layout_info</code> 的 TODO 补上，否则比较器永远只能看 wave 数。</li>
+<li><strong>m-grouped 的正确性优先</strong>：固定 <code>swap_ab</code> 与 <code>block_n=128</code> 是为了 contiguous layout 的地址计算与尾部对齐；代价是 n 不是 128 倍数时利用率下降。</li>
+<li><strong>MegaMoE 的死锁防护是启发式上界</strong>：<code>get_num_l1_warmup_waves</code> 用 cluster 数做保守估计，未按真实 expert token 分布动态调整；token 分布极不均时 warmup 可能过多或过少。</li>
+</ul>
+<h2 id="10">10. 证据索引</h2>
+<table>
+<thead>
+<tr>
+<th>事实</th>
+<th>锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block_k 由 dtype 决定</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:32</code></td>
+</tr>
+<tr>
+<td>m-grouped 单一候选</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:34-45</code></td>
+</tr>
+<tr>
+<td>普通候选枚举</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:48-148</code></td>
+</tr>
+<tr>
+<td>cluster ≤ 2</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:86</code></td>
+</tr>
+<tr>
+<td>swap_ab 要求 block_n=128</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:122-124</code></td>
+</tr>
+<tr>
+<td>TMEM 512 列上限</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:126-132</code></td>
+</tr>
+<tr>
+<td>swizzle 必须 128</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:136-141</code></td>
+</tr>
+<tr>
+<td>FP8 输出过滤</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:150-159</code></td>
+</tr>
+<tr>
+<td>storage 推导</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:165-191</code></td>
+</tr>
+<tr>
+<td>TMA store stages</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:193-213</code></td>
+</tr>
+<tr>
+<td>pipeline / SMEM</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:215-262</code></td>
+</tr>
+<tr>
+<td>launch 固定 256 线程</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:264-271</code></td>
+</tr>
+<tr>
+<td>cycles 恒 0</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:273-283</code></td>
+</tr>
+<tr>
+<td>compare 字典序</td>
+<td><code>csrc/jit_kernels/heuristics/sm100.hpp:286-311</code></td>
+</tr>
+<tr>
+<td>get_best_config 线性扫描</td>
+<td><code>csrc/jit_kernels/heuristics/common.hpp:18-30</code></td>
+</tr>
+<tr>
+<td>JIT 入口与 TMA 描述符</td>
+<td><code>csrc/jit_kernels/impls/sm100_fp8_fp4_gemm_1d1d.hpp:101-166</code></td>
+</tr>
+<tr>
+<td>m-grouped 入口</td>
+<td><code>csrc/jit_kernels/impls/sm100_fp8_fp4_gemm_1d1d.hpp:169-251</code></td>
+</tr>
+<tr>
+<td>arch 门槛 / MMA 选择</td>
+<td><code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh:47-69</code></td>
+</tr>
+<tr>
+<td>warp 角色</td>
+<td><code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh:211-350</code></td>
+</tr>
+<tr>
+<td>MegaMoE warmup</td>
+<td><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:17-47</code></td>
+</tr>
+<tr>
+<td>expert 计数</td>
+<td><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:303-330</code></td>
+</tr>
+<tr>
+<td>L2 等 L1</td>
+<td><code>deep_gemm/include/deep_gemm/scheduler/mega_moe/inference.cuh:400-437</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="11">11. 未验证</h2>
+<ul>
+<li>未编译任何 kernel；未在 SM100 上运行；本机 RTX 3060 为 SM86，<code>__CUDA_ARCH__&gt;=1000</code> 分支不会生效。</li>
+<li>未测 JIT 缓存命中率、编译耗时、SMEM 实际占用。</li>
+<li>未测 <code>cycles=0</code> 对真实选择的影响；只是静态确认它不影响当前比较器。</li>
+<li>未测 MegaMoE 在极端 expert 分布下的 warmup 是否足够；无多卡环境。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

@@ -183,6 +183,24 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <td><a href="kv-capacity.html"><code>2026-12-05-deepinfer-显存预算.md</code></a></td>
 <td>profile 峰值 + 2× state 预留 + 全局平均；block 219,648 B，10 GiB 约 4.88 万 block；8/8 算术自检</td>
 </tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>DeepGEMM SM100 GEMM / JIT 内核</td>
+<td><a href="deepgemm-sm100.html"><code>2026-12-06-deepgemm-sm100内核.md</code></a></td>
+<td>少数候选 + 字典序 + 运行期 JIT，不是 autotuner；<code>cycles</code> 恒 0；m-grouped 固定 <code>swap_ab/block_n=128</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td>DeepInfer 采样路径</td>
+<td><a href="sampler-path.html"><code>2026-12-06-deepinfer-sampler路径.md</code></a></td>
+<td>采样真源是 <code>fused_sample</code>；<code>temperature=0</code> 不是贪心；CUDA graph 不重置 RNG；回滚有上限</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td>真实运行边界</td>
+<td><a href="runtime-boundary.html"><code>2026-12-06-deepseek-真实运行边界.md</code></a></td>
+<td>SM86 / 6GB / 无 V4.1 checkpoint：静态与 CPU 可做，CUDA/TileLang/真实前向不可做</td>
+</tr>
 </tbody>
 </table>
 <h2 id="1">1. 运行级验证：只证明“最小可运行面”</h2>

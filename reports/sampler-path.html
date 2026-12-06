@@ -1,0 +1,282 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 的采样路径：从 logits 到 token，以及哪些状态不可复现 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">采样真源是 fused_sample；top-k/top-p/温度/拒绝采样全在一个融合 kernel。</div><h1 id="deepinfer-logits-token">DeepInfer 的采样路径：从 logits 到 token，以及哪些状态不可复现</h1>
+<blockquote>
+<p>对象：<code>deepseek-ai/DeepInfer</code>，commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>（2026-12-02）。
+方法：静态阅读 + 纯 CPU 逻辑核对；不加载 CUDA 扩展、不跑 TileLang kernel、不启动引擎。
+覆写范围：target sampling（prefill/decode/verify）与 structured output 的接口；不覆盖 MTP draft 的完整数学（已在 DFlash 报告里）。</p>
+</blockquote>
+<h2 id="1">1. 结论先行</h2>
+<ol>
+<li><strong>采样真源是 <code>fused_sample</code>，不是 <code>target_sampling.py</code></strong>。<code>target_sampling.py</code> 只负责组织输入、选候选、调 kernel、把结果搬回 CPU；温度、top-p、top-k、log-softmax、采样、拒绝采样全在 <code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py</code> 一个融合 kernel 里完成（<code>fused_sample.py:19-132</code>）。</li>
+<li><strong>“先 top-k 再 top-p”是代码顺序，不是语义顺序</strong>。<code>process_sampling</code> 先 <code>topk(logits, force_topk)</code> 把词表缩到候选集（<code>sampler_utils.py:165-168</code>），再在候选集内做温度、top-p、top-k、采样。<code>force_topk</code> 是候选上限，不是最终 top-k；最终 <code>top_k</code> 参数仍在候选内生效。</li>
+<li><strong><code>top_p</code> 的判定是严格前缀质量</strong>：<code>apply_top_p_top_k_ref</code> 用 <code>sorted_remove = cumsum - sorted_probs &gt; top_p</code>，即保留“累积概率首次超过 top_p 之前”的 token，且至少保留 1 个（<code>fused_sample.py:153</code>）。这是标准 nucleus，但边界是“严格大于”，不是“大于等于”。</li>
+<li><strong>随机数由 <code>seq_seed</code> + <code>sample_position</code> 驱动</strong>：<code>random_sampling</code> 的 docstring 明确 <code>seq_seeds</code> 是 uint64、<code>sample_positions</code> 是 int32，<code>mode="seed"</code> 时生成 draw，<code>mode="rng"</code> 时用测试 draw（<code>random_sampling.py:11-41</code>）。同一 seed、同一 position、同一 kernel 配置可复现；CUDA graph 只固定地址，不固定 RNG 状态。</li>
+<li><strong>MTP 的 draft 与 target 用不同 RNG 流</strong>：<code>fused_sample</code> 的 <code>tag</code> 非 <code>"default"</code> 时 <code>seed_offset=_MTP_SEED_OFFSET=1000000007</code>（<code>fused_sample.py:101</code>、<code>:16</code>），draft 走另一条流；<code>rejection_sampling</code> 的接受流是 <code>3*sample_position+2</code>，与 draft 流独立（<code>random_sampling.py:64</code>）。</li>
+<li><strong>拒绝采样保留目标分布</strong>：<code>rejection_sampling</code> 的 docstring 明确输出概率正比于 <code>min(floor(probs*2**31),2**31-1)</code>，draft 必须用同一 <code>random_sampling</code> 从完整 draft 分布抽取，outside mass 用虚拟 token 表示（<code>random_sampling.py:55-80</code>）。</li>
+<li><strong>结构化输出在采样前做硬 mask</strong>：<code>apply_token_bitmask</code> 把不在 bitmask 的 logits 置 <code>-inf</code>（<code>tilelang_ops/structure_output.py:13-42</code>）；matcher 负责推进/回滚语法状态（<code>structure_output/matcher.py:134-232</code>）。</li>
+<li><strong>prefill 与 decode 是两条路径</strong>：prefill 直接 <code>forward_logits</code> + <code>sample</code>，不做 MTP（<code>target_sampling.py:211-289</code>）；decode 走 <code>fused_sample</code> + <code>VerificationResult</code>，再交给 <code>Sampler.forward</code> 追加 MTP（<code>target_sampling.py:196-209</code>、<code>layers/sampler.py:41-83</code>）。</li>
+<li><strong>确定性不是全局属性</strong>：同一请求在 <code>top_p=1/top_k=-1/temperature=1</code> 且固定 seed 时可复现；但一旦开启 CUDA graph + MTP varlen，验证宽度由 confidence 决定，RNG position 依赖上一轮接受数，跨轮不可简单重放。</li>
+</ol>
+<h2 id="2">2. 入口与数据流</h2>
+<pre><code class="language-text">logits [Q, vocab]
+  └─ process_sampling (sampler_utils.py:122-196)
+       ├─ force_topk&gt;0: topk(logits, force_topk) → [Q, force_topk] + token_index
+       ├─ fused_sample(logits, SamplingKernelInputs)
+       │    ├─ temperature 缩放
+       │    ├─ top-p / top-k（候选内）
+       │    ├─ log_softmax
+       │    ├─ random_sampling / rejection_sampling
+       │    └─ 返回 logprobs, candidate_token_ids, accept_result_verify, draft_selected_logprobs
+       └─ prepare_top_info / map_lookup（top_logprobs 反查词表 id）
+</code></pre>
+<ul>
+<li><code>process_sampling</code> 返回 5 元组（<code>sampler_utils.py:185-196</code>）。</li>
+<li><code>fused_sample</code> 在 <code>do_sample=False</code> 时只做变换与 log-softmax，不采样（<code>fused_sample.py:81-85</code>）。</li>
+<li><code>TargetSampling._prefill</code> 在 <code>driver_inputs is None</code> 时直接返回空 <code>SamplerOutput</code>，因为 CP 下非 driver rank 不计算 logits（<code>target_sampling.py:220-222</code>）。</li>
+<li><code>Sampler.forward</code> 在 prompt 或 <code>max_MTP_value&lt;=0</code> 时直接返回 target 结果（<code>layers/sampler.py:41-83</code>）。</li>
+</ul>
+<h2 id="3">3. 参数约束与边界</h2>
+<p><code>SamplingParams</code>（<code>deepinfer/sampling_params.py</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>约束</th>
+<th>源码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td><code>&lt;1e-5</code> 钳到 <code>1e-5</code>，并强制 <code>top_p=1</code>、<code>top_k=-1</code></td>
+<td><code>:90-93</code></td>
+</tr>
+<tr>
+<td><code>top_p</code></td>
+<td><code>(0,1]</code></td>
+<td><code>:94-96</code></td>
+</tr>
+<tr>
+<td><code>top_k</code></td>
+<td><code>-1</code> 或 <code>[1, int32max]</code></td>
+<td><code>:97-99</code></td>
+</tr>
+<tr>
+<td><code>max_tokens</code></td>
+<td><code>&gt;=1</code></td>
+<td><code>:100-102</code></td>
+</tr>
+<tr>
+<td><code>top_logprobs</code></td>
+<td><code>[0, DEEPINFER_MAX_TOP_LOGPROBS]</code>，默认上限 1024</td>
+<td><code>:103-107</code></td>
+</tr>
+<tr>
+<td><code>seq_seed</code></td>
+<td><code>uint64</code> 或 None</td>
+<td><code>:108-110</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>temperature=0</code> 不是“贪心”分支，而是被钳到 <code>1e-5</code> 后仍走随机采样；真正的贪心需要在调用方传 <code>top_k=1</code>。</li>
+<li><code>top_p=1</code> 表示不截断；<code>top_k=-1</code> 表示不截断。</li>
+<li><code>force_topk</code> 来自环境变量 <code>DEEPINFER_SAMPLER_FORCE_TOPK</code>（<code>target_sampling.py:183</code>），只影响候选集大小，不改变 <code>top_k</code> 语义。</li>
+</ul>
+<h2 id="4-top-k">4. 候选筛选：两层 top-k</h2>
+<ol>
+<li><strong>候选层</strong>：<code>force_topk&gt;0</code> 时对全词表做一次 <code>topk</code>，得到 <code>[Q, force_topk]</code> 的 logits 与 <code>token_index</code>（<code>sampler_utils.py:165-168</code>）。这一步是“把词表缩小”，不是最终采样。</li>
+<li><strong>采样层</strong>：<code>fused_sample</code> 在候选内做 <code>top_p</code>、<code>top_k</code>、温度、softmax、采样（<code>fused_sample.py:223-225</code>）。</li>
+<li><strong>反查层</strong>：<code>prepare_top_info</code> 对 <code>max_top_logprobs</code> 再做一次 <code>topk</code>；若 <code>force_topk&gt;0</code>，用 <code>token_index.gather</code> 把候选下标映射回词表 id（<code>sampler_utils.py:33-46</code>）。</li>
+</ol>
+<p>因此“top-k”在代码里出现三次：候选上限、采样截断、top_logprobs 展示。三者的 <code>k</code> 可以不同，报告里不能混写。</p>
+<h2 id="5-kernel">5. 采样 kernel：随机数与接受</h2>
+<p><code>random_sampling</code>（<code>random_sampling.py:11-41</code>）：</p>
+<ul>
+<li>默认 scale 下 token i 的权重 <code>w[i]=min(floor(probs[i]*2**31), 2**31-1)</code>；每行要求 <code>0&lt;sum(w)&lt;=2**32-1</code>（<code>:22-23</code>）。</li>
+<li><code>seq_seeds</code> 是 uint64；<code>sample_positions</code> 是 int32；<code>mode="seed"</code> 生成 draw，<code>mode="rng"</code> 用测试 draw（<code>:27-30</code>）。</li>
+<li>内部 <code>_splitmix64</code> 用 int64 模拟 uint64 溢出与逻辑右移（<code>:110-119</code>），这是为了在 PyTorch reference 里复现 kernel 的 RNG。</li>
+</ul>
+<p><code>rejection_sampling</code>（<code>:44-90</code>）：</p>
+<ul>
+<li>接受流 <code>3*sample_position+2</code>，draft 流是另一条；输出等于候选即接受（<code>:64</code>）。</li>
+<li><code>probs</code>/<code>draft_probs</code> 行 stride 必须能被 8 整除（<code>:84</code>）。</li>
+<li>outside mass 用 <code>uint32</code> 的虚拟 token 表示；候选为 <code>-1</code> 时总是拒绝（<code>:70-75</code>）。</li>
+</ul>
+<p><code>fused_sample</code>（<code>fused_sample.py:19-132</code>）：</p>
+<ul>
+<li><code>is_verify</code> 是 <code>[Q]</code> bool，只有验证行做拒绝采样（<code>:91</code>）。</li>
+<li><code>last_nextn_token_logprobs</code> 提供即开启拒绝采样；<code>mtp_info_read_rows</code> 缺省时用 <code>arange(Q)</code>（<code>:92-93</code>）。</li>
+<li><code>seed_offset</code> 非 0 时 draft 与 target 分属两条 RNG 流（<code>:101</code>）。</li>
+</ul>
+<h2 id="6">6. 确定性：哪些能复现，哪些不能</h2>
+<p>能复现：</p>
+<ul>
+<li>同一 <code>seq_seed</code>、同一 <code>sample_position</code>、同一 <code>top_p/top_k/temperature</code>、同一候选集、同一 kernel 配置 → <code>random_sampling</code> 输出确定。</li>
+<li><code>top_p=1/top_k=-1</code> 且 <code>temperature=1</code> 时，变换不改变分布，只剩 RNG。</li>
+</ul>
+<p>不能简单复现：</p>
+<ul>
+<li><strong>CUDA graph + MTP varlen</strong>：验证宽度由上一轮 confidence 决定，<code>sample_position</code> 依赖已接受 token 数；跨轮重放需要完整重放接受历史。</li>
+<li><strong>拒绝采样</strong>：接受/拒绝依赖 draft 分布与 target 分布的逐 token 比较；draft 本身由上一轮 target 输出驱动，形成闭环。</li>
+<li><strong>结构化输出</strong>：matcher 的 <code>trigger_progress</code> 与 <code>tokens_after_eos</code> 是跨轮状态；<code>rollback</code> 受 <code>MAX_ROLLBACK_TOKENS</code> 限制，超限抛 RuntimeError（<code>matcher.py:224-228</code>）。</li>
+<li><strong>CP</strong>：非 driver rank 不做 logits，采样只在 driver 上发生；driver 的 <code>seq_seed</code> 必须与请求绑定，否则同一请求跨 rank 不可复现。</li>
+</ul>
+<h2 id="7">7. 结构化输出：采样前的硬约束</h2>
+<p><code>apply_token_bitmask</code>（<code>tilelang_ops/structure_output.py:13-42</code>）：</p>
+<ul>
+<li><code>bitmask</code> 是 pinned CPU int32，形状 <code>[Q, ceil(vocab/32)]</code>；kernel 直接读 host 内存。</li>
+<li><code>row_mask=False</code> 的行跳过；<code>vocab_size</code> 取 <code>min(logits.shape[1], bitmask.shape[1]*32)</code>。</li>
+<li>参考实现把不允许的列置 <code>-inf</code>（<code>:45-61</code>）。</li>
+</ul>
+<p><code>XGrammarMatcher</code>（<code>structure_output/matcher.py</code>）：</p>
+<ul>
+<li><code>accept_token</code> 先处理 trigger 序列的 KMP 进度，再交给 xgrammar 内层 matcher（<code>:134-168</code>）。</li>
+<li><code>fill_vocab_mask</code> 在 trigger 命中时只允许下一个 trigger token（<code>:181-194</code>）。</li>
+<li><code>rollback</code> 先回退 EOS 后 token，再回退 matcher token，再回退 trigger 进度；超过保留历史抛错（<code>:206-232</code>）。</li>
+<li><code>MAX_ROLLBACK_TOKENS</code> 是硬上限；MTP 一次验证多个 draft 时，回退步数必须不超过它。</li>
+</ul>
+<p>采样层只接收“已经被 mask 过的 logits”，不感知语法；语法状态完全在 matcher 里。这个分层是清晰的，但意味着<strong>采样 kernel 无法知道某个 token 是否语法合法</strong>，只能信任 mask。</p>
+<h2 id="8">8. 风险与缺口</h2>
+<ol>
+<li><strong><code>temperature=0</code> 不是贪心</strong>：被钳到 <code>1e-5</code> 后仍随机；调用方若想要确定性贪心，必须显式 <code>top_k=1</code>。这是 API 语义陷阱。</li>
+<li><strong><code>top_p</code> 边界是严格大于</strong>：<code>cumsum - sorted_probs &gt; top_p</code> 意味着累积概率恰好等于 <code>top_p</code> 时仍保留下一个 token；与某些实现的“≥”不同，跨框架对比时会出现 1 token 差异。</li>
+<li><strong><code>force_topk</code> 与 <code>top_k</code> 混用</strong>：候选上限与最终截断是两个参数；文档/调用方若只设 <code>force_topk</code>，最终 top-k 仍是 <code>-1</code>，不会自动变成 <code>force_topk</code>。</li>
+<li><strong>CUDA graph 只固定地址</strong>：graph replay 不重置 RNG 状态；<code>sample_position</code> 必须由外部正确推进，否则同一 graph 多次 replay 可能采样到相同 token。</li>
+<li><strong>结构化输出回滚有上限</strong>：<code>MAX_ROLLBACK_TOKENS</code> 之外的 draft 被拒时抛 RuntimeError，不是静默截断；MTP 的 <code>nextn</code> 必须小于该上限。</li>
+<li><strong>prefill 不做 MTP</strong>：<code>_prefill</code> 直接把 <code>predict_token_ids_gpu</code> 填成 <code>vocab_size-1</code> 哨兵（<code>target_sampling.py:260-267</code>），由后续 decode 覆盖；若调用方误读 prefill 的 <code>predict_token_ids_gpu</code>，会得到哨兵而不是 draft。</li>
+</ol>
+<h2 id="9">9. 证据索引</h2>
+<table>
+<thead>
+<tr>
+<th>事实</th>
+<th>锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>融合采样入口</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py:19-132</code></td>
+</tr>
+<tr>
+<td>温度/top-p/top-k 参考实现</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py:135-165</code></td>
+</tr>
+<tr>
+<td>top-p 严格前缀</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py:153</code></td>
+</tr>
+<tr>
+<td>候选 top-k</td>
+<td><code>deepinfer/model_executor/layers/sampler_utils.py:165-168</code></td>
+</tr>
+<tr>
+<td>top_logprobs 反查</td>
+<td><code>deepinfer/model_executor/layers/sampler_utils.py:33-46</code></td>
+</tr>
+<tr>
+<td>参数约束</td>
+<td><code>deepinfer/sampling_params.py:90-110</code></td>
+</tr>
+<tr>
+<td>random_sampling</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:11-41</code></td>
+</tr>
+<tr>
+<td>splitmix64</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:110-119</code></td>
+</tr>
+<tr>
+<td>rejection_sampling</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/random_sampling.py:44-90</code></td>
+</tr>
+<tr>
+<td>MTP 种子偏移</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/fused_sample.py:16</code>、<code>:101</code></td>
+</tr>
+<tr>
+<td>prefill 路径</td>
+<td><code>deepinfer/model_executor/layers/target_sampling.py:211-289</code></td>
+</tr>
+<tr>
+<td>decode 路径</td>
+<td><code>deepinfer/model_executor/layers/target_sampling.py:196-209</code></td>
+</tr>
+<tr>
+<td>Sampler 追加 MTP</td>
+<td><code>deepinfer/model_executor/layers/sampler.py:41-83</code></td>
+</tr>
+<tr>
+<td>bitmask 应用</td>
+<td><code>deepinfer/model_executor/layers/tilelang_ops/structure_output.py:13-42</code></td>
+</tr>
+<tr>
+<td>matcher 接受/回滚</td>
+<td><code>deepinfer/structure_output/matcher.py:134-232</code></td>
+</tr>
+<tr>
+<td>回滚上限</td>
+<td><code>deepinfer/structure_output/matcher.py:223-228</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="10">10. 未验证</h2>
+<ul>
+<li>未运行 TileLang kernel；<code>fused_sample</code> 的实际数值与 reference 可能有差异（docstring 自己写了“may differ numerically”）。</li>
+<li>未测 CUDA graph 下 RNG 状态的实际推进；只读代码确认 graph 不重置 RNG。</li>
+<li>未测结构化输出在 MTP 多 draft 下的回滚路径；无 xgrammar 运行时。</li>
+<li>未测 CP 下 driver 的 <code>seq_seed</code> 绑定；无多卡环境。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

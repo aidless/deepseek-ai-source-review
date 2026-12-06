@@ -1,0 +1,234 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真实运行边界：为什么这套代码在当前机器上跑不起来 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">SM86 / 6GB / 无 V4.1 checkpoint：哪些能跑、哪些不能跑、补齐要什么。</div><h1 id="_1">真实运行边界：为什么这套代码在当前机器上跑不起来</h1>
+<blockquote>
+<p>对象：<code>DeepInfer</code>（<code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>）与 <code>DeepGEMM</code>（<code>09e7d8e7edfb12b84042526bff814844b2c1dbbf</code>）。
+方法：实机探测 + 源码门槛核对；不安装、不构建、不下权重。
+目的：把“静态审计可完成、运行验证不可完成”变成可复算的边界，而不是一句“硬件不够”。</p>
+</blockquote>
+<h2 id="1">1. 结论先行</h2>
+<ol>
+<li><strong>本机 GPU 是 SM86（RTX 3060 Laptop，6 GB），不是 SM100</strong>。<code>nvidia-smi</code> 报 <code>NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB</code>；<code>torch.cuda.get_device_capability(0)</code> 返回 <code>(8, 6)</code>。DeepGEMM 的 SM100 kernel 有 <code>__CUDA_ARCH__&gt;=1000</code> 硬门槛（<code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh:47</code>），本机编译出的分支不成立。</li>
+<li><strong>DeepInfer 的官方硬件清单只有两行</strong>：<code>README.md:35</code> “NVIDIA SM100 GPUs”、<code>README.md:36</code> “Huawei Ascend 950 NPUs with aarch64 hosts”。本机两者都不是。</li>
+<li><strong>DeepInfer 的稀疏 logits 入口还有第二道 arch 断言</strong>：<code>DG_HOST_ASSERT(jit-&gt;device.get_arch_major() == 10 ...)</code>（<code>DeepGEMM/csrc/apis/attention.hpp:380</code>）。即使绕过 README，SM86 也会在这行断言失败。</li>
+<li><strong>没有 V4.1 checkpoint</strong>：仓库不含权重，<code>deepinfer/hugging_face/config.py:252</code> 只接受 <code>model_type=deepseek_v41</code>；没有匹配的 <code>config.json</code> + safetensors 就无法构造模型。</li>
+<li><strong>显存也不够</strong>：SM100 官方 benchmark 用 4 GPU prefill / 64 GPU decode（<code>README.md:94</code>）；本机 6 GB 单卡，连单卡最小配置都不到。</li>
+<li><strong>因此可做与不可做的分界很清楚</strong>：静态阅读、CPU 算术、AST 提取、合成 tensor 的纯 Python 逻辑可以跑；CUDA kernel、TileLang kernel、真实模型前向、性能数字都不可跑。</li>
+<li><strong>这不是“没试”</strong>：<code>nvidia-smi</code>、<code>torch.cuda.get_device_capability</code>、<code>free -g</code> 都是实机输出；源码门槛是 <code>path:line</code> 可查的断言，不是推测。</li>
+</ol>
+<h2 id="2">2. 实机证据</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>命令</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU 型号/显存</td>
+<td><code>nvidia-smi --query-gpu=name,memory.total --format=csv,noheader</code></td>
+<td><code>NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB</code></td>
+</tr>
+<tr>
+<td>驱动/CUDA</td>
+<td><code>nvidia-smi</code></td>
+<td>driver <code>595.99.02</code>，CUDA <code>13.2</code></td>
+</tr>
+<tr>
+<td>计算能力</td>
+<td><code>python3 -c "import torch; print(torch.cuda.get_device_capability(0))"</code></td>
+<td><code>(8, 6)</code></td>
+</tr>
+<tr>
+<td>torch</td>
+<td>同上</td>
+<td><code>2.14.1+cu130</code>，<code>torch.cuda.is_available()=True</code></td>
+</tr>
+<tr>
+<td>可用显存</td>
+<td><code>torch.cuda.get_device_properties(0).total_memory</code></td>
+<td><code>5806 MiB</code></td>
+</tr>
+<tr>
+<td>主机内存</td>
+<td><code>free -g</code></td>
+<td>total 14 GiB，available 1 GiB</td>
+</tr>
+<tr>
+<td>NPU</td>
+<td><code>ls /dev/davinci*</code></td>
+<td>无设备（未安装 Ascend 驱动）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3. 源码门槛</h2>
+<table>
+<thead>
+<tr>
+<th>门槛</th>
+<th>源码</th>
+<th>本机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SM100 kernel 编译分支</td>
+<td><code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh:47</code> <code>__CUDA_ARCH__ &gt;= 1000</code></td>
+<td>SM86 → 不成立</td>
+</tr>
+<tr>
+<td>sparse logits arch 断言</td>
+<td><code>DeepGEMM/csrc/apis/attention.hpp:380</code> <code>get_arch_major() == 10</code></td>
+<td>SM86 → 断言失败</td>
+</tr>
+<tr>
+<td>DeepInfer 官方 GPU</td>
+<td><code>DeepInfer/README.md:35</code> NVIDIA SM100</td>
+<td>不是</td>
+</tr>
+<tr>
+<td>DeepInfer 官方 NPU</td>
+<td><code>DeepInfer/README.md:36</code> Ascend 950 + aarch64</td>
+<td>不是</td>
+</tr>
+<tr>
+<td>模型架构</td>
+<td><code>DeepInfer/deepinfer/hugging_face/config.py:252</code> 只接受 <code>deepseek_v41</code></td>
+<td>无 checkpoint</td>
+</tr>
+<tr>
+<td>官方 benchmark 规模</td>
+<td><code>DeepInfer/README.md:94</code> 4 GPU prefill / 64 GPU decode</td>
+<td>1 GPU / 6 GB</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 可以跑的部分</h2>
+<ul>
+<li>纯 Python 逻辑：<code>verify_*_report.py</code>、<code>kv_layout_check.py</code>、<code>kv_capacity_check.py</code>、<code>weight_cpu_smoke.py</code>（6/6 PASS）。</li>
+<li>AST 提取真实函数并在 CPU 上跑：已用于 EPLB 映射、KV 布局、显存预算、权重加载 smoke。</li>
+<li>文本/锚点校验：所有报告校验器均 <code>--self-test</code> PASS。</li>
+<li>这些都不需要 CUDA kernel，也不声称性能。</li>
+</ul>
+<h2 id="5">5. 不可跑的部分</h2>
+<ul>
+<li>DeepGEMM 的 SM100 GEMM/JIT：需要 SM100 与 CUDA 13.x 编译链；本机 SM86。</li>
+<li>DeepInfer 的真实前向/采样：需要 V4.1 checkpoint 与 SM100/Ascend 950。</li>
+<li>TileLang kernel：<code>fused_sample</code>、<code>random_sampling</code> 等的 GPU 路径；本机只能读 reference。</li>
+<li>性能数字：README 的 prefill/decode Pareto 曲线无法复现；报告已明确不引用为实测。</li>
+</ul>
+<h2 id="6">6. 如果要补齐，最小成本路径</h2>
+<ol>
+<li><strong>租一台 SM100 实例</strong>（B200/GB200），至少 1 卡；DeepInfer README 的 benchmark 用 4/64 卡，但单卡可跑最小 smoke。</li>
+<li><strong>获取 V4.1 checkpoint</strong>：需要 <code>config.json</code> + safetensors，且 <code>model_type=deepseek_v41</code>；本仓不含权重，公开渠道未确认。</li>
+<li><strong>装 CUDA 13.2 + PyTorch SM100 轮子</strong>；本机 torch 2.14.1+cu130 已支持 CUDA 13.0，但 SM100 需要对应 arch 编译。</li>
+<li><strong>先跑 <code>examples/offline_inference.py</code></strong> 的最小 prompt，确认模型能加载；再跑 benchmark。</li>
+<li>成本：单卡 SM100 云实例按小时计费；权重下载与转换是另一笔时间。<strong>本轮未做，也不在只读授权内。</strong></li>
+</ol>
+<h2 id="7">7. 证据索引</h2>
+<table>
+<thead>
+<tr>
+<th>事实</th>
+<th>锚点/命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU 型号与显存</td>
+<td><code>nvidia-smi --query-gpu=name,memory.total --format=csv,noheader</code></td>
+</tr>
+<tr>
+<td>计算能力 SM86</td>
+<td><code>python3 -c "import torch; print(torch.cuda.get_device_capability(0))"</code></td>
+</tr>
+<tr>
+<td>SM100 编译门槛</td>
+<td><code>deep_gemm/include/deep_gemm/impls/sm100_fp8_fp4_gemm_1d1d.cuh:47</code></td>
+</tr>
+<tr>
+<td>arch10 断言</td>
+<td><code>DeepGEMM/csrc/apis/attention.hpp:380</code></td>
+</tr>
+<tr>
+<td>官方 GPU 清单</td>
+<td><code>DeepInfer/README.md:35</code></td>
+</tr>
+<tr>
+<td>官方 NPU 清单</td>
+<td><code>DeepInfer/README.md:36</code></td>
+</tr>
+<tr>
+<td>模型架构白名单</td>
+<td><code>DeepInfer/deepinfer/hugging_face/config.py:252</code></td>
+</tr>
+<tr>
+<td>官方 benchmark 规模</td>
+<td><code>DeepInfer/README.md:94</code></td>
+</tr>
+<tr>
+<td>主机内存</td>
+<td><code>free -g</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">8. 未验证</h2>
+<ul>
+<li>未尝试编译 DeepGEMM；未测“SM86 上编译是否直接失败”与“是否能被 JIT 拒绝”。</li>
+<li>未确认公开渠道是否存在 V4.1 checkpoint；只确认本仓不含权重。</li>
+<li>未租 SM100 实例；成本与配额未测。</li>
+<li>未安装 Ascend 驱动；NPU 路径完全未探测。</li>
+</ul>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
