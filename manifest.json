@@ -1,6 +1,7 @@
 {
   "pages": [
     "overview",
+    "stack-overview",
     "inference-stack",
     "dsa-reference",
     "sparse-kernel",
