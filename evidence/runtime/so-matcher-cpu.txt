@@ -1,0 +1,102 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "initial mask allows only 'a'",
+      "ok": true
+    },
+    {
+      "name": "accept a",
+      "ok": true
+    },
+    {
+      "name": "after a, 'b' and EOS are allowed",
+      "ok": true
+    },
+    {
+      "name": "reject c leaves matcher state unchanged",
+      "ok": true
+    },
+    {
+      "name": "accept b",
+      "ok": true
+    },
+    {
+      "name": "rollback returns to state before b",
+      "ok": true
+    },
+    {
+      "name": "reject invalid trigger inputs",
+      "ok": true
+    },
+    {
+      "name": "bound requires non-empty trigger",
+      "ok": true
+    },
+    {
+      "name": "trigger pending is unconstrained",
+      "ok": true
+    },
+    {
+      "name": "free token before trigger",
+      "ok": true
+    },
+    {
+      "name": "trigger token accepted",
+      "ok": true
+    },
+    {
+      "name": "after trigger is constrained",
+      "ok": true
+    },
+    {
+      "name": "triggered grammar mask allows b",
+      "ok": true
+    },
+    {
+      "name": "bound-pending mask restarts trigger at token 0",
+      "ok": true
+    },
+    {
+      "name": "bound-pending constrained",
+      "ok": true
+    },
+    {
+      "name": "wrong trigger token rejected",
+      "ok": true
+    },
+    {
+      "name": "expected trigger token 0 accepted",
+      "ok": true
+    },
+    {
+      "name": "expected trigger token 1 accepted",
+      "ok": true
+    },
+    {
+      "name": "trigger complete is constrained",
+      "ok": true
+    },
+    {
+      "name": "eos accepted",
+      "ok": true
+    },
+    {
+      "name": "post-eos free token",
+      "ok": true
+    },
+    {
+      "name": "rollback post-eos token",
+      "ok": true
+    },
+    {
+      "name": "finished copies full mask",
+      "ok": true
+    },
+    {
+      "name": "rollback cap is 7",
+      "ok": true
+    }
+  ]
+}
+PASS 24/24

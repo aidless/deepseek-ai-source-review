@@ -16,6 +16,7 @@
     "weight-loading",
     "deepgemm-sm100",
     "sampler-path",
+    "structured-output",
     "runtime-boundary",
     "source-deep-read",
     "engineering-patterns",

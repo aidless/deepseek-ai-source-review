@@ -1,0 +1,279 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 结构化输出端到端：从 schema 到 bitmask，再到 MTP 回滚 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">CPU 语法状态机 + pinned bitmask + CUDA 应用；MTP 用试探 accept + 统一 rollback。</div><h1 id="deepinfer-schema-bitmask-mtp">DeepInfer 结构化输出端到端：从 schema 到 bitmask，再到 MTP 回滚</h1>
+<p><strong>对象</strong>：<code>deepseek-ai/DeepInfer</code>，commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>（固定浅克隆）。
+<strong>范围</strong>：<code>deepinfer/structure_output/</code>、<code>target_sampling.py</code> 的接线、<code>tilelang_ops/structure_output.py</code> 的 mask 应用、<code>llm_engine</code> 的 matcher 生命周期。
+<strong>边界</strong>：静态源码 + 纯 CPU matcher 验证；未运行 CUDA bitmask kernel、未跑完整 engine、未加载 V4.1 checkpoint、未测吞吐。</p>
+<h2 id="1">1. 结论</h2>
+<ol>
+<li><strong>结构化输出是“CPU 状态机 + host-pinned bitmask + CUDA 应用 kernel”三段式</strong>，不是采样 kernel 内部的语法引擎。schema 编译、matcher 推进、mask 填充都在 CPU；GPU 只负责把 <code>-inf</code> 写进 logits。</li>
+<li><strong>mask 行按“采样 token”而不是“请求”编号</strong>：prefill 每请求一行；decode 每请求 <code>seqlen_q=1+nextn</code> 行。<code>SoMaskBuffer</code> 容量是 <code>max_num_seqs*(nextn+1)</code>（<code>deepinfer/structure_output/mask.py:30-34</code>）。</li>
+<li><strong>matcher 有两个正交状态</strong>：<code>trigger</code> 前缀（出现前自由生成，出现后 grammar 生效）与 <code>bound</code> 哨兵（bound 后强制走完 trigger，再进 grammar）。两者都不是 xgrammar 原生语义，是本仓在 <code>XGrammarMatcher</code> 外面包的一层。</li>
+<li><strong>MTP 多 draft 用“先 accept 后 rollback”</strong>：为了给第 k+1 个 draft 填 mask，先把第 k 个 draft accept 进 matcher；循环结束再 <code>rollback(num_accepted_steps)</code>，把状态退回采样前。真正提交哪些 draft 由 target sampling 的接受结果决定（<code>deepinfer/structure_output/mask.py:135-145</code>）。</li>
+<li><strong>EOS 之后不再约束</strong>：<code>finished()</code> 后 <code>accept_token</code> 只增加 <code>tokens_after_eos</code>，<code>fill_vocab_mask</code> 直接复制全 1 mask；因此 EOS 后的停止符/填充符不会被 grammar 拦住（<code>deepinfer/structure_output/matcher.py:154-156</code>、<code>:189-191</code>）。</li>
+<li><strong>CPU 最小验证 24/24 通过</strong>：覆盖 grammar accept/rollback、trigger/bound、EOS 后自由、bitmask 位打包、回滚上限；没有覆盖 CUDA <code>apply_token_bitmask</code>，因为本机缺 <code>tilelang</code>。</li>
+</ol>
+<h2 id="2">2. 端到端链路</h2>
+<pre><code class="language-text">request(so_args)
+  → SOMatcherBuilder.build()
+      → XGrammarCompiler.dispatch_and_compile(schema_type, schema)
+      → XGrammarMatcher.from_compiled()
+      → replay_tokens 逐个 accept（可选）
+  → llm_engine 入队（异步：submit + pump；同步：build().result()）
+  → scheduler 最后一轮 prefill 把 so_status 0→1
+  → target_sampling.prepare_so_masks()
+      → prepare_so_rows(seq_metadata_list)
+      → 对每个 active 请求推进 matcher / 填 bitmask / 回滚
+  → forward_logits: apply_token_bitmask(logits, bitmask, row_mask)
+  → sample / verify
+  → record_read 让下一轮 CPU 覆写等待 GPU 读完
+</code></pre>
+<h3 id="21-matcher">2.1 编译与 matcher 创建</h3>
+<ul>
+<li><code>XGrammarCompiler.dispatch_and_compile</code> 只接受 <code>json</code>/<code>regex</code>/<code>ebnf</code>；JSON 固定 <code>strict_mode=True</code>；其他类型抛 <code>ValueError("Unsupported Grammar Type")</code>（<code>deepinfer/structure_output/compiler.py:54-71</code>）。</li>
+<li><code>SOMatcherBuilder</code> 用 <code>TokenizerInfo.from_huggingface(tokenizer, vocab_size=...)</code>，在 <code>ThreadPoolExecutor</code> 里建编译器与 matcher；<code>build()</code> 拒绝 <code>serialized</code> 和 <code>bound_token_ids</code>（只接受单个 <code>bound_token_id</code>），并先校验 trigger/bound（<code>deepinfer/structure_output/so_matcher_builder.py:30-62</code>、<code>:71-89</code>）。</li>
+<li><code>build()</code> 在 worker 线程里 <code>dispatch_and_compile</code>、<code>from_compiled</code>、再按 <code>replay_tokens</code> 逐个 <code>accept_token</code>；replay 失败直接抛 <code>RuntimeError("SO replay failed...")</code>（<code>:91-105</code>）。</li>
+<li>同步路径 <code>build(so_args).result()</code>；异步路径 <code>submit(seq, so_args, _enqueue)</code>，<code>pump()</code> 非阻塞轮询，编完把 matcher 挂到 <code>seq.so_matcher</code> 并重新入调度（<code>deepinfer/engine/llm_engine.py:631-655</code>、<code>so_matcher_builder.py:110-134</code>）。</li>
+<li><code>XGrammarMatcherFuture.result()</code> 的 20s 超时、RuntimeError、未知异常都转成 <code>aborted_matcher</code>，不向上抛；<code>try_result()</code> 在 <code>task.done()</code> 时用 <code>self.timeout</code> 调 <code>_resolve</code>，超时同样转 aborted（<code>matcher.py:261-338</code>，<code>DEEPINFER_XGRAMMAR_TIMEOUT=20</code> 见 <code>deepinfer/environ.py:188</code>）。</li>
+</ul>
+<h3 id="22">2.2 何时开始约束</h3>
+<ul>
+<li><code>SequenceMetadata.so_status</code> 是 <code>-1(abort)/0(non-SO)/1(just-started)/2(started)</code>（<code>deepinfer/sequence.py:271</code>）。</li>
+<li>只有 <code>is_last_prompt_chunk</code> 且 <code>so_args</code> 非空时，engine 才把 <code>0→1</code>；matcher 缺失或状态异常则直接 <code>FINISHED_SO_FAILED</code>（<code>deepinfer/engine/llm_engine.py:934-952</code>）。</li>
+<li>prefill 阶段 <code>prepare_so_masks(..., is_prompt=True)</code> 对 status 1 只做 <code>1→2</code>，不喂 prompt token；mask 从“输出第一个 token”开始填。也就是说 grammar 状态从生成起点开始，不回放 prompt（<code>mask.py:125-133</code>）。</li>
+<li>decode 阶段 status 2 会先把上一步的 <code>last_accepted_token + [last_output_token]</code> 逐个 accept，再填当前 mask（<code>mask.py:121-124</code>）。这依赖 engine 在采样后正确提交 accepted tokens；<code>sequence.hpp</code> 把 <code>last_output_token</code>、<code>accepted_tokens</code>、<code>draft_tokens</code> 暴露给 metadata（<code>csrc/engine/sequence.hpp:372</code>、<code>:388</code>、<code>:419</code>）。</li>
+</ul>
+<h2 id="3-mask">3. mask 行模型</h2>
+<p><code>SoMaskBuffer</code> 的四个关键对象（<code>mask.py:27-52</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>形状/类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bitmask</code></td>
+<td><code>[capacity, ceil(vocab/32)]</code> int32，pinned CPU</td>
+<td>每行 32 位词；初始 <code>-1</code> = 全允许</td>
+</tr>
+<tr>
+<td><code>row_mask</code></td>
+<td><code>[capacity]</code> bool，pinned CPU</td>
+<td>哪些行要应用；每轮 <code>reset()</code> 清零</td>
+</tr>
+<tr>
+<td><code>read_done/pending_read</code></td>
+<td>CUDA event</td>
+<td>防止 CPU 在 GPU 读完前覆写</td>
+</tr>
+<tr>
+<td><code>blacklist</code></td>
+<td>GPU long tensor</td>
+<td>独立于 SO 的固定禁用 token，<code>index_fill_(-1)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>capacity = max_num_seqs*(nextn+1)</code>；prefill 一请求一行，decode 最多 <code>1+nextn</code> 行（<code>mask.py:33-34</code>）。</li>
+<li><code>prepare_so_masks</code> 先 <code>wait_for_read()</code>，再 <code>reset()</code>，然后 <code>total_q = selected_token_indices.numel()</code>，断言 <code>0 &lt;= total_q &lt;= capacity</code>（<code>:86-89</code>）。</li>
+<li><code>prepare_so_rows</code> 只返回 <code>so_status&gt;0</code> 的 active 行；status 列表按完整 metadata 顺序返回（<code>csrc/engine/prepare_sample.cpp:310-325</code>）。</li>
+<li>decode 的 <code>row_starts</code> 按每个 seq 的 <code>seqlen_q</code> 累加，最后断言 <code>offset == total_q</code>（<code>mask.py:99-105</code>）；所以它假设 <code>selected_token_indices</code> 是按 seq 连续的 flat 布局。若未来采样选择变成非连续，这个假设会先被断言拦住，而不是静默错位。</li>
+</ul>
+<h2 id="4-matcher">4. matcher 状态机</h2>
+<h3 id="41-trigger">4.1 trigger</h3>
+<ul>
+<li><code>trigger_tokens</code> 是“grammar 生效前必须完整出现的 token 序列”；<code>trigger_progress</code> 用 KMP 失败表回退，允许前缀重叠（<code>matcher.py:24-33</code>、<code>:141-148</code>）。</li>
+<li><code>_trigger_pending()</code> 为真时 <code>constrained()</code> 为假（除非 bound 已触发），所以 mask 不填，模型自由生成（<code>matcher.py:115-122</code>）。</li>
+<li>每接受一个 token（无论是否推进 trigger）都 <code>_record_progress()</code>，history 上限 <code>MAX_ROLLBACK_TOKENS</code>；这是 rollback 能回到正确 trigger 进度的前提（<code>:127-132</code>）。</li>
+</ul>
+<h3 id="42-bound">4.2 bound</h3>
+<ul>
+<li><code>bound_token_id</code> 必须搭配非空 trigger；bound 不是“立即禁止自由 token”，而是“bound 出现后，先逐 token 强制走完整个 trigger，再进 grammar”（<code>sampling_params.py:40-48</code>、<code>matcher.py:48-55</code>）。</li>
+<li>bound 已触发且 trigger 仍 pending 时，<code>fill_vocab_mask</code> 只置 <code>expected = trigger_tokens[trigger_progress]</code> 一位（<code>matcher.py:183-187</code>）。</li>
+<li><strong>一个容易误读的语义</strong>：<code>accept_token</code> 在 trigger pending 时先把 token 走 KMP，再判断是否 <code>bound_token_id</code>（<code>:141-152</code>）。所以 bound token 若不在当前 trigger 进度上，会先把 <code>trigger_progress</code> 回退（可能归零），然后 bound 才置位；结果是 bound 之后要求从 trigger 第 0 个 token 重新走一遍，而不是从 bound 处继续。CPU 测试验证了这一点（<code>bound-pending mask restarts trigger at token 0</code>）。这可能是设计意图（“强制完整 trigger”），也可能是调用方期望“从 bound 处继续”的缺陷；源码没有注释说明，标为待产品确认。</li>
+</ul>
+<h3 id="43-accept-finish">4.3 accept / finish</h3>
+<ul>
+<li>trigger 完成后，<code>accept_token</code> 调 <code>inner_matcher.accept_token(token, debug_print=...)</code>；成功才 <code>tokens_in_matcher++</code>、记录进度、bound 计数；token 等于 <code>eos_token_id</code> 时置 <code>tokens_after_eos=0</code>（<code>matcher.py:154-168</code>）。</li>
+<li>特殊 token 被 xgrammar 以 <code>"regarded as a special token"</code> 拒绝时返回 False，不抛异常；其他异常继续抛（<code>:170-179</code>）。</li>
+<li><code>finished()</code> 后所有 token 都接受，只增加 <code>tokens_after_eos</code>；<code>fill_vocab_mask</code> 复制 <code>mask_after_eos</code>（全 1），所以 EOS 后不受 grammar 约束（<code>:154-156</code>、<code>:189-191</code>）。</li>
+</ul>
+<h3 id="44-rollback">4.4 rollback</h3>
+<ul>
+<li>先回退 EOS 之后的 token；再回退 inner matcher 的 <code>steps_in_matcher</code>；最后按 <code>_progress_history[-steps]</code> 回退 trigger 进度（<code>matcher.py:206-232</code>）。</li>
+<li>若 <code>steps &gt; len(_progress_history)</code>，抛 <code>RuntimeError("rollback ... exceeds retained trigger progress history ...")</code>；这是 hard fail，不是静默错位（<code>:223-230</code>）。</li>
+<li><code>copy_without_status()</code> 只复制 ctx/eos/mask/trigger/bound 与 aborted 状态，<strong>不复制 trigger_progress / tokens_in_matcher / progress history</strong>（<code>:234-243</code>）。它被 <code>csrc/engine/scheduler.hpp:1191-1194</code> 的 fork 路径使用，并把 fork 的 <code>so_status</code> 设为 1；如果 fork 的是“已生成一段输出”的前缀，grammar 状态不会跟着复制。仓库内没有找到 <code>fork_seq</code> 的 Python 调用点，因此只能标为“潜在边界”，不能断言线上触发。</li>
+</ul>
+<h2 id="5-mtp-draft-mask">5. MTP 多 draft 的 mask 推进</h2>
+<p><code>update_so_status</code> 的顺序（<code>mask.py:107-145</code>）：</p>
+<ol>
+<li>若 <code>last_output_token == -1</code>（非最后 prefill chunk）直接返回；</li>
+<li>matcher 为空/aborted → <code>so_status=-1</code>；</li>
+<li>status 2：accept <code>last_accepted_token + [last_output_token]</code>；status 1：只置 2；</li>
+<li>若 <code>constrained()</code>：为 <code>row_base</code> 填当前 mask，<code>row_mask[row_base]=True</code>；</li>
+<li>对 <code>last_next_n_token</code> 逐个 <code>accept_token</code>：
+   - 接受成功且 <code>k+1 &lt; length</code> 且仍 constrained：为 <code>row_base+k+1</code> 填 mask；
+   - 失败立即 break；</li>
+<li><code>rollback(num_accepted_steps)</code>。</li>
+</ol>
+<p>关键点：</p>
+<ul>
+<li>第 5 步的 accept 是<strong>试探性</strong>的，只为生成后续 draft 的 mask；它们不是最终提交。<code>rollback</code> 把它们全部退回，等 target sampling 决定接受数后再由下一步的 <code>last_accepted_token</code> 重新 accept。</li>
+<li>第 k 个 draft 被拒绝时，后续 draft 行没有 mask（<code>row_mask</code> 为 false），采样在这些行不受约束；这些 draft 本来就会被验证拒绝，所以不会污染最终输出，但会多算无用 draft。</li>
+<li><code>length</code> 是 <code>seqlen_q</code>，decode 为 <code>1+nextn</code>；<code>k+1 &lt; length</code> 保证不会为不存在的行填 mask。</li>
+<li><code>MAX_ROLLBACK_TOKENS = DEEPINFER_USE_NEXTN_DECODE + 2</code>（<code>matcher.py:20</code>）；默认 5 时上限 7。<code>SoMaskBuffer</code> 的 <code>nextn</code> 来自模型，若模型 nextn 大于环境变量，rollback 上限可能小于实际 draft 数；这是一个需要启动期校验的配置耦合，源码没有断言二者相等。</li>
+</ul>
+<h2 id="6-bitmask">6. bitmask 布局与应用</h2>
+<ul>
+<li>位宽固定 32；<code>_FULL_MASK=-1</code>；<code>allocate_vocab_mask</code> 用 xgrammar 的 <code>get_bitmask_shape/bitmask_dtype</code>，可选全 1（<code>matcher.py:36-45</code>）。</li>
+<li><code>apply_token_bitmask</code> 的契约：<code>logits [total_q,vocab]</code> fp32、<code>bitmask [total_q,ceil(vocab/32)]</code> pinned CPU int32、<code>row_mask [total_q]</code> device bool；<code>row_mask=False</code> 的行在读取 bitmask 之前跳过（<code>tilelang_ops/structure_output.py:13-42</code>）。</li>
+<li>只处理 <code>vocab_size = min(logits.shape[1], bitmask.shape[1]*32)</code>；bitmask 列数可以少于完整 vocab 的 word 数，用于 partial vocab tile（<code>:36</code>）。</li>
+<li>TileLang kernel 每个 block 处理 8192 列，把 bitmask word 读进 shared，只有 <code>bit==0</code> 的列写 <code>-inf</code>；allowed 列不动（<code>tilelang_ops/cuda/structure_output.py:20-42</code>）。</li>
+<li><code>record_read</code> 在 eager 采样后记录当前 stream；graph 路径在 capture 外记录 <code>replay_done</code>，并在 replay 后重新记录，确保 CPU 下一轮覆写前 GPU 已读完（<code>target_sampling_cuda_graph_runner.py:70-105</code>、<code>:121-132</code>）。</li>
+<li>参考实现 <code>apply_token_bitmask_ref</code> 在 CPU 上逐位比较，可用于对齐测试；本次没有运行它，因为导入 <code>tilelang_ops</code> 会先 import <code>tilelang</code>，本机缺该包。</li>
+</ul>
+<h2 id="7">7. 生命周期与并发</h2>
+<ul>
+<li><code>SOMatcherBuilder</code> 的线程池默认 <code>max_workers=1</code>，<code>XGrammarCompiler</code> 内部 <code>num_threads=2</code>；<code>bind_cpus</code> 时 worker 线程绑 CPU + NUMA（<code>so_matcher_builder.py:30-62</code>）。</li>
+<li><code>pump()</code> 在主线程调用，worker 只填 Future；编完的 seq 通过 <code>_enqueue</code> 重新进 scheduler；aborted matcher 在 <code>_enqueue</code> 里直接置 <code>FINISHED_SO_FAILED</code>（<code>deepinfer/engine/llm_engine.py:644-649</code>）。</li>
+<li><code>shutdown()</code> 先 <code>pool.shutdown(wait=True)</code>，再 release pending futures、关 compiler（<code>so_matcher_builder.py:142-151</code>）。<code>wait=True</code> 意味着一个病态 grammar 的编译卡住时，关闭也会卡住；没有取消正在运行的编译任务。</li>
+<li><code>XGrammarMatcherFuture.try_result()</code> 在 <code>task.done()</code> 且抛 <code>RuntimeError</code> 时把它标成 <code>"xgrammar timeout when try_result"</code>（<code>matcher.py:300-308</code>），错误分类不准确，但行为仍是 abort；属于可观测性问题，不是正确性问题。</li>
+</ul>
+<h2 id="8">8. 风险与待确认</h2>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>项</th>
+<th>判据/影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>待产品确认</td>
+<td>bound token 先走 KMP，可能把 trigger 进度回退到 0</td>
+<td>CPU 测试可复现；若产品要求“bound 后从当前位置继续”，这是缺陷</td>
+</tr>
+<tr>
+<td>潜在</td>
+<td><code>copy_without_status</code> 不复制 grammar 进度</td>
+<td>只影响 fork 已生成前缀；仓库内无 Python 调用点，未触发</td>
+</tr>
+<tr>
+<td>配置耦合</td>
+<td><code>MAX_ROLLBACK_TOKENS</code> 用环境变量，<code>SoMaskBuffer</code> 用模型 nextn</td>
+<td>模型 nextn &gt; env 时 rollback 上限偏小，未见启动校验</td>
+</tr>
+<tr>
+<td>运维</td>
+<td><code>shutdown(wait=True)</code> 不可取消编译</td>
+<td>病态 schema 可能拖住关闭</td>
+</tr>
+<tr>
+<td>观测</td>
+<td><code>try_result</code> 把 RuntimeError 标成 timeout</td>
+<td>日志误归类，不影响 abort</td>
+</tr>
+<tr>
+<td>未验证</td>
+<td>CUDA <code>apply_token_bitmask</code>、graph replay、真实 tokenizer</td>
+<td>本机缺 <code>tilelang</code>/SM100/V4.1 checkpoint</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9">9. 证据</h2>
+<table>
+<thead>
+<tr>
+<th>证据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notes/deepseek-ai-deep/evidence/so_matcher_cpu_check.py</code></td>
+<td>24/24 PASS；输出 <code>evidence/runtime/so-matcher-cpu.txt</code></td>
+</tr>
+<tr>
+<td>grammar accept/rollback</td>
+<td><code>a</code> 接受、<code>c</code> 拒绝不改变状态、<code>rollback(1)</code> 回到 <code>a</code> 后</td>
+</tr>
+<tr>
+<td>trigger</td>
+<td>trigger 前自由 token 不推进；trigger 后 mask 只允许 grammar 首 token</td>
+</tr>
+<tr>
+<td>bound</td>
+<td>bound 触发后 mask 只允许 trigger 首 token；错误 trigger token 被拒</td>
+</tr>
+<tr>
+<td>EOS</td>
+<td>EOS 接受后 <code>finished()</code>，后续 token 自由；rollback 可回退 post-EOS</td>
+</tr>
+<tr>
+<td>上限</td>
+<td><code>MAX_ROLLBACK_TOKENS == 7</code>（默认 nextn=5）</td>
+</tr>
+<tr>
+<td>代码锚点</td>
+<td>见正文每节的 <code>path:line</code>，共 33 条</td>
+</tr>
+</tbody>
+</table>
+<p><strong>未验证</strong>：xgrammar 的具体版本（模块存在但无 <code>__version__</code>）；CUDA kernel 的实际 bitmask 读写；完整 engine 的 <code>prepare_so_rows</code> 与 <code>row_starts</code> 在真实 batch 上的对齐；MTP 接受率与 SO 组合的端到端行为；任何性能数字。</p>
+<h2 id="10">10. 一句话</h2>
+<p><strong>DeepInfer 的结构化输出不是“采样时顺手过滤”，而是一条独立的 CPU 语法状态机：schema 先编译，matcher 在 host 上逐 token 推进，mask 用 pinned 内存按采样行填好，GPU 只负责把不允许的 logits 写成 <code>-inf</code>；MTP 通过“试探性 accept + 统一 rollback”复用同一状态机，代价是 bound/trigger 与 fork 的边界语义需要产品明确。</strong></p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
