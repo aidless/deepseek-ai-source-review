@@ -39,7 +39,7 @@
     {
       "name": "max_seq_len",
       "ok": true,
-      "detail": "0.8 cap = 5,006,745 tokens"
+      "detail": "0.8 cap = 5,005,721 tokens"
     },
     {
       "name": "avg_vs_min",
@@ -52,9 +52,9 @@
       "detail": "unpadded=215808, aligned=219648, pad=3840"
     },
     {
-      "name": "modulo_mismatch",
+      "name": "modulo_validation",
       "ok": true,
-      "detail": "101//2=50 tokens but block semantically holds 101 tokens -> silent mismatch"
+      "detail": "check_compress_ratios rejects block_size % n != 0; called by prefill and decode"
     },
     {
       "name": "state_scaling",

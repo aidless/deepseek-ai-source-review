@@ -81,7 +81,7 @@ def checks() -> list[dict]:
     def max_seq_len():
         blocks = 48884
         assert int(128 * blocks * 0.8) == 5_005_721
-        return "0.8 cap = 5,006,745 tokens"
+        return "0.8 cap = 5,005,721 tokens"
 
     ck("max_seq_len", max_seq_len)
 
@@ -104,16 +104,13 @@ def checks() -> list[dict]:
 
     ck("block_breakdown", block_breakdown)
 
-    def modulo_mismatch():
-        block_size, ratio = 100, 2
-        token_per_block = block_size // ratio
-        assert token_per_block == 50
-        assert block_size % ratio == 0  # 100 % 2 == 0; use 101 to show mismatch
-        block_size2 = 101
-        assert block_size2 // ratio == 50 and block_size2 % ratio == 1
-        return "101//2=50 tokens but block semantically holds 101 tokens -> silent mismatch"
+    def modulo_validation():
+        src = (REPO / "csrc/engine/input_metadata/prepare_tensor_input_v4.cpp").read_text(encoding="utf-8")
+        assert "block_size % n" in src and "TORCH_CHECK_EQ(block_size % n, 0)" in src
+        assert src.count("check_compress_ratios(compress_ratios, args.block_size)") == 2
+        return "check_compress_ratios rejects block_size % n != 0; called by prefill and decode"
 
-    ck("modulo_mismatch", modulo_mismatch)
+    ck("modulo_validation", modulo_validation)
 
     def state_scaling():
         assert get_slots(256) == 308

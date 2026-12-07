@@ -63,7 +63,7 @@ h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
 <li><strong>启动时还有两条硬校验</strong>：<code>num_gpu_blocks &lt;= 0</code> 直接 <code>ValueError</code>；<code>runtime_max_model_len &gt; block_size * num_gpu_blocks * 0.8</code> 也 <code>ValueError</code>（<code>llm_engine.py:464-474</code>）。0.8 是“可用 token 上限”的经验折减，不是物理上限。</li>
 <li><strong>state 容量单独一套</strong>：<code>num_state_slots = int(max_num_seqs*1.2)+1</code>，<code>bytes_of_state_per_seqs = state_shape[1]</code>；<code>BlockManager</code> 用 <code>num_state_seqs</code> 管 state slot（<code>llm_engine.py:264-267</code>）。它与 <code>num_gpu_blocks</code> 独立，不能把两者相加成一个“每 token 成本”。</li>
 <li><strong>NPU 多两道约束</strong>：预算按 1 GiB 向下取整；再取所有 rank 的 <code>free_1g // block_bytes</code> 最小值（<code>base.py:266-286</code>）。这是为了 1G 大页，不是通用逻辑。</li>
-<li><strong>没有 <code>block_size % ratio == 0</code> 的校验</strong>：<code>CacheConfig._verify_args</code> 只查 <code>gpu_memory_utilization &lt;= 1.0</code>（<code>config.py:155-157</code>）。<code>block_size // ratio</code> 在 <code>cache_engine.py:378/397</code> 静默截断；容量按截断后的字节算，但 token 语义按原 block_size 算，二者会不一致。</li>
+<li><strong><code>block_size % ratio == 0</code> 有校验，但位置在 C++ 元数据准备，不在 <code>CacheConfig</code></strong>：<code>check_compress_ratios</code> 检查正数、2 的幂和整除（<code>prepare_tensor_input_v4.cpp:3-9</code>），prefill/decode 均调用（<code>:491</code>、<code>:719</code>）。因此错误配置在首个 batch 被拒绝；此前版本误称无校验，已勘误。</li>
 </ol>
 <h2 id="2">2. 口径</h2>
 <ul>
@@ -223,7 +223,7 @@ token_per_block = block_size // ratio (ratio&gt;0)
 <li><strong><code>copy_state</code> 是死代码</strong>：<code>llm_engine.py:285</code> 初始化为 <code>None</code>，全仓无赋值；<code>do_copy_state</code>（<code>:816-827</code>）永远 early-return；<code>copy_decode_states</code>（<code>:840-842</code>）返回 False。因此 <code>state_size *= 2</code> 的注释“state store &amp; copy buffer”与实际不符。影响：预算偏保守（多扣一份 state），不是正确性 bug；但若未来有人实现 PD copy，必须补分配。</li>
 <li><strong><code>available</code> 取平均而非最小</strong>：GPU 分支没有 per-rank <code>free_memory</code> 下限检查；最紧 rank 可能 OOM。NPU 分支有 <code>free_1g</code> 最小值兜底（<code>base.py:272-286</code>），GPU 没有对应逻辑。这是平台不对称。</li>
 <li><strong><code>0.8</code> 是硬编码</strong>：<code>llm_engine.py:468</code> 没有配置项；改 <code>gpu_memory_utilization</code> 不能改这个折减。它只影响启动校验，不影响实际分配。</li>
-<li><strong><code>block_size % ratio</code> 未校验</strong>：容量计算用 <code>block_size // ratio</code>，token 语义用 <code>block_size</code>；不整除时块内少 token、block 字节也少算，但调度器仍以为一个块有 <code>block_size</code> 个原始 token。<strong>静默不一致</strong>，默认 128/1/2 不触发。</li>
+<li><strong><code>block_size % ratio</code> 校验不在启动期</strong>：C++ 元数据准备会拒绝不整除（<code>prepare_tensor_input_v4.cpp:3-9</code>、<code>:491</code>、<code>:719</code>），所以不存在静默截断；真正剩下的是错误发现较晚——要到首个 prefill/decode batch 才报错，而不是 <code>CacheConfig</code> 构造时。</li>
 <li><strong><code>state_size</code> 与 <code>num_gpu_blocks</code> 独立</strong>：<code>state_size</code> 在 profile 里先扣，<code>num_gpu_blocks</code> 只用剩余；不可能“用 state 的空间换 block”。反过来，<code>max_num_seqs</code> 增大 → state 增大 → block 预算减少，二者是竞争关系。</li>
 <li><strong>NPU 1 GiB 对齐</strong>：<code>planned_bytes -= planned_bytes % GiB</code> 可能浪费近 1 GiB；这是大页要求，不是 bug，但容量表要按 1 GiB 向下取整。</li>
 </ol>
@@ -270,8 +270,8 @@ token_per_block = block_size // ratio (ratio&gt;0)
 </tr>
 <tr>
 <td>7</td>
-<td><code>block_size % ratio</code> 反例：100//2=50，块内 50 token 但语义 100</td>
-<td>PASS（记录不一致）</td>
+<td>C++ <code>check_compress_ratios</code> 含 <code>block_size % n == 0</code>，且 prefill/decode 均调用</td>
+<td>PASS</td>
 </tr>
 <tr>
 <td>8</td>
