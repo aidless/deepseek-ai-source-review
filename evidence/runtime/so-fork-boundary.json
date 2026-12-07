@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "fork resets inner grammar progress",
+      "ok": true,
+      "parent_tokens_in_matcher": 1,
+      "child_tokens_in_matcher": 0
+    },
+    {
+      "name": "fork mask diverges after one grammar token",
+      "ok": true,
+      "parent_allowed": [
+        1
+      ],
+      "child_allowed": [
+        0
+      ]
+    },
+    {
+      "name": "fork resets completed trigger",
+      "ok": true,
+      "parent_trigger_progress": 1,
+      "child_trigger_progress": 0
+    },
+    {
+      "name": "fork loses constrained flag after trigger",
+      "ok": true,
+      "parent_constrained": true,
+      "child_constrained": false
+    },
+    {
+      "name": "fork resets bound and trigger progress",
+      "ok": true,
+      "parent_tokens_after_bound": 0,
+      "child_tokens_after_bound": -1
+    },
+    {
+      "name": "fork loses bound-only trigger mask",
+      "ok": true,
+      "parent_allowed": [
+        0
+      ],
+      "child_allowed": [
+        2
+      ]
+    },
+    {
+      "name": "fork resets trigger history",
+      "ok": true,
+      "parent_history_len": 1,
+      "child_history_len": 0
+    },
+    {
+      "name": "fork copies aborted message but no grammar state",
+      "ok": true,
+      "child_aborted": true,
+      "child_tokens_in_matcher": 0
+    }
+  ]
+}

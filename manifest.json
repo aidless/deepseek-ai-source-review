@@ -17,6 +17,7 @@
     "deepgemm-sm100",
     "sampler-path",
     "structured-output",
+    "so-fork-boundary",
     "runtime-boundary",
     "source-deep-read",
     "engineering-patterns",

@@ -1,0 +1,243 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer 结构化输出的 fork / trigger / bound 边界审计 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">fork 复制 matcher 却清空 grammar/trigger/bound 进度：公开 API 的 latent defect。</div><h1 id="deepinfer-fork-trigger-bound">DeepInfer 结构化输出的 fork / trigger / bound 边界审计</h1>
+<p><strong>对象</strong>：<code>deepinfer</code> commit <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>（与上一份结构化输出报告同一固定点）
+<strong>日期</strong>：2026-12-06
+<strong>范围</strong>：<code>Scheduler::fork_seq</code>、<code>XGrammarMatcher.copy_without_status</code>、trigger/bound 状态机
+<strong>边界</strong>：静态源码审计 + CPU 行为探针；未构建 C++、未启动 engine、未跑 CUDA bitmask。</p>
+<h2 id="_1">结论</h2>
+<p><code>fork_seq</code> 在复制序列时把父请求的 matcher 交给子请求，但 <code>copy_without_status()</code> 只复制 grammar 编译上下文、trigger 配置和 <code>aborted_msg</code>，<strong>不复制</strong> <code>trigger_progress</code>、<code>_progress_history</code>、<code>tokens_after_bound</code>、<code>tokens_in_matcher</code>、<code>tokens_after_eos</code>。因此：</p>
+<ol>
+<li>若父请求已经进入 grammar 中间状态，子请求会从 grammar 起点重新开始；</li>
+<li>若父请求的 trigger 已经完整出现，子请求会回到“自由生成、等待 trigger 再次出现”的状态；</li>
+<li>若 bound 已经触发、trigger 尚未走完，子请求会丢失 bound 与 trigger 进度；</li>
+<li>子请求的 <code>so_status</code> 被设为 <code>1</code>，首步不 replay 前缀 token，只直接填充 mask，不会自动修复上述状态。</li>
+</ol>
+<p>这是<strong>公开 <code>fork_seq</code> 路径上的语义缺陷</strong>，但当前仓库内<strong>没有生产调用方</strong>：唯一调用点是 benchmark 的 <code>fork_request_batch</code>，且它通常不使用 <code>so_args</code>。所以按影响分级是 <strong>latent / P2–P3</strong>，不是线上事故。一旦把 fork 用作分支续写或前缀缓存复用 API，并允许结构化输出，它会变成真实的约束失效。</p>
+<h2 id="1-fork-matcher">1. 调用链：fork 如何拿到 matcher</h2>
+<p><code>Scheduler::fork_seq</code> 的签名与实现：</p>
+<ul>
+<li><code>scheduler.hpp:1155-1156</code>：参数含 <code>py::object so_matcher</code>。</li>
+<li><code>scheduler.hpp:1191</code>：<code>init.structured_output.status = so_matcher.is_none() || prompt_incomplete ? 0 : 1;</code></li>
+<li><code>scheduler.hpp:1192-1193</code>：非 None 时 <code>init.structured_output.matcher = so_matcher.attr("copy_without_status")();</code></li>
+<li><code>scheduler.hpp:1210-1212</code>：未完成前缀放入 <code>waiting</code>，完整前缀放入 <code>prompted</code>（带 <code>true</code> 标记）。</li>
+<li><code>pybind_scheduler.cpp:130-131</code>：<code>fork_seq</code> 是公开 pybind 方法，参数名 <code>so_matcher</code>。</li>
+</ul>
+<p>也就是说，fork 不是“新建一个空 matcher”，而是主动从父请求拿 matcher，再调用一个名字看起来只剥离“状态标记”的方法。实际实现把 grammar 进度也一起清空了。</p>
+<h2 id="2-copy_without_status">2. <code>copy_without_status</code> 到底复制了什么</h2>
+<p><code>deepinfer/structure_output/matcher.py:234-243</code>：</p>
+<pre><code class="language-python">def copy_without_status(self) -&gt; XGrammarMatcher:
+    ret = XGrammarMatcher(
+        self.ctx,
+        self.eos_token_id,
+        self.mask_after_eos,
+        self.trigger_tokens,
+        self.bound_token_id,
+    )
+    ret.aborted_msg = self.aborted_msg
+    return ret
+</code></pre>
+<p>构造函数 <code>matcher.py:74-83</code> 初始化：</p>
+<ul>
+<li><code>trigger_progress = 0</code></li>
+<li><code>_trigger_failure = _kmp_failure(self.trigger_tokens)</code></li>
+<li><code>_progress_history = []</code></li>
+<li><code>tokens_after_bound = -1</code></li>
+<li><code>tokens_in_matcher = 0</code></li>
+<li><code>tokens_after_eos = -1</code></li>
+<li>若 <code>ctx</code> 非空，新建 <code>InnerMatcher(ctx, max_rollback_tokens=MAX_ROLLBACK_TOKENS)</code></li>
+</ul>
+<p>因此复制的是 <strong>不可变配置</strong>（编译后的 grammar、EOS id、EOS 后 mask、trigger 序列、bound id），不是 <strong>可变进度</strong>。<code>aborted_msg</code> 是唯一被保留的可变元数据。</p>
+<p>这与函数名可能造成的直觉相反：“without status” 实际是“without all matcher state, not just the SO status field”。</p>
+<h2 id="3-cpu">3. CPU 探针：状态丢失可观测</h2>
+<p>证据脚本：<code>notes/deepseek-ai-deep/evidence/so_fork_boundary_check.py</code>
+结果：<code>notes/deepseek-ai-deep/evidence/runtime/so-fork-boundary.json</code></p>
+<p>该脚本直接使用仓库内真实 <code>XGrammarMatcher</code>（xgrammar 已安装，CPU 可跑），不 mock 状态机。8/8 条探针全部按预期成立：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>父状态</th>
+<th>子状态</th>
+<th>可观测差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grammar <code>"a" "b"</code>，父已接受 <code>a</code></td>
+<td><code>tokens_in_matcher=1</code>，mask 只允许 <code>b</code></td>
+<td><code>tokens_in_matcher=0</code>，mask 只允许 <code>a</code></td>
+<td>子请求会重新生成 <code>a</code>，而不是续 <code>b</code></td>
+</tr>
+<tr>
+<td>trigger <code>[0]</code> 已完整出现</td>
+<td><code>trigger_progress=1</code>，<code>constrained=True</code></td>
+<td><code>trigger_progress=0</code>，<code>constrained=False</code></td>
+<td>子请求回到自由文本，直到再次出现 trigger</td>
+</tr>
+<tr>
+<td>trigger <code>[0,1]</code>、bound <code>2</code>，父已接受 <code>0,2</code></td>
+<td><code>tokens_after_bound=0</code>，mask 只允许 <code>0</code></td>
+<td><code>tokens_after_bound=-1</code>，mask 允许 <code>2</code></td>
+<td>bound 与 trigger 进度同时丢失</td>
+</tr>
+<tr>
+<td>父 trigger 历史 1 条</td>
+<td><code>len(_progress_history)=1</code></td>
+<td><code>len(_progress_history)=0</code></td>
+<td>后续 <code>rollback</code> 无历史可回退</td>
+</tr>
+<tr>
+<td>父设置 aborted</td>
+<td><code>aborted_msg</code> 非空</td>
+<td><code>aborted_msg</code> 保留，但 <code>tokens_in_matcher=0</code></td>
+<td>只保留错误标记，不保留 grammar 状态</td>
+</tr>
+</tbody>
+</table>
+<p>探针输出为 <code>PASS 8/8</code>，<code>ok=true</code>。这是行为证据，不是产品端到端证据：没有运行 <code>fork_seq</code> 的 C++ 调度和 engine。</p>
+<h2 id="4-so_status1">4. 为什么 <code>so_status=1</code> 不会自动修复</h2>
+<p><code>mask.py:121-128</code> 的状态机：</p>
+<ul>
+<li><code>so_status == 1</code>：只做 <code>so_status[idx] = 2</code>，不调用 <code>matcher.accept_token</code>；</li>
+<li><code>so_status == 2</code>：才接受 <code>last_accepted_token + [last_output_token]</code>；</li>
+<li>之后才 <code>fill_vocab_mask</code>。</li>
+</ul>
+<p><code>fork_seq</code> 给子请求设的正是 <code>1</code>（<code>scheduler.hpp:1191</code>）。因此首个 prefill/decode 步不会重放父前缀 token，只会用<strong>已被重置的 matcher</strong> 生成下一步 mask。状态丢失不会被状态机发现。</p>
+<p>这也解释了为什么该问题没有在 <code>so_status</code> 层暴露：<code>so_status</code> 只表示“这个请求有没有 matcher”，不表示“matcher 走到了哪一步”。</p>
+<h2 id="5">5. 哪些语义会坏</h2>
+<h3 id="51-grammar">5.1 普通 grammar 的中途分支</h3>
+<p>父请求在 grammar 中间，子请求从 grammar 起点开始。对 <code>"a" "b"</code> 这类短 grammar，表现是子请求重新允许 <code>a</code>；对 JSON/正则，表现是允许一个不符合当前前缀的起手 token，导致分支输出与父前缀不兼容。</p>
+<h3 id="52-trigger">5.2 trigger 已经出现后的分支</h3>
+<p>trigger 的语义是“完整出现即触发约束”（<code>sampling_params.py:40-44</code>）。父请求已触发，子请求 <code>trigger_progress=0</code>，因此会先自由生成，直到 trigger 再次出现；这段自由文本可能违反用户原本的 schema 约束。</p>
+<h3 id="53-bound-trigger">5.3 bound + trigger 的混合状态</h3>
+<p>bound 触发后，<code>fill_vocab_mask</code> 会强制只允许下一个 trigger token（<code>matcher.py:181-187</code>）。子请求丢失 <code>tokens_after_bound</code> 与 <code>trigger_progress</code>，于是重新允许自由 token，bound 的“先走完 trigger 再进 grammar”语义失效。</p>
+<h3 id="54-eos">5.4 EOS 之后的分支</h3>
+<p><code>tokens_after_eos</code> 也被重置。父请求已经 EOS、处于“EOS 后自由”状态的分支，子请求会重新进入 grammar；反向，父请求尚未 EOS 的分支不会错误地继承“已结束”。</p>
+<h2 id="6-bug">6. 影响范围：为什么现在不是线上 bug</h2>
+<p>全仓检索结果：</p>
+<ul>
+<li><code>fork_seq</code> 的调用点只有 <code>examples/benchmark.py:337-355</code>；</li>
+<li>该调用传入 <code>source_seq.so_matcher</code>（<code>benchmark.py:348</code>），但 benchmark 的 <code>params_for_request</code> 默认没有 <code>so_args</code>；</li>
+<li>生产 <code>LLM.generate</code> / <code>LLMEngine</code> 路径没有调用 <code>fork_seq</code>；</li>
+<li><code>fork_seq</code> 仍是公开 pybind API（<code>pybind_scheduler.cpp:130</code>），所以未来分支 API 一旦复用就会踩到。</li>
+</ul>
+<p>因此报告把它定为“<strong>公开 API 的 latent defect</strong>”，而不是“线上已触发”。若产品没有 fork + structured output 的组合，当前用户不受影响；若有，影响是约束失效，不是崩溃。</p>
+<h2 id="7">7. 可选的修复方向</h2>
+<p>按代价从低到高：</p>
+<ol>
+<li><strong>拒绝组合</strong>：<code>fork_seq</code> 检测 <code>so_matcher is not None</code> 时直接报错“structured output cannot fork a cached prefix”，最安全、最小改动。</li>
+<li><strong>复制状态</strong>：给 matcher 增加 <code>copy_with_state()</code>，深拷贝 <code>trigger_progress</code>、<code>_progress_history</code>、<code>tokens_after_bound</code>、<code>tokens_in_matcher</code>、<code>tokens_after_eos</code>；inner matcher 的 <code>ctx</code> 是共享不可变对象，但仍需复制其可变状态（xgrammar 是否提供序列化/恢复接口需另查）。</li>
+<li><strong>replay 前缀</strong>：在 fork 后用父请求的 token 序列 replay 到 matcher，代价是 O(prefix) 且需要拿到完整 token 流；只适合 fork 不频繁的场景。</li>
+<li><strong>重新定义语义</strong>：明确“fork 后结构化输出从分支点重新开始”，并在 API 文档与参数校验中禁止“继承父 grammar 状态”的预期；这需要产品确认，不能只靠注释。</li>
+</ol>
+<p>本报告不建议直接改源码；先确认 fork 是否作为产品能力存在，再选 1 或 2。</p>
+<h2 id="8">8. 证据索引</h2>
+<table>
+<thead>
+<tr>
+<th>证据</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fork 取 matcher 并设 status=1</td>
+<td><code>scheduler.hpp:1191-1194</code></td>
+</tr>
+<tr>
+<td>fork 公开绑定</td>
+<td><code>pybind_scheduler.cpp:130-131</code></td>
+</tr>
+<tr>
+<td><code>copy_without_status</code> 实现</td>
+<td><code>matcher.py:234-243</code></td>
+</tr>
+<tr>
+<td>构造函数重置进度</td>
+<td><code>matcher.py:74-83</code></td>
+</tr>
+<tr>
+<td>trigger/bound 接受逻辑</td>
+<td><code>matcher.py:134-153</code></td>
+</tr>
+<tr>
+<td>bound-pending mask</td>
+<td><code>matcher.py:181-187</code></td>
+</tr>
+<tr>
+<td>rollback 状态回退</td>
+<td><code>matcher.py:206-232</code></td>
+</tr>
+<tr>
+<td><code>so_status=1</code> 不 replay</td>
+<td><code>mask.py:121-128</code></td>
+</tr>
+<tr>
+<td>唯一调用点</td>
+<td><code>benchmark.py:337-355</code></td>
+</tr>
+<tr>
+<td>CPU 探针</td>
+<td><code>notes/deepseek-ai-deep/evidence/so_fork_boundary_check.py</code></td>
+</tr>
+<tr>
+<td>探针结果</td>
+<td><code>notes/deepseek-ai-deep/evidence/runtime/so-fork-boundary.json</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>未验证</strong>：<code>fork_seq</code> 的真实 C++ 调度、子请求 prefill 是否恰好只跑 1 token、xgrammar 内部状态的复制可行性、产品是否计划开放 fork API。</p>
+<h2 id="_2">一句话</h2>
+<p><code>copy_without_status</code> 复制了 grammar 配置，却把 grammar/trigger/bound 的全部进度清零；<code>fork_seq</code> 又把 <code>so_status</code> 设成 1，跳过了唯一可能发现问题的 replay。当前只有 benchmark 调用，所以是 latent API defect，而不是线上事故。</p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>
