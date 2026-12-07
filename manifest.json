@@ -18,6 +18,7 @@
     "sampler-path",
     "structured-output",
     "so-fork-boundary",
+    "yoco-prefill",
     "runtime-boundary",
     "source-deep-read",
     "engineering-patterns",

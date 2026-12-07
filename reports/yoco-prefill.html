@@ -1,0 +1,262 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepInfer YOCO：prefill 截断到底省了什么 · DeepSeek-AI 47 仓研究站</title>
+<meta name="description" content="DeepSeek-AI 47 个公开仓库的源码级研究、选型台与工程模式。">
+<style>
+:root{--bg:#0a0f1e;--panel:#121a2d;--panel2:#0f1626;--line:#253451;--text:#e9eefb;--muted:#9aa8c7;--blue:#6bb8ff;--cyan:#6ef0d0;--warm:#ffc46b;--bad:#ff8a9b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%,#14264a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+.topnav{max-width:1360px;margin:0 auto;padding:18px 28px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.topnav .brand{font-weight:800;letter-spacing:.02em;margin-right:auto;color:var(--text)}
+.topnav a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;color:#cfe0ff}
+.hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1.08;margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1 span{color:var(--cyan)}
+.hero p{max-width:820px;color:#c3cfe8;font-size:18px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:#101b31;color:var(--text);font-weight:650}
+.btn.primary{background:linear-gradient(135deg,#2d8cff,#56e6c5);color:#06121f;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:26px 0 36px}
+.stat{background:linear-gradient(180deg,#141e35,#0f172a);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:12px}
+h2.section{font-size:22px;margin:38px 0 14px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--text)}
+.card:hover{border-color:#3a5f9a;text-decoration:none;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--cyan);border:1px solid #245a54;background:#0d2b28;border-radius:999px;padding:3px 8px}
+.article{max-width:980px;margin:0 auto;padding:34px 28px 80px}
+.article h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:10px 0 20px}
+.article h2{font-size:24px;margin:38px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.article h3{font-size:18px;margin:26px 0 8px}.article h4{font-size:15px;margin:20px 0 6px}
+.article p,.article li{color:#d3ddef}.article blockquote{margin:18px 0;padding:10px 16px;border-left:3px solid var(--cyan);background:#0e1a2c;color:#b9c8e2}
+.article code{background:#0b1424;border:1px solid #22304a;border-radius:5px;padding:1px 5px;font-size:.9em;color:#bfe4ff}
+.article pre{background:#080f1d;border:1px solid #22304a;border-radius:10px;padding:14px;overflow:auto}
+.article pre code{border:0;background:none;padding:0;color:#cfe4ff}
+.article table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;display:block;overflow:auto}
+.article th,.article td{border:1px solid #2a3b59;padding:8px 10px;vertical-align:top}.article th{background:#16223a;text-align:left}
+.article tr:nth-child(even) td{background:#0e1728}
+.article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.article a{word-break:break-word}
+.article ul,.article ol{padding-left:24px}
+.meta{color:var(--muted);font-size:12px;margin-bottom:20px}
+.footer{color:var(--muted);border-top:1px solid var(--line);margin-top:44px;padding-top:18px;font-size:12px}
+.badge{display:inline-block;border:1px solid #2b456b;background:#0e1930;color:#b9d6ff;border-radius:999px;padding:3px 9px;font-size:11px;margin-right:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap,.article{padding-left:16px;padding-right:16px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style></head><body><nav class="topnav"><a class="brand" href="../index.html">DeepSeek-AI 47 仓研究站</a>
+<a href="../index.html">首页</a><a href="../dashboard.html">选型台</a><a href="overview.html">中文总览</a><a href="executive-summary-en.html">English</a><a href="https://github.com/deepseek-ai">GitHub ↗</a></nav><main class="article"><div class="meta">mask 只收窄可见域；compact 真删 consumer query，但 full hidden 仍写完整 KV。</div><h1 id="deepinfer-yocoprefill">DeepInfer YOCO：prefill 截断到底省了什么</h1>
+<blockquote>
+<p>对象：<code>deepseek-ai/DeepInfer</code> @ <code>68f0edbe7f273b2465303b014a5b763b0d3643df</code>。
+方法：读 C++ 元数据准备、Python 视图切换、attention/KV 写入与跨层运行时；另用独立 Python 参考公式做 8 项 CPU 校验。
+边界：未编译 DeepInfer，未跑 CUDA/TileLang，未加载 V4.1 checkpoint；数值等价脚本与性能数字均未实测。</p>
+</blockquote>
+<h2 id="1">1. 结论</h2>
+<ol>
+<li><strong>YOCO 的层边界由配置决定</strong>：<code>n_prefill_layer</code> 是 <code>compress_ratios</code> 中第一个 <code>ratio == 1</code> 的位置；该层及之后是 consumer 层（<code>deepinfer/hugging_face/config.py:162-165</code>）。</li>
+<li><strong>默认不截断</strong>：<code>DEEPINFER_YOCO_PREFILL_TRUNCATION_MODE</code> 默认 <code>off</code>，可选 <code>off/mask/compact</code>（<code>deepinfer/environ.py:207-213</code>）。<code>off</code> 时 YOCO 架构仍存在，但不切换 metadata。</li>
+<li><strong><code>mask</code> 不减少 query 行数</strong>：它只把 consumer 层的 SWA 可见域改成“原滑窗 ∩ 末尾 keep_tokens 矩形”；query、MLP 行数仍是 full。</li>
+<li><strong><code>compact</code> 真正删除 query 行</strong>：每请求保留 <code>[max(0, data_len-keep_tokens), data_len) ∩ 当前 chunk</code>；但 chunk 完全落在保留区之前时也保留最后 1 个占位 token（<code>csrc/engine/input_metadata/prepare_tensor_input_v4.cpp:249-256</code>）。</li>
+<li><strong>compact 不是简单截断后重新算 KV</strong>：边界层先对 full hidden 做一次 attn-norm，保留 full 分支给主/index KV 写入；随后主路径只对 compact query 做 attention，避免第二次写 KV。</li>
+<li><strong>收益只在 prefill 的 consumer 半区</strong>：compact 减少后续 consumer 的 query/attention/MLP 行数，但 full hidden 的 KV 投影、压缩与写入仍按完整上下文执行；decode 不走这套截断。</li>
+<li><strong>CP 下是“先 compact，再重新 mirror”</strong>：不能直接沿用 full mirror 的行号；边界还要把各 rank 的 full-mirror 保留行重分布到 compact-mirror。</li>
+<li><strong>两个硬兼容约束</strong>：compact 下 DFlash target 层必须全在同侧；Engram 不能出现在 consumer 半区。</li>
+</ol>
+<h2 id="2">2. 两种模式的真实差别</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th style="text-align: right;">query 行数</th>
+<th>SWA 可见域</th>
+<th>主/index KV</th>
+<th style="text-align: right;">consumer MLP</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>off</code></td>
+<td style="text-align: right;">full</td>
+<td>原逻辑</td>
+<td>正常路径</td>
+<td style="text-align: right;">full</td>
+<td>默认</td>
+</tr>
+<tr>
+<td><code>mask</code></td>
+<td style="text-align: right;">full</td>
+<td>滑窗 ∩ keep 矩形</td>
+<td>正常路径</td>
+<td style="text-align: right;">full</td>
+<td>截断语义、实现/调试用</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td style="text-align: right;">compact</td>
+<td>同一截断语义，按 compact 行重排</td>
+<td>full hidden 写一次，compact 路径跳过重复写</td>
+<td style="text-align: right;">compact</td>
+<td>真正减少 consumer 计算</td>
+</tr>
+</tbody>
+</table>
+<p><code>mask</code> 视图只换 <code>kv_swa_full_index_pivots</code> 并清空展开缓存（<code>deepinfer/model_executor/input_metadata/yoco.py:90-96</code>）；<code>compact</code> 视图则替换 <code>total_q/cu_seqlens_q/positions/ks/ke/kv_ca_index_offset_len</code> 等 query-aligned 字段（<code>:98-125</code>）。</p>
+<h2 id="3-mask">3. mask：保留行，收窄可见域</h2>
+<p>C++ 的核心是 <code>yoco_swa_visibility</code>（<code>prepare_tensor_input_v4.cpp:161-180</code>）。令：</p>
+<ul>
+<li><code>pos</code>：query 的绝对位置；</li>
+<li><code>W = window_size</code>；</li>
+<li><code>R = data_len - keep_tokens</code>（矩形下界）；</li>
+<li><code>V = swa_valid_start</code>（zero-state 重算下界）。</li>
+</ul>
+<p>可见下界为：</p>
+<pre><code class="language-text">abs_lo = clamp(max(pos - W + 1, R, V), 0, pos + 1)
+</code></pre>
+<p>若 <code>abs_lo == pos + 1</code>，该 query 的可见域为空。随后分成两段：</p>
+<ul>
+<li>section 1：已有 SWA ring 中的 key；</li>
+<li>section 2：当前 chunk 内的新 key。</li>
+</ul>
+<p><code>start_slot/sec1_len/k_lo/new_len</code> 四元组写入 <code>[total_q,4]</code> pivots（<code>:285-307</code>）。因此 mask 的“截断”是 mask 语义，不是张量变短。</p>
+<h3 id="_1">参考例</h3>
+<p><code>K=16, W=4, keep_tokens=6</code>，则 <code>R=10</code>：</p>
+<ul>
+<li>位置 <code>0..9</code> 完全在矩形外，可见域为空；</li>
+<li>位置 10 只看自己；</li>
+<li>位置 15 看 <code>[12,13,14,15]</code>，即 4 个 key。</li>
+</ul>
+<p>独立 Python 参考公式已验证这组行为；它没有执行生产 C++。</p>
+<h2 id="4-compact-clipchunk">4. compact：每请求 clip，chunk 至少留一个</h2>
+<p>每请求先算（<code>prepare_tensor_input_v4.cpp:244-256</code>）：</p>
+<pre><code class="language-text">q_start = seqlen_k - seqlen_q
+clip    = clamp(data_len - keep_tokens - q_start, 0, q_len - 1)
+keep_len = q_len - clip
+</code></pre>
+<p>然后只为 <code>j &gt;= clip</code> 的 token 生成 compact 行（<code>:275-299</code>）：</p>
+<ul>
+<li><code>yoco_consumer_query_indices</code>：full varlen → compact 的全局下标；</li>
+<li><code>positions</code>：保留 token 的原绝对位置；</li>
+<li><code>slot_mapping_store_swa</code>：在 keep 矩形内且距末尾不超过 <code>swa_block_size</code> 才写 ring，否则 <code>-1</code>；</li>
+<li>pivots 仍由与 mask 相同的 <code>yoco_swa_visibility</code> 生成，只是 section 2 的下标减去 <code>clip</code>。</li>
+</ul>
+<p><strong>重要边界</strong>：上界是 <code>q_len - 1</code>，所以一个完全早于 keep 区间的 chunk 仍保留 1 个 token。compact 后的总 query 不是简单的 <code>sum(min(q_len,keep_tokens))</code>，而是 <code>sum(q_len-clip)</code>。</p>
+<h3 id="_2">参考例</h3>
+<ul>
+<li>全长 16、keep 5、单 chunk：<code>clip=11</code>，保留 <code>[11,12,13,14,15]</code>。</li>
+<li>全长 40、当前 chunk 为 <code>[24,40)</code>、keep 5：<code>clip=11</code>，保留 5 个。</li>
+<li>全长 40、当前 chunk 只有 <code>[16,20)</code>、keep 5：<code>clip=3</code>，4 行中仍留 1 行占位。</li>
+</ul>
+<h2 id="5-full-hidden-kvcompact-query-attention">5. 边界层：full hidden 写 KV，compact query 做 attention</h2>
+<p>在第一个 consumer 层，模型循环切换 metadata（<code>deepinfer/model_executor/models/deepseek.py:218-235</code>）：</p>
+<ul>
+<li>compact：原 metadata 存进 <code>cross_layer_runtime.consumer_full_metadata</code>，层循环改用 <code>get_consumer_view()</code>；</li>
+<li>mask：改用 <code>get_mask_view()</code>，不创建 full/compact 双 hidden。</li>
+</ul>
+<p>decoder 层检测 <code>consumer_full_metadata</code> 后调用 <code>compact_yoco_boundary</code>（<code>deepinfer/model_executor/models/decoder_layer.py:134-143</code>）：</p>
+<ol>
+<li>从 full hidden/residual 产生 full 与 compact 两套输入；</li>
+<li>对 full 输入执行 <code>attn_norm_forward</code>，把结果存为 <code>consumer_full_hidden</code>；</li>
+<li>主路径切到 compact 输入。</li>
+</ol>
+<p>attention 进入后，若存在 full metadata，则先 <code>_store_yoco_full_kv</code>（<code>deepinfer/model_executor/models/v4_modules/attn.py:731-782</code>、<code>:831-836</code>）：</p>
+<ul>
+<li>KV source 用 <code>shared_hidden_kv_proj(full_hidden)</code> 投影完整上下文；</li>
+<li>经 <code>PackedWkv.prepare_pre_norm</code> / <code>_store_main_kv</code> 写主 KV；</li>
+<li>index 层用 <code>store_index_kv</code> 写 index KV。</li>
+</ul>
+<p>随后 compact query 的正常路径看到 <code>yoco_full_kv_stored=True</code>，跳过再次 store（<code>:570-600</code>），只计算 top-k/attention。这样既保留完整 KV，又避免 compact 路径把 KV 重写一遍。</p>
+<h2 id="6-cp-compact-mirror">6. CP：先 compact，再 mirror，再做边界重分布</h2>
+<p><code>get_consumer_view()</code> 在 CP&gt;1 时不能简单按 full 全局下标 gather，因为当前张量已是 full-mirror 布局。其实际顺序是（<code>input_metadata/yoco.py:135-195</code>）：</p>
+<ol>
+<li>用 compact <code>cu_seqlens_q</code> 和原始 <code>cu_seqlens_k</code> 再跑 <code>prepare_cp_mirror</code>，生成 compact zigzag/mirror 布局；</li>
+<li>用 <code>yoco_cp_boundary_fused</code> 生成“本 rank full-mirror 保留行 → 通信缓冲 → 本 rank compact-mirror 行”的索引；</li>
+<li>重排 <code>positions/gate_force_random</code>，并用 <code>valid_token_mask</code> 屏蔽 padding。</li>
+</ol>
+<p>C++ 预算为（<code>prepare_tensor_input_v4.cpp:185-227</code>）：</p>
+<pre><code class="language-text">cp_mirror_len_c += 2 * ceil(keep_len / (2 * cp_size))
+contrib_pad_len  = max_r(本 rank 在 full mirror 中保留下来的行数)
+owner            = 只有一个贡献 rank 时为该 rank，否则 -1
+</code></pre>
+<p><code>owner &gt;= 0</code> 走 broadcast；否则走 all-gather。边界收集函数只接受 full 布局贡献者，YOCO 相关字段不能 mixed（<code>v4_modules/yoco.py:55-95</code>）。</p>
+<p>参考例：全长 16、keep 5、CP=2，clip=11、keep_len=5，compact 后每 rank padded mirror 为 4；两个 rank 在 full mirror 中分别贡献 4 与 1 行，因此走 all-gather。</p>
+<h2 id="7-dflash-engram">7. 与 DFlash / Engram 的约束</h2>
+<p>模型初始化时（<code>models/deepseek.py:119-139</code>）：</p>
+<ul>
+<li>compact 下，DFlash target 层必须全部在 consumer 半区或全部不在；</li>
+<li>若全在 consumer 半区，<code>dflash_input</code> 也按 compact 行数分配（<code>:227-233</code>）；</li>
+<li>Engram 层必须全部在 <code>n_prefill_layer</code> 之前；decoder 边界还断言该层不能挂 Engram（<code>decoder_layer.py:134-137</code>）。</li>
+</ul>
+<p>这意味着 YOCO compact 不是对所有 V4.1 配置都透明开启；checkpoint 的 target/Engram 布局必须满足上述拓扑。</p>
+<h2 id="8">8. 参数校验与失败边界</h2>
+<p><code>update_yoco_prompt_v4</code> 在模式非 off 时检查（<code>prepare_tensor_input_v4.cpp:374-387</code>）：</p>
+<ul>
+<li><code>keep_tokens &gt; 0</code>；</li>
+<li><code>keep_tokens &gt;= window_size + max_backtracking_tokens</code>。</li>
+</ul>
+<p>校验发生在 prefill 元数据准备阶段，不是模型配置加载期。默认 <code>keep_tokens=0</code> 只在启用截断后才会报错。</p>
+<p>其他边界：</p>
+<ol>
+<li>mask 不减少 Q/MLP 计算，不能把它当性能优化；</li>
+<li>compact 的 old chunk 占位行使每 chunk 至少保留 1 个 query；</li>
+<li>full KV 写入仍是完整上下文成本；</li>
+<li>CP 边界增加一次重分布通信和重新 mirror；</li>
+<li><code>mask</code> 与 <code>compact</code> 的数值等价由仓内注释和 <code>examples/yoco/</code> 脚本声明，本轮未运行；</li>
+<li>本报告没有给出加速比，因为缺少真实层数、压缩比、prompt 分布与 SM100 实测。</li>
+</ol>
+<h2 id="9">9. 可执行证据</h2>
+<p>运行：</p>
+<pre><code class="language-bash">CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 python3 notes/deepseek-ai-deep/evidence/yoco_layout_check.py
+</code></pre>
+<p>产物：<code>notes/deepseek-ai-deep/evidence/runtime/yoco-layout.json</code>。</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认 off / keep 默认 0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>mask 可见域参考公式</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>compact 全长尾部索引</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>chunk 至少留 1 行</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>CP compact 标量与贡献者参考公式</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>首个 ratio==1 为 consumer 边界</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>参数 guard 与 full-KV 调用点</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>DFlash / Engram 兼容约束</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>8/8 PASS</strong>。这些是独立参考算术与源码断言，不是生产 C++/CUDA 的运行结果。</p>
+<h2 id="10">10. 一句话</h2>
+<p>YOCO 的真正优化不是“少存 KV”，而是<strong>在 prefill 的 consumer 半区少算 query</strong>：full hidden 仍负责把完整上下文写进 KV，compact 只让后续 consumer 用短 query 去读它；mask 则只改可见域，不减少计算行数。</p>
+<div class="footer">快照 2026-12-04 · 源码级研究以固定 commit 为准 · 星标是注意力，不是质量 · <a href="https://github.com/aidless/deepseek-ai-source-review">本站 GitHub</a></div>
+</main></body></html>

@@ -1,0 +1,49 @@
+{
+  "repo": "deepseek-ai/DeepInfer",
+  "commit": "68f0edbe7f273b2465303b014a5b763b0d3643df",
+  "device": "cpu",
+  "scope": "independent reference arithmetic + source assertions; C++/CUDA not executed",
+  "results": [
+    {
+      "name": "defaults",
+      "ok": true,
+      "detail": "mode=off, keep_tokens=0"
+    },
+    {
+      "name": "mask_layout",
+      "ok": true,
+      "detail": "K=16,W=4,keep=6 -> positions 0..9 empty; tail positions see 1..4 keys"
+    },
+    {
+      "name": "compact_full",
+      "ok": true,
+      "detail": "K=16,keep=5 -> tail [11,12,13,14,15]"
+    },
+    {
+      "name": "chunk_guard",
+      "ok": true,
+      "detail": "last chunk keeps 5; an entirely old 4-token chunk keeps 1 placeholder"
+    },
+    {
+      "name": "compact_cp_scalars",
+      "ok": true,
+      "detail": "cp=2: compact=5, padded mirror=4/rank, owners=[4,1] -> all-gather"
+    },
+    {
+      "name": "boundary_layer",
+      "ok": true,
+      "detail": "first ratio==1 is the first consumer layer"
+    },
+    {
+      "name": "guardrails_and_full_kv",
+      "ok": true,
+      "detail": "guards present; full hidden writes main/index KV; compact path skips second store"
+    },
+    {
+      "name": "compatibility",
+      "ok": true,
+      "detail": "DFlash targets same side; Engram only on producer side"
+    }
+  ],
+  "ok": true
+}
