@@ -1,0 +1,8 @@
+# Third-party runtime dependencies, from a static AST import scan (2026-12-09).
+# Not version-pinned: this repository has no tested version set yet.
+# Install: python -m pip install -r requirements.txt
+#   deepinfer -> the unshipped repos/ source tree
+#   xgrammar -> the unshipped repos/ source tree
+
+safetensors
+torch
